@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Use zan next to elan · zan</title>
-<meta name="description" content="zan reads the toolchains, overrides and default of elan and never writes to ~/.elan. It can also answer the elan commands that editors run.">
+<meta name="description" content="zan reads the toolchains, overrides and default of elan. The commands of zan never write to ~/.elan. An optional elan link answers the elan commands that editors and scripts run.">
 <link rel="canonical" href="https://zan.tamnd.com/docs/guides/elan">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="zan">
 <meta property="og:title" content="Use zan next to elan · zan">
-<meta property="og:description" content="zan reads the toolchains, overrides and default of elan and never writes to ~/.elan. It can also answer the elan commands that editors run.">
+<meta property="og:description" content="zan reads the toolchains, overrides and default of elan. The commands of zan never write to ~/.elan. An optional elan link answers the elan commands that editors and scripts run.">
 <meta property="og:url" content="https://zan.tamnd.com/docs/guides/elan">
 <meta property="og:image" content="https://zan.tamnd.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -43,14 +43,20 @@
       <p class="crumb">Guides</p>
       <h1>Use zan next to elan</h1>
       <p class="status"><span class="badge available">Available on main</span> <span class="status-note">This works in a build of the main branch. It is not in a release yet.</span></p>
-      <p>You can keep elan installed. zan reads the data of elan and never changes it. If you remove the zan links from <code>PATH</code>, elan works as it did before.</p>
+      <p>You can keep elan installed. zan reads the data of elan, and the commands of zan never change it. Only the <a href="#the-elan-proxy">elan link</a> writes one file of elan, and only for <code>elan default</code> and <code>elan override</code>. If you remove the zan links from <code>PATH</code>, elan works as it did before.</p>
 <h2 id="what-zan-reads-from-elan">What zan reads from elan<a class="anchor" href="#what-zan-reads-from-elan" aria-label="Link to this section">#</a></h2>
 <p>zan looks for elan in <code>ELAN_HOME</code>, or in <code>~/.elan</code> if <code>ELAN_HOME</code> is not set. It reads three things:</p>
-<ul><li>Toolchains. zan uses a toolchain that elan installed and does not download it again.</li><li>Overrides. An override from <code>elan override set</code> applies, after a zan override for the same directory.</li><li>The default. The default toolchain of elan applies if zan has no default.</li></ul>
+<ul><li>Toolchains. zan uses a toolchain that elan installed and does not download it again. This includes a local build that you linked with <code>elan toolchain link</code>.</li><li>Overrides. An override from <code>elan override set</code> applies, after a zan override for the same directory.</li><li>The default. The default toolchain of elan applies if zan has no default.</li></ul>
 <p><code>zan toolchain list</code> marks the toolchains of elan with <code>(elan)</code>:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain list</span>
 <span class="line out">  leanprover/lean4:v4.37.1    3.2 GiB</span>
 <span class="line out">  leanprover/lean4:v4.36.0             (elan)</span>
+<span class="line out">Available: stable v4.37.1 · beta v4.38.0-rc2 · nightly nightly-2026-12-20</span></code></pre></div>
+<p>A linked toolchain is a symbolic link in <code>~/.elan/toolchains</code>. zan uses the name of the link as the name of the toolchain, as elan does. If you link a build as <code>mybuild</code>, then <code>mybuild</code> in <code>lean-toolchain</code> or in <code>zan toolchain pin</code> selects it. In this example, the link points to a toolchain of zan. A link to your own build of Lean works the same way:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>ln -s ~/.cache/zan/toolchains-v1/leanprover--lean4---v4.37.1 ~/.elan/toolchains/mybuild</span>
+<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain list</span>
+<span class="line out">  mybuild                              (elan)</span>
+<span class="line out">  leanprover/lean4:v4.37.1    3.2 GiB</span>
 <span class="line out">Available: stable v4.37.1 · beta v4.38.0-rc2 · nightly nightly-2026-12-20</span></code></pre></div>
 <p>zan does not remove a toolchain of elan. <code>zan toolchain uninstall</code> tells you the elan command instead. The full order of the rules is in <a href="/docs/concepts/toolchain-resolution">Toolchain resolution</a>.</p>
 <h2 id="path-order">PATH order<a class="anchor" href="#path-order" aria-label="Link to this section">#</a></h2>
@@ -58,7 +64,7 @@
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>command -v lean</span>
 <span class="line out">/home/ada/.local/bin/lean</span></code></pre></div>
 <h2 id="the-elan-proxy">The elan proxy<a class="anchor" href="#the-elan-proxy" aria-label="Link to this section">#</a></h2>
-<p>The VS Code extension for Lean runs <code>elan</code> itself. It reads the state of the toolchains with <code>elan dump-state</code>, and it finds old toolchains with <code>elan toolchain gc --json</code>. zan can answer these commands. Make a link named <code>elan</code> in the same directory as the other links:</p>
+<p>The VS Code extension for Lean runs <code>elan</code> itself. It reads the state of the toolchains with <code>elan dump-state</code>, and it finds old toolchains with <code>elan toolchain gc --json</code>. Scripts and people also run <code>elan show</code> or <code>elan default</code>. zan can answer these commands. Make a link named <code>elan</code> in the same directory as the other links:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>cd ~/.local/bin</span>
 <span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>ln -sf zan elan</span>
 <span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>elan --version</span>
@@ -73,8 +79,14 @@
 <span class="line out">Usage: elan &lt;COMMAND&gt;</span>
 <span class="line out"></span>
 <span class="line out">Commands:</span>
-<span class="line out">  dump-state [--no-net]    Write the state of the toolchains as JSON</span>
+<span class="line out">  show                     Write the installed and the active toolchains</span>
+<span class="line out">  default &lt;TOOLCHAIN&gt;      Set the default toolchain in elan&#x27;s settings</span>
+<span class="line out">  toolchain list           Write the installed toolchains</span>
 <span class="line out">  toolchain gc --json      Write the used and unused toolchains as JSON</span>
+<span class="line out">  override list            Write the directory overrides of elan</span>
+<span class="line out">  override set &lt;TOOLCHAIN&gt; Set the override for the current directory</span>
+<span class="line out">  override unset           Remove the override for the current directory</span>
+<span class="line out">  dump-state [--no-net]    Write the state of the toolchains as JSON</span>
 <span class="line out">  which &lt;COMMAND&gt;          Write the path of a program in the active toolchain</span>
 <span class="line out"></span>
 <span class="line out">Options:</span>
@@ -82,7 +94,62 @@
 <span class="line out">  -V, --version    Write the version of elan that zan copies</span>
 <span class="line out"></span>
 <span class="line out">Run `zan --help` for the commands of zan.</span></code></pre></div>
-<p>The JSON has the same fields and order as the output of elan 4.5.0. It lists the toolchains of zan and the toolchains of elan together. If both have the same release, the list shows the copy of zan. In a project with <code>lean-toolchain</code>:</p>
+<p>Each command writes the same text as elan 4.5.0. The lists have the toolchains of zan and the toolchains of elan together. If both have the same release, the list shows the copy of zan. zan resolves a channel such as <code>stable</code> from the catalogue in its binary, or from the newest release that is installed. It does not use the network.</p>
+<h3 id="elan-show-and-elan-toolchain-list">elan show and elan toolchain list<a class="anchor" href="#elan-show-and-elan-toolchain-list" aria-label="Link to this section">#</a></h3>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>elan toolchain list</span>
+<span class="line out">leanprover/lean4:v4.37.1</span>
+<span class="line out">mybuild</span>
+<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>elan show</span>
+<span class="line out">installed toolchains</span>
+<span class="line out">--------------------</span>
+<span class="line out"></span>
+<span class="line out">leanprover/lean4:v4.37.1 (resolved from default &#x27;leanprover/lean4:stable&#x27;)</span>
+<span class="line out">mybuild (linked to local path /home/ada/.cache/zan/toolchains-v1/leanprover--lean4---v4.37.1)</span>
+<span class="line out"></span>
+<span class="line out">active toolchain</span>
+<span class="line out">----------------</span>
+<span class="line out"></span>
+<span class="line out">leanprover/lean4:v4.37.1 (resolved from default &#x27;leanprover/lean4:stable&#x27;)</span>
+<span class="line out">Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)</span></code></pre></div>
+<p>With one toolchain, <code>elan show</code> writes only the active part, as elan does.</p>
+<h3 id="elan-default-and-elan-override">elan default and elan override<a class="anchor" href="#elan-default-and-elan-override" aria-label="Link to this section">#</a></h3>
+<p>These commands write <code>settings.toml</code> in the home of elan, in the format of elan 4.5.0. Nothing else in zan writes a file of elan. If the file is not there, zan makes it.</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>elan default stable</span>
+<span class="line out">info: default toolchain set to &#x27;stable&#x27;</span>
+<span class="line out">warning: the default toolchain of zan, `leanprover/lean4:stable`, comes first. Run `zan toolchain default none` to use the default of elan</span>
+<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>cat ~/.elan/settings.toml</span>
+<span class="line out">default_toolchain = &quot;stable&quot;</span>
+<span class="line out">telemetry = false</span>
+<span class="line out">version = &quot;12&quot;</span>
+<span class="line out"></span>
+<span class="line out">[overrides]</span></code></pre></div>
+<p>The warning tells you that the new default has no effect yet. zan uses its own default first. Without a zan default, the elan default applies:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain default none</span>
+<span class="line out">Removed the default toolchain of zan</span>
+<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>elan default v4.37.1</span>
+<span class="line out">info: default toolchain set to &#x27;v4.37.1&#x27;</span>
+<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain show</span>
+<span class="line out">leanprover/lean4:v4.37.1 (installed)</span>
+<span class="line out">  the default toolchain of elan in /home/ada/.elan/settings.toml</span></code></pre></div>
+<p><code>elan override set</code> sets the toolchain for the current directory and the directories below it:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>cd ~/hello</span>
+<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>elan override set mybuild</span>
+<span class="line out">info: override toolchain for &#x27;/home/ada/hello&#x27; set to &#x27;mybuild&#x27;</span>
+<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>elan override list</span>
+<span class="line out">/home/ada/hello                         	mybuild</span>
+<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain show</span>
+<span class="line out">mybuild (installed by elan)</span>
+<span class="line out">  set by elan&#x27;s override on /home/ada/hello</span>
+<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>elan override unset</span>
+<span class="line out">info: override toolchain for &#x27;/home/ada/hello&#x27; removed</span>
+<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>elan override list</span>
+<span class="line out">no overrides</span></code></pre></div>
+<p><code>elan override unset</code> also takes <code>--path &lt;DIR&gt;</code>, and <code>--nonexistent</code> to remove the overrides of directories that are gone. If zan has its own override for the directory, <code>elan override set</code> warns you, because the zan override comes first. <code>zan toolchain pin --override --unset</code> removes the zan override.</p>
+<p>As in elan, <code>elan default</code> and <code>elan override set</code> check the name but do not install the toolchain. The first <code>lean</code> or <code>lake</code> command installs it. <code>elan override set</code> stores the full name of a release, and a channel such as <code>stable</code> becomes the release that it resolves to. <code>elan override set v4.37.1</code> stores <code>leanprover/lean4:v4.37.1</code>. <code>elan default</code> stores the name as you typed it.</p>
+<p>zan differs from elan in two places:</p>
+<ul><li>elan stores a relative path such as <code>stage1</code> as <code>./stage1</code>, and cannot read that value back. zan stores the absolute path.</li><li>elan installs a missing toolchain when you run <code>elan show</code>. zan does not. It writes <code>(toolchain will be installed on first use)</code> under the name.</li></ul>
+<h3 id="elan-dump-state">elan dump-state<a class="anchor" href="#elan-dump-state" aria-label="Link to this section">#</a></h3>
+<p>The JSON has the same fields and order as the output of elan 4.5.0. In a project with <code>lean-toolchain</code>:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>elan dump-state</span>
 <span class="line out">{</span>
 <span class="line out">  &quot;elan_version&quot;: {</span>
@@ -137,8 +204,8 @@
 <span class="line out">    }</span>
 <span class="line out">  }</span>
 <span class="line out">}</span></code></pre></div>
-<p>zan resolves a channel such as <code>stable</code> from the catalogue in its binary. It does not use the network for <code>dump-state</code>.</p>
-<p><code>elan toolchain gc --json</code> shows which toolchains are in use and which are not:</p>
+<h3 id="elan-toolchain-gc-json">elan toolchain gc --json<a class="anchor" href="#elan-toolchain-gc-json" aria-label="Link to this section">#</a></h3>
+<p>This command shows which toolchains are in use and which are not:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>elan toolchain gc --json</span>
 <span class="line out">{</span>
 <span class="line out">  &quot;unused_toolchains&quot;: [</span>
@@ -152,24 +219,25 @@
 <span class="line out">  ]</span>
 <span class="line out">}</span></code></pre></div>
 <p>A toolchain is in use if one of these names it: a project in the <code>known-projects</code> list of elan, the default of zan or elan, <code>ZAN_TOOLCHAIN</code>, <code>ELAN_TOOLCHAIN</code>, or an override of zan or elan. elan adds a project to <code>known-projects</code> when it runs in that project. zan does not write that file, so a project that only zan has seen does not count.</p>
+<p>The proxy does not delete toolchains. <code>elan toolchain gc</code> without <code>--json</code>, or with <code>--delete</code>, stops with exit code 1:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>elan toolchain gc --delete</span>
+<span class="line out">error: zan&#x27;s elan proxy does not run `elan toolchain gc`</span>
+<span class="line out">hint: run `elan toolchain gc --json` to see the unused toolchains, then `zan toolchain uninstall &lt;toolchain&gt;`</span></code></pre></div>
+<h3 id="elan-which">elan which<a class="anchor" href="#elan-which" aria-label="Link to this section">#</a></h3>
 <p><code>elan which</code> gives the same path as <code>zan toolchain which</code>:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>elan which lake</span>
 <span class="line out">/home/ada/.cache/zan/toolchains-v1/leanprover--lean4---v4.37.1/bin/lake</span></code></pre></div>
 <h3 id="other-elan-commands">Other elan commands<a class="anchor" href="#other-elan-commands" aria-label="Link to this section">#</a></h3>
-<p>The proxy does not run other elan commands. It stops with exit code 1 and names the zan command to use:</p>
-<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>elan show</span>
-<span class="line out">error: zan&#x27;s elan proxy does not run `elan show`</span>
-<span class="line out">hint: run `zan toolchain show` instead</span>
-<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>elan override set stable</span>
-<span class="line out">error: zan&#x27;s elan proxy does not run `elan override set`</span>
-<span class="line out">hint: run `zan toolchain pin --override &lt;toolchain&gt;` instead</span>
-<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>elan toolchain gc</span>
-<span class="line out">error: zan&#x27;s elan proxy does not run `elan toolchain gc`</span>
-<span class="line out">hint: run `elan toolchain gc --json` to see the unused toolchains, then `zan toolchain uninstall &lt;toolchain&gt;`</span></code></pre></div>
+<p>The proxy does not run the other elan commands. It stops with exit code 1 and names the zan command to use:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>elan toolchain install stable</span>
+<span class="line out">error: zan&#x27;s elan proxy does not run `elan toolchain install`</span>
+<span class="line out">hint: run `zan toolchain install &lt;toolchain&gt;` instead</span>
+<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>elan self update</span>
+<span class="line out">error: zan&#x27;s elan proxy does not run `elan self update`</span>
+<span class="line out">hint: run `zan --help` for the commands of zan</span></code></pre></div>
 <p>A word that is not an elan command is a usage error, with exit code 2:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>elan foo</span>
 <span class="line out">error: `foo` is not an elan command. Run `elan --help` for the commands</span></code></pre></div>
-<p><code>elan show</code>, <code>elan default</code> and <code>elan override</code> in the proxy are planned for v0.1.</p>
 <h2 id="import-the-toolchains-of-elan">Import the toolchains of elan <span class="badge planned">Planned for later</span><a class="anchor" href="#import-the-toolchains-of-elan" aria-label="Link to this section">#</a></h2>
 <p><code>zan toolchain import-elan</code> is in the command tree, but it is not available yet:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain import-elan</span>
@@ -179,7 +247,7 @@
       <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/guides/elan.md">Edit this page on GitHub</a></p>
     </article>
   </main>
-  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#what-zan-reads-from-elan">What zan reads from elan</a></li><li class="l2"><a href="#path-order">PATH order</a></li><li class="l2"><a href="#the-elan-proxy">The elan proxy</a></li><li class="l3"><a href="#other-elan-commands">Other elan commands</a></li><li class="l2"><a href="#import-the-toolchains-of-elan">Import the toolchains of elan</a></li></ul></aside>
+  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#what-zan-reads-from-elan">What zan reads from elan</a></li><li class="l2"><a href="#path-order">PATH order</a></li><li class="l2"><a href="#the-elan-proxy">The elan proxy</a></li><li class="l3"><a href="#elan-show-and-elan-toolchain-list">elan show and elan toolchain list</a></li><li class="l3"><a href="#elan-default-and-elan-override">elan default and elan override</a></li><li class="l3"><a href="#elan-dump-state">elan dump-state</a></li><li class="l3"><a href="#elan-toolchain-gc-json">elan toolchain gc --json</a></li><li class="l3"><a href="#elan-which">elan which</a></li><li class="l3"><a href="#other-elan-commands">Other elan commands</a></li><li class="l2"><a href="#import-the-toolchains-of-elan">Import the toolchains of elan</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="bar">

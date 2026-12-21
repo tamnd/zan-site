@@ -43,7 +43,7 @@
       <p class="crumb">Reference</p>
       <h1>Files and directories</h1>
       
-      <p>zan uses three places: the store, the config directory and the <code>.lake/zan</code> directory of each project. It reads the files of elan and never writes them.</p>
+      <p>zan uses three places: the store, the config directory and the <code>.lake/zan</code> directory of each project. It reads the files of elan. Only the <code>elan</code> link writes one of them.</p>
 <h2 id="the-store">The store<a class="anchor" href="#the-store" aria-label="Link to this section">#</a></h2>
 <p>The store holds the toolchains and the data that zan downloads. zan uses the first of these that is set:</p>
 <ol><li><code>--cache-dir &lt;DIR&gt;</code></li><li><code>ZAN_CACHE_DIR</code></li><li>On Windows: <code>%LOCALAPPDATA%\zan\cache</code></li><li>On Linux and macOS: <code>$XDG_CACHE_HOME/zan</code>, if <code>XDG_CACHE_HOME</code> is an absolute path</li><li>On Linux and macOS: <code>~/.cache/zan</code></li></ol>
@@ -75,11 +75,11 @@ default = &quot;leanprover/lean4:stable&quot;</code></pre></div>
 
 [overrides]</code></pre></div>
 <h2 id="in-a-project">In a project<a class="anchor" href="#in-a-project" aria-label="Link to this section">#</a></h2>
-<div class="table-wrap"><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>lean-toolchain</code></td><td>The toolchain of the project. zan reads it as elan does. <code>zan toolchain pin</code> writes it</td></tr><tr><td><code>leanpkg.toml</code></td><td>Read for the toolchain if there is no <code>lean-toolchain</code>, as elan does</td></tr><tr><td><code>.lake/zan/env-v1.json</code></td><td>The <code>lake env</code> record</td></tr><tr><td><code>.lake/zan/setup-file-v1/&lt;hash&gt;</code></td><td>One <code>lake setup-file</code> record for each request</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>lean-toolchain</code></td><td>The toolchain of the project. zan reads it as elan does. <code>zan toolchain pin</code> writes it</td></tr><tr><td><code>leanpkg.toml</code></td><td>Read for the toolchain if there is no <code>lean-toolchain</code>, as elan does</td></tr><tr><td><code>.lake/zan/env-v1.json</code></td><td>The <code>lake env</code> and <code>lake serve</code> records</td></tr><tr><td><code>.lake/zan/setup-file-v1/&lt;hash&gt;</code></td><td>One <code>lake setup-file</code> record for each request</td></tr></tbody></table></div>
 <p>The <code>lake</code> proxy writes the files in <code>.lake/zan</code>. You can remove the directory at any time. <code>lake clean</code> removes <code>.lake/build</code> and keeps <code>.lake/zan</code>.</p>
 <h2 id="files-of-elan">Files of elan<a class="anchor" href="#files-of-elan" aria-label="Link to this section">#</a></h2>
-<p>zan reads these files and never writes them. The home of elan is <code>ELAN_HOME</code>, or <code>~/.elan</code>.</p>
-<div class="table-wrap"><table><thead><tr><th>File</th><th>What zan reads</th></tr></thead><tbody><tr><td><code>toolchains/</code></td><td>The toolchains that elan installed</td></tr><tr><td><code>settings.toml</code></td><td>The default toolchain and the overrides of elan</td></tr><tr><td><code>known-projects</code></td><td>The projects that count as users in <code>elan toolchain gc --json</code></td></tr></tbody></table></div>
+<p>The home of elan is <code>ELAN_HOME</code>, or <code>~/.elan</code>. The commands of zan read these files and never write them. The <code>elan</code> link writes <code>settings.toml</code> for <code>elan default</code>, <code>elan override set</code> and <code>elan override unset</code>, in the same format as elan 4.5.0. It makes the file if it is not there, and keeps the file mode. See <a href="/docs/guides/elan#elan-default-and-elan-override">Use zan next to elan</a>.</p>
+<div class="table-wrap"><table><thead><tr><th>File</th><th>What zan reads</th></tr></thead><tbody><tr><td><code>toolchains/</code></td><td>The toolchains that elan installed, and the links from <code>elan toolchain link</code></td></tr><tr><td><code>settings.toml</code></td><td>The default toolchain and the overrides of elan</td></tr><tr><td><code>known-projects</code></td><td>The projects that count as users in <code>elan toolchain gc --json</code></td></tr></tbody></table></div>
       <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/reference/environment"><span>Previous</span>Environment variables</a><a class="next" href="/docs/reference/exit-codes"><span>Next</span>Exit codes</a></nav>
       <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/reference/files.md">Edit this page on GitHub</a></p>
     </article>

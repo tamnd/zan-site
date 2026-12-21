@@ -105,7 +105,7 @@ rm -rf ~/.cache/zan ~/.config/zan
 
 `~/.cache/zan` holds the toolchains that zan installed. `~/.config/zan` holds the default toolchain and the overrides. If you set `ZAN_CACHE_DIR` or `ZAN_CONFIG_DIR`, remove those directories instead. Each project also has a `.lake/zan` directory with records. You can remove it or keep it.
 
-zan never writes to `~/.elan`, so your elan setup stays as it was.
+If you made the `elan` link, remove it too with `rm ~/.local/bin/elan`. The commands of zan never write to `~/.elan`, so your elan setup stays as it was. Only `elan default` and `elan override` through the link change `~/.elan/settings.toml`, and those changes stay.
 
 ## Next step
 

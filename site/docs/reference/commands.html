@@ -114,7 +114,8 @@ Options:
                      when the channel moves</code></pre></div>
 <p>See <a href="/docs/guides/pin-a-toolchain">Pin a toolchain</a>.</p>
 <h2 id="proxies">Proxies <span class="badge available">Available on main</span><a class="anchor" href="#proxies" aria-label="Link to this section">#</a></h2>
-<p>The same binary runs as <code>lean</code>, <code>lake</code>, <code>leanc</code>, <code>leanchecker</code> or <code>elan</code> when a link with that name starts it. A proxy does not take the zan options. <a href="/docs/guides/proxies">How the proxies work</a> and <a href="/docs/guides/elan">Use zan next to elan</a> describe them.</p>
+<p>The same binary runs as <code>lean</code>, <code>lake</code>, <code>leanc</code>, <code>leanchecker</code> or <code>elan</code> when a link with that name starts it. A proxy does not take the zan options. <a href="/docs/guides/proxies">How the proxies work</a> describes them.</p>
+<p>The <code>elan</code> proxy runs <code>show</code>, <code>default</code>, <code>toolchain list</code>, <code>toolchain gc --json</code>, <code>override list</code>, <code>override set</code>, <code>override unset</code>, <code>dump-state</code> and <code>which</code>, with the output of elan 4.5.0. <code>elan --help</code> lists them. For the other elan commands, it stops with exit code 1 and names the zan command. See <a href="/docs/guides/elan#the-elan-proxy">Use zan next to elan</a>.</p>
 <h2 id="global-options">Global options<a class="anchor" href="#global-options" aria-label="Link to this section">#</a></h2>
 <p>Every command accepts the global options. Not all of them have an effect yet.</p>
 <p>These options work on main:</p>

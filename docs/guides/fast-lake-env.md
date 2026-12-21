@@ -93,7 +93,7 @@ Some file systems store times with a coarse step. A file that changed in the sam
 
 ## In the editor
 
-The language server uses the record only when it runs `lake setup-file` through the zan proxy. That is the case when the editor starts `lean --server` through the `lean` proxy. In a Lake project, VS Code runs `lake serve`. Lake then gives the server the path of the toolchain's own `lake`, and the server does not reach zan. See [Editors](/docs/guides/vscode).
+The language server runs `lake setup-file` through `LAKE`. For `lake serve`, the `lake` proxy starts `lean --server` itself, with `LAKE` set to the proxy, so the calls reach zan. The proxy keeps the variables for `lake serve` in `.lake/zan/env-v1.json`, next to the `lake env` record. See [Editors](/docs/guides/vscode).
 
 ## Start again
 

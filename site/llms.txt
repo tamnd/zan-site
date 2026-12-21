@@ -25,8 +25,8 @@
 - [Use zan with an existing Lake project](https://zan.tamnd.com/docs/guides/existing-project.md) (available on main): What changes when you run an existing Lake project, such as a Mathlib project, through zan.
 - [How the proxies work](https://zan.tamnd.com/docs/guides/proxies.md) (available on main): How the lean, lake, leanc and leanchecker links find the right toolchain and start the real program.
 - [Fast lake env and lake setup-file](https://zan.tamnd.com/docs/guides/fast-lake-env.md) (available on main): How the lake proxy records the answers of lake env, lake --version and lake setup-file, when it replays them, and what we measured.
-- [Use zan next to elan](https://zan.tamnd.com/docs/guides/elan.md) (available on main): zan reads the toolchains, overrides and default of elan and never writes to ~/.elan. It can also answer the elan commands that editors run.
-- [Editors](https://zan.tamnd.com/docs/guides/vscode.md) (available on main): Use zan with VS Code and the Lean 4 extension. What works today, and the limits.
+- [Use zan next to elan](https://zan.tamnd.com/docs/guides/elan.md) (available on main): zan reads the toolchains, overrides and default of elan. The commands of zan never write to ~/.elan. An optional elan link answers the elan commands that editors and scripts run.
+- [Editors](https://zan.tamnd.com/docs/guides/vscode.md) (available on main): Use zan with VS Code and the Lean 4 extension. How lake serve and lake setup-file reach zan, and what we measured.
 - [Use zan in CI](https://zan.tamnd.com/docs/guides/ci.md) (available on main): Build zan in a CI job, cache it, and let it install the toolchain of the project.
 - [Shell completions](https://zan.tamnd.com/docs/guides/shell-completions.md) (available on main): Turn on tab completion for zan commands and options in Bash, Zsh, Fish, Elvish and PowerShell.
 - [Download build artifacts with zan cache get](https://zan.tamnd.com/docs/guides/cache-get.md) (planned for v0.1): zan cache get downloads the compiled files of Mathlib and other packages, so that you do not build them.

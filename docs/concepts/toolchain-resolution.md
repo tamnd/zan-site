@@ -69,6 +69,8 @@ The `reason.kind` field is one of `argument`, `environment`, `override`, `toolch
 
 A channel name such as `stable` resolves to a release when zan selects it. zan uses the catalogue in its binary, so the result does not depend on the network. A newer zan can know a newer release.
 
+A name that is a link in `~/.elan/toolchains` is the linked toolchain, as in elan. `elan toolchain link` makes such links. If `mybuild` is a link there, the names `mybuild` and `leanprover/lean4:mybuild` both select it, and not a release named `mybuild`.
+
 `zan toolchain pin` writes the release, not the channel, unless you give `--channel`. `zan toolchain default` keeps the channel. So the default follows new releases, and a project stays on its release.
 
 ## Where zan keeps overrides and the default
@@ -78,4 +80,4 @@ A channel name such as `stable` resolves to a release when zan selects it. zan u
 | Default | `zan.toml` in the config directory | `default_toolchain` in `~/.elan/settings.toml` |
 | Overrides | `overrides.toml` in the config directory | `overrides` in `~/.elan/settings.toml` |
 
-zan reads the files of elan and never writes to them. The config directory is `~/.config/zan` by default. See [Files and directories](/docs/reference/files).
+The commands of zan read the files of elan and never write them. Only the [elan link](/docs/guides/elan#elan-default-and-elan-override) writes `settings.toml`, for `elan default` and `elan override`. The config directory is `~/.config/zan` by default. See [Files and directories](/docs/reference/files).

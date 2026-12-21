@@ -12,20 +12,56 @@ The extension puts `~/.elan/bin` at the start of `PATH` if that directory is not
 
 ## What happens when you open a file
 
-In a Lake project, the extension runs `lake serve`. That command goes to the zan `lake` proxy, which selects the toolchain and starts Lake. From there, Lake starts the language server and the workers.
+In a Lake project, the extension runs `lake serve`. That command goes to the zan `lake` proxy. On Linux and macOS, zan starts the language server, `lean --server`, itself. It gives the server the same arguments and variables as Lake would, except one: `LAKE` is the zan `lake` proxy. The proxy also sets `LAKE_CACHE_DIR`, so Lake uses the zan cache in the editor too.
 
-The proxy also sets `LAKE_CACHE_DIR`, so Lake uses the zan cache in the editor too.
+zan gets the variables from `lake env`. The first time, it runs Lake to load the workspace, and keeps the variables in `.lake/zan/env-v1.json`. The next `lake serve` does not start Lake while the inputs stay the same. The record uses the same key as [`lake env`](/docs/guides/fast-lake-env#lake-env).
 
-## The setup-file record in the editor
+Each time the server opens a file, a worker runs `lake setup-file`. Because `LAKE` is the proxy, this call reaches zan, and zan can [answer it from a record](/docs/guides/fast-lake-env#lake-setup-file).
 
-Each time the server opens a file, a worker runs `lake setup-file`. zan can [answer this call from a record](/docs/guides/fast-lake-env#lake-setup-file), but only if the call reaches the zan proxy.
+On Windows, the proxy runs the real `lake serve`.
 
-> [!WARNING]
-> With `lake serve`, the call does not reach zan today. Lake gives the server the path of the toolchain's own `lake` in the `LAKE` variable, so the workers run Lake directly. In a Lake project, the editor does not get the faster `setup-file` yet.
+## What we measured
 
-We checked this with a scripted editor session in the `hello` project. Through `lake serve`, zan wrote no setup-file record. Through `lean --server` started by the `lean` proxy, zan wrote one record. A fix so that the workers under `lake serve` reach zan is in progress.
+We opened files with a scripted editor session in the `hello` project from [First steps](/docs/first-steps), on a 4-core Linux server with Lean 4.37.1. The script runs `lake serve`, opens `Main.lean` and then `Hello/Basic.lean`, and waits for the diagnostics of each file. The times are from the open to the answer, in seconds. We ran the toolchain's own `lake` and the zan proxy in turn, five times each, after zan had made its records:
 
-Outside a Lake project, for a single `.lean` file, the extension starts `lean --server`. The `lean` proxy then sets `LAKE` to the zan `lake` proxy, and the record works.
+| Round | `Main.lean`, Lake | `Main.lean`, zan | `Hello/Basic.lean`, Lake | `Hello/Basic.lean`, zan |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 0.54 | 0.34 | 0.47 | 0.37 |
+| 2 | 0.62 | 0.30 | 0.77 | 0.36 |
+| 3 | 0.90 | 0.30 | 0.51 | 0.37 |
+| 4 | 0.50 | 0.32 | 0.54 | 0.32 |
+| 5 | 0.52 | 0.33 | 0.61 | 0.28 |
+
+The first session through zan, which made the records, took 0.49 s and 0.46 s. After it, the project had the `lake serve` record and one `lake setup-file` record for each file:
+
+```console
+$ ls .lake/zan .lake/zan/setup-file-v1
+.lake/zan:
+env-v1.json
+setup-file-v1
+
+.lake/zan/setup-file-v1:
+376d832e1f158137170a87ddd854ad779e511c9425f730a18aa5d82da4f2b44e
+fda83b302808211cfb478de36d378f075ac845f8c5940a6e8b5a56041d6fd6dc
+```
+
+The `hello` project is small. In a project with a chain of 30 modules, the [zan pull request](https://github.com/tamnd/zan/pull/29) measured 0.76 to 1.21 s for each open with Lake, and 0.25 to 0.30 s with zan.
+
+## When zan runs the real lake serve
+
+zan runs the real `lake serve` in these cases:
+
+- The command has options other than `lake serve` or `lake serve -- <args>`.
+- The project has no `lakefile.lean` or `lakefile.toml`.
+- The configuration contains the text `ServerArgs`. zan does not read `moreGlobalServerArgs`, so Lake must start the server.
+- `LAKE_SANDBOX` is set.
+- `lake env` fails, for example because the lakefile has an error. You then see the messages of `lake serve`, as without zan.
+
+If Lake writes warnings while it loads the workspace, zan passes them on and does not record. Lake then runs at each start, so that you see the warnings each time.
+
+## A single file
+
+Outside a Lake project, for a single `.lean` file, the extension starts `lean --server`. The `lean` proxy then sets `LAKE` to the zan `lake` proxy, unless `LAKE` is set, and the `setup-file` record works there too.
 
 ## Commands that call elan
 
