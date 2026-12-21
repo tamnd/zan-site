@@ -48,7 +48,7 @@
 <h2 id="do-i-have-to-change-my-project">Do I have to change my project?<a class="anchor" href="#do-i-have-to-change-my-project" aria-label="Link to this section">#</a></h2>
 <p>No. zan reads <code>lean-toolchain</code>, <code>lakefile.lean</code> or <code>lakefile.toml</code>, and <code>lake-manifest.json</code> as they are. You can use zan and elan on the same project. See <a href="/docs/guides/existing-project">Use zan with an existing Lake project</a>.</p>
 <h2 id="can-i-keep-elan">Can I keep elan?<a class="anchor" href="#can-i-keep-elan" aria-label="Link to this section">#</a></h2>
-<p>Yes. zan never writes to <code>~/.elan</code>. It uses the toolchains that elan installed. If you remove the zan links from <code>PATH</code>, elan works as before. See <a href="/docs/guides/elan">Use zan next to elan</a>.</p>
+<p>Yes. The commands of zan never write to <code>~/.elan</code>. It uses the toolchains that elan installed. If you remove the zan links from <code>PATH</code>, elan works as before. See <a href="/docs/guides/elan">Use zan next to elan</a>.</p>
 <h2 id="why-does-the-release-on-github-not-do-what-the-docs-say">Why does the release on GitHub not do what the docs say?<a class="anchor" href="#why-does-the-release-on-github-not-do-what-the-docs-say" aria-label="Link to this section">#</a></h2>
 <p>The docs describe the main branch. The v0.0.2 release came before the toolchain commands and the proxies. <a href="/docs/installation">Build zan from source</a> to use them.</p>
 <h2 id="why-can-zan-not-install-lean-4-19-or-older">Why can zan not install Lean 4.19 or older?<a class="anchor" href="#why-can-zan-not-install-lean-4-19-or-older" aria-label="Link to this section">#</a></h2>

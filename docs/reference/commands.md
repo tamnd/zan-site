@@ -132,7 +132,9 @@ See [Pin a toolchain](/docs/guides/pin-a-toolchain).
 
 ## Proxies [[available]]
 
-The same binary runs as `lean`, `lake`, `leanc`, `leanchecker` or `elan` when a link with that name starts it. A proxy does not take the zan options. [How the proxies work](/docs/guides/proxies) and [Use zan next to elan](/docs/guides/elan) describe them.
+The same binary runs as `lean`, `lake`, `leanc`, `leanchecker` or `elan` when a link with that name starts it. A proxy does not take the zan options. [How the proxies work](/docs/guides/proxies) describes them.
+
+The `elan` proxy runs `show`, `default`, `toolchain list`, `toolchain gc --json`, `override list`, `override set`, `override unset`, `dump-state` and `which`, with the output of elan 4.5.0. `elan --help` lists them. For the other elan commands, it stops with exit code 1 and names the zan command. See [Use zan next to elan](/docs/guides/elan#the-elan-proxy).
 
 ## Global options
 

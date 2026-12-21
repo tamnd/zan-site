@@ -10,7 +10,7 @@ No. zan reads `lean-toolchain`, `lakefile.lean` or `lakefile.toml`, and `lake-ma
 
 ## Can I keep elan?
 
-Yes. zan never writes to `~/.elan`. It uses the toolchains that elan installed. If you remove the zan links from `PATH`, elan works as before. See [Use zan next to elan](/docs/guides/elan).
+Yes. The commands of zan never write to `~/.elan`. It uses the toolchains that elan installed. If you remove the zan links from `PATH`, elan works as before. See [Use zan next to elan](/docs/guides/elan).
 
 ## Why does the release on GitHub not do what the docs say?
 

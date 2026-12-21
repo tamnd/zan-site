@@ -92,7 +92,7 @@ for tool in lean lake leanc leanchecker; do ln -sf zan &quot;$tool&quot;; done</
 <div class="code" data-lang="sh"><pre><code>rm ~/.local/bin/{zan,lean,lake,leanc,leanchecker}
 rm -rf ~/.cache/zan ~/.config/zan</code></pre></div>
 <p><code>~/.cache/zan</code> holds the toolchains that zan installed. <code>~/.config/zan</code> holds the default toolchain and the overrides. If you set <code>ZAN_CACHE_DIR</code> or <code>ZAN_CONFIG_DIR</code>, remove those directories instead. Each project also has a <code>.lake/zan</code> directory with records. You can remove it or keep it.</p>
-<p>zan never writes to <code>~/.elan</code>, so your elan setup stays as it was.</p>
+<p>If you made the <code>elan</code> link, remove it too with <code>rm ~/.local/bin/elan</code>. The commands of zan never write to <code>~/.elan</code>, so your elan setup stays as it was. Only <code>elan default</code> and <code>elan override</code> through the link change <code>~/.elan/settings.toml</code>, and those changes stay.</p>
 <h2 id="next-step">Next step<a class="anchor" href="#next-step" aria-label="Link to this section">#</a></h2>
 <p>Follow <a href="/docs/first-steps">First steps</a> to install a toolchain and build a project.</p>
       <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/"><span>Previous</span>Introduction</a><a class="next" href="/docs/first-steps"><span>Next</span>First steps</a></nav>

@@ -1,6 +1,6 @@
 # Files and directories
 
-zan uses three places: the store, the config directory and the `.lake/zan` directory of each project. It reads the files of elan and never writes them.
+zan uses three places: the store, the config directory and the `.lake/zan` directory of each project. It reads the files of elan. Only the `elan` link writes one of them.
 
 ## The store
 
@@ -79,17 +79,17 @@ default = "leanprover/lean4:stable"
 | --- | --- |
 | `lean-toolchain` | The toolchain of the project. zan reads it as elan does. `zan toolchain pin` writes it |
 | `leanpkg.toml` | Read for the toolchain if there is no `lean-toolchain`, as elan does |
-| `.lake/zan/env-v1.json` | The `lake env` record |
+| `.lake/zan/env-v1.json` | The `lake env` and `lake serve` records |
 | `.lake/zan/setup-file-v1/<hash>` | One `lake setup-file` record for each request |
 
 The `lake` proxy writes the files in `.lake/zan`. You can remove the directory at any time. `lake clean` removes `.lake/build` and keeps `.lake/zan`.
 
 ## Files of elan
 
-zan reads these files and never writes them. The home of elan is `ELAN_HOME`, or `~/.elan`.
+The home of elan is `ELAN_HOME`, or `~/.elan`. The commands of zan read these files and never write them. The `elan` link writes `settings.toml` for `elan default`, `elan override set` and `elan override unset`, in the same format as elan 4.5.0. It makes the file if it is not there, and keeps the file mode. See [Use zan next to elan](/docs/guides/elan#elan-default-and-elan-override).
 
 | File | What zan reads |
 | --- | --- |
-| `toolchains/` | The toolchains that elan installed |
+| `toolchains/` | The toolchains that elan installed, and the links from `elan toolchain link` |
 | `settings.toml` | The default toolchain and the overrides of elan |
 | `known-projects` | The projects that count as users in `elan toolchain gc --json` |

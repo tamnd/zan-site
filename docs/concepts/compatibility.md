@@ -17,9 +17,12 @@ zan is a replacement for elan, and it works with Lake. This page lists what is t
 | `+toolchain` first argument | The same |
 | Variables for the program (`ELAN_TOOLCHAIN`, `ELAN_HOME`, `LEAN_RECURSION_COUNT`) | The same |
 | Override notices and `ELAN_NO_OVERRIDE_NOTICE` | The same text, with the zan command to remove the override |
-| Toolchains, overrides and default of elan | Read, never written |
-| `elan dump-state`, `elan toolchain gc --json`, `elan which` | The same output as elan 4.5.0, through the [elan proxy](/docs/guides/elan#the-elan-proxy) |
-| Other `elan` commands (`show`, `default`, `override`, ...) | Not in the proxy. An error names the zan command. `show`, `default` and `override` are planned for v0.1 |
+| Toolchains, overrides and default of elan | Read. The commands of zan never write them |
+| Linked toolchains (`elan toolchain link`) | Read. The name of the link selects it, as in elan |
+| `elan show`, `elan toolchain list`, `elan dump-state`, `elan toolchain gc --json`, `elan which` | The same output as elan 4.5.0, through the [elan proxy](/docs/guides/elan#the-elan-proxy) |
+| `elan default`, `elan override set`, `unset` and `list` | Through the elan proxy. `default` and `override` write `settings.toml` of elan, as elan does |
+| `elan toolchain gc` without `--json`, or with `--delete` | Not in the proxy. Use `zan toolchain uninstall` |
+| Other `elan` commands (`toolchain install`, `self update`, ...) | Not in the proxy. An error names the zan command |
 | `elan self update` | Not yet. `zan self update` is [planned for v0.1](/docs/guides/update-and-uninstall) |
 
 ### Differences
@@ -38,6 +41,7 @@ zan does not change Lake, and it starts the Lake of your toolchain for builds. L
 | `LAKE_CACHE_DIR` | `lake-v1` in the store, unless you set it |
 | `ELAN` | Empty, so that zan restarts Lake after a toolchain change |
 | `lake --version`, `lake env`, `lake setup-file` | Can come from a record of an earlier answer of Lake |
+| `lake serve` | On Linux and macOS, zan starts `lean --server` with the variables of Lake and `LAKE` set to the proxy. Lake runs to make the record, and in the [cases on the Editors page](/docs/guides/vscode#when-zan-runs-the-real-lake-serve) |
 | `.lake/zan/` | A new directory with the records |
 
 zan records only answers with exit code 0. A `lake env` record holds the variables that Lake set. For `lake env <program>`, zan sets the same variables and starts the program itself, so the program runs one time, as with Lake. For `PATH` and the other search paths, zan puts the directories that Lake adds before the current value.

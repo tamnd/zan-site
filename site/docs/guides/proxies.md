@@ -10,7 +10,7 @@ zan looks at the name that started it:
 | --- | --- |
 | `zan` | Runs the zan command line |
 | `lake` | Runs Lake from the active toolchain, with the extras on this page |
-| `elan` | Runs the [elan proxy](/docs/guides/elan#the-elan-proxy): `dump-state`, `toolchain gc --json`, `which` and `--version` |
+| `elan` | Runs the [elan proxy](/docs/guides/elan#the-elan-proxy): `show`, `default`, `override`, `toolchain list`, `dump-state`, `toolchain gc --json` and `which` |
 | any other name | Runs the program with that name from the active toolchain |
 
 So `lean`, `leanc`, `leanchecker` and `leanmake` all work, and so does any program that a later toolchain adds. You only need a link with the name.
@@ -53,6 +53,7 @@ The `lake` proxy does more than the others:
 - It sets `ELAN` to an empty value. When Lake changes `lean-toolchain`, it then stops with exit code 4. zan installs the new toolchain and runs the same command again, one time.
 - It waits for Lake and does not replace itself, so that it can restart Lake. It passes `Ctrl-C` and other signals to Lake.
 - On Linux and macOS it answers `lake --version`, `lake env` and `lake setup-file` from records when it can. See [Fast lake env and lake setup-file](/docs/guides/fast-lake-env).
+- On Linux and macOS it starts the language server for `lake serve` itself, with `LAKE` set to the proxy. See [Editors](/docs/guides/vscode).
 
 ## The lean --server case
 
