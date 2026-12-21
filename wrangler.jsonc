@@ -1,0 +1,13 @@
+{
+  // zan.tamnd.com is a Worker with static assets only. There is no Worker code.
+  "name": "zan-site",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./site",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "zan.tamnd.com", "custom_domain": true }
+  ]
+}
