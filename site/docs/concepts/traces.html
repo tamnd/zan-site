@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lake traces and hashes · zan</title>
+<meta name="description" content="The 64-bit hashes that Lake uses to decide if a module is up to date, and how zan computes the same values.">
+<link rel="canonical" href="https://zan.tamnd.com/docs/concepts/traces">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zan">
+<meta property="og:title" content="Lake traces and hashes · zan">
+<meta property="og:description" content="The 64-bit hashes that Lake uses to decide if a module is up to date, and how zan computes the same values.">
+<meta property="og:url" content="https://zan.tamnd.com/docs/concepts/traces">
+<meta property="og:image" content="https://zan.tamnd.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/jetbrains-mono-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/math.css">
+<script src="/docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="zan home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="mark-bg" width="32" height="32" rx="5"/><path class="mark-z" d="M7.5 9.5H21M11 22.5h13.5"/><path class="mark-d" d="M20.5 6.5H27L7.5 26.5H5z"/></svg><span>zan</span></a>
+    <div class="search" role="search"><input id="search" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><div id="search-results" class="search-results" hidden></div></div>
+    <nav class="top" aria-label="Site">
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a href="/why">Why</a>
+      <a href="/roadmap">Roadmap</a>
+      <a class="gh" href="https://github.com/tamnd/zan" aria-label="zan on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <nav class="sidebar" aria-label="Docs"><p class="nav-title">Getting started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/installation">Installation</a></li><li><a href="/docs/first-steps">First steps</a></li></ul><p class="nav-title">Guides</p><ul><li><a href="/docs/guides/toolchains">Install and switch toolchains</a></li><li><a href="/docs/guides/pin-a-toolchain">Pin a toolchain</a></li><li><a href="/docs/guides/existing-project">Use zan with a Lake project</a></li><li><a href="/docs/guides/proxies">How the proxies work</a></li><li><a href="/docs/guides/fast-lake-env">Fast lake env and setup-file</a></li><li><a href="/docs/guides/elan">Use zan next to elan</a></li><li><a href="/docs/guides/vscode">Editors (VS Code)</a></li><li><a href="/docs/guides/ci">CI</a></li><li><a href="/docs/guides/shell-completions">Shell completions</a></li><li><a href="/docs/guides/cache-get">zan cache get <span class="tag">planned</span></a></li><li><a href="/docs/guides/disk-space">See and free disk space <span class="tag">planned</span></a></li><li><a href="/docs/guides/new-project">zan new and zan init <span class="tag">planned</span></a></li><li><a href="/docs/guides/doctor">zan doctor <span class="tag">planned</span></a></li><li><a href="/docs/guides/update-and-uninstall">Update and remove zan <span class="tag">planned</span></a></li></ul><p class="nav-title">Concepts</p><ul><li><a href="/docs/concepts/toolchain-resolution">Toolchain resolution</a></li><li><a href="/docs/concepts/store">The store</a></li><li><a href="/docs/concepts/caches">Caches and records</a></li><li><a href="/docs/concepts/traces" aria-current="page">Lake traces and hashes</a></li><li><a href="/docs/concepts/compatibility">Compatibility</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/environment">Environment variables</a></li><li><a href="/docs/reference/files">Files and directories</a></li><li><a href="/docs/reference/exit-codes">Exit codes</a></li><li><a href="/docs/errors/">Error codes</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/faq">FAQ</a></li></ul></nav>
+  <details class="docs-menu"><summary>Menu</summary><nav aria-label="Docs"><p class="nav-title">Getting started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/installation">Installation</a></li><li><a href="/docs/first-steps">First steps</a></li></ul><p class="nav-title">Guides</p><ul><li><a href="/docs/guides/toolchains">Install and switch toolchains</a></li><li><a href="/docs/guides/pin-a-toolchain">Pin a toolchain</a></li><li><a href="/docs/guides/existing-project">Use zan with a Lake project</a></li><li><a href="/docs/guides/proxies">How the proxies work</a></li><li><a href="/docs/guides/fast-lake-env">Fast lake env and setup-file</a></li><li><a href="/docs/guides/elan">Use zan next to elan</a></li><li><a href="/docs/guides/vscode">Editors (VS Code)</a></li><li><a href="/docs/guides/ci">CI</a></li><li><a href="/docs/guides/shell-completions">Shell completions</a></li><li><a href="/docs/guides/cache-get">zan cache get <span class="tag">planned</span></a></li><li><a href="/docs/guides/disk-space">See and free disk space <span class="tag">planned</span></a></li><li><a href="/docs/guides/new-project">zan new and zan init <span class="tag">planned</span></a></li><li><a href="/docs/guides/doctor">zan doctor <span class="tag">planned</span></a></li><li><a href="/docs/guides/update-and-uninstall">Update and remove zan <span class="tag">planned</span></a></li></ul><p class="nav-title">Concepts</p><ul><li><a href="/docs/concepts/toolchain-resolution">Toolchain resolution</a></li><li><a href="/docs/concepts/store">The store</a></li><li><a href="/docs/concepts/caches">Caches and records</a></li><li><a href="/docs/concepts/traces" aria-current="page">Lake traces and hashes</a></li><li><a href="/docs/concepts/compatibility">Compatibility</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/environment">Environment variables</a></li><li><a href="/docs/reference/files">Files and directories</a></li><li><a href="/docs/reference/exit-codes">Exit codes</a></li><li><a href="/docs/errors/">Error codes</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/faq">FAQ</a></li></ul></nav></details>
+  <main id="main" class="doc">
+    <article>
+      <p class="crumb">Concepts</p>
+      <h1>Lake traces and hashes</h1>
+      <p class="status"><span class="badge library">Library only</span> <span class="status-note">The code is in a zan library. No command uses it yet.</span></p>
+      <p>Lake decides if a module is up to date with 64-bit hashes. It writes them into <code>.hash</code> and <code>.trace</code> files next to each build output. zan has a Rust port of these hashes in the <code>zan-hash</code> crate. It gives the same values as Lake, bit for bit.</p>
+<p>No zan command uses the crate yet. It is the base for native trace checks, which are planned for zan 0.3. This page describes the hashes so that you can read Lake's files and check them.</p>
+<h2 id="what-lake-writes">What Lake writes<a class="anchor" href="#what-lake-writes" aria-label="Link to this section">#</a></h2>
+<p>After <code>lake build</code>, each module has an output file, a <code>.hash</code> file and a <code>.trace</code> file:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>cd .lake/build/lib/lean</span>
+<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>ls Hello</span>
+<span class="line out">Basic.ilean</span>
+<span class="line out">Basic.ilean.hash</span>
+<span class="line out">Basic.olean</span>
+<span class="line out">Basic.olean.hash</span>
+<span class="line out">Basic.trace</span>
+<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>cat Hello/Basic.olean.hash</span>
+<span class="line out">1e0c5d5743febf83</span></code></pre></div>
+<p>The <code>.trace</code> file is JSON. Its <code>outputs</code> field names each output by its hash:</p>
+<div class="code" data-lang="json"><div class="code-title">Hello/Basic.trace (start)</div><pre><code>{&quot;synthetic&quot;: false,
+ &quot;schemaVersion&quot;: &quot;2025-09-10&quot;,
+ &quot;outputs&quot;:
+ {&quot;o&quot;: [&quot;1e0c5d5743febf83.olean&quot;],
+  &quot;m&quot;: false,
+  &quot;i&quot;: &quot;d88ce434a973de39.ilean&quot;,
+  &quot;c&quot;: &quot;b247fc0c92cee612.c&quot;},</code></pre></div>
+<p>The text form of a hash is always 16 lowercase hex digits, with leading zeros.</p>
+<h2 id="the-base-hash">The base hash<a class="anchor" href="#the-base-hash" aria-label="Link to this section">#</a></h2>
+<p>The base hash is MurmurHash64A with the seed <math><semantics><mrow><mi>s</mi><mo>=</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">s = 11</annotation></semantics></math>. All arithmetic is on 64-bit words, so each product is taken modulo <math><semantics><msup><mn>2</mn><mn>64</mn></msup><annotation encoding="application/x-tex">2^{64}</annotation></semantics></math>. The constants are</p>
+<div class="math-display"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mi>M</mi><mo>=</mo><mrow><mn>𝟶</mn><mi>𝚡</mi><mi>𝚌</mi><mn>𝟼</mn><mi>𝚊</mi><mn>𝟺</mn><mi>𝚊</mi><mn>𝟽𝟿𝟹𝟻</mn><mi>𝚋</mi><mi>𝚍</mi><mn>𝟷</mn><mi>𝚎</mi><mn>𝟿𝟿𝟻</mn></mrow><mo separator="true">,</mo><mspace width="2em"></mspace><mi>R</mi><mo>=</mo><mn>47.</mn></mrow><annotation encoding="application/x-tex">M = \mathtt{0xc6a4a7935bd1e995}, \qquad R = 47.</annotation></semantics></math></div>
+<p>For input bytes of length <math><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>, the start value is</p>
+<div class="math-display"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><msub><mi>h</mi><mn>0</mn></msub><mo>=</mo><mi>s</mi><mo>⊕︎</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo>⋅</mo><mi>M</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">h_0 = s \oplus (n \cdot M).</annotation></semantics></math></div>
+<p>The input is read in blocks of 8 bytes, each as a little-endian word <math><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>. Each block changes <math><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> like this:</p>
+<div class="math-display"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mi>k</mi><mo stretchy="false">←</mo><mrow><mo fence="true" form="prefix" symmetric="true" minsize="1.2em" maxsize="1.2em">(</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>k</mi><mo>⋅</mo><mi>M</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>⊕︎</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>k</mi><mo>⋅</mo><mi>M</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≫</mo><mi>R</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" symmetric="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow><mo>⋅</mo><mi>M</mi><mo separator="true">,</mo><mspace width="2em"></mspace><mi>h</mi><mo stretchy="false">←</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>h</mi><mo>⊕︎</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>⋅</mo><mi>M</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">k \leftarrow \big((k \cdot M) \oplus ((k \cdot M) \gg R)\big) \cdot M, \qquad h \leftarrow (h \oplus k) \cdot M.</annotation></semantics></math></div>
+<p>If <math><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> to <math><semantics><mn>7</mn><annotation encoding="application/x-tex">7</annotation></semantics></math> bytes <math><semantics><mrow><msub><mi>b</mi><mn>0</mn></msub><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><msub><mi>b</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">b_0, \dots, b_{t-1}</annotation></semantics></math> are left, they go into <math><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> and <math><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> is multiplied once more:</p>
+<div class="math-display"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mi>h</mi><mo stretchy="false">←</mo><mrow><mo fence="true" form="prefix" symmetric="true" minsize="1.8em" maxsize="1.8em">(</mo><mi>h</mi><mo>⊕︎</mo><mrow><munderover><mo movablelimits="false">⨁</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></munderover></mrow><msub><mi>b</mi><mi>i</mi></msub><mo>≪</mo><mn>8</mn><mi>i</mi><mo fence="true" form="postfix" symmetric="true" minsize="1.8em" maxsize="1.8em">)</mo></mrow><mo>⋅</mo><mi>M</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">h \leftarrow \Big(h \oplus \bigoplus_{i=0}^{t-1} b_i \ll 8i\Big) \cdot M.</annotation></semantics></math></div>
+<p>At the end, the bits are mixed:</p>
+<div class="math-display"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mi>h</mi><mo stretchy="false">←</mo><mi>h</mi><mo>⊕︎</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>h</mi><mo>≫</mo><mi>R</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo separator="true">,</mo><mspace width="2em"></mspace><mi>h</mi><mo stretchy="false">←</mo><mi>h</mi><mo>⋅</mo><mi>M</mi><mo separator="true">,</mo><mspace width="2em"></mspace><mi>h</mi><mo stretchy="false">←</mo><mi>h</mi><mo>⊕︎</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>h</mi><mo>≫</mo><mi>R</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">h \leftarrow h \oplus (h \gg R), \qquad h \leftarrow h \cdot M, \qquad h \leftarrow h \oplus (h \gg R).</annotation></semantics></math></div>
+<h2 id="mixing-two-hashes">Mixing two hashes<a class="anchor" href="#mixing-two-hashes" aria-label="Link to this section">#</a></h2>
+<p>Lake joins two hashes with Lean's <code>mixHash</code>. For hashes <math><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> and <math><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>:</p>
+<div class="math-display"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><msup><mi>k</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><mo>=</mo><mrow><mo fence="true" form="prefix" symmetric="true" minsize="1.2em" maxsize="1.2em">(</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>k</mi><mo>⋅</mo><mi>M</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>⊕︎</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>k</mi><mo>⋅</mo><mi>M</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≫</mo><mi>R</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" symmetric="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow><mo>⊕︎</mo><mi>M</mi><mo separator="true">,</mo><mspace width="2em"></mspace><mi>mix</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>h</mi><mo separator="true">,</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>h</mi><mo>⊕︎</mo><msup><mi>k</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>⋅</mo><mi>M</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">k&#x27; = \big((k \cdot M) \oplus ((k \cdot M) \gg R)\big) \oplus M, \qquad \operatorname{mix}(h, k) = (h \oplus k&#x27;) \cdot M.</annotation></semantics></math></div>
+<p>The order is important: <math><semantics><mrow><mi>mix</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>h</mi><mo separator="true">,</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{mix}(h, k)</annotation></semantics></math> and <math><semantics><mrow><mi>mix</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>k</mi><mo separator="true">,</mo><mi>h</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{mix}(k, h)</annotation></semantics></math> are usually different.</p>
+<h2 id="from-files-to-trace-hashes">From files to trace hashes<a class="anchor" href="#from-files-to-trace-hashes" aria-label="Link to this section">#</a></h2>
+<p>The hash of a trace with no inputs is <math><semantics><mrow><mtext>nil</mtext><mo>=</mo><mn>1723</mn></mrow><annotation encoding="application/x-tex">\text{nil} = 1723</annotation></semantics></math>. A raw 64-bit value <math><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> becomes a trace hash by one mix with nil:</p>
+<div class="math-display"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mi>hash</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>mix</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1723</mn><mo separator="true">,</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{hash}(x) = \operatorname{mix}(1723, x).</annotation></semantics></math></div>
+<p>From this, Lake makes these hashes:</p>
+<div class="table-wrap"><table><thead><tr><th>Input</th><th>Hash</th></tr></thead><tbody><tr><td>Binary file with the bytes <math><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>, such as an <code>.olean</code></td><td><math><semantics><mrow><mi>mix</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1723</mn><mo separator="true">,</mo><mi>murmur</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>c</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{mix}(1723, \operatorname{murmur}(c))</annotation></semantics></math></td></tr><tr><td>Text file, such as a <code>.lean</code> source</td><td>the same, after each CRLF in <math><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> is changed to LF</td></tr><tr><td>String <math><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math></td><td><math><semantics><mrow><mi>mix</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1723</mn><mo separator="true">,</mo><mi>murmur</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>utf8</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>u</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{mix}(1723, \operatorname{murmur}(\operatorname{utf8}(u)))</annotation></semantics></math></td></tr><tr><td>List of input hashes <math><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><msub><mi>x</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">x_1, \dots, x_m</annotation></semantics></math></td><td><math><semantics><mrow><mi>mix</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>…</mi><mi>mix</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>mix</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1723</mn><mo separator="true">,</mo><msub><mi>x</mi><mn>1</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo separator="true">,</mo><msub><mi>x</mi><mn>2</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>…</mi><mo separator="true">,</mo><msub><mi>x</mi><mi>m</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{mix}(\dots\operatorname{mix}(\operatorname{mix}(1723, x_1), x_2)\dots, x_m)</annotation></semantics></math></td></tr></tbody></table></div>
+<p>Because of the CRLF rule, a source file gets the same hash on Windows and on Linux.</p>
+<h2 id="check-a-hash-yourself">Check a hash yourself<a class="anchor" href="#check-a-hash-yourself" aria-label="Link to this section">#</a></h2>
+<p>This short Python script computes the hash of a file in the same way:</p>
+<div class="code" data-lang="python"><div class="code-title">lakehash.py</div><pre><code>import sys
+M = 0xc6a4a7935bd1e995; R = 47; MASK = (1 &lt;&lt; 64) - 1
+
+def murmur(data, seed=11):
+    h = seed ^ ((len(data) * M) &amp; MASK)
+    n = len(data) // 8 * 8
+    for i in range(0, n, 8):
+        k = int.from_bytes(data[i:i+8], &quot;little&quot;)
+        k = (k * M) &amp; MASK; k ^= k &gt;&gt; R; k = (k * M) &amp; MASK
+        h ^= k; h = (h * M) &amp; MASK
+    tail = data[n:]
+    if tail:
+        for i, b in enumerate(tail): h ^= b &lt;&lt; (8 * i)
+        h = (h * M) &amp; MASK
+    h ^= h &gt;&gt; R; h = (h * M) &amp; MASK; h ^= h &gt;&gt; R
+    return h
+
+def mix(h, k):
+    k = (k * M) &amp; MASK; k ^= k &gt;&gt; R; k ^= M
+    return ((h ^ k) * M) &amp; MASK
+
+for f in sys.argv[1:]:
+    data = open(f, &quot;rb&quot;).read()
+    if f.endswith(&quot;.lean&quot;): data = data.replace(b&quot;\r\n&quot;, b&quot;\n&quot;)
+    print(f&quot;{mix(1723, murmur(data)):016x}  {f}&quot;)</code></pre></div>
+<p>Run it on the outputs from the example above. The values are the same as in the <code>.hash</code> files and in the trace:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>python3 lakehash.py Hello/Basic.olean Hello/Basic.ilean</span>
+<span class="line out">1e0c5d5743febf83  Hello/Basic.olean</span>
+<span class="line out">d88ce434a973de39  Hello/Basic.ilean</span></code></pre></div>
+<h2 id="in-zan">In zan<a class="anchor" href="#in-zan" aria-label="Link to this section">#</a></h2>
+<p>The <code>zan-hash</code> crate has these functions. The tests in <code>crates/zan-hash/tests/lake_golden.rs</code> compare them with files that Lake wrote.</p>
+<div class="table-wrap"><table><thead><tr><th>Function</th><th>Value</th></tr></thead><tbody><tr><td><code>murmur64a(data, seed)</code></td><td>the base hash</td></tr><tr><td><code>mix(h, k)</code></td><td>Lean's <code>mixHash</code></td></tr><tr><td><code>Hash::NIL</code></td><td>1723</td></tr><tr><td><code>Hash::of_bytes(c)</code></td><td>hash of a binary file</td></tr><tr><td><code>Hash::of_text(c)</code></td><td>hash of a text file, with CRLF changed to LF</td></tr><tr><td><code>Hash::of_str(u)</code></td><td>hash of a string</td></tr><tr><td><code>Hash::of_inputs(xs)</code></td><td>fold of <code>mix</code> from <code>Hash::NIL</code></td></tr><tr><td><code>Hash::parse_hex(s)</code></td><td>reads exactly 16 hex digits</td></tr></tbody></table></div>
+      <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/concepts/caches"><span>Previous</span>Caches and records</a><a class="next" href="/docs/concepts/compatibility"><span>Next</span>Compatibility</a></nav>
+      <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/concepts/traces.md">Edit this page on GitHub</a></p>
+    </article>
+  </main>
+  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#what-lake-writes">What Lake writes</a></li><li class="l2"><a href="#the-base-hash">The base hash</a></li><li class="l2"><a href="#mixing-two-hashes">Mixing two hashes</a></li><li class="l2"><a href="#from-files-to-trace-hashes">From files to trace hashes</a></li><li class="l2"><a href="#check-a-hash-yourself">Check a hash yourself</a></li><li class="l2"><a href="#in-zan">In zan</a></li></ul></aside>
+</div>
+<footer class="site-footer">
+  <div class="bar">
+    <p>zan is free software under the Apache 2.0 or MIT license. It is not an official Lean FRO project.</p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases">Releases</a> · <a href="https://github.com/tamnd/zan/blob/main/CHANGELOG.md">Changelog</a> · <a href="/llms.txt">llms.txt</a></p>
+  </div>
+</footer>
+</body>
+</html>

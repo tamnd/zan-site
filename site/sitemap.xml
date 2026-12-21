@@ -1,10 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://zan.tamnd.com/</loc></url>
-  <url><loc>https://zan.tamnd.com/why</loc></url>
   <url><loc>https://zan.tamnd.com/roadmap</loc></url>
-  <url><loc>https://zan.tamnd.com/start</loc></url>
+  <url><loc>https://zan.tamnd.com/why</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/installation</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/first-steps</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/guides/toolchains</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/guides/pin-a-toolchain</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/guides/existing-project</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/guides/proxies</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/guides/fast-lake-env</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/guides/elan</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/guides/vscode</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/guides/ci</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/guides/shell-completions</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/guides/cache-get</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/guides/disk-space</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/guides/new-project</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/guides/doctor</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/guides/update-and-uninstall</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/concepts/toolchain-resolution</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/concepts/store</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/concepts/caches</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/concepts/traces</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/concepts/compatibility</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/reference/commands</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/reference/environment</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/reference/files</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/reference/exit-codes</loc></url>
   <url><loc>https://zan.tamnd.com/docs/errors/</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/faq</loc></url>
   <url><loc>https://zan.tamnd.com/docs/errors/Z0101</loc></url>
   <url><loc>https://zan.tamnd.com/docs/errors/Z0102</loc></url>
   <url><loc>https://zan.tamnd.com/docs/errors/Z0103</loc></url>

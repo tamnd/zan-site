@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use zan next to elan · zan</title>
+<meta name="description" content="zan reads the toolchains, overrides and default of elan and never writes to ~/.elan. It can also answer the elan commands that editors run.">
+<link rel="canonical" href="https://zan.tamnd.com/docs/guides/elan">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zan">
+<meta property="og:title" content="Use zan next to elan · zan">
+<meta property="og:description" content="zan reads the toolchains, overrides and default of elan and never writes to ~/.elan. It can also answer the elan commands that editors run.">
+<meta property="og:url" content="https://zan.tamnd.com/docs/guides/elan">
+<meta property="og:image" content="https://zan.tamnd.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/jetbrains-mono-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="zan home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="mark-bg" width="32" height="32" rx="5"/><path class="mark-z" d="M7.5 9.5H21M11 22.5h13.5"/><path class="mark-d" d="M20.5 6.5H27L7.5 26.5H5z"/></svg><span>zan</span></a>
+    <div class="search" role="search"><input id="search" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><div id="search-results" class="search-results" hidden></div></div>
+    <nav class="top" aria-label="Site">
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a href="/why">Why</a>
+      <a href="/roadmap">Roadmap</a>
+      <a class="gh" href="https://github.com/tamnd/zan" aria-label="zan on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <nav class="sidebar" aria-label="Docs"><p class="nav-title">Getting started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/installation">Installation</a></li><li><a href="/docs/first-steps">First steps</a></li></ul><p class="nav-title">Guides</p><ul><li><a href="/docs/guides/toolchains">Install and switch toolchains</a></li><li><a href="/docs/guides/pin-a-toolchain">Pin a toolchain</a></li><li><a href="/docs/guides/existing-project">Use zan with a Lake project</a></li><li><a href="/docs/guides/proxies">How the proxies work</a></li><li><a href="/docs/guides/fast-lake-env">Fast lake env and setup-file</a></li><li><a href="/docs/guides/elan" aria-current="page">Use zan next to elan</a></li><li><a href="/docs/guides/vscode">Editors (VS Code)</a></li><li><a href="/docs/guides/ci">CI</a></li><li><a href="/docs/guides/shell-completions">Shell completions</a></li><li><a href="/docs/guides/cache-get">zan cache get <span class="tag">planned</span></a></li><li><a href="/docs/guides/disk-space">See and free disk space <span class="tag">planned</span></a></li><li><a href="/docs/guides/new-project">zan new and zan init <span class="tag">planned</span></a></li><li><a href="/docs/guides/doctor">zan doctor <span class="tag">planned</span></a></li><li><a href="/docs/guides/update-and-uninstall">Update and remove zan <span class="tag">planned</span></a></li></ul><p class="nav-title">Concepts</p><ul><li><a href="/docs/concepts/toolchain-resolution">Toolchain resolution</a></li><li><a href="/docs/concepts/store">The store</a></li><li><a href="/docs/concepts/caches">Caches and records</a></li><li><a href="/docs/concepts/traces">Lake traces and hashes</a></li><li><a href="/docs/concepts/compatibility">Compatibility</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/environment">Environment variables</a></li><li><a href="/docs/reference/files">Files and directories</a></li><li><a href="/docs/reference/exit-codes">Exit codes</a></li><li><a href="/docs/errors/">Error codes</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/faq">FAQ</a></li></ul></nav>
+  <details class="docs-menu"><summary>Menu</summary><nav aria-label="Docs"><p class="nav-title">Getting started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/installation">Installation</a></li><li><a href="/docs/first-steps">First steps</a></li></ul><p class="nav-title">Guides</p><ul><li><a href="/docs/guides/toolchains">Install and switch toolchains</a></li><li><a href="/docs/guides/pin-a-toolchain">Pin a toolchain</a></li><li><a href="/docs/guides/existing-project">Use zan with a Lake project</a></li><li><a href="/docs/guides/proxies">How the proxies work</a></li><li><a href="/docs/guides/fast-lake-env">Fast lake env and setup-file</a></li><li><a href="/docs/guides/elan" aria-current="page">Use zan next to elan</a></li><li><a href="/docs/guides/vscode">Editors (VS Code)</a></li><li><a href="/docs/guides/ci">CI</a></li><li><a href="/docs/guides/shell-completions">Shell completions</a></li><li><a href="/docs/guides/cache-get">zan cache get <span class="tag">planned</span></a></li><li><a href="/docs/guides/disk-space">See and free disk space <span class="tag">planned</span></a></li><li><a href="/docs/guides/new-project">zan new and zan init <span class="tag">planned</span></a></li><li><a href="/docs/guides/doctor">zan doctor <span class="tag">planned</span></a></li><li><a href="/docs/guides/update-and-uninstall">Update and remove zan <span class="tag">planned</span></a></li></ul><p class="nav-title">Concepts</p><ul><li><a href="/docs/concepts/toolchain-resolution">Toolchain resolution</a></li><li><a href="/docs/concepts/store">The store</a></li><li><a href="/docs/concepts/caches">Caches and records</a></li><li><a href="/docs/concepts/traces">Lake traces and hashes</a></li><li><a href="/docs/concepts/compatibility">Compatibility</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/environment">Environment variables</a></li><li><a href="/docs/reference/files">Files and directories</a></li><li><a href="/docs/reference/exit-codes">Exit codes</a></li><li><a href="/docs/errors/">Error codes</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/faq">FAQ</a></li></ul></nav></details>
+  <main id="main" class="doc">
+    <article>
+      <p class="crumb">Guides</p>
+      <h1>Use zan next to elan</h1>
+      <p class="status"><span class="badge available">Available on main</span> <span class="status-note">This works in a build of the main branch. It is not in a release yet.</span></p>
+      <p>You can keep elan installed. zan reads the data of elan and never changes it. If you remove the zan links from <code>PATH</code>, elan works as it did before.</p>
+<h2 id="what-zan-reads-from-elan">What zan reads from elan<a class="anchor" href="#what-zan-reads-from-elan" aria-label="Link to this section">#</a></h2>
+<p>zan looks for elan in <code>ELAN_HOME</code>, or in <code>~/.elan</code> if <code>ELAN_HOME</code> is not set. It reads three things:</p>
+<ul><li>Toolchains. zan uses a toolchain that elan installed and does not download it again.</li><li>Overrides. An override from <code>elan override set</code> applies, after a zan override for the same directory.</li><li>The default. The default toolchain of elan applies if zan has no default.</li></ul>
+<p><code>zan toolchain list</code> marks the toolchains of elan with <code>(elan)</code>:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain list</span>
+<span class="line out">  leanprover/lean4:v4.37.1    3.2 GiB</span>
+<span class="line out">  leanprover/lean4:v4.36.0             (elan)</span>
+<span class="line out">Available: stable v4.37.1 · beta v4.38.0-rc2 · nightly nightly-2026-12-20</span></code></pre></div>
+<p>zan does not remove a toolchain of elan. <code>zan toolchain uninstall</code> tells you the elan command instead. The full order of the rules is in <a href="/docs/concepts/toolchain-resolution">Toolchain resolution</a>.</p>
+<h2 id="path-order">PATH order<a class="anchor" href="#path-order" aria-label="Link to this section">#</a></h2>
+<p>elan puts <code>~/.elan/bin</code> on <code>PATH</code>. Your zan links must come first, or your shell runs the elan proxies. Check it:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>command -v lean</span>
+<span class="line out">/home/ada/.local/bin/lean</span></code></pre></div>
+<h2 id="the-elan-proxy">The elan proxy<a class="anchor" href="#the-elan-proxy" aria-label="Link to this section">#</a></h2>
+<p>The VS Code extension for Lean runs <code>elan</code> itself. It reads the state of the toolchains with <code>elan dump-state</code>, and it finds old toolchains with <code>elan toolchain gc --json</code>. zan can answer these commands. Make a link named <code>elan</code> in the same directory as the other links:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>cd ~/.local/bin</span>
+<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>ln -sf zan elan</span>
+<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>elan --version</span>
+<span class="line out">elan 4.5.0 (zan 0.0.2)</span></code></pre></div>
+<p>The link is optional. When it is on <code>PATH</code> before <code>~/.elan/bin</code>, the <code>elan</code> command runs zan and not elan. To use the real elan again, remove the link.</p>
+<p>The proxy runs these commands:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>elan --help</span>
+<span class="line out">zan&#x27;s elan proxy</span>
+<span class="line out"></span>
+<span class="line out">zan runs a small set of elan commands, with the output of elan 4.5.0.</span>
+<span class="line out"></span>
+<span class="line out">Usage: elan &lt;COMMAND&gt;</span>
+<span class="line out"></span>
+<span class="line out">Commands:</span>
+<span class="line out">  dump-state [--no-net]    Write the state of the toolchains as JSON</span>
+<span class="line out">  toolchain gc --json      Write the used and unused toolchains as JSON</span>
+<span class="line out">  which &lt;COMMAND&gt;          Write the path of a program in the active toolchain</span>
+<span class="line out"></span>
+<span class="line out">Options:</span>
+<span class="line out">  -h, --help       Write this help</span>
+<span class="line out">  -V, --version    Write the version of elan that zan copies</span>
+<span class="line out"></span>
+<span class="line out">Run `zan --help` for the commands of zan.</span></code></pre></div>
+<p>The JSON has the same fields and order as the output of elan 4.5.0. It lists the toolchains of zan and the toolchains of elan together. If both have the same release, the list shows the copy of zan. In a project with <code>lean-toolchain</code>:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>elan dump-state</span>
+<span class="line out">{</span>
+<span class="line out">  &quot;elan_version&quot;: {</span>
+<span class="line out">    &quot;current&quot;: &quot;4.5.0&quot;,</span>
+<span class="line out">    &quot;newest&quot;: {</span>
+<span class="line out">      &quot;Ok&quot;: &quot;4.5.0&quot;</span>
+<span class="line out">    }</span>
+<span class="line out">  },</span>
+<span class="line out">  &quot;toolchains&quot;: {</span>
+<span class="line out">    &quot;installed&quot;: [</span>
+<span class="line out">      {</span>
+<span class="line out">        &quot;resolved_name&quot;: &quot;leanprover/lean4:v4.36.0&quot;,</span>
+<span class="line out">        &quot;path&quot;: &quot;/home/ada/.elan/toolchains/leanprover--lean4---v4.36.0&quot;</span>
+<span class="line out">      },</span>
+<span class="line out">      {</span>
+<span class="line out">        &quot;resolved_name&quot;: &quot;leanprover/lean4:v4.37.1&quot;,</span>
+<span class="line out">        &quot;path&quot;: &quot;/home/ada/.cache/zan/toolchains-v1/leanprover--lean4---v4.37.1&quot;</span>
+<span class="line out">      }</span>
+<span class="line out">    ],</span>
+<span class="line out">    &quot;default&quot;: {</span>
+<span class="line out">      &quot;unresolved&quot;: {</span>
+<span class="line out">        &quot;Remote&quot;: {</span>
+<span class="line out">          &quot;origin&quot;: &quot;leanprover/lean4&quot;,</span>
+<span class="line out">          &quot;release&quot;: &quot;stable&quot;,</span>
+<span class="line out">          &quot;from_channel&quot;: &quot;stable&quot;</span>
+<span class="line out">        }</span>
+<span class="line out">      },</span>
+<span class="line out">      &quot;resolved&quot;: {</span>
+<span class="line out">        &quot;live&quot;: {</span>
+<span class="line out">          &quot;Ok&quot;: &quot;leanprover/lean4:v4.37.1&quot;</span>
+<span class="line out">        },</span>
+<span class="line out">        &quot;cached&quot;: &quot;leanprover/lean4:v4.37.1&quot;</span>
+<span class="line out">      }</span>
+<span class="line out">    },</span>
+<span class="line out">    &quot;active_override&quot;: {</span>
+<span class="line out">      &quot;unresolved&quot;: {</span>
+<span class="line out">        &quot;Remote&quot;: {</span>
+<span class="line out">          &quot;origin&quot;: &quot;leanprover/lean4&quot;,</span>
+<span class="line out">          &quot;release&quot;: &quot;v4.37.1&quot;,</span>
+<span class="line out">          &quot;from_channel&quot;: null</span>
+<span class="line out">        }</span>
+<span class="line out">      },</span>
+<span class="line out">      &quot;reason&quot;: {</span>
+<span class="line out">        &quot;ToolchainFile&quot;: &quot;/home/ada/hello/lean-toolchain&quot;</span>
+<span class="line out">      }</span>
+<span class="line out">    },</span>
+<span class="line out">    &quot;resolved_active&quot;: {</span>
+<span class="line out">      &quot;live&quot;: {</span>
+<span class="line out">        &quot;Ok&quot;: &quot;leanprover/lean4:v4.37.1&quot;</span>
+<span class="line out">      },</span>
+<span class="line out">      &quot;cached&quot;: &quot;leanprover/lean4:v4.37.1&quot;</span>
+<span class="line out">    }</span>
+<span class="line out">  }</span>
+<span class="line out">}</span></code></pre></div>
+<p>zan resolves a channel such as <code>stable</code> from the catalogue in its binary. It does not use the network for <code>dump-state</code>.</p>
+<p><code>elan toolchain gc --json</code> shows which toolchains are in use and which are not:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>elan toolchain gc --json</span>
+<span class="line out">{</span>
+<span class="line out">  &quot;unused_toolchains&quot;: [</span>
+<span class="line out">    &quot;leanprover/lean4:v4.36.0&quot;</span>
+<span class="line out">  ],</span>
+<span class="line out">  &quot;used_toolchains&quot;: [</span>
+<span class="line out">    {</span>
+<span class="line out">      &quot;user&quot;: &quot;default toolchain&quot;,</span>
+<span class="line out">      &quot;toolchain&quot;: &quot;leanprover/lean4:v4.37.1&quot;</span>
+<span class="line out">    }</span>
+<span class="line out">  ]</span>
+<span class="line out">}</span></code></pre></div>
+<p>A toolchain is in use if one of these names it: a project in the <code>known-projects</code> list of elan, the default of zan or elan, <code>ZAN_TOOLCHAIN</code>, <code>ELAN_TOOLCHAIN</code>, or an override of zan or elan. elan adds a project to <code>known-projects</code> when it runs in that project. zan does not write that file, so a project that only zan has seen does not count.</p>
+<p><code>elan which</code> gives the same path as <code>zan toolchain which</code>:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>elan which lake</span>
+<span class="line out">/home/ada/.cache/zan/toolchains-v1/leanprover--lean4---v4.37.1/bin/lake</span></code></pre></div>
+<h3 id="other-elan-commands">Other elan commands<a class="anchor" href="#other-elan-commands" aria-label="Link to this section">#</a></h3>
+<p>The proxy does not run other elan commands. It stops with exit code 1 and names the zan command to use:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>elan show</span>
+<span class="line out">error: zan&#x27;s elan proxy does not run `elan show`</span>
+<span class="line out">hint: run `zan toolchain show` instead</span>
+<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>elan override set stable</span>
+<span class="line out">error: zan&#x27;s elan proxy does not run `elan override set`</span>
+<span class="line out">hint: run `zan toolchain pin --override &lt;toolchain&gt;` instead</span>
+<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>elan toolchain gc</span>
+<span class="line out">error: zan&#x27;s elan proxy does not run `elan toolchain gc`</span>
+<span class="line out">hint: run `elan toolchain gc --json` to see the unused toolchains, then `zan toolchain uninstall &lt;toolchain&gt;`</span></code></pre></div>
+<p>A word that is not an elan command is a usage error, with exit code 2:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>elan foo</span>
+<span class="line out">error: `foo` is not an elan command. Run `elan --help` for the commands</span></code></pre></div>
+<p><code>elan show</code>, <code>elan default</code> and <code>elan override</code> in the proxy are planned for v0.1.</p>
+<h2 id="import-the-toolchains-of-elan">Import the toolchains of elan <span class="badge planned">Planned for later</span><a class="anchor" href="#import-the-toolchains-of-elan" aria-label="Link to this section">#</a></h2>
+<p><code>zan toolchain import-elan</code> is in the command tree, but it is not available yet:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain import-elan</span>
+<span class="line out">error: `zan toolchain import-elan` is not available in zan 0.0.2. See https://github.com/tamnd/zan/issues/1 for the plan</span></code></pre></div>
+<p>You do not need it to use the toolchains of elan. zan already finds them.</p>
+      <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/guides/fast-lake-env"><span>Previous</span>Fast lake env and setup-file</a><a class="next" href="/docs/guides/vscode"><span>Next</span>Editors (VS Code)</a></nav>
+      <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/guides/elan.md">Edit this page on GitHub</a></p>
+    </article>
+  </main>
+  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#what-zan-reads-from-elan">What zan reads from elan</a></li><li class="l2"><a href="#path-order">PATH order</a></li><li class="l2"><a href="#the-elan-proxy">The elan proxy</a></li><li class="l3"><a href="#other-elan-commands">Other elan commands</a></li><li class="l2"><a href="#import-the-toolchains-of-elan">Import the toolchains of elan</a></li></ul></aside>
+</div>
+<footer class="site-footer">
+  <div class="bar">
+    <p>zan is free software under the Apache 2.0 or MIT license. It is not an official Lean FRO project.</p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases">Releases</a> · <a href="https://github.com/tamnd/zan/blob/main/CHANGELOG.md">Changelog</a> · <a href="/llms.txt">llms.txt</a></p>
+  </div>
+</footer>
+</body>
+</html>

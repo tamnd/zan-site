@@ -1,1 +1,3 @@
 /e/:code /docs/errors/:code 301
+/start /docs/installation 301
+/start/ /docs/installation 301

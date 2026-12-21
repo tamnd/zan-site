@@ -1,0 +1,404 @@
+[
+ {
+  "code": "Z0101",
+  "level": "error",
+  "summary": "The operation needs data that is not in the store, and offline mode is on",
+  "doc": "`--offline` is set, but the operation needs data that is not in the store."
+ },
+ {
+  "code": "Z0102",
+  "level": "error",
+  "summary": "A request failed after all retries",
+  "doc": "A request failed after all retries."
+ },
+ {
+  "code": "Z0103",
+  "level": "error",
+  "summary": "TLS certificate verification failed",
+  "doc": "TLS certificate verification failed."
+ },
+ {
+  "code": "Z0104",
+  "level": "error",
+  "summary": "The HTTP proxy is not configured correctly or needs authentication",
+  "doc": "The proxy is not configured correctly, or it needs authentication."
+ },
+ {
+  "code": "Z0105",
+  "level": "error",
+  "summary": "The server rate limited the request",
+  "doc": "The server rate limited zan after backoff."
+ },
+ {
+  "code": "Z0106",
+  "level": "error",
+  "summary": "Downloaded content failed verification",
+  "doc": "Downloaded content failed verification. Nothing was stored."
+ },
+ {
+  "code": "Z0107",
+  "level": "error",
+  "summary": "Authentication is required or was rejected",
+  "doc": "Authentication is required, or the server rejected the credentials."
+ },
+ {
+  "code": "Z0108",
+  "level": "error",
+  "summary": "The host is not reachable",
+  "doc": "The host is not reachable."
+ },
+ {
+  "code": "Z0109",
+  "level": "error",
+  "summary": "The Git remote or revision does not exist",
+  "doc": "A Git remote or revision does not exist."
+ },
+ {
+  "code": "Z0201",
+  "level": "error",
+  "summary": "zan refuses to compile modules that should come from the cache",
+  "doc": "zan refuses to compile modules of a dependency that has a remote cache."
+ },
+ {
+  "code": "Z0202",
+  "level": "error",
+  "summary": "Lean reported errors and the build failed",
+  "doc": "Lean reported errors in project modules."
+ },
+ {
+  "code": "Z0203",
+  "level": "error",
+  "summary": "An import names a module that no package provides",
+  "doc": "An import names a module that no package provides."
+ },
+ {
+  "code": "Z0204",
+  "level": "error",
+  "summary": "The imports form a cycle",
+  "doc": "The imports form a cycle."
+ },
+ {
+  "code": "Z0205",
+  "level": "error",
+  "summary": "A Lean process was killed",
+  "doc": "A `lean` process was killed."
+ },
+ {
+  "code": "Z0206",
+  "level": "error",
+  "summary": "An artifact that the build needs is not on disk",
+  "doc": "An artifact that the build needs is not on disk."
+ },
+ {
+  "code": "Z0207",
+  "level": "error",
+  "summary": "An .olean file was made by a different Lean",
+  "doc": "An `.olean` file was made by a different Lean."
+ },
+ {
+  "code": "Z0208",
+  "level": "error",
+  "summary": "A trace from zan is different from the trace from Lake",
+  "doc": "A trace that zan computed is different from the trace that Lake computed."
+ },
+ {
+  "code": "Z0209",
+  "level": "error",
+  "summary": "The target does not exist",
+  "doc": "The named executable, test driver or target does not exist."
+ },
+ {
+  "code": "Z0210",
+  "level": "error",
+  "summary": "C compilation or linking failed",
+  "doc": "C compilation or linking failed."
+ },
+ {
+  "code": "Z0211",
+  "level": "warning",
+  "summary": "A dependency will be built because --allow-build allows it",
+  "doc": "`--allow-build` allowed a build of a dependency."
+ },
+ {
+  "code": "Z0212",
+  "level": "error",
+  "summary": "The plan needs Lake, and --no-delegate is set",
+  "doc": "`--no-delegate` is set, but the plan needs Lake."
+ },
+ {
+  "code": "Z0213",
+  "level": "error",
+  "summary": "A rebuilt module has different outputs from its recorded trace",
+  "doc": "A rebuilt module has outputs that are different from the recorded trace."
+ },
+ {
+  "code": "Z0214",
+  "level": "warning",
+  "summary": "zan watch could not add a file watch and uses polling",
+  "doc": "`zan watch` could not add a file watch and uses polling."
+ },
+ {
+  "code": "Z0301",
+  "level": "error",
+  "summary": "A lakefile exists and zan will not overwrite it",
+  "doc": "`zan init` found a lakefile and will not overwrite it."
+ },
+ {
+  "code": "Z0302",
+  "level": "error",
+  "summary": "zan cannot edit lakefile.lean",
+  "doc": "zan cannot edit `lakefile.lean`."
+ },
+ {
+  "code": "Z0303",
+  "level": "error",
+  "summary": "The package name is not known",
+  "doc": "The package name is not known."
+ },
+ {
+  "code": "Z0304",
+  "level": "error",
+  "summary": "There is no project in this directory or in a parent directory",
+  "doc": "There is no project in this directory or in a parent directory."
+ },
+ {
+  "code": "Z0305",
+  "level": "error",
+  "summary": "lakefile.toml is not valid",
+  "doc": "`lakefile.toml` is not valid."
+ },
+ {
+  "code": "Z0306",
+  "level": "error",
+  "summary": "Evaluation of lakefile.lean failed",
+  "doc": "Evaluation of `lakefile.lean` failed."
+ },
+ {
+  "code": "Z0307",
+  "level": "error",
+  "summary": "lake-manifest.json cannot be read",
+  "doc": "`lake-manifest.json` cannot be read."
+ },
+ {
+  "code": "Z0308",
+  "level": "error",
+  "summary": "The manifest does not match the lakefile, and --locked is set",
+  "doc": "The manifest does not match the lakefile, and `--locked` is set."
+ },
+ {
+  "code": "Z0309",
+  "level": "error",
+  "summary": "A zan setting is not valid",
+  "doc": "A zan setting is not valid."
+ },
+ {
+  "code": "Z0310",
+  "level": "error",
+  "summary": "lean-toolchain cannot be parsed",
+  "doc": "`lean-toolchain` cannot be parsed."
+ },
+ {
+  "code": "Z0311",
+  "level": "warning",
+  "summary": "A package in .lake/packages was changed by hand",
+  "doc": "A package in `.lake/packages` was changed by hand."
+ },
+ {
+  "code": "Z0312",
+  "level": "error",
+  "summary": "git is not installed",
+  "doc": "`git` is not installed."
+ },
+ {
+  "code": "Z0313",
+  "level": "error",
+  "summary": "Two module names differ only in case",
+  "doc": "Two module names differ only in case."
+ },
+ {
+  "code": "Z0314",
+  "level": "warning",
+  "summary": "lakefile.toml has a key that zan does not know",
+  "doc": "`lakefile.toml` has a key that zan does not know."
+ },
+ {
+  "code": "Z0401",
+  "level": "error",
+  "summary": "No set of versions satisfies the requirements",
+  "doc": "No set of versions satisfies the requirements."
+ },
+ {
+  "code": "Z0402",
+  "level": "error",
+  "summary": "The upgrade did not apply because the build failed",
+  "doc": "`zan upgrade` did not apply because the build failed."
+ },
+ {
+  "code": "Z0403",
+  "level": "error",
+  "summary": "The dependencies need different toolchains",
+  "doc": "The dependencies need different toolchains."
+ },
+ {
+  "code": "Z0404",
+  "level": "error",
+  "summary": "The version, tag or revision does not exist",
+  "doc": "The version, tag or revision does not exist."
+ },
+ {
+  "code": "Z0405",
+  "level": "error",
+  "summary": "Two packages have the same name but different sources",
+  "doc": "Two packages have the same name but different sources."
+ },
+ {
+  "code": "Z0406",
+  "level": "error",
+  "summary": "Mathlib has no tag for the toolchain",
+  "doc": "Mathlib has no tag for the toolchain."
+ },
+ {
+  "code": "Z0407",
+  "level": "warning",
+  "summary": "A newer version exists but needs a different toolchain",
+  "doc": "A newer version exists, but it needs a different toolchain."
+ },
+ {
+  "code": "Z0408",
+  "level": "warning",
+  "summary": "A parent package pins this package, so the update has no effect",
+  "doc": "A transitive pin conflict, or an update that has no effect."
+ },
+ {
+  "code": "Z0501",
+  "level": "error",
+  "summary": "The toolchain name is not known",
+  "doc": "The toolchain name is not known."
+ },
+ {
+  "code": "Z0502",
+  "level": "error",
+  "summary": "The toolchain has no build for this platform",
+  "doc": "The toolchain has no build for this platform."
+ },
+ {
+  "code": "Z0503",
+  "level": "error",
+  "summary": "The toolchain archive checksum does not match the catalogue",
+  "doc": "The toolchain archive checksum does not match the catalogue."
+ },
+ {
+  "code": "Z0504",
+  "level": "error",
+  "summary": "An archive contains an unsafe entry",
+  "doc": "An archive contains an unsafe entry."
+ },
+ {
+  "code": "Z0505",
+  "level": "warning",
+  "summary": "A store object failed verification and was fetched again",
+  "doc": "A store object failed verification."
+ },
+ {
+  "code": "Z0506",
+  "level": "error",
+  "summary": "There is not enough free disk space",
+  "doc": "There is not enough free disk space."
+ },
+ {
+  "code": "Z0507",
+  "level": "error",
+  "summary": "zan waited too long for a lock",
+  "doc": "zan waited too long for a lock."
+ },
+ {
+  "code": "Z0508",
+  "level": "error",
+  "summary": "Permission was denied",
+  "doc": "Permission was denied in the store or the project."
+ },
+ {
+  "code": "Z0509",
+  "level": "error",
+  "summary": "A newer zan wrote the store",
+  "doc": "A newer zan wrote the store, and this zan cannot read it."
+ },
+ {
+  "code": "Z0510",
+  "level": "warning",
+  "summary": "zan could not reflink or hardlink, and uses copies",
+  "doc": "zan could not reflink or hardlink, and uses copies."
+ },
+ {
+  "code": "Z0511",
+  "level": "warning",
+  "summary": "Another toolchain manager comes before zan on PATH",
+  "doc": "Another toolchain manager comes before zan on `PATH`."
+ },
+ {
+  "code": "Z0512",
+  "level": "warning",
+  "summary": "An unmanaged toolchain is in use",
+  "doc": "An unmanaged toolchain is in use."
+ },
+ {
+  "code": "Z0513",
+  "level": "warning",
+  "summary": "Old files were in use during a tree swap",
+  "doc": "On Windows, old files were in use during a tree swap."
+ },
+ {
+  "code": "Z0601",
+  "level": "error",
+  "summary": "The imports need a build, and the editor asked for no builds",
+  "doc": "`setup-file`: imports need a build, and the editor asked for no builds."
+ },
+ {
+  "code": "Z0602",
+  "level": "error",
+  "summary": "Opening this file would compile a cached dependency",
+  "doc": "`setup-file`: opening this file would compile a cached dependency."
+ },
+ {
+  "code": "Z0603",
+  "level": "error",
+  "summary": "The language server did not start",
+  "doc": "The language server did not start."
+ },
+ {
+  "code": "Z0604",
+  "level": "warning",
+  "summary": "A pool worker was replaced",
+  "doc": "A pool worker used too much memory or crashed, and zan replaced it."
+ },
+ {
+  "code": "Z0605",
+  "level": "error",
+  "summary": "The pool cannot start the workers within the memory limit",
+  "doc": "The pool cannot start the workers within `--mem`."
+ },
+ {
+  "code": "Z0606",
+  "level": "warning",
+  "summary": "The editor expects a dump-state schema that zan does not know",
+  "doc": "The editor extension expects a `dump-state` schema that zan does not know."
+ },
+ {
+  "code": "Z0901",
+  "level": "error",
+  "summary": "zan hit an internal error",
+  "doc": "An internal error. This is a bug in zan."
+ },
+ {
+  "code": "Z0902",
+  "level": "error",
+  "summary": "A toolchain program gave output that zan cannot read",
+  "doc": "A toolchain program gave output that zan cannot read."
+ },
+ {
+  "code": "Z0903",
+  "level": "error",
+  "summary": "An invariant check failed",
+  "doc": "An invariant check failed in the store or in `.lake/zan`."
+ }
+]

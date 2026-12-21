@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Environment variables · zan</title>
+<meta name="description" content="The environment variables that zan reads, the ones it sets for Lean and Lake, and the ones that it accepts but does not use yet.">
+<link rel="canonical" href="https://zan.tamnd.com/docs/reference/environment">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zan">
+<meta property="og:title" content="Environment variables · zan">
+<meta property="og:description" content="The environment variables that zan reads, the ones it sets for Lean and Lake, and the ones that it accepts but does not use yet.">
+<meta property="og:url" content="https://zan.tamnd.com/docs/reference/environment">
+<meta property="og:image" content="https://zan.tamnd.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/jetbrains-mono-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="zan home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="mark-bg" width="32" height="32" rx="5"/><path class="mark-z" d="M7.5 9.5H21M11 22.5h13.5"/><path class="mark-d" d="M20.5 6.5H27L7.5 26.5H5z"/></svg><span>zan</span></a>
+    <div class="search" role="search"><input id="search" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><div id="search-results" class="search-results" hidden></div></div>
+    <nav class="top" aria-label="Site">
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a href="/why">Why</a>
+      <a href="/roadmap">Roadmap</a>
+      <a class="gh" href="https://github.com/tamnd/zan" aria-label="zan on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <nav class="sidebar" aria-label="Docs"><p class="nav-title">Getting started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/installation">Installation</a></li><li><a href="/docs/first-steps">First steps</a></li></ul><p class="nav-title">Guides</p><ul><li><a href="/docs/guides/toolchains">Install and switch toolchains</a></li><li><a href="/docs/guides/pin-a-toolchain">Pin a toolchain</a></li><li><a href="/docs/guides/existing-project">Use zan with a Lake project</a></li><li><a href="/docs/guides/proxies">How the proxies work</a></li><li><a href="/docs/guides/fast-lake-env">Fast lake env and setup-file</a></li><li><a href="/docs/guides/elan">Use zan next to elan</a></li><li><a href="/docs/guides/vscode">Editors (VS Code)</a></li><li><a href="/docs/guides/ci">CI</a></li><li><a href="/docs/guides/shell-completions">Shell completions</a></li><li><a href="/docs/guides/cache-get">zan cache get <span class="tag">planned</span></a></li><li><a href="/docs/guides/disk-space">See and free disk space <span class="tag">planned</span></a></li><li><a href="/docs/guides/new-project">zan new and zan init <span class="tag">planned</span></a></li><li><a href="/docs/guides/doctor">zan doctor <span class="tag">planned</span></a></li><li><a href="/docs/guides/update-and-uninstall">Update and remove zan <span class="tag">planned</span></a></li></ul><p class="nav-title">Concepts</p><ul><li><a href="/docs/concepts/toolchain-resolution">Toolchain resolution</a></li><li><a href="/docs/concepts/store">The store</a></li><li><a href="/docs/concepts/caches">Caches and records</a></li><li><a href="/docs/concepts/traces">Lake traces and hashes</a></li><li><a href="/docs/concepts/compatibility">Compatibility</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/environment" aria-current="page">Environment variables</a></li><li><a href="/docs/reference/files">Files and directories</a></li><li><a href="/docs/reference/exit-codes">Exit codes</a></li><li><a href="/docs/errors/">Error codes</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/faq">FAQ</a></li></ul></nav>
+  <details class="docs-menu"><summary>Menu</summary><nav aria-label="Docs"><p class="nav-title">Getting started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/installation">Installation</a></li><li><a href="/docs/first-steps">First steps</a></li></ul><p class="nav-title">Guides</p><ul><li><a href="/docs/guides/toolchains">Install and switch toolchains</a></li><li><a href="/docs/guides/pin-a-toolchain">Pin a toolchain</a></li><li><a href="/docs/guides/existing-project">Use zan with a Lake project</a></li><li><a href="/docs/guides/proxies">How the proxies work</a></li><li><a href="/docs/guides/fast-lake-env">Fast lake env and setup-file</a></li><li><a href="/docs/guides/elan">Use zan next to elan</a></li><li><a href="/docs/guides/vscode">Editors (VS Code)</a></li><li><a href="/docs/guides/ci">CI</a></li><li><a href="/docs/guides/shell-completions">Shell completions</a></li><li><a href="/docs/guides/cache-get">zan cache get <span class="tag">planned</span></a></li><li><a href="/docs/guides/disk-space">See and free disk space <span class="tag">planned</span></a></li><li><a href="/docs/guides/new-project">zan new and zan init <span class="tag">planned</span></a></li><li><a href="/docs/guides/doctor">zan doctor <span class="tag">planned</span></a></li><li><a href="/docs/guides/update-and-uninstall">Update and remove zan <span class="tag">planned</span></a></li></ul><p class="nav-title">Concepts</p><ul><li><a href="/docs/concepts/toolchain-resolution">Toolchain resolution</a></li><li><a href="/docs/concepts/store">The store</a></li><li><a href="/docs/concepts/caches">Caches and records</a></li><li><a href="/docs/concepts/traces">Lake traces and hashes</a></li><li><a href="/docs/concepts/compatibility">Compatibility</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/environment" aria-current="page">Environment variables</a></li><li><a href="/docs/reference/files">Files and directories</a></li><li><a href="/docs/reference/exit-codes">Exit codes</a></li><li><a href="/docs/errors/">Error codes</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/faq">FAQ</a></li></ul></nav></details>
+  <main id="main" class="doc">
+    <article>
+      <p class="crumb">Reference</p>
+      <h1>Environment variables</h1>
+      
+      <p>This page lists only the variables that the code on main reads. A command-line option is stronger than its variable.</p>
+<h2 id="toolchain-selection">Toolchain selection<a class="anchor" href="#toolchain-selection" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Variable</th><th>Effect</th></tr></thead><tbody><tr><td><code>ZAN_TOOLCHAIN</code></td><td>The toolchain to use. It comes after <code>+toolchain</code> and <code>--toolchain</code>, and before the files of the project. See <a href="/docs/concepts/toolchain-resolution">Toolchain resolution</a></td></tr><tr><td><code>ELAN_TOOLCHAIN</code></td><td>The same, after <code>ZAN_TOOLCHAIN</code></td></tr><tr><td><code>ZAN_NO_OVERRIDE_NOTICE</code>, <code>ELAN_NO_OVERRIDE_NOTICE</code></td><td>If set to any value, the proxies do not write the note about a directory override</td></tr></tbody></table></div>
+<h2 id="directories">Directories<a class="anchor" href="#directories" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Variable</th><th>Effect</th></tr></thead><tbody><tr><td><code>ZAN_CACHE_DIR</code></td><td>The store. The same as <code>--cache-dir</code></td></tr><tr><td><code>ZAN_CONFIG_DIR</code></td><td>The directory of <code>zan.toml</code> and <code>overrides.toml</code></td></tr><tr><td><code>XDG_CACHE_HOME</code>, <code>XDG_CONFIG_HOME</code></td><td>Used on Linux and macOS when the zan variables are not set. zan uses them only if the path is absolute</td></tr><tr><td><code>ELAN_HOME</code></td><td>The home of elan. The default is <code>~/.elan</code></td></tr></tbody></table></div>
+<p><a href="/docs/reference/files">Files and directories</a> gives the full rules.</p>
+<h2 id="output">Output<a class="anchor" href="#output" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Variable</th><th>Effect</th></tr></thead><tbody><tr><td><code>ZAN_QUIET</code></td><td>A number. <code>1</code> is the same as <code>-q</code>, <code>2</code> is the same as <code>-qq</code></td></tr><tr><td><code>ZAN_VERBOSE</code></td><td>A number. <code>1</code> to <code>3</code> are the same as <code>-v</code> to <code>-vvv</code></td></tr><tr><td><code>ZAN_COLOR</code></td><td><code>auto</code>, <code>always</code> or <code>never</code>. The same as <code>--color</code></td></tr><tr><td><code>ZAN_JSON</code></td><td><code>true</code> writes JSON events. The same as <code>--json</code></td></tr><tr><td><code>ZAN_NO_PROGRESS</code></td><td><code>true</code> turns off progress bars. The same as <code>--no-progress</code></td></tr><tr><td><code>NO_COLOR</code></td><td>Any value that is not empty turns off colour, unless <code>--color always</code> is given</td></tr><tr><td><code>FORCE_COLOR</code></td><td>Any value that is not empty turns on colour, unless <code>--color never</code> is given</td></tr><tr><td><code>TERM</code></td><td><code>dumb</code> turns off colour</td></tr></tbody></table></div>
+<p>zan reads <code>ZAN_QUIET</code> and <code>ZAN_VERBOSE</code> only when <code>-q</code> and <code>-v</code> are not on the command line.</p>
+<h2 id="network">Network<a class="anchor" href="#network" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Variable</th><th>Effect</th></tr></thead><tbody><tr><td><code>ZAN_OFFLINE</code></td><td><code>true</code> stops all downloads. A command that needs a download fails with <a href="/docs/errors/Z0101">Z0101</a></td></tr><tr><td><code>ZAN_HTTP_TIMEOUT</code></td><td>The longest time between two reads, in seconds. The default is 30</td></tr><tr><td><code>ZAN_NATIVE_TLS</code></td><td><code>true</code> uses the certificate store of the operating system on Linux. macOS and Windows always use it</td></tr><tr><td><code>SSL_CERT_FILE</code></td><td>A PEM file with more root certificates, for example for a company proxy</td></tr></tbody></table></div>
+<div class="callout warning"><p class="callout-title">Warning</p><p>For zan commands, <code>ZAN_JSON</code>, <code>ZAN_NO_PROGRESS</code>, <code>ZAN_OFFLINE</code> and <code>ZAN_NATIVE_TLS</code> accept only <code>true</code> or <code>false</code>. A value such as <code>1</code> or <code>yes</code> stops the command with a usage error and exit code 2. The proxies accept <code>1</code> too. Use <code>true</code> so that both work.</p></div>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>ZAN_OFFLINE=1 zan toolchain list</span>
+<span class="line out">error: invalid value &#x27;1&#x27; for &#x27;--offline&#x27;</span>
+<span class="line out">  [possible values: true, false]</span>
+<span class="line out"></span>
+<span class="line out">For more information, try &#x27;--help&#x27;.</span></code></pre></div>
+<h2 id="lake">Lake<a class="anchor" href="#lake" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Variable</th><th>Effect</th></tr></thead><tbody><tr><td><code>LAKE_CACHE_DIR</code></td><td>If it is not set, the <code>lake</code> proxy sets it to <code>lake-v1</code> in the store. If you set it, the proxy keeps your value. An empty value turns the Lake cache off</td></tr><tr><td><code>LAKE</code></td><td>If it is not set, the <code>lean</code> proxy sets it to the <code>lake</code> proxy when it starts <code>lean --server</code></td></tr></tbody></table></div>
+<h2 id="variables-that-zan-sets">Variables that zan sets<a class="anchor" href="#variables-that-zan-sets" aria-label="Link to this section">#</a></h2>
+<p>A proxy sets these variables for the program that it starts:</p>
+<div class="table-wrap"><table><thead><tr><th>Variable</th><th>Value</th></tr></thead><tbody><tr><td><code>ZAN_TOOLCHAIN</code>, <code>ELAN_TOOLCHAIN</code></td><td>The full name of the toolchain, for example <code>leanprover/lean4:v4.37.1</code></td></tr><tr><td><code>LEAN_RECURSION_COUNT</code></td><td>One more than before. At 5, a proxy that cannot find its program stops</td></tr><tr><td><code>ELAN_HOME</code></td><td>The home of elan, if that directory exists</td></tr><tr><td><code>ELAN</code></td><td>Empty, for Lake only. Lake then stops with exit code 4 after it changes <code>lean-toolchain</code>, and zan runs it again</td></tr><tr><td><code>PATH</code></td><td>The directory of the proxies comes first. On Windows, the <code>bin</code> directory of the toolchain comes next</td></tr></tbody></table></div>
+<h2 id="accepted-but-not-used-yet">Accepted but not used yet<a class="anchor" href="#accepted-but-not-used-yet" aria-label="Link to this section">#</a></h2>
+<p>zan accepts these variables, because the planned options have them. They have no effect on main: <code>ZAN_LOCKED</code>, <code>ZAN_FROZEN</code>, <code>ZAN_REFRESH</code>, <code>ZAN_PROJECT</code>, <code>ZAN_LINK_MODE</code>, <code>ZAN_JOBS</code>, <code>ZAN_MEM</code>, <code>ZAN_MIRROR</code>, <code>ZAN_CA_BUNDLE</code>, <code>ZAN_TLS_NO_REVOCATION</code>, <code>ZAN_PREVIEW</code>, <code>ZAN_CONFIG_FILE</code> and <code>ZAN_NO_CONFIG</code>.</p>
+<p>zan still checks their values. For example, <code>ZAN_JOBS=many</code> is a usage error.</p>
+      <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/reference/commands"><span>Previous</span>Commands</a><a class="next" href="/docs/reference/files"><span>Next</span>Files and directories</a></nav>
+      <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/reference/environment.md">Edit this page on GitHub</a></p>
+    </article>
+  </main>
+  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#toolchain-selection">Toolchain selection</a></li><li class="l2"><a href="#directories">Directories</a></li><li class="l2"><a href="#output">Output</a></li><li class="l2"><a href="#network">Network</a></li><li class="l2"><a href="#lake">Lake</a></li><li class="l2"><a href="#variables-that-zan-sets">Variables that zan sets</a></li><li class="l2"><a href="#accepted-but-not-used-yet">Accepted but not used yet</a></li></ul></aside>
+</div>
+<footer class="site-footer">
+  <div class="bar">
+    <p>zan is free software under the Apache 2.0 or MIT license. It is not an official Lean FRO project.</p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases">Releases</a> · <a href="https://github.com/tamnd/zan/blob/main/CHANGELOG.md">Changelog</a> · <a href="/llms.txt">llms.txt</a></p>
+  </div>
+</footer>
+</body>
+</html>

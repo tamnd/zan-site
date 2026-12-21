@@ -1,19 +1,62 @@
 # zan
 
-> zan is an extremely fast Lean toolchain and package manager, written in Rust. It is in early development and not ready for daily use. The latest release is v0.0.2, which parses all commands and shows help, error code pages and shell completions. The other commands are not implemented yet. Performance numbers on this site are targets, not results.
-
-zan works with existing Lean projects: lean-toolchain, lakefile and lake-manifest.json. It does not replace Lean or Lake, and it does not make Lean itself faster.
+> zan is a Lean 4 toolchain manager and package manager, written in Rust. It replaces elan and, in time, Lake's
+> command line. It is in early development. The commands on the main branch install, pin and select toolchains,
+> proxy lean, lake, leanc and leanchecker, and answer the elan calls of editors. The latest release, v0.0.2, has
+> none of this yet. Each docs page says
+> if its content is available on main or planned. Each docs page also exists as Markdown: add .md to its URL.
 
 ## Pages
 
-- [Home](https://zan.tamnd.com/): what zan is, its goals and its status
-- [Why zan](https://zan.tamnd.com/why): the problems zan addresses, the goals table with targets, the method and the limits
-- [Roadmap](https://zan.tamnd.com/roadmap): milestones 0.1 to 1.0 and their exit criteria
-- [Get started](https://zan.tamnd.com/start): how to download and verify v0.0.2, and what works in it
-- [Error codes](https://zan.tamnd.com/docs/errors/): every zan error code, Z0101 to Z0903
+- [zan](https://zan.tamnd.com/): zan is a fast toolchain manager for Lean 4, written in Rust. It installs Lean, runs lean and lake from the right toolchain, and answers slow Lake calls from a record.
+- [Roadmap](https://zan.tamnd.com/roadmap): The six milestones from zan 0.1 to 1.0, with the checklist and the exit criteria of each one.
+- [Why zan](https://zan.tamnd.com/why): The problems with Lean tooling that zan works on, the targets it must meet, and what it does not try to do.
+
+## Getting started
+
+- [Introduction](https://zan.tamnd.com/docs/index.md): What zan is, what works on the main branch today, and where to start.
+- [Installation](https://zan.tamnd.com/docs/installation.md) (available on main): Build zan from source with cargo, make the proxy links and put them on PATH.
+- [First steps](https://zan.tamnd.com/docs/first-steps.md) (available on main): Install a toolchain, set it as the default, make a project and build it.
+
+## Guides
+
+- [Install and switch toolchains](https://zan.tamnd.com/docs/guides/toolchains.md) (available on main): Toolchain names, zan toolchain install, list and uninstall, and how to use a different toolchain for one command or one shell.
+- [Pin a toolchain](https://zan.tamnd.com/docs/guides/pin-a-toolchain.md) (available on main): Write lean-toolchain with zan toolchain pin, set a directory override, and set the default toolchain.
+- [Use zan with an existing Lake project](https://zan.tamnd.com/docs/guides/existing-project.md) (available on main): What changes when you run an existing Lake project, such as a Mathlib project, through zan.
+- [How the proxies work](https://zan.tamnd.com/docs/guides/proxies.md) (available on main): How the lean, lake, leanc and leanchecker links find the right toolchain and start the real program.
+- [Fast lake env and lake setup-file](https://zan.tamnd.com/docs/guides/fast-lake-env.md) (available on main): How the lake proxy records the answers of lake env, lake --version and lake setup-file, when it replays them, and what we measured.
+- [Use zan next to elan](https://zan.tamnd.com/docs/guides/elan.md) (available on main): zan reads the toolchains, overrides and default of elan and never writes to ~/.elan. It can also answer the elan commands that editors run.
+- [Editors](https://zan.tamnd.com/docs/guides/vscode.md) (available on main): Use zan with VS Code and the Lean 4 extension. What works today, and the limits.
+- [Use zan in CI](https://zan.tamnd.com/docs/guides/ci.md) (available on main): Build zan in a CI job, cache it, and let it install the toolchain of the project.
+- [Shell completions](https://zan.tamnd.com/docs/guides/shell-completions.md) (available on main): Turn on tab completion for zan commands and options in Bash, Zsh, Fish, Elvish and PowerShell.
+- [Download build artifacts with zan cache get](https://zan.tamnd.com/docs/guides/cache-get.md) (planned for v0.1): zan cache get downloads the compiled files of Mathlib and other packages, so that you do not build them.
+- [See and free disk space](https://zan.tamnd.com/docs/guides/disk-space.md) (planned for v0.1): zan cache dir, size, clean and prune, and zan gc, which remove toolchains and store data that no project uses.
+- [Make a new project](https://zan.tamnd.com/docs/guides/new-project.md) (planned for v0.1): zan new and zan init will make a Lean project from a template, with Mathlib if you ask for it.
+- [Find problems with zan doctor](https://zan.tamnd.com/docs/guides/doctor.md) (planned for v0.1): zan doctor will check PATH, the proxies, the store and the network, and tell you how to fix each problem.
+- [Update and remove zan](https://zan.tamnd.com/docs/guides/update-and-uninstall.md) (planned for v0.1): Installers, zan self update and zan self uninstall.
+
+## Concepts
+
+- [Toolchain resolution](https://zan.tamnd.com/docs/concepts/toolchain-resolution.md) (available on main): The order of the rules that select the active toolchain, and how zan toolchain show explains the choice.
+- [The store](https://zan.tamnd.com/docs/concepts/store.md) (available on main): How zan keeps toolchain files once, by content, and links them into place.
+- [Caches and records](https://zan.tamnd.com/docs/concepts/caches.md) (available on main): The Lake cache in the zan store, and the records of the lake proxy in the store and in each project.
+- [Lake traces and hashes](https://zan.tamnd.com/docs/concepts/traces.md) (library only): The 64-bit hashes that Lake uses to decide if a module is up to date, and how zan computes the same values.
+- [Compatibility with elan and Lake](https://zan.tamnd.com/docs/concepts/compatibility.md) (available on main): What zan does the same as elan and Lake, and where it differs.
+
+## Reference
+
+- [Commands](https://zan.tamnd.com/docs/reference/commands.md): Every zan command, with its arguments, and which commands work on the main branch today.
+- [Environment variables](https://zan.tamnd.com/docs/reference/environment.md): The environment variables that zan reads, the ones it sets for Lean and Lake, and the ones that it accepts but does not use yet.
+- [Files and directories](https://zan.tamnd.com/docs/reference/files.md): Where zan keeps the store, the settings and the project records, and what each file holds.
+- [Exit codes](https://zan.tamnd.com/docs/reference/exit-codes.md): The exit codes of zan commands and of the proxies.
+- [Error codes](https://zan.tamnd.com/docs/errors/): The error and warning codes that zan prints, with a summary of each code.
+
+## Help
+
+- [FAQ](https://zan.tamnd.com/docs/faq.md): Short answers to common questions about zan.
 
 ## Source
 
 - [Repository](https://github.com/tamnd/zan): source code, issues and milestones
-- [Releases](https://github.com/tamnd/zan/releases): release archives with SHA-256 checksums
+- [Plan for 0.1](https://github.com/tamnd/zan/issues/1)
 - [Changelog](https://github.com/tamnd/zan/blob/main/CHANGELOG.md)

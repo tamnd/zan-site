@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Files and directories · zan</title>
+<meta name="description" content="Where zan keeps the store, the settings and the project records, and what each file holds.">
+<link rel="canonical" href="https://zan.tamnd.com/docs/reference/files">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zan">
+<meta property="og:title" content="Files and directories · zan">
+<meta property="og:description" content="Where zan keeps the store, the settings and the project records, and what each file holds.">
+<meta property="og:url" content="https://zan.tamnd.com/docs/reference/files">
+<meta property="og:image" content="https://zan.tamnd.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/jetbrains-mono-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="zan home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="mark-bg" width="32" height="32" rx="5"/><path class="mark-z" d="M7.5 9.5H21M11 22.5h13.5"/><path class="mark-d" d="M20.5 6.5H27L7.5 26.5H5z"/></svg><span>zan</span></a>
+    <div class="search" role="search"><input id="search" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><div id="search-results" class="search-results" hidden></div></div>
+    <nav class="top" aria-label="Site">
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a href="/why">Why</a>
+      <a href="/roadmap">Roadmap</a>
+      <a class="gh" href="https://github.com/tamnd/zan" aria-label="zan on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <nav class="sidebar" aria-label="Docs"><p class="nav-title">Getting started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/installation">Installation</a></li><li><a href="/docs/first-steps">First steps</a></li></ul><p class="nav-title">Guides</p><ul><li><a href="/docs/guides/toolchains">Install and switch toolchains</a></li><li><a href="/docs/guides/pin-a-toolchain">Pin a toolchain</a></li><li><a href="/docs/guides/existing-project">Use zan with a Lake project</a></li><li><a href="/docs/guides/proxies">How the proxies work</a></li><li><a href="/docs/guides/fast-lake-env">Fast lake env and setup-file</a></li><li><a href="/docs/guides/elan">Use zan next to elan</a></li><li><a href="/docs/guides/vscode">Editors (VS Code)</a></li><li><a href="/docs/guides/ci">CI</a></li><li><a href="/docs/guides/shell-completions">Shell completions</a></li><li><a href="/docs/guides/cache-get">zan cache get <span class="tag">planned</span></a></li><li><a href="/docs/guides/disk-space">See and free disk space <span class="tag">planned</span></a></li><li><a href="/docs/guides/new-project">zan new and zan init <span class="tag">planned</span></a></li><li><a href="/docs/guides/doctor">zan doctor <span class="tag">planned</span></a></li><li><a href="/docs/guides/update-and-uninstall">Update and remove zan <span class="tag">planned</span></a></li></ul><p class="nav-title">Concepts</p><ul><li><a href="/docs/concepts/toolchain-resolution">Toolchain resolution</a></li><li><a href="/docs/concepts/store">The store</a></li><li><a href="/docs/concepts/caches">Caches and records</a></li><li><a href="/docs/concepts/traces">Lake traces and hashes</a></li><li><a href="/docs/concepts/compatibility">Compatibility</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/environment">Environment variables</a></li><li><a href="/docs/reference/files" aria-current="page">Files and directories</a></li><li><a href="/docs/reference/exit-codes">Exit codes</a></li><li><a href="/docs/errors/">Error codes</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/faq">FAQ</a></li></ul></nav>
+  <details class="docs-menu"><summary>Menu</summary><nav aria-label="Docs"><p class="nav-title">Getting started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/installation">Installation</a></li><li><a href="/docs/first-steps">First steps</a></li></ul><p class="nav-title">Guides</p><ul><li><a href="/docs/guides/toolchains">Install and switch toolchains</a></li><li><a href="/docs/guides/pin-a-toolchain">Pin a toolchain</a></li><li><a href="/docs/guides/existing-project">Use zan with a Lake project</a></li><li><a href="/docs/guides/proxies">How the proxies work</a></li><li><a href="/docs/guides/fast-lake-env">Fast lake env and setup-file</a></li><li><a href="/docs/guides/elan">Use zan next to elan</a></li><li><a href="/docs/guides/vscode">Editors (VS Code)</a></li><li><a href="/docs/guides/ci">CI</a></li><li><a href="/docs/guides/shell-completions">Shell completions</a></li><li><a href="/docs/guides/cache-get">zan cache get <span class="tag">planned</span></a></li><li><a href="/docs/guides/disk-space">See and free disk space <span class="tag">planned</span></a></li><li><a href="/docs/guides/new-project">zan new and zan init <span class="tag">planned</span></a></li><li><a href="/docs/guides/doctor">zan doctor <span class="tag">planned</span></a></li><li><a href="/docs/guides/update-and-uninstall">Update and remove zan <span class="tag">planned</span></a></li></ul><p class="nav-title">Concepts</p><ul><li><a href="/docs/concepts/toolchain-resolution">Toolchain resolution</a></li><li><a href="/docs/concepts/store">The store</a></li><li><a href="/docs/concepts/caches">Caches and records</a></li><li><a href="/docs/concepts/traces">Lake traces and hashes</a></li><li><a href="/docs/concepts/compatibility">Compatibility</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/environment">Environment variables</a></li><li><a href="/docs/reference/files" aria-current="page">Files and directories</a></li><li><a href="/docs/reference/exit-codes">Exit codes</a></li><li><a href="/docs/errors/">Error codes</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/faq">FAQ</a></li></ul></nav></details>
+  <main id="main" class="doc">
+    <article>
+      <p class="crumb">Reference</p>
+      <h1>Files and directories</h1>
+      
+      <p>zan uses three places: the store, the config directory and the <code>.lake/zan</code> directory of each project. It reads the files of elan and never writes them.</p>
+<h2 id="the-store">The store<a class="anchor" href="#the-store" aria-label="Link to this section">#</a></h2>
+<p>The store holds the toolchains and the data that zan downloads. zan uses the first of these that is set:</p>
+<ol><li><code>--cache-dir &lt;DIR&gt;</code></li><li><code>ZAN_CACHE_DIR</code></li><li>On Windows: <code>%LOCALAPPDATA%\zan\cache</code></li><li>On Linux and macOS: <code>$XDG_CACHE_HOME/zan</code>, if <code>XDG_CACHE_HOME</code> is an absolute path</li><li>On Linux and macOS: <code>~/.cache/zan</code></li></ol>
+<p>A store with one toolchain looks like this:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>ls -A ~/.cache/zan</span>
+<span class="line out">CACHEDIR.TAG</span>
+<span class="line out">.git</span>
+<span class="line out">.gitignore</span>
+<span class="line out">.lock</span>
+<span class="line out">objects-v1</span>
+<span class="line out">tmp</span>
+<span class="line out">toolchains-v1</span>
+<span class="line out">trees-v1</span>
+<span class="line out">VERSION</span></code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Entry</th><th>What it is</th></tr></thead><tbody><tr><td><code>VERSION</code></td><td>The layout version of the store. It is <code>1</code></td></tr><tr><td><code>CACHEDIR.TAG</code></td><td>Tells backup tools that the directory is a cache</td></tr><tr><td><code>.gitignore</code>, <code>.git</code></td><td>Keep Git and other tools that walk directories out of the store. <code>.git</code> is an empty file</td></tr><tr><td><code>.lock</code></td><td>The lock file of the store</td></tr><tr><td><code>objects-v1/</code></td><td>Each file once, named by its BLAKE3 hash. See <a href="/docs/concepts/store">The store</a></td></tr><tr><td><code>trees-v1/</code></td><td>The file list of each toolchain, as <code>&lt;id&gt;.tree</code></td></tr><tr><td><code>toolchains-v1/</code></td><td>One directory for each installed toolchain, for example <code>leanprover--lean4---v4.37.1</code>, and a <code>.lock</code> file next to it</td></tr><tr><td><code>tmp/</code></td><td>Downloads and extractions in progress</td></tr><tr><td><code>lake-v1/</code></td><td>The Lake cache. The <code>lake</code> proxy makes Lake write it here. See <a href="/docs/concepts/caches">Caches and records</a></td></tr><tr><td><code>lake-proxy-v1/</code></td><td>The <code>lake --version</code> records</td></tr></tbody></table></div>
+<p><code>lake-v1</code> and <code>lake-proxy-v1</code> appear after the first <code>lake</code> command.</p>
+<p>Each toolchain directory has a receipt file, <code>.zan-toolchain</code>, with the name and the tree of the toolchain. <a href="/docs/concepts/store">The store</a> shows an example.</p>
+<p>If a store has a higher <code>VERSION</code> than zan knows, zan stops and does not change it.</p>
+<h2 id="the-config-directory">The config directory<a class="anchor" href="#the-config-directory" aria-label="Link to this section">#</a></h2>
+<p>zan uses the first of these that is set:</p>
+<ol><li><code>ZAN_CONFIG_DIR</code></li><li>On Windows: <code>%APPDATA%\zan\config</code></li><li>On Linux and macOS: <code>$XDG_CONFIG_HOME/zan</code>, if <code>XDG_CONFIG_HOME</code> is an absolute path</li><li>On Linux and macOS: <code>~/.config/zan</code></li></ol>
+<p>It holds two files. zan makes each one when a command first writes it.</p>
+<p><code>zan.toml</code> holds the default toolchain. <code>zan toolchain default</code> writes it:</p>
+<div class="code" data-lang="toml"><div class="code-title">~/.config/zan/zan.toml</div><pre><code>[toolchain]
+default = &quot;leanprover/lean4:stable&quot;</code></pre></div>
+<p><code>overrides.toml</code> holds the directory overrides. <code>zan toolchain pin --override</code> writes it:</p>
+<div class="code" data-lang="toml"><div class="code-title">~/.config/zan/overrides.toml</div><pre><code><span class="c"># Toolchain overrides for directories. A key is a directory and a value is</span>
+<span class="c"># a toolchain. `zan toolchain pin --override` changes this file.</span>
+
+[overrides]</code></pre></div>
+<h2 id="in-a-project">In a project<a class="anchor" href="#in-a-project" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>lean-toolchain</code></td><td>The toolchain of the project. zan reads it as elan does. <code>zan toolchain pin</code> writes it</td></tr><tr><td><code>leanpkg.toml</code></td><td>Read for the toolchain if there is no <code>lean-toolchain</code>, as elan does</td></tr><tr><td><code>.lake/zan/env-v1.json</code></td><td>The <code>lake env</code> record</td></tr><tr><td><code>.lake/zan/setup-file-v1/&lt;hash&gt;</code></td><td>One <code>lake setup-file</code> record for each request</td></tr></tbody></table></div>
+<p>The <code>lake</code> proxy writes the files in <code>.lake/zan</code>. You can remove the directory at any time. <code>lake clean</code> removes <code>.lake/build</code> and keeps <code>.lake/zan</code>.</p>
+<h2 id="files-of-elan">Files of elan<a class="anchor" href="#files-of-elan" aria-label="Link to this section">#</a></h2>
+<p>zan reads these files and never writes them. The home of elan is <code>ELAN_HOME</code>, or <code>~/.elan</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>File</th><th>What zan reads</th></tr></thead><tbody><tr><td><code>toolchains/</code></td><td>The toolchains that elan installed</td></tr><tr><td><code>settings.toml</code></td><td>The default toolchain and the overrides of elan</td></tr><tr><td><code>known-projects</code></td><td>The projects that count as users in <code>elan toolchain gc --json</code></td></tr></tbody></table></div>
+      <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/reference/environment"><span>Previous</span>Environment variables</a><a class="next" href="/docs/reference/exit-codes"><span>Next</span>Exit codes</a></nav>
+      <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/reference/files.md">Edit this page on GitHub</a></p>
+    </article>
+  </main>
+  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#the-store">The store</a></li><li class="l2"><a href="#the-config-directory">The config directory</a></li><li class="l2"><a href="#in-a-project">In a project</a></li><li class="l2"><a href="#files-of-elan">Files of elan</a></li></ul></aside>
+</div>
+<footer class="site-footer">
+  <div class="bar">
+    <p>zan is free software under the Apache 2.0 or MIT license. It is not an official Lean FRO project.</p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases">Releases</a> · <a href="https://github.com/tamnd/zan/blob/main/CHANGELOG.md">Changelog</a> · <a href="/llms.txt">llms.txt</a></p>
+  </div>
+</footer>
+</body>
+</html>
