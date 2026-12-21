@@ -1,0 +1,49 @@
+# The order of the docs. Each name is a file in docs/ without `.md`.
+# tools/build.py stops if a Markdown file is not listed here.
+
+[[section]]
+title = "Getting started"
+pages = ["index", "installation", "first-steps"]
+
+[[section]]
+title = "Guides"
+pages = [
+  "guides/toolchains",
+  "guides/pin-a-toolchain",
+  "guides/existing-project",
+  "guides/proxies",
+  "guides/fast-lake-env",
+  "guides/elan",
+  "guides/vscode",
+  "guides/ci",
+  "guides/shell-completions",
+  "guides/cache-get",
+  "guides/disk-space",
+  "guides/new-project",
+  "guides/doctor",
+  "guides/update-and-uninstall",
+]
+
+[[section]]
+title = "Concepts"
+pages = [
+  "concepts/toolchain-resolution",
+  "concepts/store",
+  "concepts/caches",
+  "concepts/traces",
+  "concepts/compatibility",
+]
+
+[[section]]
+title = "Reference"
+pages = [
+  "reference/commands",
+  "reference/environment",
+  "reference/files",
+  "reference/exit-codes",
+  "errors/index",
+]
+
+[[section]]
+title = "Help"
+pages = ["faq"]

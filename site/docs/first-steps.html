@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First steps · zan</title>
+<meta name="description" content="Install a toolchain, set it as the default, make a project and build it.">
+<link rel="canonical" href="https://zan.tamnd.com/docs/first-steps">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zan">
+<meta property="og:title" content="First steps · zan">
+<meta property="og:description" content="Install a toolchain, set it as the default, make a project and build it.">
+<meta property="og:url" content="https://zan.tamnd.com/docs/first-steps">
+<meta property="og:image" content="https://zan.tamnd.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/jetbrains-mono-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="zan home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="mark-bg" width="32" height="32" rx="5"/><path class="mark-z" d="M7.5 9.5H21M11 22.5h13.5"/><path class="mark-d" d="M20.5 6.5H27L7.5 26.5H5z"/></svg><span>zan</span></a>
+    <div class="search" role="search"><input id="search" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><div id="search-results" class="search-results" hidden></div></div>
+    <nav class="top" aria-label="Site">
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a href="/why">Why</a>
+      <a href="/roadmap">Roadmap</a>
+      <a class="gh" href="https://github.com/tamnd/zan" aria-label="zan on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <nav class="sidebar" aria-label="Docs"><p class="nav-title">Getting started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/installation">Installation</a></li><li><a href="/docs/first-steps" aria-current="page">First steps</a></li></ul><p class="nav-title">Guides</p><ul><li><a href="/docs/guides/toolchains">Install and switch toolchains</a></li><li><a href="/docs/guides/pin-a-toolchain">Pin a toolchain</a></li><li><a href="/docs/guides/existing-project">Use zan with a Lake project</a></li><li><a href="/docs/guides/proxies">How the proxies work</a></li><li><a href="/docs/guides/fast-lake-env">Fast lake env and setup-file</a></li><li><a href="/docs/guides/elan">Use zan next to elan</a></li><li><a href="/docs/guides/vscode">Editors (VS Code)</a></li><li><a href="/docs/guides/ci">CI</a></li><li><a href="/docs/guides/shell-completions">Shell completions</a></li><li><a href="/docs/guides/cache-get">zan cache get <span class="tag">planned</span></a></li><li><a href="/docs/guides/disk-space">See and free disk space <span class="tag">planned</span></a></li><li><a href="/docs/guides/new-project">zan new and zan init <span class="tag">planned</span></a></li><li><a href="/docs/guides/doctor">zan doctor <span class="tag">planned</span></a></li><li><a href="/docs/guides/update-and-uninstall">Update and remove zan <span class="tag">planned</span></a></li></ul><p class="nav-title">Concepts</p><ul><li><a href="/docs/concepts/toolchain-resolution">Toolchain resolution</a></li><li><a href="/docs/concepts/store">The store</a></li><li><a href="/docs/concepts/caches">Caches and records</a></li><li><a href="/docs/concepts/traces">Lake traces and hashes</a></li><li><a href="/docs/concepts/compatibility">Compatibility</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/environment">Environment variables</a></li><li><a href="/docs/reference/files">Files and directories</a></li><li><a href="/docs/reference/exit-codes">Exit codes</a></li><li><a href="/docs/errors/">Error codes</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/faq">FAQ</a></li></ul></nav>
+  <details class="docs-menu"><summary>Menu</summary><nav aria-label="Docs"><p class="nav-title">Getting started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/installation">Installation</a></li><li><a href="/docs/first-steps" aria-current="page">First steps</a></li></ul><p class="nav-title">Guides</p><ul><li><a href="/docs/guides/toolchains">Install and switch toolchains</a></li><li><a href="/docs/guides/pin-a-toolchain">Pin a toolchain</a></li><li><a href="/docs/guides/existing-project">Use zan with a Lake project</a></li><li><a href="/docs/guides/proxies">How the proxies work</a></li><li><a href="/docs/guides/fast-lake-env">Fast lake env and setup-file</a></li><li><a href="/docs/guides/elan">Use zan next to elan</a></li><li><a href="/docs/guides/vscode">Editors (VS Code)</a></li><li><a href="/docs/guides/ci">CI</a></li><li><a href="/docs/guides/shell-completions">Shell completions</a></li><li><a href="/docs/guides/cache-get">zan cache get <span class="tag">planned</span></a></li><li><a href="/docs/guides/disk-space">See and free disk space <span class="tag">planned</span></a></li><li><a href="/docs/guides/new-project">zan new and zan init <span class="tag">planned</span></a></li><li><a href="/docs/guides/doctor">zan doctor <span class="tag">planned</span></a></li><li><a href="/docs/guides/update-and-uninstall">Update and remove zan <span class="tag">planned</span></a></li></ul><p class="nav-title">Concepts</p><ul><li><a href="/docs/concepts/toolchain-resolution">Toolchain resolution</a></li><li><a href="/docs/concepts/store">The store</a></li><li><a href="/docs/concepts/caches">Caches and records</a></li><li><a href="/docs/concepts/traces">Lake traces and hashes</a></li><li><a href="/docs/concepts/compatibility">Compatibility</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/environment">Environment variables</a></li><li><a href="/docs/reference/files">Files and directories</a></li><li><a href="/docs/reference/exit-codes">Exit codes</a></li><li><a href="/docs/errors/">Error codes</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/faq">FAQ</a></li></ul></nav></details>
+  <main id="main" class="doc">
+    <article>
+      <p class="crumb">Getting started</p>
+      <h1>First steps</h1>
+      <p class="status"><span class="badge available">Available on main</span> <span class="status-note">This works in a build of the main branch. It is not in a release yet.</span></p>
+      <p>This page takes you from a new zan install to a built Lean project. You need zan and the proxy links from <a href="/docs/installation">Installation</a>. The examples ran on Linux with zan from the main branch. The home directory in the output is <code>/home/ada</code>.</p>
+<h2 id="see-the-releases">See the releases<a class="anchor" href="#see-the-releases" aria-label="Link to this section">#</a></h2>
+<p><code>zan toolchain list</code> shows the installed toolchains and the newest releases:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain list</span>
+<span class="line out">Available: stable v4.37.1 · beta v4.38.0-rc2 · nightly nightly-2026-12-20</span></code></pre></div>
+<p>No toolchain is installed yet, so the list has only the "Available" line. zan has a catalogue of all Lean releases in its binary. It does not ask a server for this list.</p>
+<h2 id="install-a-toolchain">Install a toolchain<a class="anchor" href="#install-a-toolchain" aria-label="Link to this section">#</a></h2>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain install stable</span>
+<span class="line out">Downloading leanprover/lean4:v4.37.1 (630.6 MiB)</span>
+<span class="line out">Installed leanprover/lean4:v4.37.1 in 41.4s (3.2 GiB; 170.6 KiB shared)</span></code></pre></div>
+<p><code>stable</code> is a channel. zan installs the newest stable release that it knows, here v4.37.1. zan checks the SHA-256 of the archive while it downloads, so a changed archive cannot get in. "Shared" is the size of the files that were already in the store. The first toolchain shares almost nothing.</p>
+<h2 id="set-a-default-toolchain">Set a default toolchain<a class="anchor" href="#set-a-default-toolchain" aria-label="Link to this section">#</a></h2>
+<p>The default toolchain applies when no project file names a toolchain:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain default stable</span>
+<span class="line out">The default toolchain is stable (v4.37.1)</span></code></pre></div>
+<p>Ask zan which toolchain is active, and why:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain show</span>
+<span class="line out">leanprover/lean4:v4.37.1 (installed)</span>
+<span class="line out">  from channel stable</span>
+<span class="line out">  the default toolchain in /home/ada/.config/zan/zan.toml</span></code></pre></div>
+<h2 id="run-lean">Run Lean<a class="anchor" href="#run-lean" aria-label="Link to this section">#</a></h2>
+<p>The <code>lean</code> link runs Lean from the active toolchain:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>lean --version</span>
+<span class="line out">Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)</span>
+<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain which lean</span>
+<span class="line out">/home/ada/.cache/zan/toolchains-v1/leanprover--lean4---v4.37.1/bin/lean</span></code></pre></div>
+<h2 id="make-and-build-a-project">Make and build a project<a class="anchor" href="#make-and-build-a-project" aria-label="Link to this section">#</a></h2>
+<p><code>zan new</code> is <a href="/docs/guides/new-project">planned</a>. Until it is available, use <code>lake new</code> through the <code>lake</code> link:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>lake new hello</span>
+<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>cd hello</span>
+<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>cat lean-toolchain</span>
+<span class="line out">leanprover/lean4:v4.37.1</span></code></pre></div>
+<p>Lake wrote the toolchain of the default into <code>lean-toolchain</code>. In the project, that file decides the toolchain:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain show</span>
+<span class="line out">leanprover/lean4:v4.37.1 (installed)</span>
+<span class="line out">  from /home/ada/hello/lean-toolchain</span></code></pre></div>
+<p>Build the project. Lake does the build, as it does without zan:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>lake build</span>
+<span class="line out">✔ [9/13] Built Main (686ms)</span>
+<span class="line out">✔ [11/13] Built Hello.Basic:c.o (1.2s)</span>
+<span class="line out">✔ [12/13] Built Main:c.o (125ms)</span>
+<span class="line out">✔ [13/13] Built hello:exe (1.7s)</span>
+<span class="line out">Build completed successfully (13 jobs).</span></code></pre></div>
+<p>The output above shows the last 5 lines.</p>
+<h2 id="next-steps">Next steps<a class="anchor" href="#next-steps" aria-label="Link to this section">#</a></h2>
+<ul><li><a href="/docs/guides/toolchains">Install and switch toolchains</a> shows the other names that zan accepts.</li><li><a href="/docs/guides/pin-a-toolchain">Pin a toolchain</a> changes the toolchain of a project.</li><li><a href="/docs/guides/fast-lake-env">Fast lake env and lake setup-file</a> tells you what the <code>lake</code> link does in addition to Lake.</li></ul>
+      <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/installation"><span>Previous</span>Installation</a><a class="next" href="/docs/guides/toolchains"><span>Next</span>Install and switch toolchains</a></nav>
+      <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/first-steps.md">Edit this page on GitHub</a></p>
+    </article>
+  </main>
+  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#see-the-releases">See the releases</a></li><li class="l2"><a href="#install-a-toolchain">Install a toolchain</a></li><li class="l2"><a href="#set-a-default-toolchain">Set a default toolchain</a></li><li class="l2"><a href="#run-lean">Run Lean</a></li><li class="l2"><a href="#make-and-build-a-project">Make and build a project</a></li><li class="l2"><a href="#next-steps">Next steps</a></li></ul></aside>
+</div>
+<footer class="site-footer">
+  <div class="bar">
+    <p>zan is free software under the Apache 2.0 or MIT license. It is not an official Lean FRO project.</p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases">Releases</a> · <a href="https://github.com/tamnd/zan/blob/main/CHANGELOG.md">Changelog</a> · <a href="/llms.txt">llms.txt</a></p>
+  </div>
+</footer>
+</body>
+</html>

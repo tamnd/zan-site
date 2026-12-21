@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commands · zan</title>
+<meta name="description" content="Every zan command, with its arguments, and which commands work on the main branch today.">
+<link rel="canonical" href="https://zan.tamnd.com/docs/reference/commands">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zan">
+<meta property="og:title" content="Commands · zan">
+<meta property="og:description" content="Every zan command, with its arguments, and which commands work on the main branch today.">
+<meta property="og:url" content="https://zan.tamnd.com/docs/reference/commands">
+<meta property="og:image" content="https://zan.tamnd.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/jetbrains-mono-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="zan home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="mark-bg" width="32" height="32" rx="5"/><path class="mark-z" d="M7.5 9.5H21M11 22.5h13.5"/><path class="mark-d" d="M20.5 6.5H27L7.5 26.5H5z"/></svg><span>zan</span></a>
+    <div class="search" role="search"><input id="search" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><div id="search-results" class="search-results" hidden></div></div>
+    <nav class="top" aria-label="Site">
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a href="/why">Why</a>
+      <a href="/roadmap">Roadmap</a>
+      <a class="gh" href="https://github.com/tamnd/zan" aria-label="zan on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <nav class="sidebar" aria-label="Docs"><p class="nav-title">Getting started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/installation">Installation</a></li><li><a href="/docs/first-steps">First steps</a></li></ul><p class="nav-title">Guides</p><ul><li><a href="/docs/guides/toolchains">Install and switch toolchains</a></li><li><a href="/docs/guides/pin-a-toolchain">Pin a toolchain</a></li><li><a href="/docs/guides/existing-project">Use zan with a Lake project</a></li><li><a href="/docs/guides/proxies">How the proxies work</a></li><li><a href="/docs/guides/fast-lake-env">Fast lake env and setup-file</a></li><li><a href="/docs/guides/elan">Use zan next to elan</a></li><li><a href="/docs/guides/vscode">Editors (VS Code)</a></li><li><a href="/docs/guides/ci">CI</a></li><li><a href="/docs/guides/shell-completions">Shell completions</a></li><li><a href="/docs/guides/cache-get">zan cache get <span class="tag">planned</span></a></li><li><a href="/docs/guides/disk-space">See and free disk space <span class="tag">planned</span></a></li><li><a href="/docs/guides/new-project">zan new and zan init <span class="tag">planned</span></a></li><li><a href="/docs/guides/doctor">zan doctor <span class="tag">planned</span></a></li><li><a href="/docs/guides/update-and-uninstall">Update and remove zan <span class="tag">planned</span></a></li></ul><p class="nav-title">Concepts</p><ul><li><a href="/docs/concepts/toolchain-resolution">Toolchain resolution</a></li><li><a href="/docs/concepts/store">The store</a></li><li><a href="/docs/concepts/caches">Caches and records</a></li><li><a href="/docs/concepts/traces">Lake traces and hashes</a></li><li><a href="/docs/concepts/compatibility">Compatibility</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands" aria-current="page">Commands</a></li><li><a href="/docs/reference/environment">Environment variables</a></li><li><a href="/docs/reference/files">Files and directories</a></li><li><a href="/docs/reference/exit-codes">Exit codes</a></li><li><a href="/docs/errors/">Error codes</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/faq">FAQ</a></li></ul></nav>
+  <details class="docs-menu"><summary>Menu</summary><nav aria-label="Docs"><p class="nav-title">Getting started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/installation">Installation</a></li><li><a href="/docs/first-steps">First steps</a></li></ul><p class="nav-title">Guides</p><ul><li><a href="/docs/guides/toolchains">Install and switch toolchains</a></li><li><a href="/docs/guides/pin-a-toolchain">Pin a toolchain</a></li><li><a href="/docs/guides/existing-project">Use zan with a Lake project</a></li><li><a href="/docs/guides/proxies">How the proxies work</a></li><li><a href="/docs/guides/fast-lake-env">Fast lake env and setup-file</a></li><li><a href="/docs/guides/elan">Use zan next to elan</a></li><li><a href="/docs/guides/vscode">Editors (VS Code)</a></li><li><a href="/docs/guides/ci">CI</a></li><li><a href="/docs/guides/shell-completions">Shell completions</a></li><li><a href="/docs/guides/cache-get">zan cache get <span class="tag">planned</span></a></li><li><a href="/docs/guides/disk-space">See and free disk space <span class="tag">planned</span></a></li><li><a href="/docs/guides/new-project">zan new and zan init <span class="tag">planned</span></a></li><li><a href="/docs/guides/doctor">zan doctor <span class="tag">planned</span></a></li><li><a href="/docs/guides/update-and-uninstall">Update and remove zan <span class="tag">planned</span></a></li></ul><p class="nav-title">Concepts</p><ul><li><a href="/docs/concepts/toolchain-resolution">Toolchain resolution</a></li><li><a href="/docs/concepts/store">The store</a></li><li><a href="/docs/concepts/caches">Caches and records</a></li><li><a href="/docs/concepts/traces">Lake traces and hashes</a></li><li><a href="/docs/concepts/compatibility">Compatibility</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands" aria-current="page">Commands</a></li><li><a href="/docs/reference/environment">Environment variables</a></li><li><a href="/docs/reference/files">Files and directories</a></li><li><a href="/docs/reference/exit-codes">Exit codes</a></li><li><a href="/docs/errors/">Error codes</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/faq">FAQ</a></li></ul></nav></details>
+  <main id="main" class="doc">
+    <article>
+      <p class="crumb">Reference</p>
+      <h1>Commands</h1>
+      
+      <p><code>zan --help</code> shows the full command tree of the plan. On the main branch, only some commands work. The other commands parse their arguments and then stop with exit code 1:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan cache get</span>
+<span class="line out">error: `zan cache get` is not available in zan 0.0.2. See https://github.com/tamnd/zan/issues/1 for the plan</span></code></pre></div>
+<p>This page lists the commands that work first, then the global options, then the planned commands.</p>
+<h2 id="zan-version">zan --version <span class="badge available">Available on main</span><a class="anchor" href="#zan-version" aria-label="Link to this section">#</a></h2>
+<p>Writes the version and stops. <code>-V</code> does the same.</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan --version</span>
+<span class="line out">zan 0.0.2</span></code></pre></div>
+<h2 id="zan-help">zan help <span class="badge available">Available on main</span><a class="anchor" href="#zan-help" aria-label="Link to this section">#</a></h2>
+<div class="code" data-lang="text"><pre><code>Usage: zan help [OPTIONS] [TOPIC]...
+
+Arguments:
+  [TOPIC]...  A command (for example `cache get`), an error code (for example `Z0201`) or a topic</code></pre></div>
+<p>With an error code, it writes the title of the error and a link to its page:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan help Z0501</span>
+<span class="line out">Z0501: The toolchain name is not known</span>
+<span class="line out"></span>
+<span class="line out">Level: error</span>
+<span class="line out">More information: https://zan.tamnd.com/docs/errors/Z0501</span></code></pre></div>
+<h2 id="zan-generate-shell-completion">zan generate-shell-completion <span class="badge available">Available on main</span><a class="anchor" href="#zan-generate-shell-completion" aria-label="Link to this section">#</a></h2>
+<div class="code" data-lang="text"><pre><code>Usage: zan generate-shell-completion [OPTIONS] &lt;SHELL&gt;
+
+Arguments:
+  &lt;SHELL&gt;  The shell [possible values: bash, elvish, fish, powershell, zsh]</code></pre></div>
+<p>Writes a completion script to stdout. See <a href="/docs/guides/shell-completions">Shell completions</a>.</p>
+<h2 id="zan-toolchain-install">zan toolchain install <span class="badge available">Available on main</span><a class="anchor" href="#zan-toolchain-install" aria-label="Link to this section">#</a></h2>
+<div class="code" data-lang="text"><pre><code>Usage: zan toolchain install [OPTIONS] &lt;TOOLCHAINS&gt;...
+
+Arguments:
+  &lt;TOOLCHAINS&gt;...  The toolchain names, for example `stable` or `v4.21.0`</code></pre></div>
+<p>Downloads each toolchain, checks its SHA-256 and puts it in the store. A toolchain that is already installed is not downloaded again. See <a href="/docs/guides/toolchains">Install and switch toolchains</a>.</p>
+<h2 id="zan-toolchain-list">zan toolchain list <span class="badge available">Available on main</span><a class="anchor" href="#zan-toolchain-list" aria-label="Link to this section">#</a></h2>
+<div class="code" data-lang="text"><pre><code>Usage: zan toolchain list [OPTIONS]</code></pre></div>
+<p>Lists the installed toolchains with their size, the toolchains of elan, and the release that each channel names today.</p>
+<h2 id="zan-toolchain-uninstall">zan toolchain uninstall <span class="badge available">Available on main</span><a class="anchor" href="#zan-toolchain-uninstall" aria-label="Link to this section">#</a></h2>
+<div class="code" data-lang="text"><pre><code>Usage: zan toolchain uninstall [OPTIONS] &lt;TOOLCHAINS&gt;...
+
+Arguments:
+  &lt;TOOLCHAINS&gt;...  The toolchain names</code></pre></div>
+<p>Removes each toolchain from the store. The objects of the toolchain stay in the store until store cleanup is available. See <a href="/docs/guides/disk-space">Free disk space</a>.</p>
+<h2 id="zan-toolchain-show">zan toolchain show <span class="badge available">Available on main</span><a class="anchor" href="#zan-toolchain-show" aria-label="Link to this section">#</a></h2>
+<div class="code" data-lang="text"><pre><code>Usage: zan toolchain show [OPTIONS]</code></pre></div>
+<p>Writes the active toolchain for the current directory and the rule that selected it. With <code>-v</code>, it writes every rule that zan checked. See <a href="/docs/concepts/toolchain-resolution">Toolchain resolution</a>.</p>
+<h2 id="zan-toolchain-which">zan toolchain which <span class="badge available">Available on main</span><a class="anchor" href="#zan-toolchain-which" aria-label="Link to this section">#</a></h2>
+<div class="code" data-lang="text"><pre><code>Usage: zan toolchain which [OPTIONS] &lt;TOOL&gt;
+
+Arguments:
+  &lt;TOOL&gt;  The program name, for example `lean`</code></pre></div>
+<p>Writes the full path of a program in the active toolchain.</p>
+<h2 id="zan-toolchain-default">zan toolchain default <span class="badge available">Available on main</span><a class="anchor" href="#zan-toolchain-default" aria-label="Link to this section">#</a></h2>
+<div class="code" data-lang="text"><pre><code>Usage: zan toolchain default [OPTIONS] &lt;TOOLCHAIN&gt;
+
+Arguments:
+  &lt;TOOLCHAIN&gt;  The toolchain name, or `none` to remove the default</code></pre></div>
+<p>Sets the default toolchain in <code>zan.toml</code> in the config directory.</p>
+<h2 id="zan-toolchain-pin">zan toolchain pin <span class="badge available">Available on main</span><a class="anchor" href="#zan-toolchain-pin" aria-label="Link to this section">#</a></h2>
+<div class="code" data-lang="text"><pre><code>Usage: zan toolchain pin [OPTIONS] [TOOLCHAIN]
+
+Arguments:
+  [TOOLCHAIN]  The toolchain name. A channel such as `stable` is written as the release it names
+               today, unless `--channel` is given
+
+Options:
+      --override     Set a directory override, as `elan override set` does, and do not write
+                     `lean-toolchain`
+      --path &lt;PATH&gt;  The directory of the override. The default is the current directory
+      --unset        Remove the override, as `elan override unset` does
+      --channel      Write a channel such as `stable` as it is. The project then uses a new release
+                     when the channel moves</code></pre></div>
+<p>See <a href="/docs/guides/pin-a-toolchain">Pin a toolchain</a>.</p>
+<h2 id="proxies">Proxies <span class="badge available">Available on main</span><a class="anchor" href="#proxies" aria-label="Link to this section">#</a></h2>
+<p>The same binary runs as <code>lean</code>, <code>lake</code>, <code>leanc</code>, <code>leanchecker</code> or <code>elan</code> when a link with that name starts it. A proxy does not take the zan options. <a href="/docs/guides/proxies">How the proxies work</a> and <a href="/docs/guides/elan">Use zan next to elan</a> describe them.</p>
+<h2 id="global-options">Global options<a class="anchor" href="#global-options" aria-label="Link to this section">#</a></h2>
+<p>Every command accepts the global options. Not all of them have an effect yet.</p>
+<p>These options work on main:</p>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>Variable</th><th>Effect</th></tr></thead><tbody><tr><td><code>+&lt;toolchain&gt;</code> before the command, or <code>--toolchain &lt;TOOLCHAIN&gt;</code></td><td></td><td>Use this toolchain</td></tr><tr><td><code>-C, --directory &lt;DIR&gt;</code></td><td></td><td>Run as if zan started in this directory</td></tr><tr><td><code>--cache-dir &lt;DIR&gt;</code></td><td><code>ZAN_CACHE_DIR</code></td><td>The location of the store</td></tr><tr><td><code>--offline</code></td><td><code>ZAN_OFFLINE</code></td><td>Do not download. A command that needs a download fails</td></tr><tr><td><code>-q, --quiet</code></td><td><code>ZAN_QUIET</code></td><td>Write less. <code>-qq</code> writes errors only</td></tr><tr><td><code>-v, --verbose</code></td><td><code>ZAN_VERBOSE</code></td><td>Write more. Up to <code>-vvv</code></td></tr><tr><td><code>--color &lt;WHEN&gt;</code></td><td><code>ZAN_COLOR</code></td><td><code>auto</code>, <code>always</code> or <code>never</code></td></tr><tr><td><code>--no-progress</code></td><td><code>ZAN_NO_PROGRESS</code></td><td>Do not show progress bars</td></tr><tr><td><code>--json</code></td><td><code>ZAN_JSON</code></td><td>Write one JSON event on each line of stdout</td></tr></tbody></table></div>
+<p><code>ZAN_QUIET</code> and <code>ZAN_VERBOSE</code> take a number, for example <code>ZAN_QUIET=2</code>. They apply only when <code>-q</code> and <code>-v</code> are not on the command line. The variables for the on and off options take <code>true</code> or <code>false</code>. Other values, such as <code>1</code>, are a usage error:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>ZAN_JSON=1 zan toolchain list</span>
+<span class="line out">error: invalid value &#x27;1&#x27; for &#x27;--json&#x27;</span>
+<span class="line out">  [possible values: true, false]</span>
+<span class="line out"></span>
+<span class="line out">For more information, try &#x27;--help&#x27;.</span></code></pre></div>
+<p>zan accepts these options, but they do nothing yet: <code>--locked</code>, <code>--frozen</code>, <code>--refresh</code>, <code>--project</code>, <code>--link-mode</code>, <code>-j, --jobs</code>, <code>--mem</code>, <code>--mirror</code>, <code>--cert</code>, <code>--no-revocation-check</code>, <code>--preview</code>, <code>--preview-features</code>, <code>--config-file</code>, <code>--no-config</code>, <code>-R, --reconfigure</code> and <code>--show-settings</code>. The same is true for <code>--native-tls</code>. Use the variable <code>ZAN_NATIVE_TLS=true</code> instead, which works. See <a href="/docs/reference/environment">Environment variables</a>.</p>
+<h2 id="planned-commands">Planned commands<a class="anchor" href="#planned-commands" aria-label="Link to this section">#</a></h2>
+<p>These commands are in <code>zan --help</code>, but they stop with the error above. The milestone issues on GitHub give the plan for each release.</p>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>What it will do</th><th>Planned</th></tr></thead><tbody><tr><td><code>zan cache get</code></td><td>Download the Mathlib cache and Lake cache artifacts</td><td><a href="/docs/guides/cache-get">v0.1</a></td></tr><tr><td><code>zan cache dir</code>, <code>size</code>, <code>clean</code>, <code>prune</code></td><td>Show and free the space of the caches</td><td><a href="/docs/guides/disk-space">v0.1</a></td></tr><tr><td><code>zan gc</code></td><td>Remove toolchains and store objects that no project uses</td><td><a href="/docs/guides/disk-space">v0.1</a></td></tr><tr><td><code>zan new</code>, <code>zan init</code></td><td>Make a project with the same files as Lake</td><td><a href="/docs/guides/new-project">v0.1</a></td></tr><tr><td><code>zan self update</code>, <code>zan self uninstall</code></td><td>Update or remove zan</td><td><a href="/docs/guides/update-and-uninstall">v0.1</a></td></tr><tr><td><code>zan doctor</code></td><td>Find problems in the setup and show how to fix them</td><td><a href="/docs/guides/doctor">v0.1</a></td></tr><tr><td><code>zan add</code>, <code>remove</code>, <code>update</code>, <code>upgrade</code></td><td>Change the dependencies of a project</td><td>v0.2</td></tr><tr><td><code>zan sync</code>, <code>zan lock</code></td><td>Make <code>.lake</code> and the manifest agree</td><td>v0.2</td></tr><tr><td><code>zan tree</code>, <code>zan why</code>, <code>zan outdated</code></td><td>Show the dependency graph</td><td>v0.2</td></tr><tr><td><code>zan plan</code>, <code>zan why-rebuild</code></td><td>Show what a build will do, and why a module builds again</td><td>v0.3</td></tr><tr><td><code>zan watch</code></td><td>Build again when files change</td><td>v0.3</td></tr><tr><td><code>zan build</code>, <code>run</code>, <code>test</code></td><td>Build with the native engine of zan</td><td>v0.4</td></tr><tr><td><code>zan tool</code></td><td>Run and install tools for a toolchain</td><td>v0.4</td></tr><tr><td><code>zan cache put</code> and the staging commands</td><td>Upload artifacts for a cache</td><td>v0.4</td></tr><tr><td><code>zan pool</code></td><td>Run a pool of Lean workers with imports loaded</td><td>v0.5</td></tr><tr><td><code>zan vendor</code>, <code>zan pack</code>, <code>zan export</code></td><td>Offline bundles and files for other build systems</td><td>v0.5</td></tr><tr><td><code>zan fmt</code>, <code>zan lint</code>, <code>zan check</code></td><td>Run the formatter, linters and checkers</td><td>v0.5</td></tr><tr><td><code>zan publish</code></td><td>Tag a release and register it with Reservoir</td><td>v0.5</td></tr><tr><td><code>zan toolchain import-elan</code></td><td>Use the toolchains that elan installed, without a copy</td><td>Not scheduled yet</td></tr><tr><td><code>zan toolchain keep</code></td><td>Keep a toolchain when <code>zan gc</code> runs</td><td>Not scheduled yet</td></tr><tr><td><code>zan env</code></td><td>Write the Lean environment of the project, or run a command in it</td><td>Not scheduled yet</td></tr><tr><td><code>zan clean</code></td><td>Remove the build outputs of the project</td><td>Not scheduled yet</td></tr><tr><td><code>zan serve</code></td><td>Run the Lean language server</td><td>Not scheduled yet</td></tr><tr><td><code>zan workspace</code>, <code>zan lakefile</code></td><td>Change the workspace or the lakefile</td><td>Not scheduled yet</td></tr></tbody></table></div>
+      <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/concepts/compatibility"><span>Previous</span>Compatibility</a><a class="next" href="/docs/reference/environment"><span>Next</span>Environment variables</a></nav>
+      <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/reference/commands.md">Edit this page on GitHub</a></p>
+    </article>
+  </main>
+  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#zan-version">zan --version</a></li><li class="l2"><a href="#zan-help">zan help</a></li><li class="l2"><a href="#zan-generate-shell-completion">zan generate-shell-completion</a></li><li class="l2"><a href="#zan-toolchain-install">zan toolchain install</a></li><li class="l2"><a href="#zan-toolchain-list">zan toolchain list</a></li><li class="l2"><a href="#zan-toolchain-uninstall">zan toolchain uninstall</a></li><li class="l2"><a href="#zan-toolchain-show">zan toolchain show</a></li><li class="l2"><a href="#zan-toolchain-which">zan toolchain which</a></li><li class="l2"><a href="#zan-toolchain-default">zan toolchain default</a></li><li class="l2"><a href="#zan-toolchain-pin">zan toolchain pin</a></li><li class="l2"><a href="#proxies">Proxies</a></li><li class="l2"><a href="#global-options">Global options</a></li><li class="l2"><a href="#planned-commands">Planned commands</a></li></ul></aside>
+</div>
+<footer class="site-footer">
+  <div class="bar">
+    <p>zan is free software under the Apache 2.0 or MIT license. It is not an official Lean FRO project.</p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases">Releases</a> · <a href="https://github.com/tamnd/zan/blob/main/CHANGELOG.md">Changelog</a> · <a href="/llms.txt">llms.txt</a></p>
+  </div>
+</footer>
+</body>
+</html>

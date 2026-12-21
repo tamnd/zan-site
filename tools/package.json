@@ -1,0 +1,9 @@
+{
+  "name": "zan-site-tools",
+  "private": true,
+  "type": "module",
+  "description": "Converts LaTeX to MathML for the zan site at build time",
+  "dependencies": {
+    "temml": "0.14.1"
+  }
+}

@@ -1,0 +1,156 @@
+---
+title: Roadmap
+description: The six milestones from zan 0.1 to 1.0, with the checklist and the exit criteria of each one.
+path: /roadmap
+active: roadmap
+class: page
+---
+<div class="wrap">
+  <header class="page-head narrow">
+    <h1>Roadmap</h1>
+    <p class="lede">Six milestones lead to a stable zan. Each one has a tracking issue with a checklist and exit criteria. A release ships when all of its exit criteria pass. Patch releases ship while the work continues.</p>
+    <p class="muted">This page shows the plan on 21 December 2026. The <a href="https://github.com/tamnd/zan/issues?q=is%3Aissue+label%3Atracking">milestone issues</a> on GitHub have the current status.</p>
+  </header>
+
+  <div class="table-wrap narrow"><table>
+    <thead><tr><th>Release</th><th>Name</th><th>Goal</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#v0.1">0.1</a></td><td>Drop-in</td><td>Fast toolchains and Lake calls, with no change to the project</td><td>In progress</td></tr>
+      <tr><td><a href="#v0.2">0.2</a></td><td>Projects</td><td>Project and dependency commands</td><td>Planned</td></tr>
+      <tr><td><a href="#v0.3">0.3</a></td><td>Plan</td><td>Native Lake traces, <code>zan plan</code> and the build check</td><td>Planned</td></tr>
+      <tr><td><a href="#v0.4">0.4</a></td><td>Build</td><td>A native build engine, opt-in</td><td>Planned</td></tr>
+      <tr><td><a href="#v0.5">0.5</a></td><td>Fleets</td><td>Worker pools, images and offline bundles</td><td>Planned</td></tr>
+      <tr><td><a href="#v1.0">1.0</a></td><td>Stable</td><td>A stable command line and file formats</td><td>Planned</td></tr>
+    </tbody>
+  </table></div>
+
+  <section class="milestone" id="v0.1">
+    <h2>0.1 Drop-in <span class="badge available">In progress</span></h2>
+    <p class="narrow">You install zan and keep your project as it is. You get fast toolchains, a fast <code>lake env</code>, a fast <code>setup-file</code> and a fast <code>cache get</code>. zan changes no project file in this release. <a href="https://github.com/tamnd/zan/issues/1">Tracking issue #1</a>.</p>
+    <h3>Checklist</h3>
+    <ul class="checklist">
+      <li class="done">Errors, error codes and output modes (#7)</li>
+      <li class="done">Lake's trace hashes, with golden tests (#8)</li>
+      <li class="done">Lean version order and toolchain names (#9)</li>
+      <li class="done">Atomic writes, file locks and the link mode probe (#10)</li>
+      <li class="done">The command tree and <code>argv[0]</code> dispatch (#13)</li>
+      <li class="done">Streaming download with checks, and safe extraction (#14, #15)</li>
+      <li class="done">The store: objects and trees (#17)</li>
+      <li class="done">The release catalogue with a SHA-256 for each archive (#18)</li>
+      <li class="done"><code>zan toolchain install</code>, <code>list</code> and <code>uninstall</code> (#20)</li>
+      <li class="done">Toolchain resolution as in elan, and <code>pin</code>, <code>default</code>, <code>which</code>, <code>show</code> (#21)</li>
+      <li class="done">Readers for the manifest, the imports and the <code>.olean</code> header (#22)</li>
+      <li class="done"><code>lean</code>, <code>leanc</code> and <code>leanchecker</code> proxies (#23)</li>
+      <li class="done"><code>lake</code> proxy with <code>LAKE_CACHE_DIR</code> and the restart on exit code 4 (#24)</li>
+      <li class="done"><code>lake env</code> and <code>lake --version</code> from a record (#25)</li>
+      <li class="done"><code>lake setup-file</code> from a record (#26)</li>
+      <li class="done"><code>elan</code> proxy: <code>dump-state</code> and <code>toolchain gc --json</code> (#27)</li>
+      <li class="todo"><code>zan cache get</code> for the Mathlib cache</li>
+      <li class="todo"><code>zan cache get</code> for the Lake cache</li>
+      <li class="todo"><code>zan cache dir</code>, <code>size</code>, <code>clean</code>, <code>prune</code> and <code>zan gc</code></li>
+      <li class="todo"><code>zan new</code> and <code>zan init</code></li>
+      <li class="todo"><code>zan self update</code>, <code>self uninstall</code> and the installers</li>
+      <li class="todo"><code>zan doctor</code></li>
+      <li class="todo">64-way stress test and the bench harness</li>
+      <li class="todo">Docs for install, first steps, the proxies and <code>cache get</code></li>
+    </ul>
+    <h3>Exit criteria</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th class="r">#</th><th>Criterion</th><th>Target</th></tr></thead>
+      <tbody>
+        <tr><td class="r">1.1</td><td>Toolchain resolution, differential test against elan</td><td>100% of at least 1,000 cases are identical</td></tr>
+        <tr><td class="r">1.2</td><td><code>dump-state</code> and <code>toolchain gc --json</code></td><td>Output passes the vscode-lean4 schema</td></tr>
+        <tr><td class="r">1.3</td><td><code>zan cache get</code> output tree</td><td>Bit-identical to <code>lake exe cache get</code></td></tr>
+        <tr><td class="r">1.4</td><td><code>zan cache get</code> when all files are present</td><td>Less than 20 ms</td></tr>
+        <tr><td class="r">1.5</td><td>Cold <code>cache get</code> of Mathlib at 1 Gb/s</td><td>Less than 15 s, with zero failures in 200 runs with injected faults</td></tr>
+        <tr><td class="r">1.6</td><td><code>lake env</code> through the proxy</td><td>Same output as <code>lake env</code>, less than 5 ms and less than 15 MB RSS</td></tr>
+        <tr><td class="r">1.7</td><td>Recorded <code>setup-file</code></td><td>Same output and exit code on 10,000 replayed requests</td></tr>
+        <tr><td class="r">1.8</td><td>Lake cache location</td><td>Lake makes no <code>lake/cache</code> directory inside a toolchain</td></tr>
+        <tr><td class="r">1.9</td><td>Concurrency</td><td>The 64-way stress test passes on all tier 1 platforms</td></tr>
+        <tr><td class="r">1.10</td><td>Uninstall</td><td><code>zan self uninstall --purge</code> leaves no file behind</td></tr>
+        <tr><td class="r">1.11</td><td>Binary size</td><td>Less than 25 MB stripped on Linux x86_64</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted narrow">Tier 1 platforms are Linux x86_64 and aarch64 and macOS arm64. Tier 2 platforms are macOS x86_64 and Windows x86_64.</p>
+  </section>
+
+  <section class="milestone" id="v0.2">
+    <h2>0.2 Projects <span class="badge planned">Planned</span></h2>
+    <p class="narrow">zan learns to manage a Lean project. This release adds <code>zan add</code>, <code>remove</code>, <code>update</code>, <code>upgrade</code>, <code>sync</code>, <code>lock</code>, <code>tree</code>, <code>why</code> and <code>outdated</code>. All project commands keep the files that Lake reads and writes in the format that Lake expects. A GitHub Action, <code>setup-zan</code>, comes with this release. <a href="https://github.com/tamnd/zan/issues/2">Tracking issue #2</a>.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th class="r">#</th><th>Criterion</th><th>Target</th></tr></thead>
+      <tbody>
+        <tr><td class="r">2.1</td><td>Manifest round trip</td><td>Byte-identical to Lake for 100% of manifests in the corpus</td></tr>
+        <tr><td class="r">2.2</td><td><code>zan update --lake-compat</code></td><td>Manifest byte-identical to <code>lake update</code> in 100% of corpus cases</td></tr>
+        <tr><td class="r">2.3</td><td>Default <code>zan update</code></td><td>Each difference from <code>lake update</code> is a documented divergence</td></tr>
+        <tr><td class="r">2.4</td><td><code>lakefile.lean</code> probe</td><td>Same package graph as Lake for 100% of corpus packages, warm hit less than 5 ms</td></tr>
+        <tr><td class="r">2.5</td><td>New Mathlib project when all files are present</td><td>Less than 1 s and less than 50 MB of new disk</td></tr>
+        <tr><td class="r">2.6</td><td><code>zan upgrade mathlib</code></td><td>Atomic when the process is killed at 20 random points</td></tr>
+        <tr><td class="r">2.7</td><td>CI</td><td><code>setup-zan</code> is at least 3x faster than lean-action with cache, and its cache is at least 5x smaller</td></tr>
+        <tr><td class="r">2.8</td><td>Disk</td><td>5 Mathlib projects on 2 toolchains use at most 1.2x the disk of one project</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="milestone" id="v0.3">
+    <h2>0.3 Plan <span class="badge planned">Planned</span></h2>
+    <p class="narrow">zan computes Lake's traces itself. Then it can tell you what a build will do before it starts, and stop a build that would compile Mathlib by accident. This release adds <code>zan plan</code>, <code>zan why-rebuild</code> and a preview of <code>zan watch</code>. Windows becomes a tier 1 platform. <a href="https://github.com/tamnd/zan/issues/3">Tracking issue #3</a>.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th class="r">#</th><th>Criterion</th><th>Target</th></tr></thead>
+      <tbody>
+        <tr><td class="r">3.1</td><td>Trace parity</td><td><code>.trace</code> and <code>.hash</code> byte-identical to Lake for 100% of modules on each supported toolchain</td></tr>
+        <tr><td class="r">3.2</td><td>Trace parity under edits</td><td>Same up-to-date decision as Lake in 100% of 1,000 random edit scripts</td></tr>
+        <tr><td class="r">3.3</td><td>No-op build</td><td>Less than 15 ms on Mathlib master</td></tr>
+        <tr><td class="r">3.4</td><td>Native <code>setup-file</code></td><td>Same answers as <code>lake setup-file</code> on 10,000 replayed requests, less than 5 ms warm</td></tr>
+        <tr><td class="r">3.5</td><td>The build check</td><td>Zero accidental Mathlib compiles in the reproduction suite</td></tr>
+        <tr><td class="r">3.6</td><td>Windows</td><td>All tests and the stress test pass on Windows x86_64</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted narrow">If 3.1 fails for a toolchain, zan makes no native decisions for that toolchain. The proxies use Lake for it.</p>
+  </section>
+
+  <section class="milestone" id="v0.4">
+    <h2>0.4 Build <span class="badge planned">Planned</span></h2>
+    <p class="narrow">zan gets its own build engine. The engine runs <code>lean</code> and <code>clang</code> directly and writes the same outputs as Lake. It is opt-in with <code>--engine native</code>. This release also adds <code>zan run</code>, <code>zan test</code> and <code>zan tool run</code>. <a href="https://github.com/tamnd/zan/issues/4">Tracking issue #4</a>.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th class="r">#</th><th>Criterion</th><th>Target</th></tr></thead>
+      <tbody>
+        <tr><td class="r">4.1</td><td>Output parity</td><td><code>.hash</code> and <code>.trace</code> byte-identical to Lake for 100% of modules</td></tr>
+        <tr><td class="r">4.2</td><td>Interchange</td><td>Lake accepts a tree that zan built, and zan accepts a tree that Lake built</td></tr>
+        <tr><td class="r">4.3</td><td>Full Mathlib build</td><td>Wall time within 3% of Lake or better, and peak memory never more than <code>--mem</code></td></tr>
+        <tr><td class="r">4.4</td><td><code>zan run</code> on an executable that imports Mathlib</td><td>No Mathlib C compilation when cached objects exist</td></tr>
+        <tr><td class="r">4.5</td><td>Crash safety</td><td>Killing a build at 50 random points never leaves wrong outputs marked as up to date</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="milestone" id="v0.5">
+    <h2>0.5 Fleets <span class="badge planned">Planned</span></h2>
+    <p class="narrow">This release is for users who run Lean at scale: prover labs, CI farms, classrooms and air-gapped clusters. It adds <code>zan pool</code>, slim container images, <code>zan vendor</code> and offline bundles. <a href="https://github.com/tamnd/zan/issues/5">Tracking issue #5</a>.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th class="r">#</th><th>Criterion</th><th>Target</th></tr></thead>
+      <tbody>
+        <tr><td class="r">5.1</td><td>Pool with 64 workers that import Mathlib on one 64-core host</td><td>Total RSS at most 1.3x one worker plus the shared page cache, and zero crashes</td></tr>
+        <tr><td class="r">5.2</td><td>Pool throughput</td><td>At least 5x the commands per second of one REPL process for each request</td></tr>
+        <tr><td class="r">5.3</td><td>Slim image</td><td>At most 40% of the size of the usual image that copies <code>.lake</code></td></tr>
+        <tr><td class="r">5.4</td><td>Offline bundle</td><td>A machine with no network builds a Mathlib project from the bundle with <code>--offline</code></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="milestone" id="v1.0">
+    <h2>1.0 Stable <span class="badge planned">Planned</span></h2>
+    <p class="narrow">From this release, the command line, <code>zan.toml</code>, the <code>--json</code> events and the exit codes follow semver. The native engine becomes the default for toolchains with proven parity. <code>--engine lake</code> stays supported for all of 1.x. <a href="https://github.com/tamnd/zan/issues/6">Tracking issue #6</a>.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th class="r">#</th><th>Criterion</th><th>Target</th></tr></thead>
+      <tbody>
+        <tr><td class="r">6.1</td><td>All criteria of 0.1 to 0.5</td><td>Still pass on the 1.0 release candidate</td></tr>
+        <tr><td class="r">6.2</td><td>Ecosystem CI</td><td>100% of corpus projects build with results identical to Lake for four weeks in a row</td></tr>
+        <tr><td class="r">6.3</td><td>Bugs</td><td>No open P0 or P1, and the median time to fix a P1 is less than 7 days</td></tr>
+        <tr><td class="r">6.4</td><td>Toolchain releases</td><td>The last 3 Lean stable releases each worked within 48 hours with no zan release</td></tr>
+        <tr><td class="r">6.5</td><td>Platforms</td><td>Linux x86_64 and aarch64, macOS arm64 and Windows x86_64 are tier 1</td></tr>
+        <tr><td class="r">6.6</td><td>Adoption</td><td>At least 2 public signals, for example a Mathlib CI job or a course that uses zan</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+</div>
