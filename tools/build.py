@@ -427,8 +427,7 @@ def head(title, desc, path, extra=""):
 <title>{html.escape(full)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{BASE}{path}">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="zan">
 <meta property="og:title" content="{html.escape(full)}">
@@ -713,7 +712,7 @@ def search_entries(page, content):
     def flush():
         t = re.sub(r"<[^>]+>", " ", " ".join(text))
         t = html.unescape(re.sub(r"\s+", " ", t)).strip()
-        entries.append({"p": plain(page.title), "h": title if anchor else "", "u": page.url + (f"#{anchor}" if anchor else ""), "t": t[:400]})
+        entries.append({"p": plain(page.title), "h": title if anchor else "", "u": page.url + (f"#{anchor}" if anchor else ""), "t": t if len(t) <= 400 else t[:400].rsplit(" ", 1)[0]})
 
     for part in parts:
         m = re.match(r'<h[23] id="([^"]+)">(.*?)<a class="anchor"', part)
