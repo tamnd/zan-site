@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Error codes · zan</title>
+<meta name="description" content="The error and warning codes that zan prints, with a summary of each code.">
+<link rel="canonical" href="https://zan.tamnd.com/docs/errors/">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111116" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="zan">
+<meta property="og:title" content="Error codes · zan">
+<meta property="og:description" content="The error and warning codes that zan prints, with a summary of each code.">
+<meta property="og:url" content="https://zan.tamnd.com/docs/errors/">
+<meta property="og:image" content="https://zan.tamnd.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/newsreader-opsz.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="/" aria-label="zan home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect class="mark-bg" width="32" height="32" rx="5"/><path class="mark-z" d="M7.5 9.5H21M11 22.5h13.5"/><path class="mark-d" d="M20.5 6.5H27L7.5 26.5H5z"/></svg>
+      zan
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="/why">Why zan</a></li>
+        <li><a href="/roadmap">Roadmap</a></li>
+        <li><a href="/start">Get started</a></li>
+        <li><a href="/docs/errors/" aria-current="page">Error codes</a></li>
+        <li><a href="https://github.com/tamnd/zan">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-head">
+    <p class="label"><span class="n">Error codes</span></p>
+    <h1>Error and warning codes.</h1>
+    <p class="lede">Each zan error has a code. The first two digits give the family. A code is never reused or renumbered. Run <code>zan help</code> with a code to read its summary in the terminal.</p>
+    <p class="muted small">This list comes from the code registry in the zan source. Most codes belong to commands that are not available yet. A page with a fix for each code is planned for 1.0.</p>
+  </div>
+  <div class="wrap">
+      <div class="table-wrap">
+        <table class="codes">
+          <colgroup><col style="width:7rem"><col style="width:7rem"><col></colgroup>
+          <caption>Z01xx · Network, offline mode and transport</caption>
+          <thead><tr><th scope="col">Code</th><th scope="col">Level</th><th scope="col">Summary</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="/docs/errors/Z0101"><code>Z0101</code></a></th><td>error</td><td>The operation needs data that is not in the store, and offline mode is on</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0102"><code>Z0102</code></a></th><td>error</td><td>A request failed after all retries</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0103"><code>Z0103</code></a></th><td>error</td><td>TLS certificate verification failed</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0104"><code>Z0104</code></a></th><td>error</td><td>The HTTP proxy is not configured correctly or needs authentication</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0105"><code>Z0105</code></a></th><td>error</td><td>The server rate limited the request</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0106"><code>Z0106</code></a></th><td>error</td><td>Downloaded content failed verification</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0107"><code>Z0107</code></a></th><td>error</td><td>Authentication is required or was rejected</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0108"><code>Z0108</code></a></th><td>error</td><td>The host is not reachable</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0109"><code>Z0109</code></a></th><td>error</td><td>The Git remote or revision does not exist</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table class="codes">
+          <colgroup><col style="width:7rem"><col style="width:7rem"><col></colgroup>
+          <caption>Z02xx · Builds</caption>
+          <thead><tr><th scope="col">Code</th><th scope="col">Level</th><th scope="col">Summary</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="/docs/errors/Z0201"><code>Z0201</code></a></th><td>error</td><td>zan refuses to compile modules that should come from the cache</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0202"><code>Z0202</code></a></th><td>error</td><td>Lean reported errors and the build failed</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0203"><code>Z0203</code></a></th><td>error</td><td>An import names a module that no package provides</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0204"><code>Z0204</code></a></th><td>error</td><td>The imports form a cycle</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0205"><code>Z0205</code></a></th><td>error</td><td>A Lean process was killed</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0206"><code>Z0206</code></a></th><td>error</td><td>An artifact that the build needs is not on disk</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0207"><code>Z0207</code></a></th><td>error</td><td>An .olean file was made by a different Lean</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0208"><code>Z0208</code></a></th><td>error</td><td>A trace from zan is different from the trace from Lake</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0209"><code>Z0209</code></a></th><td>error</td><td>The target does not exist</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0210"><code>Z0210</code></a></th><td>error</td><td>C compilation or linking failed</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0211"><code>Z0211</code></a></th><td>warning</td><td>A dependency will be built because --allow-build allows it</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0212"><code>Z0212</code></a></th><td>error</td><td>The plan needs Lake, and --no-delegate is set</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0213"><code>Z0213</code></a></th><td>error</td><td>A rebuilt module has different outputs from its recorded trace</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0214"><code>Z0214</code></a></th><td>warning</td><td>zan watch could not add a file watch and uses polling</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table class="codes">
+          <colgroup><col style="width:7rem"><col style="width:7rem"><col></colgroup>
+          <caption>Z03xx · Projects and configuration</caption>
+          <thead><tr><th scope="col">Code</th><th scope="col">Level</th><th scope="col">Summary</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="/docs/errors/Z0301"><code>Z0301</code></a></th><td>error</td><td>A lakefile exists and zan will not overwrite it</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0302"><code>Z0302</code></a></th><td>error</td><td>zan cannot edit lakefile.lean</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0303"><code>Z0303</code></a></th><td>error</td><td>The package name is not known</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0304"><code>Z0304</code></a></th><td>error</td><td>There is no project in this directory or in a parent directory</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0305"><code>Z0305</code></a></th><td>error</td><td>lakefile.toml is not valid</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0306"><code>Z0306</code></a></th><td>error</td><td>Evaluation of lakefile.lean failed</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0307"><code>Z0307</code></a></th><td>error</td><td>lake-manifest.json cannot be read</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0308"><code>Z0308</code></a></th><td>error</td><td>The manifest does not match the lakefile, and --locked is set</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0309"><code>Z0309</code></a></th><td>error</td><td>A zan setting is not valid</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0310"><code>Z0310</code></a></th><td>error</td><td>lean-toolchain cannot be parsed</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0311"><code>Z0311</code></a></th><td>warning</td><td>A package in .lake/packages was changed by hand</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0312"><code>Z0312</code></a></th><td>error</td><td>git is not installed</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0313"><code>Z0313</code></a></th><td>error</td><td>Two module names differ only in case</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0314"><code>Z0314</code></a></th><td>warning</td><td>lakefile.toml has a key that zan does not know</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table class="codes">
+          <colgroup><col style="width:7rem"><col style="width:7rem"><col></colgroup>
+          <caption>Z04xx · Resolution and upgrades</caption>
+          <thead><tr><th scope="col">Code</th><th scope="col">Level</th><th scope="col">Summary</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="/docs/errors/Z0401"><code>Z0401</code></a></th><td>error</td><td>No set of versions satisfies the requirements</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0402"><code>Z0402</code></a></th><td>error</td><td>The upgrade did not apply because the build failed</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0403"><code>Z0403</code></a></th><td>error</td><td>The dependencies need different toolchains</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0404"><code>Z0404</code></a></th><td>error</td><td>The version, tag or revision does not exist</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0405"><code>Z0405</code></a></th><td>error</td><td>Two packages have the same name but different sources</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0406"><code>Z0406</code></a></th><td>error</td><td>Mathlib has no tag for the toolchain</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0407"><code>Z0407</code></a></th><td>warning</td><td>A newer version exists but needs a different toolchain</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0408"><code>Z0408</code></a></th><td>warning</td><td>A parent package pins this package, so the update has no effect</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table class="codes">
+          <colgroup><col style="width:7rem"><col style="width:7rem"><col></colgroup>
+          <caption>Z05xx · Toolchains and the store</caption>
+          <thead><tr><th scope="col">Code</th><th scope="col">Level</th><th scope="col">Summary</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="/docs/errors/Z0501"><code>Z0501</code></a></th><td>error</td><td>The toolchain name is not known</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0502"><code>Z0502</code></a></th><td>error</td><td>The toolchain has no build for this platform</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0503"><code>Z0503</code></a></th><td>error</td><td>The toolchain archive checksum does not match the catalogue</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0504"><code>Z0504</code></a></th><td>error</td><td>An archive contains an unsafe entry</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0505"><code>Z0505</code></a></th><td>warning</td><td>A store object failed verification and was fetched again</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0506"><code>Z0506</code></a></th><td>error</td><td>There is not enough free disk space</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0507"><code>Z0507</code></a></th><td>error</td><td>zan waited too long for a lock</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0508"><code>Z0508</code></a></th><td>error</td><td>Permission was denied</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0509"><code>Z0509</code></a></th><td>error</td><td>A newer zan wrote the store</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0510"><code>Z0510</code></a></th><td>warning</td><td>zan could not reflink or hardlink, and uses copies</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0511"><code>Z0511</code></a></th><td>warning</td><td>Another toolchain manager comes before zan on PATH</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0512"><code>Z0512</code></a></th><td>warning</td><td>An unmanaged toolchain is in use</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0513"><code>Z0513</code></a></th><td>warning</td><td>Old files were in use during a tree swap</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table class="codes">
+          <colgroup><col style="width:7rem"><col style="width:7rem"><col></colgroup>
+          <caption>Z06xx · Editor, server and pool</caption>
+          <thead><tr><th scope="col">Code</th><th scope="col">Level</th><th scope="col">Summary</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="/docs/errors/Z0601"><code>Z0601</code></a></th><td>error</td><td>The imports need a build, and the editor asked for no builds</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0602"><code>Z0602</code></a></th><td>error</td><td>Opening this file would compile a cached dependency</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0603"><code>Z0603</code></a></th><td>error</td><td>The language server did not start</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0604"><code>Z0604</code></a></th><td>warning</td><td>A pool worker was replaced</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0605"><code>Z0605</code></a></th><td>error</td><td>The pool cannot start the workers within the memory limit</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0606"><code>Z0606</code></a></th><td>warning</td><td>The editor expects a dump-state schema that zan does not know</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table class="codes">
+          <colgroup><col style="width:7rem"><col style="width:7rem"><col></colgroup>
+          <caption>Z09xx · Internal errors</caption>
+          <thead><tr><th scope="col">Code</th><th scope="col">Level</th><th scope="col">Summary</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="/docs/errors/Z0901"><code>Z0901</code></a></th><td>error</td><td>zan hit an internal error</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0902"><code>Z0902</code></a></th><td>error</td><td>A toolchain program gave output that zan cannot read</td></tr>
+            <tr><th scope="row"><a href="/docs/errors/Z0903"><code>Z0903</code></a></th><td>error</td><td>An invariant check failed</td></tr>
+          </tbody>
+        </table>
+      </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>zan is free software under MIT or Apache-2.0. This site sets no cookies and runs no analytics.</span>
+    <ul>
+      <li><a href="https://github.com/tamnd/zan">Source</a></li>
+      <li><a href="https://github.com/tamnd/zan/releases">Releases</a></li>
+      <li><a href="https://github.com/tamnd/zan/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/tamnd/zan/issues">Issues</a></li>
+      <li><a href="https://github.com/tamnd/zan-site">Site source</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
