@@ -62,8 +62,12 @@ For more information, try '--help'.
 
 | Variable | Effect |
 | --- | --- |
-| `LAKE_CACHE_DIR` | If it is not set, the `lake` proxy sets it to `lake-v1` in the store. If you set it, the proxy keeps your value. An empty value turns the Lake cache off |
+| `LAKE_CACHE_DIR` | If it is not set, the `lake` proxy sets it to `lake-v1` in the store. If you set it, the proxy keeps your value. An empty value turns the Lake cache off, and `zan cache get --lake` stops with an error |
 | `LAKE` | If it is not set, the `lean` proxy sets it to the `lake` proxy when it starts `lean --server` |
+| `LAKE_CONFIG` | The Lake configuration file with the cache services. The default is `~/.lake/config.toml`. Read by `zan cache get --lake` |
+| `LAKE_CACHE_ARTIFACT_ENDPOINT`, `LAKE_CACHE_REVISION_ENDPOINT` | An S3 service for `zan cache get --lake`, as in Lake. Set both or neither. zan gives the deprecation warning of Lake |
+| `LAKE_CACHE_SERVICE` | The name of the service that the two variables above make |
+| `RESERVOIR_API_URL`, `RESERVOIR_API_BASE_URL` | The Reservoir API for `zan cache get --lake`. The default is `https://reservoir.lean-lang.org/api/v1` |
 
 ## Variables that zan sets
 

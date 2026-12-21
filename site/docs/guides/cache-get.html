@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Download build artifacts with zan cache get · zan</title>
-<meta name="description" content="zan cache get downloads the compiled files of Mathlib and other packages, so that you do not build them.">
+<title>Download build outputs with zan cache get · zan</title>
+<meta name="description" content="zan cache get --lake downloads the build outputs of your dependencies from a Lake cache service. The Mathlib cache part of zan cache get is planned.">
 <link rel="canonical" href="https://zan.tamnd.com/docs/guides/cache-get">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="zan">
-<meta property="og:title" content="Download build artifacts with zan cache get · zan">
-<meta property="og:description" content="zan cache get downloads the compiled files of Mathlib and other packages, so that you do not build them.">
+<meta property="og:title" content="Download build outputs with zan cache get · zan">
+<meta property="og:description" content="zan cache get --lake downloads the build outputs of your dependencies from a Lake cache service. The Mathlib cache part of zan cache get is planned.">
 <meta property="og:url" content="https://zan.tamnd.com/docs/guides/cache-get">
 <meta property="og:image" content="https://zan.tamnd.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -36,43 +36,109 @@
   </div>
 </header>
 <div class="docs">
-  <nav class="sidebar" aria-label="Docs"><p class="nav-title">Getting started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/installation">Installation</a></li><li><a href="/docs/first-steps">First steps</a></li></ul><p class="nav-title">Guides</p><ul><li><a href="/docs/guides/toolchains">Install and switch toolchains</a></li><li><a href="/docs/guides/pin-a-toolchain">Pin a toolchain</a></li><li><a href="/docs/guides/existing-project">Use zan with a Lake project</a></li><li><a href="/docs/guides/proxies">How the proxies work</a></li><li><a href="/docs/guides/fast-lake-env">Fast lake env and setup-file</a></li><li><a href="/docs/guides/elan">Use zan next to elan</a></li><li><a href="/docs/guides/vscode">Editors (VS Code)</a></li><li><a href="/docs/guides/ci">CI</a></li><li><a href="/docs/guides/shell-completions">Shell completions</a></li><li><a href="/docs/guides/cache-get" aria-current="page">zan cache get <span class="tag">planned</span></a></li><li><a href="/docs/guides/disk-space">See and free disk space <span class="tag">planned</span></a></li><li><a href="/docs/guides/new-project">zan new and zan init <span class="tag">planned</span></a></li><li><a href="/docs/guides/doctor">zan doctor <span class="tag">planned</span></a></li><li><a href="/docs/guides/update-and-uninstall">Update and remove zan <span class="tag">planned</span></a></li></ul><p class="nav-title">Concepts</p><ul><li><a href="/docs/concepts/toolchain-resolution">Toolchain resolution</a></li><li><a href="/docs/concepts/store">The store</a></li><li><a href="/docs/concepts/caches">Caches and records</a></li><li><a href="/docs/concepts/traces">Lake traces and hashes</a></li><li><a href="/docs/concepts/compatibility">Compatibility</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/environment">Environment variables</a></li><li><a href="/docs/reference/files">Files and directories</a></li><li><a href="/docs/reference/exit-codes">Exit codes</a></li><li><a href="/docs/errors/">Error codes</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/faq">FAQ</a></li></ul></nav>
-  <details class="docs-menu"><summary>Menu</summary><nav aria-label="Docs"><p class="nav-title">Getting started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/installation">Installation</a></li><li><a href="/docs/first-steps">First steps</a></li></ul><p class="nav-title">Guides</p><ul><li><a href="/docs/guides/toolchains">Install and switch toolchains</a></li><li><a href="/docs/guides/pin-a-toolchain">Pin a toolchain</a></li><li><a href="/docs/guides/existing-project">Use zan with a Lake project</a></li><li><a href="/docs/guides/proxies">How the proxies work</a></li><li><a href="/docs/guides/fast-lake-env">Fast lake env and setup-file</a></li><li><a href="/docs/guides/elan">Use zan next to elan</a></li><li><a href="/docs/guides/vscode">Editors (VS Code)</a></li><li><a href="/docs/guides/ci">CI</a></li><li><a href="/docs/guides/shell-completions">Shell completions</a></li><li><a href="/docs/guides/cache-get" aria-current="page">zan cache get <span class="tag">planned</span></a></li><li><a href="/docs/guides/disk-space">See and free disk space <span class="tag">planned</span></a></li><li><a href="/docs/guides/new-project">zan new and zan init <span class="tag">planned</span></a></li><li><a href="/docs/guides/doctor">zan doctor <span class="tag">planned</span></a></li><li><a href="/docs/guides/update-and-uninstall">Update and remove zan <span class="tag">planned</span></a></li></ul><p class="nav-title">Concepts</p><ul><li><a href="/docs/concepts/toolchain-resolution">Toolchain resolution</a></li><li><a href="/docs/concepts/store">The store</a></li><li><a href="/docs/concepts/caches">Caches and records</a></li><li><a href="/docs/concepts/traces">Lake traces and hashes</a></li><li><a href="/docs/concepts/compatibility">Compatibility</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/environment">Environment variables</a></li><li><a href="/docs/reference/files">Files and directories</a></li><li><a href="/docs/reference/exit-codes">Exit codes</a></li><li><a href="/docs/errors/">Error codes</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/faq">FAQ</a></li></ul></nav></details>
+  <nav class="sidebar" aria-label="Docs"><p class="nav-title">Getting started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/installation">Installation</a></li><li><a href="/docs/first-steps">First steps</a></li></ul><p class="nav-title">Guides</p><ul><li><a href="/docs/guides/toolchains">Install and switch toolchains</a></li><li><a href="/docs/guides/pin-a-toolchain">Pin a toolchain</a></li><li><a href="/docs/guides/existing-project">Use zan with a Lake project</a></li><li><a href="/docs/guides/proxies">How the proxies work</a></li><li><a href="/docs/guides/fast-lake-env">Fast lake env and setup-file</a></li><li><a href="/docs/guides/elan">Use zan next to elan</a></li><li><a href="/docs/guides/vscode">Editors (VS Code)</a></li><li><a href="/docs/guides/ci">CI</a></li><li><a href="/docs/guides/shell-completions">Shell completions</a></li><li><a href="/docs/guides/cache-get" aria-current="page">zan cache get</a></li><li><a href="/docs/guides/disk-space">See and free disk space <span class="tag">planned</span></a></li><li><a href="/docs/guides/new-project">zan new and zan init <span class="tag">planned</span></a></li><li><a href="/docs/guides/doctor">zan doctor <span class="tag">planned</span></a></li><li><a href="/docs/guides/update-and-uninstall">Update and remove zan <span class="tag">planned</span></a></li></ul><p class="nav-title">Concepts</p><ul><li><a href="/docs/concepts/toolchain-resolution">Toolchain resolution</a></li><li><a href="/docs/concepts/store">The store</a></li><li><a href="/docs/concepts/caches">Caches and records</a></li><li><a href="/docs/concepts/traces">Lake traces and hashes</a></li><li><a href="/docs/concepts/compatibility">Compatibility</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/environment">Environment variables</a></li><li><a href="/docs/reference/files">Files and directories</a></li><li><a href="/docs/reference/exit-codes">Exit codes</a></li><li><a href="/docs/errors/">Error codes</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/faq">FAQ</a></li></ul></nav>
+  <details class="docs-menu"><summary>Menu</summary><nav aria-label="Docs"><p class="nav-title">Getting started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/installation">Installation</a></li><li><a href="/docs/first-steps">First steps</a></li></ul><p class="nav-title">Guides</p><ul><li><a href="/docs/guides/toolchains">Install and switch toolchains</a></li><li><a href="/docs/guides/pin-a-toolchain">Pin a toolchain</a></li><li><a href="/docs/guides/existing-project">Use zan with a Lake project</a></li><li><a href="/docs/guides/proxies">How the proxies work</a></li><li><a href="/docs/guides/fast-lake-env">Fast lake env and setup-file</a></li><li><a href="/docs/guides/elan">Use zan next to elan</a></li><li><a href="/docs/guides/vscode">Editors (VS Code)</a></li><li><a href="/docs/guides/ci">CI</a></li><li><a href="/docs/guides/shell-completions">Shell completions</a></li><li><a href="/docs/guides/cache-get" aria-current="page">zan cache get</a></li><li><a href="/docs/guides/disk-space">See and free disk space <span class="tag">planned</span></a></li><li><a href="/docs/guides/new-project">zan new and zan init <span class="tag">planned</span></a></li><li><a href="/docs/guides/doctor">zan doctor <span class="tag">planned</span></a></li><li><a href="/docs/guides/update-and-uninstall">Update and remove zan <span class="tag">planned</span></a></li></ul><p class="nav-title">Concepts</p><ul><li><a href="/docs/concepts/toolchain-resolution">Toolchain resolution</a></li><li><a href="/docs/concepts/store">The store</a></li><li><a href="/docs/concepts/caches">Caches and records</a></li><li><a href="/docs/concepts/traces">Lake traces and hashes</a></li><li><a href="/docs/concepts/compatibility">Compatibility</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/environment">Environment variables</a></li><li><a href="/docs/reference/files">Files and directories</a></li><li><a href="/docs/reference/exit-codes">Exit codes</a></li><li><a href="/docs/errors/">Error codes</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/faq">FAQ</a></li></ul></nav></details>
   <main id="main" class="doc">
     <article>
       <p class="crumb">Guides</p>
-      <h1>Download build artifacts with zan cache get</h1>
-      <p class="status"><span class="badge planned">Planned for v0.1</span> <span class="status-note">This page describes work that is not done yet. The commands on it do not work yet.</span></p>
-      <p><code>zan cache get</code> will download the compiled files of the dependencies of a project, so that Lake does not build them. It will work for Mathlib and for packages that use the Lake cache.</p>
-<p>Today, the command exits with an error:</p>
+      <h1>Download build outputs with zan cache get</h1>
+      <p class="status"><span class="badge available">Available on main</span> <span class="status-note">This works in a build of the main branch. It is not in a release yet.</span></p>
+      <p><code>zan cache get</code> downloads the compiled files of the dependencies of a project, so that Lake does not build them. It has two parts, and only one works today:</p>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>What it gets</th><th>Status</th></tr></thead><tbody><tr><td><code>zan cache get --lake</code></td><td>Build outputs from a Lake cache service, as <code>lake cache get</code> of Lake 4.38 does</td><td>Available on the main branch</td></tr><tr><td><code>zan cache get</code></td><td>The Mathlib cache, as <code>lake exe cache get</code> does</td><td>Planned for v0.1</td></tr></tbody></table></div>
+<p>For a Mathlib project, keep using <code>lake exe cache get</code> for now. It works through the <code>lake</code> proxy as before.</p>
+<h2 id="zan-cache-get-lake">zan cache get --lake <span class="badge available">Available on main</span><a class="anchor" href="#zan-cache-get-lake" aria-label="Link to this section">#</a></h2>
+<p>Lake 4.38 can download build outputs from a cache service with <code>lake cache get</code>. A service is Reservoir or a server with the S3 layout of Lake. <code>zan cache get --lake</code> does the same download:</p>
+<ol><li>It reads <code>lake-manifest.json</code> and takes the commit of each Git dependency. zan does not read the Git history.</li><li>For each package, it downloads the file that lists the outputs of that commit. Lake calls this the mappings file.</li><li>It writes one outputs file for each build step, with the same text as Lake.</li><li>It downloads the artifacts that are not in the Lake cache yet, on 16 threads. It checks the hash of each artifact. If a hash is wrong, it downloads the artifact again, at most 3 times.</li></ol>
+<p>The Lake cache is <code>LAKE_CACHE_DIR</code>, or <code>~/.cache/zan/lake-v1</code> if <code>LAKE_CACHE_DIR</code> is not set. The <code>lake</code> proxy gives Lake the same directory, so <code>lake build</code> finds the downloads. zan keeps one copy of each artifact in its <a href="/docs/concepts/store">store</a> and puts a hard link in the Lake cache.</p>
+<h2 id="example-with-an-s3-service">Example with an S3 service<a class="anchor" href="#example-with-an-s3-service" aria-label="Link to this section">#</a></h2>
+<p>We could not show a download from a public service here. Reservoir had no outputs for the revisions that we tried, and the Mathlib server uses its own layout (see <a href="#limits">Limits</a>). So we made a small package <code>greet</code>, built it with Lake 4.38, and served its outputs from a local HTTPS server with the S3 layout. The commands and the output below come from that test, on Linux with Lean v4.38.0-rc2.</p>
+<p>The project <code>app</code> requires <code>greet</code>:</p>
+<div class="code" data-lang="toml"><pre><code>name = &quot;app&quot;
+defaultTargets = [&quot;App&quot;]
+
+[[require]]
+name = &quot;greet&quot;
+git = &quot;/home/ada/src/greet&quot;
+rev = &quot;main&quot;
+
+[[lean_lib]]
+name = &quot;App&quot;</code></pre></div>
+<p>The service goes in the Lake configuration, <code>~/.lake/config.toml</code>, or the file in <code>LAKE_CONFIG</code>. zan reads the same file as Lake:</p>
+<div class="code" data-lang="toml"><pre><code>[[cache.service]]
+name = &quot;local&quot;
+kind = &quot;s3&quot;
+artifactEndpoint = &quot;https://127.0.0.1:8765/artifacts&quot;
+revisionEndpoint = &quot;https://127.0.0.1:8765/revisions&quot;</code></pre></div>
+<p>zan uses only HTTPS. Our test server had its own certificate, so we set <code>SSL_CERT_FILE</code> to the file of its CA. After <code>lake update</code>, get the outputs of <code>greet</code>:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan cache get --lake --service local greet</span>
+<span class="line out">greet: 3 artifacts downloaded (4.9 KiB), 0 in the cache</span></code></pre></div>
+<p>This took 0.14 s. A second run finds the files and downloads nothing. It took 0.018 s:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan cache get --lake --service local greet</span>
+<span class="line out">greet: 0 artifacts downloaded (0 B), 3 in the cache</span></code></pre></div>
+<p><code>lake build</code> then unpacks <code>greet</code> from the cache, and builds only the module of the project:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>lake build</span>
+<span class="line out">✔ [5/13] Unpacked Greet.Basic</span>
+<span class="line out">✔ [7/13] Unpacked Greet.Twice</span>
+<span class="line out">✔ [9/13] Unpacked Greet</span>
+<span class="line out">ℹ [11/13] Built App (432ms)</span>
+<span class="line out">info: App.lean:2:0: &quot;Hello, Ada! Hello, Ada!&quot;</span>
+<span class="line out">Build completed successfully (13 jobs).</span></code></pre></div>
+<p>The Lake cache now has the mappings file, the outputs files and the artifacts:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>cd ~/.cache/zan/lake-v1 &amp;&amp; find . -type f | sort</span>
+<span class="line out">./artifacts/5b1c78cefd1ea702.ltar</span>
+<span class="line out">./artifacts/6cfa6d7c09428126.ltar</span>
+<span class="line out">./artifacts/819dbbfced83eec7.ltar</span>
+<span class="line out">./outputs/greet/aa8b653fb96421ab.json</span>
+<span class="line out">./outputs/greet/b3054ce7574bd5ec.json</span>
+<span class="line out">./outputs/greet/f73f9fd20719fafb.json</span>
+<span class="line out">./revisions/greet/8d45846a2a19f22594a304a37e98162860fe1f3f.jsonl</span></code></pre></div>
+<p>For this service, zan asked for these two kinds of URL. The mappings file has the platform and the toolchain in its path:</p>
+<div class="code" data-lang="text"><pre><code>https://127.0.0.1:8765/revisions/pt/x86_64-unknown-linux-gnu/tc/leanprover--lean4---v4.38.0-rc2/&lt;commit&gt;.jsonl
+https://127.0.0.1:8765/artifacts/&lt;hash&gt;.art</code></pre></div>
+<h2 id="choose-the-service">Choose the service<a class="anchor" href="#choose-the-service" aria-label="Link to this section">#</a></h2>
+<p>zan picks the service as <code>lake cache get</code> does when it gets more than one package:</p>
+<ol><li><code>--service &lt;NAME&gt;</code>. The name can be a service in the Lake configuration, or a <code>[[cache_service]]</code> in the <code>lakefile.toml</code> of a package.</li><li>The old variables <code>LAKE_CACHE_ARTIFACT_ENDPOINT</code> and <code>LAKE_CACHE_REVISION_ENDPOINT</code>. zan then gives the warning of Lake that these variables are deprecated.</li><li>For each package, its <code>downloadCacheService</code>, or else the default service. The default is <code>cache.defaultService</code> in the Lake configuration, or else Reservoir.</li></ol>
+<p>Without package names, zan gets all Git dependencies, and the service must be Reservoir:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan cache get --lake --service local</span>
+<span class="line out">error[Z0309]: multi-package `cache get` requires a Reservoir service</span>
+<span class="line out">hint: Name one package to use a different service</span></code></pre></div>
+<p>Name one package to use another service. <code>--rev &lt;REV&gt;</code> also works only with one package.</p>
+<h2 id="reservoir">Reservoir<a class="anchor" href="#reservoir" aria-label="Link to this section">#</a></h2>
+<p>Reservoir finds a package by its scope, for example <code>leanprover-community</code>. The scope comes from <code>lake-manifest.json</code>. A package that you require with a Git URL and no <code>scope</code> has no scope, and zan skips it:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan cache get --lake</span>
+<span class="line out">note: greet: skipping non-Reservoir package without its own cache service</span></code></pre></div>
+<p>We tried Reservoir in a project that requires Mathlib at commit <code>c10f854c</code> with Lean v4.38.0-rc2. Reservoir had no outputs for any of the dependencies at these commits. The error text is the text of Lake:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan cache get --lake</span>
+<span class="line out">note: mathlib: skipping non-Reservoir package without its own cache service</span>
+<span class="line out">error[Z0102]: failed to download artifacts for some packages</span>
+<span class="line out">  cause: plausible: leanprover-community/plausible: outputs not found for revision 727982a6e4429c9700b7922891dc1cc912858e55</span>
+<span class="line out">  cause: LeanSearchClient: leanprover-community/LeanSearchClient: outputs not found for revision a80446b3b976e4057d01185d727bfe095cdd2ee5</span>
+<span class="line out">  cause: importGraph: leanprover-community/importGraph: outputs not found for revision f056aa77bfb9d33973444dc50bde42e58afbdc39</span>
+<span class="line out">  cause: proofwidgets: leanprover-community/proofwidgets: outputs not found for revision 1e899575261fdacba2dfae571817964af264aee9</span>
+<span class="line out">  cause: aesop: leanprover-community/aesop: outputs not found for revision f87ccd51e281863b9c2122609584fed4e6146ead</span>
+<span class="line out">  cause: Qq: leanprover-community/Qq: outputs not found for revision 8fd9207ab2d145907fc9e34d772fe56a188c195f</span>
+<span class="line out">  cause: batteries: leanprover-community/batteries: outputs not found for revision 208461cbfb241b1a1c2bcb0b3f8e5d8f26a0d5a4</span>
+<span class="line out">  cause: Cli: leanprover/Cli: outputs not found for revision 176e4337311004b244d9b1ff6574406153a40960</span></code></pre></div>
+<p>So we have not seen a real artifact download from Reservoir yet. The Reservoir requests of zan are covered by tests against a local server.</p>
+<h2 id="options">Options<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody><tr><td><code>[PACKAGE]...</code></td><td>Get only these dependencies. A name that is not in <code>lake-manifest.json</code> is an error</td></tr><tr><td><code>--service &lt;NAME&gt;</code></td><td>Use this service for all packages</td></tr><tr><td><code>--rev &lt;REV&gt;</code></td><td>Get the outputs of this commit. Give the full hash. Only with one package</td></tr><tr><td><code>--force</code></td><td>Download the mappings file and the artifacts again, also when they are in the Lake cache</td></tr></tbody></table></div>
+<p>With <code>--json</code>, zan writes one event for each package:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan --json cache get --lake --service local greet</span>
+<span class="line out">{&quot;zan&quot;:1,&quot;type&quot;:&quot;cache_get&quot;,&quot;t&quot;:3,&quot;package&quot;:&quot;greet&quot;,&quot;rev&quot;:&quot;8d45846a2a19f22594a304a37e98162860fe1f3f&quot;,&quot;artifacts&quot;:3,&quot;present&quot;:3,&quot;downloaded&quot;:0,&quot;bytes&quot;:0}</span></code></pre></div>
+<h2 id="limits">Limits<a class="anchor" href="#limits" aria-label="Link to this section">#</a></h2>
+<ul><li>zan only downloads. There is no <code>put</code> and no staging. Use <code>lake cache put</code> and <code>lake cache stage</code> to upload.</li><li>There is no <code>--scope</code> option yet. If a package names an S3 service with package scopes as its <code>downloadCacheService</code>, zan skips the package with the warning of Lake.</li><li>zan reads the cache settings of a package only from <code>lakefile.toml</code>. A package with a <code>lakefile.lean</code> gets the default settings, because zan does not run Lean to read it. Its <code>[[cache_service]]</code> entries, <code>downloadCacheService</code>, <code>platformIndependent</code> and <code>fixedToolchain</code> are not seen.</li><li>Mathlib has a <code>lakefile.lean</code>. Its Lake cache at <code>lakecache.mathlib.org</code> uses a layout of the Mathlib cache tool, with the Mathlib commit in the path. <code>zan cache get --lake</code> does not read that layout.</li><li>The platform names for macOS and Windows are not yet checked against a Lean build.</li></ul>
+<h2 id="the-mathlib-cache">The Mathlib cache <span class="badge planned">Planned for v0.1</span><a class="anchor" href="#the-mathlib-cache" aria-label="Link to this section">#</a></h2>
+<p><code>zan cache get</code> without <code>--lake</code> will download the Mathlib cache in place of <code>lake exe cache get</code>. Today it stops with an error:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan cache get</span>
 <span class="line out">error: `zan cache get` is not available in zan 0.0.2. See https://github.com/tamnd/zan/issues/1 for the plan</span></code></pre></div>
-<p>Until it is available, use <code>lake exe cache get</code> in a Mathlib project. It works through the <code>lake</code> proxy as before.</p>
-<h2 id="the-plan-for-v0-1">The plan for v0.1<a class="anchor" href="#the-plan-for-v0-1" aria-label="Link to this section">#</a></h2>
-<ul><li>With the Mathlib protocol, the result must be the same files that <code>lake exe cache get</code> writes, bit for bit.</li><li>When all files are already in place, the command must finish in less than 20 ms. Today <code>lake exe cache get</code> takes between 2.4 and 9.5 seconds in this case.</li><li>A cold download of Mathlib at 1 Gb/s must take less than 15 seconds.</li><li>With the Lake protocol, zan will get the artifacts from Reservoir and S3 caches. Upload comes later.</li><li>The files go into the zan store one time. A second project with the same Mathlib version links them and does not download them again.</li></ul>
-<p>The command line already shows the planned options:</p>
-<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan cache get -h</span>
-<span class="line out">Download build artifacts for the workspace</span>
-<span class="line out"></span>
-<span class="line out">Usage: zan cache get [OPTIONS] [ITEMS]...</span>
-<span class="line out"></span>
-<span class="line out">Arguments:</span>
-<span class="line out">  [ITEMS]...  Packages, files or modules. The default is the full workspace</span>
-<span class="line out"></span>
-<span class="line out">Options:</span>
-<span class="line out">      --service &lt;NAME&gt;  The name of the cache service</span>
-<span class="line out">      --rev &lt;REV&gt;       Get the artifacts for this revision</span>
-<span class="line out">      --mathlib         Use the Mathlib cache protocol</span>
-<span class="line out">      --lake            Use the Lake cache protocol</span>
-<span class="line out">      --force           Download again, also when the artifacts are in the store</span>
-<span class="line out">  -h, --help            Print help (see more with &#x27;--help&#x27;)</span></code></pre></div>
-<p>After these lines, the help lists the global options.</p>
-<p>The options can change before the release. This page will show real commands and output when the feature is on the main branch. Follow the progress in <a href="https://github.com/tamnd/zan/issues/1">issue #1</a>.</p>
+<p>The plan for v0.1:</p>
+<ul><li>The result must be the same files that <code>lake exe cache get</code> writes, bit for bit.</li><li>When all files are already in place, the command must finish in less than 20 ms. Today <code>lake exe cache get</code> takes between 2.4 and 9.5 seconds in this case.</li><li>A cold download of Mathlib at 1 Gb/s must take less than 15 seconds.</li><li>The files go into the zan store one time. A second project with the same Mathlib version links them and does not download them again.</li></ul>
+<p>Follow the progress in <a href="https://github.com/tamnd/zan/issues/1">issue #1</a>.</p>
       <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/guides/shell-completions"><span>Previous</span>Shell completions</a><a class="next" href="/docs/guides/disk-space"><span>Next</span>See and free disk space</a></nav>
       <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/guides/cache-get.md">Edit this page on GitHub</a></p>
     </article>
   </main>
-  
+  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#zan-cache-get-lake">zan cache get --lake</a></li><li class="l2"><a href="#example-with-an-s3-service">Example with an S3 service</a></li><li class="l2"><a href="#choose-the-service">Choose the service</a></li><li class="l2"><a href="#reservoir">Reservoir</a></li><li class="l2"><a href="#options">Options</a></li><li class="l2"><a href="#limits">Limits</a></li><li class="l2"><a href="#the-mathlib-cache">The Mathlib cache</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="bar">

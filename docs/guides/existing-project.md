@@ -23,7 +23,7 @@ If the toolchain is not installed, the first `lean` or `lake` command installs i
 
 Run `lake build`, `lake exe cache get`, `lake update` and the other Lake commands as before. The `lake` link starts the Lake of the active toolchain with the same arguments. Lake writes the same files in `.lake` as without zan.
 
-For a Mathlib project, `lake exe cache get` works as before. It is a program in the Mathlib package, and it keeps its files in `~/.cache/mathlib`. A faster `zan cache get` is [planned for v0.1](/docs/guides/cache-get).
+For a Mathlib project, `lake exe cache get` works as before. It is a program in the Mathlib package, and it keeps its files in `~/.cache/mathlib`. A faster `zan cache get` for Mathlib is [planned for v0.1](/docs/guides/cache-get#the-mathlib-cache).
 
 ## What zan adds
 

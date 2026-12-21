@@ -4,7 +4,7 @@ zan keeps three kinds of data next to the [store](/docs/concepts/store) objects.
 
 | Data | Location | Written by |
 | --- | --- | --- |
-| The Lake cache | `lake-v1` in the store | Lake |
+| The Lake cache | `lake-v1` in the store | Lake and `zan cache get --lake` |
 | `lake --version` records | `lake-proxy-v1` in the store | the `lake` proxy |
 | `lake env`, `lake serve` and `lake setup-file` records | `.lake/zan` in each project | the `lake` proxy |
 
@@ -18,6 +18,8 @@ The `lake` proxy sets `LAKE_CACHE_DIR` to `lake-v1` in the store:
 $ lake env printenv LAKE_CACHE_DIR
 /home/ada/.cache/zan/lake-v1
 ```
+
+`zan cache get --lake` downloads build outputs into the same directory, so `lake build` finds them. See [zan cache get](/docs/guides/cache-get).
 
 If you set `LAKE_CACHE_DIR` yourself, zan keeps your value. If you set it to an empty value, it stays empty, and Lake uses no cache. The toolchain directories in the store stay unchanged, because Lake no longer writes into them.
 

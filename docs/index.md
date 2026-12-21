@@ -18,10 +18,11 @@ A build of the main branch can do these things:
 - Run `lean`, `lake`, `leanc` and `leanchecker` from the correct toolchain through small links to the `zan` binary. See [How the proxies work](/docs/guides/proxies).
 - Answer `lake env` and `lake setup-file` from a record when nothing changed. In a small project, `lake env` went from 217 ms to 11 ms. See [Fast lake env and lake setup-file](/docs/guides/fast-lake-env).
 - Use the toolchains that elan installed, without a copy, and answer the `elan` commands that the VS Code extension runs. See [Use zan next to elan](/docs/guides/elan).
+- Download the build outputs of dependencies from a Lake cache service with `zan cache get --lake`. See [zan cache get](/docs/guides/cache-get).
 
 ## What comes next
 
-The 0.1 release adds `zan cache get` for Mathlib and other packages, commands to see and free disk space, `zan new`, `zan doctor`, `zan self update` and installers. The guides for these features are in the sidebar and are marked "planned". The [roadmap](/roadmap) has the full plan.
+The 0.1 release adds `zan cache get` for Mathlib, commands to see and free disk space, `zan new`, `zan doctor`, `zan self update` and installers. The guides for these features are in the sidebar and are marked "planned". The [roadmap](/roadmap) has the full plan.
 
 ## Where to start
 

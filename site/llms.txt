@@ -29,7 +29,7 @@
 - [Editors](https://zan.tamnd.com/docs/guides/vscode.md) (available on main): Use zan with VS Code and the Lean 4 extension. How lake serve and lake setup-file reach zan, and what we measured.
 - [Use zan in CI](https://zan.tamnd.com/docs/guides/ci.md) (available on main): Build zan in a CI job, cache it, and let it install the toolchain of the project.
 - [Shell completions](https://zan.tamnd.com/docs/guides/shell-completions.md) (available on main): Turn on tab completion for zan commands and options in Bash, Zsh, Fish, Elvish and PowerShell.
-- [Download build artifacts with zan cache get](https://zan.tamnd.com/docs/guides/cache-get.md) (planned for v0.1): zan cache get downloads the compiled files of Mathlib and other packages, so that you do not build them.
+- [Download build outputs with zan cache get](https://zan.tamnd.com/docs/guides/cache-get.md) (available on main): zan cache get --lake downloads the build outputs of your dependencies from a Lake cache service. The Mathlib cache part of zan cache get is planned.
 - [See and free disk space](https://zan.tamnd.com/docs/guides/disk-space.md) (planned for v0.1): zan cache dir, size, clean and prune, and zan gc, which remove toolchains and store data that no project uses.
 - [Make a new project](https://zan.tamnd.com/docs/guides/new-project.md) (planned for v0.1): zan new and zan init will make a Lean project from a template, with Mathlib if you ask for it.
 - [Find problems with zan doctor](https://zan.tamnd.com/docs/guides/doctor.md) (planned for v0.1): zan doctor will check PATH, the proxies, the store and the network, and tell you how to fix each problem.

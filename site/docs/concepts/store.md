@@ -46,7 +46,7 @@ Downloading leanprover/lean4:v4.38.0-rc2 (653.1 MiB)
 Installed leanprover/lean4:v4.38.0-rc2 in 37.9s (3.4 GiB; 247.2 MiB shared)
 ```
 
-Releases that are close together share more. The planned `zan cache get` will keep build artifacts as objects too, so two projects with the same Mathlib will share them.
+Releases that are close together share more. `zan cache get --lake` keeps the build artifacts that it downloads as objects too, and links them into the Lake cache. See [zan cache get](/docs/guides/cache-get).
 
 ## How an install stays safe
 

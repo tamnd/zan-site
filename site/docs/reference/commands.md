@@ -128,6 +128,21 @@ Options:
 
 See [Pin a toolchain](/docs/guides/pin-a-toolchain).
 
+## zan cache get --lake [[available]]
+
+```text
+Usage: zan cache get --lake [OPTIONS] [ITEMS]...
+```
+
+Downloads the build outputs of the Git dependencies from a Lake cache service, as `lake cache get` of Lake 4.38 does. `ITEMS` are package names from `lake-manifest.json`. The default is all Git dependencies. `--service <NAME>` selects the service, `--rev <REV>` selects the commit for one package, and `--force` downloads again. Without `--lake`, `zan cache get` is the planned Mathlib command.
+
+```console
+$ zan cache get --lake --service local greet
+greet: 3 artifacts downloaded (4.9 KiB), 0 in the cache
+```
+
+See [zan cache get](/docs/guides/cache-get).
+
 ## Proxies [[available]]
 
 The same binary runs as `lean`, `lake`, `leanc`, `leanchecker` or `elan` when a link with that name starts it. A proxy does not take the zan options. [How the proxies work](/docs/guides/proxies) describes them.
@@ -170,7 +185,7 @@ These commands are in `zan --help`, but they stop with the error above. The mile
 
 | Command | What it will do | Planned |
 | --- | --- | --- |
-| `zan cache get` | Download the Mathlib cache and Lake cache artifacts | [v0.1](/docs/guides/cache-get) |
+| `zan cache get` (without `--lake`) | Download the Mathlib cache | [v0.1](/docs/guides/cache-get#the-mathlib-cache) |
 | `zan cache dir`, `size`, `clean`, `prune` | Show and free the space of the caches | [v0.1](/docs/guides/disk-space) |
 | `zan gc` | Remove toolchains and store objects that no project uses | [v0.1](/docs/guides/disk-space) |
 | `zan new`, `zan init` | Make a project with the same files as Lake | [v0.1](/docs/guides/new-project) |
