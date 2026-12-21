@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why zan</title>
+<meta name="description" content="The tools around Lean are slow and heavy outside of Lean itself. This page shows the problems, the goals for zan and how we measure them.">
+<link rel="canonical" href="https://zan.tamnd.com/why">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111116" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="zan">
+<meta property="og:title" content="Why zan">
+<meta property="og:description" content="The problems that zan fixes, the goals and how we measure them.">
+<meta property="og:url" content="https://zan.tamnd.com/why">
+<meta property="og:image" content="https://zan.tamnd.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/newsreader-opsz.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="/" aria-label="zan home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect class="mark-bg" width="32" height="32" rx="5"/><path class="mark-z" d="M7.5 9.5H21M11 22.5h13.5"/><path class="mark-d" d="M20.5 6.5H27L7.5 26.5H5z"/></svg>
+      zan
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="/why" aria-current="page">Why zan</a></li>
+        <li><a href="/roadmap">Roadmap</a></li>
+        <li><a href="/start">Get started</a></li>
+        <li><a href="/docs/errors/">Error codes</a></li>
+        <li><a href="https://github.com/tamnd/zan">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-head">
+    <p class="label"><span class="n">Why zan</span></p>
+    <h1>Lean is fast to think in. The tools around it are slow.</h1>
+    <p class="lede">The Lean ecosystem has good tools. Outside of Lean itself, they are slow and heavy. zan fixes the parts that do not need Lean.</p>
+  </div>
+
+  <section class="block" aria-labelledby="problems">
+    <div class="wrap split">
+      <div class="prose">
+        <p class="label"><span class="n">01</span> The problems</p>
+        <h2 id="problems">Where the time and the disk go.</h2>
+      </div>
+      <div class="prose">
+        <h3 style="margin-top:0">Small commands load the full workspace</h3>
+        <p>A command such as <code>lake env</code> loads the full workspace first. On a Mathlib project, this costs about 7 s of CPU time and about 820 MB of memory. Editors run commands like this each time they open a file.</p>
+        <h3>Toolchains fill the disk</h3>
+        <p>Each toolchain uses about 3.5 GB of disk. A new toolchain comes out every month.</p>
+        <h3>Each project has its own Mathlib</h3>
+        <p>Each Mathlib project keeps its own copy of the Mathlib build, which is 7 GB or more. Five projects on one machine keep five copies.</p>
+        <h3>A cache miss can start a long build</h3>
+        <p>A cache miss can start a Mathlib build from source without a warning.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="changes">
+    <div class="wrap split">
+      <div class="prose">
+        <p class="label"><span class="n">02</span> The fix</p>
+        <h2 id="changes">Three changes.</h2>
+      </div>
+      <div class="prose">
+        <h3 style="margin-top:0">One store for each machine</h3>
+        <p>zan keeps toolchains, caches and dependencies in one content-addressed store. A file with the same content is on disk one time. Projects link to the store. They do not copy it.</p>
+        <h3>Native fast paths</h3>
+        <p>zan answers common commands such as <code>lake env</code>, <code>lake setup-file</code> and <code>cache get</code> without a full workspace load. For other commands, zan runs Lake.</p>
+        <h3>A guard against accidental builds</h3>
+        <p>zan computes Lake's traces before a build starts. When a build would compile modules that should come from the cache, zan stops it. The error tells you why and what to do.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="goals">
+    <div class="wrap">
+      <p class="label"><span class="n">03</span> Goals</p>
+      <h2 id="goals">The numbers we work to.</h2>
+      <div class="prose">
+        <p style="margin-top:1.5rem">The <em>Today</em> column has baselines for the current tools, with sources below the table. The <em>zan target</em> column has goals. zan does not meet these goals yet. Each goal is an exit criterion of a milestone, and the milestone does not ship until the goal passes.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Goals for zan, with targets that are not met yet</caption>
+          <thead>
+            <tr><th scope="col">Operation</th><th scope="col">Today</th><th scope="col">zan target</th><th scope="col">Milestone</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><code>lake env</code> and <code>lake setup-file</code> on a Mathlib project</th><td>seconds, about 820 MB</td><td class="target">under 5 ms, under 15 MB</td><td><a href="/roadmap#v0-1">0.1</a></td></tr>
+            <tr><th scope="row"><code>cache get</code> when all files are present</th><td>2.4 s to 9.5 s</td><td class="target">under 20 ms</td><td><a href="/roadmap#v0-1">0.1</a></td></tr>
+            <tr><th scope="row">New project on a Mathlib revision that is already on the machine</th><td>minutes and 7 GB of disk</td><td class="target">under 1 s and under 50 MB</td><td><a href="/roadmap#v0-2">0.2</a></td></tr>
+            <tr><th scope="row">No-op build of a Mathlib-sized project</th><td>1.58 s</td><td class="target">under 15 ms</td><td><a href="/roadmap#v0-3">0.3</a></td></tr>
+            <tr><th scope="row">Elaboration of a Lean file</th><td>set by <code>lean</code></td><td>the same, because zan does not change Lean</td><td>none</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <p class="muted small">Where the <em>Today</em> numbers come from: the no-op build from <a href="https://github.com/leanprover/lean4/issues/17179">lean4#17179</a>, and <code>cache get</code> from a 2023 thread on the Lean Zulip. The <code>lake env</code> and new-project rows come from our own runs on a busy shared machine. Load inflates wall time, so those rows give only &ldquo;seconds&rdquo; and &ldquo;minutes&rdquo;. We will replace every row with runs on a quiet benchmark host as part of milestone 0.1.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="method">
+    <div class="wrap split">
+      <div class="prose">
+        <p class="label"><span class="n">04</span> Method</p>
+        <h2 id="method">How we measure.</h2>
+      </div>
+      <div class="prose">
+        <p>We measure each number and publish the method. We do not claim speedups for work that Lean itself does.</p>
+        <p>Speed is not enough. zan must also give the same result as the tool it replaces. The milestones test this before they test speed. Some examples:</p>
+        <ul>
+          <li>Toolchain resolution gives the same answer as elan in 100% of at least 1,000 test cases.</li>
+          <li>The <code>.lake/build</code> tree from <code>zan cache get</code> is bit-identical to the tree from <code>lake exe cache get</code>.</li>
+          <li>A memoized <code>setup-file</code> gives the same output and exit code as <code>lake setup-file</code> on 10,000 replayed requests.</li>
+          <li>Native traces are byte-identical to Lake's traces for 100% of modules.</li>
+        </ul>
+        <p>If trace parity fails for a toolchain, zan does not make native decisions for that toolchain. The proxies continue to use Lake for it.</p>
+        <p>The bench harness is part of milestone 0.1. We will publish results here when zan meets a target.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="not">
+    <div class="wrap split">
+      <div class="prose">
+        <p class="label"><span class="n">05</span> Limits</p>
+        <h2 id="not">What zan does not do.</h2>
+      </div>
+      <div class="prose">
+        <ul>
+          <li>zan does not replace Lean. Elaboration takes the same time with zan.</li>
+          <li>zan does not replace Lake. Your project stays a Lake project, and it builds with elan and Lake.</li>
+          <li>zan does not change the format of your project files.</li>
+          <li>zan does not need a change to your editor settings.</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="/roadmap">Read the roadmap</a>
+          <a class="btn" href="/start">Get started</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>zan is free software under MIT or Apache-2.0. This site sets no cookies and runs no analytics.</span>
+    <ul>
+      <li><a href="https://github.com/tamnd/zan">Source</a></li>
+      <li><a href="https://github.com/tamnd/zan/releases">Releases</a></li>
+      <li><a href="https://github.com/tamnd/zan/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/tamnd/zan/issues">Issues</a></li>
+      <li><a href="https://github.com/tamnd/zan-site">Site source</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

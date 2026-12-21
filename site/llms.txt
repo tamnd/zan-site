@@ -1,0 +1,19 @@
+# zan
+
+> zan is an extremely fast Lean toolchain and package manager, written in Rust. It is in early development and not ready for daily use. The latest release is v0.0.2, which parses all commands and shows help, error code pages and shell completions. The other commands are not implemented yet. Performance numbers on this site are targets, not results.
+
+zan works with existing Lean projects: lean-toolchain, lakefile and lake-manifest.json. It does not replace Lean or Lake, and it does not make Lean itself faster.
+
+## Pages
+
+- [Home](https://zan.tamnd.com/): what zan is, its goals and its status
+- [Why zan](https://zan.tamnd.com/why): the problems zan addresses, the goals table with targets, the method and the limits
+- [Roadmap](https://zan.tamnd.com/roadmap): milestones 0.1 to 1.0 and their exit criteria
+- [Get started](https://zan.tamnd.com/start): how to download and verify v0.0.2, and what works in it
+- [Error codes](https://zan.tamnd.com/docs/errors/): every zan error code, Z0101 to Z0903
+
+## Source
+
+- [Repository](https://github.com/tamnd/zan): source code, issues and milestones
+- [Releases](https://github.com/tamnd/zan/releases): release archives with SHA-256 checksums
+- [Changelog](https://github.com/tamnd/zan/blob/main/CHANGELOG.md)
