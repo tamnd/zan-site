@@ -34,7 +34,7 @@ Available: stable v4.37.1 · beta v4.38.0-rc2 · nightly nightly-2026-12-20
 
 ## How do I get the Mathlib cache?
 
-Run `lake exe cache get` as before. It goes through the `lake` proxy and works the same as with elan. `zan cache get` will be faster, and is [planned for v0.1](/docs/guides/cache-get).
+Run `lake exe cache get` as before. It goes through the `lake` proxy and works the same as with elan. A faster `zan cache get` for Mathlib is [planned for v0.1](/docs/guides/cache-get#the-mathlib-cache). `zan cache get --lake`, for packages that publish to a Lake cache service, works today.
 
 ## Which systems does zan support?
 
