@@ -54,7 +54,10 @@ $$
 The input is read in blocks of 8 bytes, each as a little-endian word $k$. Each block changes $h$ like this:
 
 $$
-k \leftarrow \big((k \cdot M) \oplus ((k \cdot M) \gg R)\big) \cdot M, \qquad h \leftarrow (h \oplus k) \cdot M.
+\begin{gathered}
+k \leftarrow \big((k \cdot M) \oplus ((k \cdot M) \gg R)\big) \cdot M, \\
+h \leftarrow (h \oplus k) \cdot M.
+\end{gathered}
 $$
 
 If $1$ to $7$ bytes $b_0, \dots, b_{t-1}$ are left, they go into $h$ and $h$ is multiplied once more:
@@ -66,7 +69,11 @@ $$
 At the end, the bits are mixed:
 
 $$
-h \leftarrow h \oplus (h \gg R), \qquad h \leftarrow h \cdot M, \qquad h \leftarrow h \oplus (h \gg R).
+\begin{gathered}
+h \leftarrow h \oplus (h \gg R), \\
+h \leftarrow h \cdot M, \\
+h \leftarrow h \oplus (h \gg R).
+\end{gathered}
 $$
 
 ## Mixing two hashes
@@ -74,7 +81,10 @@ $$
 Lake joins two hashes with Lean's `mixHash`. For hashes $h$ and $k$:
 
 $$
-k' = \big((k \cdot M) \oplus ((k \cdot M) \gg R)\big) \oplus M, \qquad \operatorname{mix}(h, k) = (h \oplus k') \cdot M.
+\begin{gathered}
+k' = \big((k \cdot M) \oplus ((k \cdot M) \gg R)\big) \oplus M, \\
+\operatorname{mix}(h, k) = (h \oplus k') \cdot M.
+\end{gathered}
 $$
 
 The order is important: $\operatorname{mix}(h, k)$ and $\operatorname{mix}(k, h)$ are usually different.

@@ -24,23 +24,7 @@
   --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --header: 3.5rem;
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #14161a;
-    --fg: #e4e7eb;
-    --muted: #9aa4ae;
-    --line: #2b3038;
-    --soft: #1b1e23;
-    --accent: #8fb4e3;
-    --accent-soft: #1d2633;
-    --ok: #7cc49a;
-    --warn: #e0b45c;
-    --mark-bg: #e4e7eb;
-    --mark-z: #14161a;
-  }
+  color-scheme: light;
 }
 
 *,
@@ -330,6 +314,11 @@ nav.top .gh {
   letter-spacing: 0.06em;
   color: var(--muted);
   margin: 0 0 0.4rem;
+}
+/* Room for the highlight, which .sidebar would clip. */
+.sidebar {
+  margin-left: -0.6rem;
+  padding-left: 0.6rem;
 }
 .sidebar a {
   display: block;
