@@ -60,6 +60,9 @@
 <p><strong>Scoop</strong>, on Windows:</p>
 <div class="code" data-lang="ps1"><pre><code>scoop bucket add tamnd https://github.com/tamnd/scoop-bucket
 scoop install tamnd/zan</code></pre></div>
+<p><strong>Cargo</strong>, if you have Rust 1.98 or newer. This builds zan on your computer, which takes a few minutes. The second command adds <code>lean</code> and <code>lake</code>:</p>
+<div class="code" data-lang="sh"><pre><code>cargo install zan --locked
+zan self install</code></pre></div>
 <p><strong>Docker</strong>. This opens a terminal in the current folder, with zan ready. The <code>zan</code> volume keeps Lean for the next time:</p>
 <div class="code" data-lang="sh"><pre><code>docker run --rm -it -v &quot;$PWD:/work&quot; -v zan:/zan ghcr.io/tamnd/zan</code></pre></div>
 <p>You can also download zan from the <a href="https://github.com/tamnd/zan/releases">releases page</a>.</p>
