@@ -1,0 +1,29 @@
+# Settings
+
+zan works without any settings. If you need to change something, set one of these environment variables.
+
+| Variable | What it does |
+| --- | --- |
+| `ZAN_CACHE_DIR` | Keep Lean and all downloads in this folder, for example on a larger disk |
+| `ZAN_CONFIG_DIR` | Keep the settings of zan in this folder |
+| `ZAN_TOOLCHAIN` | Use this version of Lean, whatever the project says |
+| `ZAN_OFFLINE` | Set to `1` to stop all downloads |
+| `ZAN_CA_BUNDLE` | A certificate file, for networks with their own certificates |
+| `ZAN_HTTP_TIMEOUT` | Seconds to wait for a server that doesn't answer. The default is 30 |
+| `ZAN_NO_PROGRESS` | Set to `1` to hide progress bars |
+| `NO_COLOR` | Set to `1` for output without colour |
+
+To set one for good, add a line like this to `~/.bashrc` or `~/.zshrc`:
+
+```sh
+export ZAN_CACHE_DIR=/data/zan
+```
+
+zan also reads `ELAN_TOOLCHAIN` and `ELAN_HOME`, so a setup for elan keeps working.
+
+## Where things are
+
+| | Linux and macOS | Windows |
+| --- | --- | --- |
+| Lean and downloads | `~/.cache/zan` | `%LOCALAPPDATA%\zan\cache` |
+| Settings | `~/.config/zan` | `%APPDATA%\zan\config` |

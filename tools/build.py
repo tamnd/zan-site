@@ -81,19 +81,8 @@ def render_math(tex, display):
 
 
 INLINE_MATH = re.compile(r"(?<![\\$\w])\$(?=[^\s$])(.+?)(?<=[^\s\\])\$(?![\w$])")
-BADGE = re.compile(r"\[\[(available|planned|library)(?: ([^\]]+))?\]\]")
-
-
-def badge(kind, when=None):
-    if kind == "available":
-        return '<span class="badge available">Available on main</span>'
-    if kind == "library":
-        return '<span class="badge library">Library only</span>'
-    return f'<span class="badge planned">Planned for {html.escape(when or "later")}</span>'
-
-
 def inline(text):
-    """Render inline Markdown: code, math, links, bold, italic, badges."""
+    """Render inline Markdown: code, math, links, bold, italic."""
     slots = []
 
     def keep(s):
@@ -102,7 +91,6 @@ def inline(text):
 
     text = re.sub(r"(`+)(.+?)\1", lambda m: keep(f"<code>{html.escape(m.group(2).strip())}</code>"), text)
     text = INLINE_MATH.sub(lambda m: keep(render_math(m.group(1), False)), text)
-    text = BADGE.sub(lambda m: keep(badge(m.group(1), m.group(2))), text)
     text = re.sub(r"<(https?://[^>\s]+)>", lambda m: keep(f'<a href="{html.escape(m.group(1))}">{html.escape(m.group(1))}</a>'), text)
     text = html.escape(text, quote=False)
     text = re.sub(
@@ -120,7 +108,6 @@ def inline(text):
 
 def plain(text):
     """Inline Markdown as plain text, for titles and the search index."""
-    text = re.sub(r"\[\[[^\]]+\]\]", "", text)
     text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
     text = re.sub(r"[`*]", "", text)
     text = INLINE_MATH.sub(lambda m: m.group(1), text)
@@ -402,9 +389,10 @@ def save_math():
 
 # Templates -----------------------------------------------------------------
 
+# The wordmark: the letters Z, a turned A and N, in one colour and one stroke.
 MARK = (
-    '<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="mark-bg" width="32" height="32" rx="5"/>'
-    '<path class="mark-z" d="M7.5 9.5H21M11 22.5h13.5"/><path class="mark-d" d="M20.5 6.5H27L7.5 26.5H5z"/></svg>'
+    '<svg class="wordmark" viewBox="0 0 70 24" aria-hidden="true">'
+    '<path d="M2 3.2H17L3 20.8H18M24 3L34 20.5L44 3M28 10H40M51 21.5V4L67 20V2.5"/></svg>'
 )
 
 GITHUB = (
@@ -438,7 +426,7 @@ def head(title, desc, path, extra=""):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/jetbrains-mono-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-sans-3-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">{extra}
 </head>
 <body>
@@ -464,7 +452,7 @@ def header(active, search=False):
         )
     return f"""<header class="site-header">
   <div class="bar">
-    <a class="brand" href="/" aria-label="zan home">{MARK}<span>zan</span></a>
+    <a class="brand" href="/" aria-label="zan home">{MARK}</a>
     {box}
     <nav class="top" aria-label="Site">
       {link("/docs/", "Docs", "docs")}
@@ -479,8 +467,8 @@ def header(active, search=False):
 
 FOOT = """<footer class="site-footer">
   <div class="bar">
-    <p>zan is free software under the Apache 2.0 or MIT license. It is not an official Lean FRO project.</p>
-    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases">Releases</a> · <a href="https://github.com/tamnd/zan/blob/main/CHANGELOG.md">Changelog</a> · <a href="/llms.txt">llms.txt</a></p>
+    <p>zan is free and open source. It is not an official Lean project.</p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases">Releases</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
   </div>
 </footer>
 </body>
@@ -519,27 +507,13 @@ def out_for(url):
     return SITE / (url.lstrip("/") + ".html")
 
 
-def status_line(meta):
-    st = meta.get("status", "")
-    if not st:
-        return ""
-    kind, _, when = st.partition(" ")
-    tips = {
-        "available": "This works in a build of the main branch. It is not in a release yet.",
-        "planned": "This page describes work that is not done yet. The commands on it do not work yet.",
-        "library": "The code is in a zan library. No command uses it yet.",
-    }
-    return f'<p class="status">{badge(kind, when)} <span class="status-note">{tips.get(kind, "")}</span></p>'
-
-
 def sidebar(sections, current):
     parts = []
     for title, pages in sections:
         items = []
         for p in pages:
             cur = ' aria-current="page"' if p.url == current else ""
-            tag = ' <span class="tag">planned</span>' if p.meta.get("status", "").startswith("planned") else ""
-            items.append(f'<li><a href="{p.url}"{cur}>{html.escape(p.nav_title)}{tag}</a></li>')
+            items.append(f'<li><a href="{p.url}"{cur}>{html.escape(p.nav_title)}</a></li>')
         parts.append(f'<p class="nav-title">{html.escape(title)}</p><ul>{"".join(items)}</ul>')
     return "".join(parts)
 
@@ -563,7 +537,6 @@ def docs_page(page, sections, prev, nxt, content, headings, edit=True):
     editlink = ""
     if edit and page.src:
         editlink = f'<p class="edit"><a href="{REPO}/blob/main/{page.src}">Edit this page on GitHub</a></p>'
-    crumb = f'<p class="crumb">{html.escape(page.section)}</p>' if page.section else ""
     desc = page.meta.get("description", "")
     return (
         head(page.title, desc, page.url, math_link(content) + '\n<script src="/docs.js" defer></script>')
@@ -573,9 +546,7 @@ def docs_page(page, sections, prev, nxt, content, headings, edit=True):
   <details class="docs-menu"><summary>Menu</summary><nav aria-label="Docs">{nav}</nav></details>
   <main id="main" class="doc">
     <article>
-      {crumb}
       <h1>{inline(page.title)}</h1>
-      {status_line(page.meta)}
       {content}
       {pager}
       {editlink}
@@ -631,32 +602,20 @@ def error_pages(codes, sections, errors_index):
     for fam in sorted(groups):
         prefix, title = FAMILIES.get(fam, (f"Z{fam:02d}xx", "Other"))
         hid = f"z{fam:02d}xx"
-        headings.append((2, hid, f"{prefix} {title}"))
-        rows.append(f'<h2 id="{hid}">{prefix} · {title}<a class="anchor" href="#{hid}" aria-label="Link to this section">#</a></h2>')
-        rows.append('<div class="table-wrap"><table class="codes"><thead><tr><th>Code</th><th>Level</th><th>Summary</th></tr></thead><tbody>')
+        headings.append((2, hid, title))
+        rows.append(f'<h2 id="{hid}">{title}<a class="anchor" href="#{hid}" aria-label="Link to this section">#</a></h2>')
+        rows.append('<div class="table-wrap"><table class="codes"><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody>')
         for c in groups[fam]:
             rows.append(
                 f'<tr><td><a href="/docs/errors/{c["code"]}"><code>{c["code"]}</code></a></td>'
-                f'<td><span class="lvl {c["level"]}">{c["level"]}</span></td><td>{code_inline(c["summary"])}</td></tr>'
+                f'<td>{code_inline(c["summary"])}</td></tr>'
             )
         rows.append("</tbody></table></div>")
     intro = (
-        "<p>Each error and warning that zan prints has a code. The first two digits give the family. "
-        "zan never reuses or renumbers a code.</p>"
-        "<p>To read the summary of a code in the terminal, run <code>zan help</code> with the code:</p>"
-        + code_block(
-            "console",
-            None,
-            [
-                "$ zan help Z0501",
-                "Z0501: The toolchain name is not known",
-                "",
-                "Level: error",
-                "More information: https://zan.tamnd.com/docs/errors/Z0501",
-            ],
-        )
-        + "<p>Short links also work: <code>/e/Z0501</code> goes to the page for Z0501. "
-        "This list comes from the code registry in the zan source. Many codes belong to commands that are not done yet.</p>"
+        "<p>When something goes wrong, zan prints a code next to the message. Find it here, or ask zan:</p>"
+        + code_block("console", None, ["$ zan help Z0501", "Z0501: The toolchain name is not known"])
+        + "<p>If the message has a line that starts with <code>hint:</code>, try that first. "
+        'If you are stuck, see <a href="/docs/guides/troubleshooting">Fix a problem</a>.</p>'
     )
     out[errors_index.out] = docs_page(
         errors_index, sections, errors_index.prev, errors_index.next, intro + "\n".join(rows), headings, edit=False
@@ -668,14 +627,16 @@ def error_pages(codes, sections, errors_index):
                  {"title": c["code"], "description": c["summary"]}, "")
         p.section = "Error codes"
         p.nav_title = c["code"]
-        body = f"""<p class="lede">{code_inline(c["summary"])}</p>
-<div class="table-wrap"><table class="facts"><tbody>
-<tr><th scope="row">Level</th><td><span class="lvl {c["level"]}">{c["level"]}</span></td></tr>
-<tr><th scope="row">Family</th><td><a href="/docs/errors/#z{fam:02d}xx">{prefix} · {ftitle}</a></td></tr>
-<tr><th scope="row">Meaning</th><td>{code_inline(c["doc"])}</td></tr>
-</tbody></table></div>
-<p>To see this summary in the terminal, run <code>zan help {c["code"]}</code>.</p>
-<p class="muted">This page has the summary from the code registry. A full page with causes and fixes is planned for 1.0. If you saw this code and need help, <a href="https://github.com/tamnd/zan/issues">open an issue</a>.</p>"""
+        detail = "" if c["doc"].rstrip(".") == c["summary"].rstrip(".") else f"<p>{code_inline(c['doc'])}</p>"
+        body = f"""<p class="lede">{code_inline(c["summary"])}.</p>
+{detail}
+<h2>What to do</h2>
+<ol>
+<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
+<li>Run <code>zan doctor</code> to check your setup.</li>
+<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
+</ol>
+<p><a href="/docs/errors/">All error codes</a></p>"""
         p.url_for_nav = errors_index.url
         page_html = docs_page(p, sections, None, None, body, [], edit=False)
         page_html = page_html.replace(f'<a href="{errors_index.url}">', f'<a href="{errors_index.url}" aria-current="page">', 1)
@@ -719,8 +680,7 @@ def search_entries(page, content):
         if m:
             flush()
             anchor = m.group(1)
-            head = re.sub(r'<span class="badge[^"]*">.*?</span>', "", m.group(2))
-            title = html.unescape(re.sub(r"<[^>]+>", "", head)).strip()
+            title = html.unescape(re.sub(r"<[^>]+>", "", m.group(2))).strip()
             text = []
         else:
             text.append(part)
@@ -792,11 +752,8 @@ def main():
     llms = [
         "# zan",
         "",
-        "> zan is a Lean 4 toolchain manager and package manager, written in Rust. It replaces elan and, in time, Lake's",
-        "> command line. It is in early development. The commands on the main branch install, pin and select toolchains,",
-        "> proxy lean, lake, leanc and leanchecker, and answer the elan calls of editors. The latest release, v0.0.2, has",
-        "> none of this yet. Each docs page says",
-        "> if its content is available on main or planned. Each docs page also exists as Markdown: add .md to its URL.",
+        "> zan installs Lean 4, picks the right version for each project and downloads Mathlib already built. It works",
+        "> with elan and Lake. It is in early development. Each docs page also exists as Markdown: add .md to its URL.",
         "",
         "## Pages",
         "",
@@ -809,11 +766,7 @@ def main():
             md = p.url + ("index.md" if p.url.endswith("/") else ".md")
             if p is errors_index:
                 md = p.url
-            st = p.meta.get("status", "")
-            kind, _, when = st.partition(" ")
-            label = {"available": "available on main", "planned": "planned", "library": "library only"}.get(kind, kind)
-            tag = f" ({label}{' for ' + when if when else ''})" if st else ""
-            llms.append(f"- [{plain(p.title)}]({BASE}{md}){tag}: {p.meta.get('description', '')}")
+            llms.append(f"- [{plain(p.title)}]({BASE}{md}): {p.meta.get('description', '')}")
     llms += [
         "",
         "## Source",

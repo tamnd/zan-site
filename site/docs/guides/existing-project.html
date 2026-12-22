@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Use zan with an existing Lake project · zan</title>
-<meta name="description" content="What changes when you run an existing Lake project, such as a Mathlib project, through zan.">
+<title>Work on an existing project · zan</title>
+<meta name="description" content="Clone a Lean project and build it with zan.">
 <link rel="canonical" href="https://zan.tamnd.com/docs/guides/existing-project">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="zan">
-<meta property="og:title" content="Use zan with an existing Lake project · zan">
-<meta property="og:description" content="What changes when you run an existing Lake project, such as a Mathlib project, through zan.">
+<meta property="og:title" content="Work on an existing project · zan">
+<meta property="og:description" content="Clone a Lean project and build it with zan.">
 <meta property="og:url" content="https://zan.tamnd.com/docs/guides/existing-project">
 <meta property="og:image" content="https://zan.tamnd.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/jetbrains-mono-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-sans-3-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script src="/docs.js" defer></script>
 </head>
@@ -25,7 +25,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="bar">
-    <a class="brand" href="/" aria-label="zan home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="mark-bg" width="32" height="32" rx="5"/><path class="mark-z" d="M7.5 9.5H21M11 22.5h13.5"/><path class="mark-d" d="M20.5 6.5H27L7.5 26.5H5z"/></svg><span>zan</span></a>
+    <a class="brand" href="/" aria-label="zan home"><svg class="wordmark" viewBox="0 0 70 24" aria-hidden="true"><path d="M2 3.2H17L3 20.8H18M24 3L34 20.5L44 3M28 10H40M51 21.5V4L67 20V2.5"/></svg></a>
     <div class="search" role="search"><input id="search" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><div id="search-results" class="search-results" hidden></div></div>
     <nav class="top" aria-label="Site">
       <a href="/docs/" aria-current="page">Docs</a>
@@ -36,50 +36,37 @@
   </div>
 </header>
 <div class="docs">
-  <nav class="sidebar" aria-label="Docs"><p class="nav-title">Getting started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/installation">Installation</a></li><li><a href="/docs/first-steps">First steps</a></li></ul><p class="nav-title">Guides</p><ul><li><a href="/docs/guides/toolchains">Install and switch toolchains</a></li><li><a href="/docs/guides/pin-a-toolchain">Pin a toolchain</a></li><li><a href="/docs/guides/existing-project" aria-current="page">Use zan with a Lake project</a></li><li><a href="/docs/guides/proxies">How the proxies work</a></li><li><a href="/docs/guides/fast-lake-env">Fast lake env and setup-file</a></li><li><a href="/docs/guides/elan">Use zan next to elan</a></li><li><a href="/docs/guides/vscode">Editors (VS Code)</a></li><li><a href="/docs/guides/ci">CI</a></li><li><a href="/docs/guides/shell-completions">Shell completions</a></li><li><a href="/docs/guides/cache-get">zan cache get</a></li><li><a href="/docs/guides/disk-space">See and free disk space <span class="tag">planned</span></a></li><li><a href="/docs/guides/new-project">zan new and zan init <span class="tag">planned</span></a></li><li><a href="/docs/guides/doctor">zan doctor <span class="tag">planned</span></a></li><li><a href="/docs/guides/update-and-uninstall">Update and remove zan <span class="tag">planned</span></a></li></ul><p class="nav-title">Concepts</p><ul><li><a href="/docs/concepts/toolchain-resolution">Toolchain resolution</a></li><li><a href="/docs/concepts/store">The store</a></li><li><a href="/docs/concepts/caches">Caches and records</a></li><li><a href="/docs/concepts/traces">Lake traces and hashes</a></li><li><a href="/docs/concepts/compatibility">Compatibility</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/environment">Environment variables</a></li><li><a href="/docs/reference/files">Files and directories</a></li><li><a href="/docs/reference/exit-codes">Exit codes</a></li><li><a href="/docs/errors/">Error codes</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/faq">FAQ</a></li></ul></nav>
-  <details class="docs-menu"><summary>Menu</summary><nav aria-label="Docs"><p class="nav-title">Getting started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/installation">Installation</a></li><li><a href="/docs/first-steps">First steps</a></li></ul><p class="nav-title">Guides</p><ul><li><a href="/docs/guides/toolchains">Install and switch toolchains</a></li><li><a href="/docs/guides/pin-a-toolchain">Pin a toolchain</a></li><li><a href="/docs/guides/existing-project" aria-current="page">Use zan with a Lake project</a></li><li><a href="/docs/guides/proxies">How the proxies work</a></li><li><a href="/docs/guides/fast-lake-env">Fast lake env and setup-file</a></li><li><a href="/docs/guides/elan">Use zan next to elan</a></li><li><a href="/docs/guides/vscode">Editors (VS Code)</a></li><li><a href="/docs/guides/ci">CI</a></li><li><a href="/docs/guides/shell-completions">Shell completions</a></li><li><a href="/docs/guides/cache-get">zan cache get</a></li><li><a href="/docs/guides/disk-space">See and free disk space <span class="tag">planned</span></a></li><li><a href="/docs/guides/new-project">zan new and zan init <span class="tag">planned</span></a></li><li><a href="/docs/guides/doctor">zan doctor <span class="tag">planned</span></a></li><li><a href="/docs/guides/update-and-uninstall">Update and remove zan <span class="tag">planned</span></a></li></ul><p class="nav-title">Concepts</p><ul><li><a href="/docs/concepts/toolchain-resolution">Toolchain resolution</a></li><li><a href="/docs/concepts/store">The store</a></li><li><a href="/docs/concepts/caches">Caches and records</a></li><li><a href="/docs/concepts/traces">Lake traces and hashes</a></li><li><a href="/docs/concepts/compatibility">Compatibility</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/environment">Environment variables</a></li><li><a href="/docs/reference/files">Files and directories</a></li><li><a href="/docs/reference/exit-codes">Exit codes</a></li><li><a href="/docs/errors/">Error codes</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/faq">FAQ</a></li></ul></nav></details>
+  <nav class="sidebar" aria-label="Docs"><p class="nav-title">Start here</p><ul><li><a href="/docs/">What is zan?</a></li><li><a href="/docs/installation">Install zan</a></li><li><a href="/docs/first-steps">Your first project</a></li><li><a href="/docs/guides/mathlib">Use Mathlib</a></li></ul><p class="nav-title">Everyday use</p><ul><li><a href="/docs/guides/toolchains">Choose a Lean version</a></li><li><a href="/docs/guides/existing-project" aria-current="page">Work on an existing project</a></li><li><a href="/docs/guides/vscode">Set up VS Code</a></li><li><a href="/docs/guides/disk-space">Free disk space</a></li><li><a href="/docs/guides/update-and-uninstall">Update or remove zan</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/guides/elan">Coming from elan</a></li><li><a href="/docs/guides/troubleshooting">Fix a problem</a></li><li><a href="/docs/faq">Questions</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/settings">Settings</a></li><li><a href="/docs/errors/">Error codes</a></li></ul></nav>
+  <details class="docs-menu"><summary>Menu</summary><nav aria-label="Docs"><p class="nav-title">Start here</p><ul><li><a href="/docs/">What is zan?</a></li><li><a href="/docs/installation">Install zan</a></li><li><a href="/docs/first-steps">Your first project</a></li><li><a href="/docs/guides/mathlib">Use Mathlib</a></li></ul><p class="nav-title">Everyday use</p><ul><li><a href="/docs/guides/toolchains">Choose a Lean version</a></li><li><a href="/docs/guides/existing-project" aria-current="page">Work on an existing project</a></li><li><a href="/docs/guides/vscode">Set up VS Code</a></li><li><a href="/docs/guides/disk-space">Free disk space</a></li><li><a href="/docs/guides/update-and-uninstall">Update or remove zan</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/guides/elan">Coming from elan</a></li><li><a href="/docs/guides/troubleshooting">Fix a problem</a></li><li><a href="/docs/faq">Questions</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/settings">Settings</a></li><li><a href="/docs/errors/">Error codes</a></li></ul></nav></details>
   <main id="main" class="doc">
     <article>
-      <p class="crumb">Guides</p>
-      <h1>Use zan with an existing Lake project</h1>
-      <p class="status"><span class="badge available">Available on main</span> <span class="status-note">This works in a build of the main branch. It is not in a release yet.</span></p>
-      <p>You do not change your project to use zan. zan reads <code>lean-toolchain</code>, the lakefile and <code>lake-manifest.json</code>. It runs the Lake of your toolchain for all real work. This page tells you what is different.</p>
-<h2 id="check-the-toolchain">Check the toolchain<a class="anchor" href="#check-the-toolchain" aria-label="Link to this section">#</a></h2>
-<p>Go to the project and ask zan which toolchain it selects:</p>
-<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>cd hello</span>
-<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain show</span>
-<span class="line out">leanprover/lean4:v4.37.1 (installed)</span>
-<span class="line out">  from /home/ada/hello/lean-toolchain</span></code></pre></div>
-<p>If the toolchain is not installed, the first <code>lean</code> or <code>lake</code> command installs it. If elan installed it, zan uses the copy of elan and does not download it again.</p>
-<h2 id="build-as-usual">Build as usual<a class="anchor" href="#build-as-usual" aria-label="Link to this section">#</a></h2>
-<p>Run <code>lake build</code>, <code>lake exe cache get</code>, <code>lake update</code> and the other Lake commands as before. The <code>lake</code> link starts the Lake of the active toolchain with the same arguments. Lake writes the same files in <code>.lake</code> as without zan.</p>
-<p>For a Mathlib project, <code>lake exe cache get</code> works as before. It is a program in the Mathlib package, and it keeps its files in <code>~/.cache/mathlib</code>. A faster <code>zan cache get</code> for Mathlib is <a href="/docs/guides/cache-get#the-mathlib-cache">planned for v0.1</a>.</p>
-<h2 id="what-zan-adds">What zan adds<a class="anchor" href="#what-zan-adds" aria-label="Link to this section">#</a></h2>
-<h3 id="the-lake-cache-moves">The Lake cache moves<a class="anchor" href="#the-lake-cache-moves" aria-label="Link to this section">#</a></h3>
-<p>zan sets <code>LAKE_CACHE_DIR</code> to <code>lake-v1</code> in its cache directory, unless you set the variable. With elan, Lake keeps this cache inside the toolchain directory. See <a href="/docs/concepts/caches">Caches</a>.</p>
-<h3 id="lake-env-and-lake-setup-file-can-skip-lake">lake env and lake setup-file can skip Lake<a class="anchor" href="#lake-env-and-lake-setup-file-can-skip-lake" aria-label="Link to this section">#</a></h3>
-<p>zan records their answers in <code>.lake/zan</code> and gives the recorded answer while the inputs stay the same. See <a href="/docs/guides/fast-lake-env">Fast lake env and lake setup-file</a>.</p>
-<h3 id="a-toolchain-change-restarts-lake-once">A toolchain change restarts Lake once<a class="anchor" href="#a-toolchain-change-restarts-lake-once" aria-label="Link to this section">#</a></h3>
-<p>When <code>lake update</code> changes <code>lean-toolchain</code>, Lake stops with exit code 4. zan installs the new toolchain, prints a note and runs the same Lake command again with the new toolchain. With elan, Lake restarts itself through elan, so the result is the same.</p>
-<h2 id="files-that-zan-writes-in-a-project">Files that zan writes in a project<a class="anchor" href="#files-that-zan-writes-in-a-project" aria-label="Link to this section">#</a></h2>
-<p>zan writes one directory in a project, <code>.lake/zan</code>:</p>
-<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>ls .lake/zan</span>
-<span class="line out">env-v1.json</span>
-<span class="line out">setup-file-v1</span></code></pre></div>
-<p>The <code>.gitignore</code> of a Lake project already ignores <code>.lake</code>. You can remove <code>.lake/zan</code> at any time. zan then runs Lake again and makes new records.</p>
-<p><code>zan toolchain pin</code> writes <code>lean-toolchain</code>. No other zan command changes a project file in this version.</p>
-<h2 id="go-back-to-elan">Go back to elan<a class="anchor" href="#go-back-to-elan" aria-label="Link to this section">#</a></h2>
-<p>Remove <code>~/.local/bin</code> from the start of <code>PATH</code>, or remove the links. The project needs no change. With elan, Lake keeps its cache in the toolchain directory again.</p>
-      <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/guides/pin-a-toolchain"><span>Previous</span>Pin a toolchain</a><a class="next" href="/docs/guides/proxies"><span>Next</span>How the proxies work</a></nav>
+      <h1>Work on an existing project</h1>
+      <p>zan works with any Lean project as it is. There is nothing to convert.</p>
+<div class="code" data-lang="sh"><pre><code>git clone https://github.com/someone/project
+cd project
+lake build</code></pre></div>
+<p><code>lake</code> finds the right version of Lean and installs it if it's missing.</p>
+<p>If the project uses Mathlib, download the finished build first:</p>
+<div class="code" data-lang="sh"><pre><code>zan cache get
+lake build</code></pre></div>
+<p>To find out, look for the word <code>mathlib</code> in <code>lakefile.toml</code> or <code>lakefile.lean</code>.</p>
+<h2 id="working-with-others">Working with others<a class="anchor" href="#working-with-others" aria-label="Link to this section">#</a></h2>
+<p>Your colleagues don't need zan. The project files are the same with zan, elan and Lake, so everyone can use what they like. The same goes for CI: your present workflow keeps working.</p>
+<h2 id="turn-a-folder-into-a-project">Turn a folder into a project<a class="anchor" href="#turn-a-folder-into-a-project" aria-label="Link to this section">#</a></h2>
+<p>If you have a folder with some Lean files, make it a project with:</p>
+<div class="code" data-lang="sh"><pre><code>cd notes
+zan init</code></pre></div>
+<p>zan adds the missing files and leaves yours alone.</p>
+      <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/guides/toolchains"><span>Previous</span>Choose a Lean version</a><a class="next" href="/docs/guides/vscode"><span>Next</span>Set up VS Code</a></nav>
       <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/guides/existing-project.md">Edit this page on GitHub</a></p>
     </article>
   </main>
-  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#check-the-toolchain">Check the toolchain</a></li><li class="l2"><a href="#build-as-usual">Build as usual</a></li><li class="l2"><a href="#what-zan-adds">What zan adds</a></li><li class="l3"><a href="#the-lake-cache-moves">The Lake cache moves</a></li><li class="l3"><a href="#lake-env-and-lake-setup-file-can-skip-lake">lake env and lake setup-file can skip Lake</a></li><li class="l3"><a href="#a-toolchain-change-restarts-lake-once">A toolchain change restarts Lake once</a></li><li class="l2"><a href="#files-that-zan-writes-in-a-project">Files that zan writes in a project</a></li><li class="l2"><a href="#go-back-to-elan">Go back to elan</a></li></ul></aside>
+  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#working-with-others">Working with others</a></li><li class="l2"><a href="#turn-a-folder-into-a-project">Turn a folder into a project</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="bar">
-    <p>zan is free software under the Apache 2.0 or MIT license. It is not an official Lean FRO project.</p>
-    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases">Releases</a> · <a href="https://github.com/tamnd/zan/blob/main/CHANGELOG.md">Changelog</a> · <a href="/llms.txt">llms.txt</a></p>
+    <p>zan is free and open source. It is not an official Lean project.</p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases">Releases</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
   </div>
 </footer>
 </body>

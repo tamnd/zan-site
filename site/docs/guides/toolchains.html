@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install and switch toolchains · zan</title>
-<meta name="description" content="Toolchain names, zan toolchain install, list and uninstall, and how to use a different toolchain for one command or one shell.">
+<title>Choose a Lean version · zan</title>
+<meta name="description" content="Install, switch and remove versions of Lean.">
 <link rel="canonical" href="https://zan.tamnd.com/docs/guides/toolchains">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="zan">
-<meta property="og:title" content="Install and switch toolchains · zan">
-<meta property="og:description" content="Toolchain names, zan toolchain install, list and uninstall, and how to use a different toolchain for one command or one shell.">
+<meta property="og:title" content="Choose a Lean version · zan">
+<meta property="og:description" content="Install, switch and remove versions of Lean.">
 <meta property="og:url" content="https://zan.tamnd.com/docs/guides/toolchains">
 <meta property="og:image" content="https://zan.tamnd.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/jetbrains-mono-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-sans-3-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script src="/docs.js" defer></script>
 </head>
@@ -25,7 +25,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="bar">
-    <a class="brand" href="/" aria-label="zan home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="mark-bg" width="32" height="32" rx="5"/><path class="mark-z" d="M7.5 9.5H21M11 22.5h13.5"/><path class="mark-d" d="M20.5 6.5H27L7.5 26.5H5z"/></svg><span>zan</span></a>
+    <a class="brand" href="/" aria-label="zan home"><svg class="wordmark" viewBox="0 0 70 24" aria-hidden="true"><path d="M2 3.2H17L3 20.8H18M24 3L34 20.5L44 3M28 10H40M51 21.5V4L67 20V2.5"/></svg></a>
     <div class="search" role="search"><input id="search" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><div id="search-results" class="search-results" hidden></div></div>
     <nav class="top" aria-label="Site">
       <a href="/docs/" aria-current="page">Docs</a>
@@ -36,81 +36,50 @@
   </div>
 </header>
 <div class="docs">
-  <nav class="sidebar" aria-label="Docs"><p class="nav-title">Getting started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/installation">Installation</a></li><li><a href="/docs/first-steps">First steps</a></li></ul><p class="nav-title">Guides</p><ul><li><a href="/docs/guides/toolchains" aria-current="page">Install and switch toolchains</a></li><li><a href="/docs/guides/pin-a-toolchain">Pin a toolchain</a></li><li><a href="/docs/guides/existing-project">Use zan with a Lake project</a></li><li><a href="/docs/guides/proxies">How the proxies work</a></li><li><a href="/docs/guides/fast-lake-env">Fast lake env and setup-file</a></li><li><a href="/docs/guides/elan">Use zan next to elan</a></li><li><a href="/docs/guides/vscode">Editors (VS Code)</a></li><li><a href="/docs/guides/ci">CI</a></li><li><a href="/docs/guides/shell-completions">Shell completions</a></li><li><a href="/docs/guides/cache-get">zan cache get</a></li><li><a href="/docs/guides/disk-space">See and free disk space <span class="tag">planned</span></a></li><li><a href="/docs/guides/new-project">zan new and zan init <span class="tag">planned</span></a></li><li><a href="/docs/guides/doctor">zan doctor <span class="tag">planned</span></a></li><li><a href="/docs/guides/update-and-uninstall">Update and remove zan <span class="tag">planned</span></a></li></ul><p class="nav-title">Concepts</p><ul><li><a href="/docs/concepts/toolchain-resolution">Toolchain resolution</a></li><li><a href="/docs/concepts/store">The store</a></li><li><a href="/docs/concepts/caches">Caches and records</a></li><li><a href="/docs/concepts/traces">Lake traces and hashes</a></li><li><a href="/docs/concepts/compatibility">Compatibility</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/environment">Environment variables</a></li><li><a href="/docs/reference/files">Files and directories</a></li><li><a href="/docs/reference/exit-codes">Exit codes</a></li><li><a href="/docs/errors/">Error codes</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/faq">FAQ</a></li></ul></nav>
-  <details class="docs-menu"><summary>Menu</summary><nav aria-label="Docs"><p class="nav-title">Getting started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/installation">Installation</a></li><li><a href="/docs/first-steps">First steps</a></li></ul><p class="nav-title">Guides</p><ul><li><a href="/docs/guides/toolchains" aria-current="page">Install and switch toolchains</a></li><li><a href="/docs/guides/pin-a-toolchain">Pin a toolchain</a></li><li><a href="/docs/guides/existing-project">Use zan with a Lake project</a></li><li><a href="/docs/guides/proxies">How the proxies work</a></li><li><a href="/docs/guides/fast-lake-env">Fast lake env and setup-file</a></li><li><a href="/docs/guides/elan">Use zan next to elan</a></li><li><a href="/docs/guides/vscode">Editors (VS Code)</a></li><li><a href="/docs/guides/ci">CI</a></li><li><a href="/docs/guides/shell-completions">Shell completions</a></li><li><a href="/docs/guides/cache-get">zan cache get</a></li><li><a href="/docs/guides/disk-space">See and free disk space <span class="tag">planned</span></a></li><li><a href="/docs/guides/new-project">zan new and zan init <span class="tag">planned</span></a></li><li><a href="/docs/guides/doctor">zan doctor <span class="tag">planned</span></a></li><li><a href="/docs/guides/update-and-uninstall">Update and remove zan <span class="tag">planned</span></a></li></ul><p class="nav-title">Concepts</p><ul><li><a href="/docs/concepts/toolchain-resolution">Toolchain resolution</a></li><li><a href="/docs/concepts/store">The store</a></li><li><a href="/docs/concepts/caches">Caches and records</a></li><li><a href="/docs/concepts/traces">Lake traces and hashes</a></li><li><a href="/docs/concepts/compatibility">Compatibility</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/environment">Environment variables</a></li><li><a href="/docs/reference/files">Files and directories</a></li><li><a href="/docs/reference/exit-codes">Exit codes</a></li><li><a href="/docs/errors/">Error codes</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/faq">FAQ</a></li></ul></nav></details>
+  <nav class="sidebar" aria-label="Docs"><p class="nav-title">Start here</p><ul><li><a href="/docs/">What is zan?</a></li><li><a href="/docs/installation">Install zan</a></li><li><a href="/docs/first-steps">Your first project</a></li><li><a href="/docs/guides/mathlib">Use Mathlib</a></li></ul><p class="nav-title">Everyday use</p><ul><li><a href="/docs/guides/toolchains" aria-current="page">Choose a Lean version</a></li><li><a href="/docs/guides/existing-project">Work on an existing project</a></li><li><a href="/docs/guides/vscode">Set up VS Code</a></li><li><a href="/docs/guides/disk-space">Free disk space</a></li><li><a href="/docs/guides/update-and-uninstall">Update or remove zan</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/guides/elan">Coming from elan</a></li><li><a href="/docs/guides/troubleshooting">Fix a problem</a></li><li><a href="/docs/faq">Questions</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/settings">Settings</a></li><li><a href="/docs/errors/">Error codes</a></li></ul></nav>
+  <details class="docs-menu"><summary>Menu</summary><nav aria-label="Docs"><p class="nav-title">Start here</p><ul><li><a href="/docs/">What is zan?</a></li><li><a href="/docs/installation">Install zan</a></li><li><a href="/docs/first-steps">Your first project</a></li><li><a href="/docs/guides/mathlib">Use Mathlib</a></li></ul><p class="nav-title">Everyday use</p><ul><li><a href="/docs/guides/toolchains" aria-current="page">Choose a Lean version</a></li><li><a href="/docs/guides/existing-project">Work on an existing project</a></li><li><a href="/docs/guides/vscode">Set up VS Code</a></li><li><a href="/docs/guides/disk-space">Free disk space</a></li><li><a href="/docs/guides/update-and-uninstall">Update or remove zan</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/guides/elan">Coming from elan</a></li><li><a href="/docs/guides/troubleshooting">Fix a problem</a></li><li><a href="/docs/faq">Questions</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/settings">Settings</a></li><li><a href="/docs/errors/">Error codes</a></li></ul></nav></details>
   <main id="main" class="doc">
     <article>
-      <p class="crumb">Guides</p>
-      <h1>Install and switch toolchains</h1>
-      <p class="status"><span class="badge available">Available on main</span> <span class="status-note">This works in a build of the main branch. It is not in a release yet.</span></p>
-      <h2 id="toolchain-names">Toolchain names<a class="anchor" href="#toolchain-names" aria-label="Link to this section">#</a></h2>
-<p>zan accepts the same toolchain names as elan. These names all work with <code>zan toolchain install</code>:</p>
-<div class="table-wrap"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tbody><tr><td><code>stable</code></td><td>The newest stable release in the catalogue</td></tr><tr><td><code>beta</code></td><td>The newest release candidate</td></tr><tr><td><code>nightly</code></td><td>The newest nightly build</td></tr><tr><td><code>v4.37.1</code> or <code>4.37.1</code></td><td>A release of <code>leanprover/lean4</code></td></tr><tr><td><code>leanprover/lean4:v4.37.1</code></td><td>The full name. <code>lean-toolchain</code> files use this form</td></tr><tr><td><code>nightly-2026-12-20</code></td><td>A nightly build of <code>leanprover/lean4-nightly</code></td></tr></tbody></table></div>
-<p>zan shows the full name in its output, for example <code>leanprover/lean4:v4.37.1</code>.</p>
-<h2 id="install">Install<a class="anchor" href="#install" aria-label="Link to this section">#</a></h2>
+      <h1>Choose a Lean version</h1>
+      <p>Each project has a file named <code>lean-toolchain</code> with the version of Lean it uses. zan reads it, and installs that version if you don't have it. Most of the time there is nothing for you to do.</p>
+<h2 id="see-what-you-have">See what you have<a class="anchor" href="#see-what-you-have" aria-label="Link to this section">#</a></h2>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain list</span>
+<span class="line out">  leanprover/lean4:v4.37.1    3.2 GiB</span>
+<span class="line out">Available: stable v4.37.1 · beta v4.38.0-rc2 · nightly nightly-2026-12-20</span></code></pre></div>
+<p>In a project, this shows the version in use and where the choice comes from:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain show</span>
+<span class="line out">leanprover/lean4:v4.37.1 (installed)</span>
+<span class="line out">  from /home/ada/hello/lean-toolchain</span></code></pre></div>
+<h2 id="change-the-version-of-a-project">Change the version of a project<a class="anchor" href="#change-the-version-of-a-project" aria-label="Link to this section">#</a></h2>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain pin beta</span>
+<span class="line out">Pinned beta (v4.38.0-rc2) in /home/ada/hello/lean-toolchain</span></code></pre></div>
+<p>If the project uses Mathlib, change Mathlib instead, with <code>lake update</code>. Mathlib decides which Lean it needs.</p>
+<h2 id="set-a-version-for-everything-else">Set a version for everything else<a class="anchor" href="#set-a-version-for-everything-else" aria-label="Link to this section">#</a></h2>
+<p>Outside a project, zan uses your default:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain default stable</span>
+<span class="line out">The default toolchain is stable (v4.37.1)</span></code></pre></div>
+<h2 id="try-a-version-once">Try a version once<a class="anchor" href="#try-a-version-once" aria-label="Link to this section">#</a></h2>
+<p>Put a plus sign and a version after <code>lean</code> or <code>lake</code>:</p>
+<div class="code" data-lang="sh"><pre><code>lean +beta --version</code></pre></div>
+<h2 id="install-or-remove-a-version">Install or remove a version<a class="anchor" href="#install-or-remove-a-version" aria-label="Link to this section">#</a></h2>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain install stable</span>
 <span class="line out">Downloading leanprover/lean4:v4.37.1 (630.6 MiB)</span>
 <span class="line out">Installed leanprover/lean4:v4.37.1 in 41.4s (3.2 GiB; 170.6 KiB shared)</span>
-<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain install stable</span>
-<span class="line out">leanprover/lean4:v4.37.1 is already installed</span></code></pre></div>
-<p>You can give more than one name. If two processes install the same toolchain at the same time, the second one waits for the first.</p>
-<p>zan knows the releases that are in its catalogue. The catalogue is part of the binary, and it lists every <code>lean4</code> release and the nightly builds of the last 120 days. A name that is not in the catalogue gives an error:</p>
-<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain install foo</span>
-<span class="line out">error[Z0501]: `leanprover/lean4:foo` is not a known release</span>
-<span class="line out">  cause: this zan knows the releases of `leanprover/lean4` and the nightly builds of the last 120 days</span>
-<span class="line out">hint: Run `zan toolchain list` to see the newest releases. A newer zan knows newer releases</span></code></pre></div>
-<p>zan installs only archives whose SHA-256 is in the catalogue. GitHub publishes no SHA-256 for releases before v4.20.0, so zan does not install those releases. If elan installed one of them, zan can still use it.</p>
-<h2 id="list">List<a class="anchor" href="#list" aria-label="Link to this section">#</a></h2>
-<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain list</span>
-<span class="line out">  leanprover/lean4:v4.38.0-rc2    3.4 GiB</span>
-<span class="line out">  leanprover/lean4:v4.37.1        3.2 GiB</span>
-<span class="line out">Available: stable v4.37.1 · beta v4.38.0-rc2 · nightly nightly-2026-12-20</span></code></pre></div>
-<p>The list shows the newest toolchain first. If elan installed toolchains, zan shows them too, with <code>(elan)</code>:</p>
-<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain list</span>
-<span class="line out">  leanprover/lean4:v4.37.1    3.2 GiB</span>
-<span class="line out">  leanprover/lean4:v4.36.0             (elan)</span>
-<span class="line out">  leanprover/lean4:v4.35.0             (elan)</span>
-<span class="line out">Available: stable v4.37.1 · beta v4.38.0-rc2 · nightly nightly-2026-12-20</span></code></pre></div>
-<p>The sizes are the unpacked sizes. Two toolchains share the files that are the same, so they use less disk together than the sum. See <a href="/docs/concepts/store">The store</a>.</p>
-<h2 id="uninstall">Uninstall<a class="anchor" href="#uninstall" aria-label="Link to this section">#</a></h2>
-<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain uninstall beta</span>
+<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain uninstall beta</span>
 <span class="line out">Removed leanprover/lean4:v4.38.0-rc2</span></code></pre></div>
-<p>zan does not remove a toolchain that elan installed. It tells you the elan command:</p>
-<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain uninstall leanprover/lean4:v4.36.0</span>
-<span class="line out">error[Z0501]: zan did not install `leanprover/lean4:v4.36.0`</span>
-<span class="line out">  cause: elan installed this toolchain, and zan does not remove the toolchains of elan</span>
-<span class="line out">hint: Run `elan toolchain uninstall leanprover/lean4:v4.36.0`</span></code></pre></div>
-<div class="callout note"><p class="callout-title">Note</p><p><code>uninstall</code> removes the toolchain directory, but the files stay in the store. In a test, the store was 9.7 GB after we removed two of three toolchains. <code>zan gc</code> will remove the files that no toolchain uses. It is <a href="/docs/guides/disk-space">planned for v0.1</a>.</p></div>
-<h2 id="use-another-toolchain-for-one-command">Use another toolchain for one command<a class="anchor" href="#use-another-toolchain-for-one-command" aria-label="Link to this section">#</a></h2>
-<p>Put <code>+</code> and a toolchain name first. This works with <code>zan</code> and with each proxy:</p>
-<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan +beta toolchain show</span>
-<span class="line out">leanprover/lean4:v4.38.0-rc2 (installed)</span>
-<span class="line out">  from channel beta</span>
-<span class="line out">  set by the +toolchain argument</span>
-<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>lean +beta --version</span>
-<span class="line out">Lean (version 4.38.0-rc2, x86_64-unknown-linux-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)</span></code></pre></div>
-<p><code>zan --toolchain beta</code> does the same as <code>zan +beta</code>. A proxy installs a release that is not installed yet, and prints a note when it does.</p>
-<h2 id="use-another-toolchain-in-a-shell">Use another toolchain in a shell<a class="anchor" href="#use-another-toolchain-in-a-shell" aria-label="Link to this section">#</a></h2>
-<p>Set <code>ZAN_TOOLCHAIN</code>. zan also reads <code>ELAN_TOOLCHAIN</code>, so scripts written for elan keep working:</p>
-<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>ZAN_TOOLCHAIN=beta zan toolchain show</span>
-<span class="line out">leanprover/lean4:v4.38.0-rc2 (installed)</span>
-<span class="line out">  from channel beta</span>
-<span class="line out">  set by ZAN_TOOLCHAIN in the environment</span></code></pre></div>
-<p>The variable comes before the project files. <a href="/docs/concepts/toolchain-resolution">Toolchain resolution</a> gives the full order.</p>
-<h2 id="find-a-program">Find a program<a class="anchor" href="#find-a-program" aria-label="Link to this section">#</a></h2>
-<p><code>zan toolchain which</code> prints the path of a program in the active toolchain. It installs the toolchain first if it is not installed:</p>
-<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain which lean</span>
-<span class="line out">/home/ada/.cache/zan/toolchains-v1/leanprover--lean4---v4.37.1/bin/lean</span></code></pre></div>
-      <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/first-steps"><span>Previous</span>First steps</a><a class="next" href="/docs/guides/pin-a-toolchain"><span>Next</span>Pin a toolchain</a></nav>
+<h2 id="names-you-can-use">Names you can use<a class="anchor" href="#names-you-can-use" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Meaning</th></tr></thead><tbody><tr><td><code>stable</code></td><td>The newest finished release. Use this if you are not sure</td></tr><tr><td><code>beta</code></td><td>The next release, for testing</td></tr><tr><td><code>nightly</code></td><td>Last night's build of Lean</td></tr><tr><td><code>v4.37.1</code></td><td>One exact release</td></tr><tr><td><code>nightly-2026-12-20</code></td><td>The build of one day</td></tr></tbody></table></div>
+<p>The long form <code>leanprover/lean4:v4.37.1</code> means the same as <code>v4.37.1</code>.</p>
+      <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/guides/mathlib"><span>Previous</span>Use Mathlib</a><a class="next" href="/docs/guides/existing-project"><span>Next</span>Work on an existing project</a></nav>
       <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/guides/toolchains.md">Edit this page on GitHub</a></p>
     </article>
   </main>
-  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#toolchain-names">Toolchain names</a></li><li class="l2"><a href="#install">Install</a></li><li class="l2"><a href="#list">List</a></li><li class="l2"><a href="#uninstall">Uninstall</a></li><li class="l2"><a href="#use-another-toolchain-for-one-command">Use another toolchain for one command</a></li><li class="l2"><a href="#use-another-toolchain-in-a-shell">Use another toolchain in a shell</a></li><li class="l2"><a href="#find-a-program">Find a program</a></li></ul></aside>
+  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#see-what-you-have">See what you have</a></li><li class="l2"><a href="#change-the-version-of-a-project">Change the version of a project</a></li><li class="l2"><a href="#set-a-version-for-everything-else">Set a version for everything else</a></li><li class="l2"><a href="#try-a-version-once">Try a version once</a></li><li class="l2"><a href="#install-or-remove-a-version">Install or remove a version</a></li><li class="l2"><a href="#names-you-can-use">Names you can use</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="bar">
-    <p>zan is free software under the Apache 2.0 or MIT license. It is not an official Lean FRO project.</p>
-    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases">Releases</a> · <a href="https://github.com/tamnd/zan/blob/main/CHANGELOG.md">Changelog</a> · <a href="/llms.txt">llms.txt</a></p>
+    <p>zan is free and open source. It is not an official Lean project.</p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases">Releases</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
   </div>
 </footer>
 </body>
