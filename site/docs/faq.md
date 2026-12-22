@@ -1,47 +1,33 @@
-# FAQ
+# Questions
 
 ## Is zan an official Lean project?
 
-No. zan is an independent project. It is not made by the Lean FRO. Please report problems with zan to the [zan issue tracker](https://github.com/tamnd/zan/issues), not to Lean or Lake.
+No. It is independent of the Lean FRO, which makes Lean. Please report problems with zan to [zan](https://github.com/tamnd/zan/issues).
 
-## Do I have to change my project?
+## Is it ready to use?
 
-No. zan reads `lean-toolchain`, `lakefile.lean` or `lakefile.toml`, and `lake-manifest.json` as they are. You can use zan and elan on the same project. See [Use zan with an existing Lake project](/docs/guides/existing-project).
+It works, but it is young. The first real release, 0.1, isn't out yet. Your projects stay ordinary Lean projects, so you can go back to elan at any time.
 
-## Can I keep elan?
+## Do I still need elan?
 
-Yes. The commands of zan never write to `~/.elan`. It uses the toolchains that elan installed. If you remove the zan links from `PATH`, elan works as before. See [Use zan next to elan](/docs/guides/elan).
+No. If you have it, you can keep it. See [Coming from elan](/docs/guides/elan).
 
-## Why does the release on GitHub not do what the docs say?
+## Do I still need Lake?
 
-The docs describe the main branch. The v0.0.2 release came before the toolchain commands and the proxies. [Build zan from source](/docs/installation) to use them.
+Yes, and you have it. Lake comes with Lean and builds your project. zan starts the right one.
 
-## Why can zan not install Lean 4.19 or older?
+## Does zan make my proofs check faster?
 
-zan installs a release only if it knows the SHA-256 of the archive. GitHub publishes the SHA-256 only for releases from v4.20.0. For older releases, zan stops with [Z0503](/docs/errors/Z0503). elan can still install them, and zan uses a toolchain that elan installed.
+No. Lean checks proofs at the same speed. zan shortens the waiting around it: setting up projects, and the small Lake commands that editors run all the time.
 
-## A new Lean release is out. Why does zan not know it?
+## Which systems does it run on?
 
-zan has a list of releases, with the SHA-256 of each archive, inside its binary. A CI job updates the list in the zan repository. Build zan again from main to get the new list. `zan toolchain list` shows the releases that your build knows:
+Linux, macOS and Windows. We test on all three. Some of the speed-ups are not on Windows yet.
 
-```console
-$ zan toolchain list
-  leanprover/lean4:v4.37.1    3.2 GiB
-Available: stable v4.37.1 · beta v4.38.0-rc2 · nightly nightly-2026-12-20
-```
+## Does zan collect data?
 
-## How do I get the Mathlib cache?
+No. It connects to the internet only to download what you ask for, or a version of Lean that a project needs. To stop all downloads, set `ZAN_OFFLINE=1`.
 
-Run `lake exe cache get` as before. It goes through the `lake` proxy and works the same as with elan. A faster `zan cache get` for Mathlib is [planned for v0.1](/docs/guides/cache-get#the-mathlib-cache). `zan cache get --lake`, for packages that publish to a Lake cache service, works today.
+## Where does zan keep its files?
 
-## Which systems does zan support?
-
-The plan for v0.1 has two tiers. Tier 1 is Linux on x86_64 and aarch64, and macOS on arm64. Tier 2 is macOS on x86_64 and Windows on x86_64. The examples in these docs come from Linux on x86_64.
-
-## Where does zan connect to?
-
-zan downloads toolchains from `releases.lean-lang.org`, and nightly toolchains from GitHub. It does not send usage data. With `--offline` or `ZAN_OFFLINE=1`, it does not connect at all.
-
-## How do I remove zan?
-
-Remove the binary, the links and the store. The steps are in [Installation](/docs/installation#remove-zan).
+In `~/.cache/zan` on Linux and macOS, and in `%LOCALAPPDATA%\zan\cache` on Windows. See [Settings](/docs/reference/settings) to change it.

@@ -4,27 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Why zan · zan</title>
-<meta name="description" content="The problems with Lean tooling that zan works on, the targets it must meet, and what it does not try to do.">
+<meta name="description" content="Why we are making a new tool for Lean, and what it will not change.">
 <link rel="canonical" href="https://zan.tamnd.com/why">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="zan">
 <meta property="og:title" content="Why zan · zan">
-<meta property="og:description" content="The problems with Lean tooling that zan works on, the targets it must meet, and what it does not try to do.">
+<meta property="og:description" content="Why we are making a new tool for Lean, and what it will not change.">
 <meta property="og:url" content="https://zan.tamnd.com/why">
 <meta property="og:image" content="https://zan.tamnd.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/jetbrains-mono-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-sans-3-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="bar">
-    <a class="brand" href="/" aria-label="zan home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="mark-bg" width="32" height="32" rx="5"/><path class="mark-z" d="M7.5 9.5H21M11 22.5h13.5"/><path class="mark-d" d="M20.5 6.5H27L7.5 26.5H5z"/></svg><span>zan</span></a>
+    <a class="brand" href="/" aria-label="zan home"><svg class="wordmark" viewBox="0 0 70 24" aria-hidden="true"><path d="M2 3.2H17L3 20.8H18M24 3L34 20.5L44 3M28 10H40M51 21.5V4L67 20V2.5"/></svg></a>
     
     <nav class="top" aria-label="Site">
       <a href="/docs/">Docs</a>
@@ -38,70 +38,35 @@
 <div class="wrap narrow">
   <header class="page-head">
     <h1>Why zan</h1>
-    <p class="lede">Much of the time that you wait in a Lean project goes to the tools around Lean, not to Lean. zan works on those tools and leaves Lean and Lake as they are.</p>
+    <p class="lede">Lean is a joy to use once it runs. Getting there, and staying there, should be easier.</p>
   </header>
 
   <section>
-    <h2>The problems</h2>
-    <h3>Small commands load the full workspace</h3>
-    <p>A command such as <code>lake env</code> loads the full workspace before it answers. On a Mathlib project, this costs seconds of CPU time and about 820 MB of memory. The editor runs <code>lake setup-file</code> each time it opens a file, and that has the same cost.</p>
-    <h3>Toolchains fill the disk</h3>
-    <p>Each toolchain uses about 3.5 GB of disk, and a new release comes out every month. Old toolchains stay on disk until you remove them by hand.</p>
-    <h3>Each project has its own Mathlib</h3>
-    <p>Each Mathlib project keeps its own copy of the Mathlib build, which is 7 GB or more. Five projects on one machine keep five copies.</p>
-    <h3>A cache miss can start a long build</h3>
-    <p>If the toolchain and the Mathlib cache do not match, <code>lake build</code> can start to compile Mathlib from source, with no warning.</p>
+    <h2>Getting started takes too many steps</h2>
+    <p>Before a first proof, a newcomer meets elan, Lake, toolchains and the Mathlib cache. Each is a good tool, and each has its own commands and its own errors. zan puts them behind one command.</p>
   </section>
 
   <section>
-    <h2>What zan does about them</h2>
-    <h3>One store for each machine</h3>
-    <p>zan keeps each file once, by the hash of its content, and links projects and toolchains to it. Today the store holds toolchains. Two releases of Lean share only a part of their files: 247 MiB of 3.4 GiB for 4.37.1 and 4.38.0-rc2. The large savings come when caches and dependencies move into the store, in later releases. <a href="/docs/concepts/store">The store</a> explains how.</p>
-    <h3>Answers without a workspace load</h3>
-    <p>The <code>lake</code> link answers <code>lake env</code> and <code>lake setup-file</code> from a record when their inputs did not change. For every other command, it runs Lake. <a href="/docs/guides/fast-lake-env">Fast lake env and setup-file</a> has the details and our numbers.</p>
-    <h3>A check before a build</h3>
-    <p>From v0.3, zan computes Lake's traces itself. If a build would compile modules that should come from the cache, zan stops it and tells you why. This is not done yet.</p>
+    <h2>One wrong step costs hours</h2>
+    <p>If the versions of Lean and Mathlib don't match, Lake may start to build all of Mathlib on your computer. We want zan to notice this before it starts, and to tell you what to do. That part is <a href="/roadmap">planned for 0.3</a>.</p>
   </section>
 
   <section>
-    <h2>Targets</h2>
-    <p>Each target is an exit criterion of a milestone. A release does not ship until its criteria pass. zan does not meet these targets yet.</p>
-    <div class="table-wrap"><table>
-      <thead><tr><th>Operation</th><th>Today</th><th>zan target</th><th>Release</th></tr></thead>
-      <tbody>
-        <tr><td><code>lake env</code> and <code>lake setup-file</code> on a Mathlib project</td><td>seconds, about 820 MB</td><td>under 5 ms, under 15 MB</td><td>0.1</td></tr>
-        <tr><td><code>cache get</code> when all files are present</td><td>2.4 s to 9.5 s</td><td>under 20 ms</td><td>0.1</td></tr>
-        <tr><td>New project on a Mathlib revision that is already on the machine</td><td>minutes and 7 GB of disk</td><td>under 1 s and under 50 MB</td><td>0.2</td></tr>
-        <tr><td>No-op build of a Mathlib-sized project</td><td>1.58 s</td><td>under 15 ms</td><td>0.3</td></tr>
-        <tr><td>Elaboration of a Lean file</td><td>set by Lean</td><td>the same, because zan does not change Lean</td><td>none</td></tr>
-      </tbody>
-    </table></div>
-    <p class="muted">Sources for the "Today" column: the no-op build from <a href="https://github.com/leanprover/lean4/issues/17179">lean4#17179</a>, and <code>cache get</code> from a 2023 thread on the Lean Zulip. The <code>lake env</code> and new-project rows come from our own runs on a busy shared machine, so they give only "seconds" and "minutes". We will replace each row with runs on a quiet benchmark host.</p>
-    <p>On a small project, the <code>lake env</code> record already works: 217 ms with Lake, 10.7 ms with zan.</p>
+    <h2>Small waits add up</h2>
+    <p>An editor asks Lake a question each time you open a file. zan remembers the answer while nothing has changed. In a small project on our test server, one of these questions took 297 ms with Lake and 8 ms with zan.</p>
   </section>
 
   <section>
-    <h2>Same result first, then speed</h2>
-    <p>zan must give the same result as the tool it replaces. The milestones test this before they test speed:</p>
-    <ul>
-      <li>Toolchain resolution gives the same answer as elan in all of at least 1,000 test cases.</li>
-      <li>The <code>.lake/build</code> tree from <code>zan cache get</code> is bit-identical to the tree from <code>lake exe cache get</code>.</li>
-      <li>A recorded <code>setup-file</code> answer has the same output and exit code as <code>lake setup-file</code> on 10,000 replayed requests.</li>
-      <li>Native traces are byte-identical to the traces of Lake for every module.</li>
-    </ul>
-    <p>If trace parity fails for a toolchain, zan makes no native decisions for that toolchain. The proxies use Lake for it.</p>
+    <h2>Lean fills the disk</h2>
+    <p>Each version of Lean takes 3.5 GB, and each project has its own 7 GB copy of Mathlib. zan already shows you where the space goes. Sharing one Mathlib between projects is planned for 0.2.</p>
   </section>
 
   <section>
-    <h2>What zan does not do</h2>
-    <ul>
-      <li>zan does not replace Lean. Elaboration takes the same time with zan.</li>
-      <li>zan does not change the format of your project files. Your project stays a Lake project and builds with elan and Lake.</li>
-      <li>zan does not need a change to your editor settings.</li>
-    </ul>
+    <h2>What stays the same</h2>
+    <p>zan doesn't change Lean, and it doesn't change your project files. A project made with zan is an ordinary Lean project that anyone can build without it. Where zan answers in place of another tool, we test that the answer is the same before we care about speed.</p>
     <div class="actions">
-      <a class="button primary" href="/docs/installation">Install from source</a>
-      <a class="button" href="/roadmap">Read the roadmap</a>
+      <a class="button primary" href="/docs/installation">Install zan</a>
+      <a class="button" href="/roadmap">See the roadmap</a>
     </div>
   </section>
 </div>
@@ -109,8 +74,8 @@
 </main>
 <footer class="site-footer">
   <div class="bar">
-    <p>zan is free software under the Apache 2.0 or MIT license. It is not an official Lean FRO project.</p>
-    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases">Releases</a> · <a href="https://github.com/tamnd/zan/blob/main/CHANGELOG.md">Changelog</a> · <a href="/llms.txt">llms.txt</a></p>
+    <p>zan is free and open source. It is not an official Lean project.</p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases">Releases</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
   </div>
 </footer>
 </body>

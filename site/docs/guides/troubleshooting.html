@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix a problem · zan</title>
+<meta name="description" content="Let zan check your setup, and find answers to common problems.">
+<link rel="canonical" href="https://zan.tamnd.com/docs/guides/troubleshooting">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zan">
+<meta property="og:title" content="Fix a problem · zan">
+<meta property="og:description" content="Let zan check your setup, and find answers to common problems.">
+<meta property="og:url" content="https://zan.tamnd.com/docs/guides/troubleshooting">
+<meta property="og:image" content="https://zan.tamnd.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/source-sans-3-roman.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="zan home"><svg class="wordmark" viewBox="0 0 70 24" aria-hidden="true"><path d="M2 3.2H17L3 20.8H18M24 3L34 20.5L44 3M28 10H40M51 21.5V4L67 20V2.5"/></svg></a>
+    <div class="search" role="search"><input id="search" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><div id="search-results" class="search-results" hidden></div></div>
+    <nav class="top" aria-label="Site">
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a href="/why">Why</a>
+      <a href="/roadmap">Roadmap</a>
+      <a class="gh" href="https://github.com/tamnd/zan" aria-label="zan on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <nav class="sidebar" aria-label="Docs"><p class="nav-title">Start here</p><ul><li><a href="/docs/">What is zan?</a></li><li><a href="/docs/installation">Install zan</a></li><li><a href="/docs/first-steps">Your first project</a></li><li><a href="/docs/guides/mathlib">Use Mathlib</a></li></ul><p class="nav-title">Everyday use</p><ul><li><a href="/docs/guides/toolchains">Choose a Lean version</a></li><li><a href="/docs/guides/existing-project">Work on an existing project</a></li><li><a href="/docs/guides/vscode">Set up VS Code</a></li><li><a href="/docs/guides/disk-space">Free disk space</a></li><li><a href="/docs/guides/update-and-uninstall">Update or remove zan</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/guides/elan">Coming from elan</a></li><li><a href="/docs/guides/troubleshooting" aria-current="page">Fix a problem</a></li><li><a href="/docs/faq">Questions</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/settings">Settings</a></li><li><a href="/docs/errors/">Error codes</a></li></ul></nav>
+  <details class="docs-menu"><summary>Menu</summary><nav aria-label="Docs"><p class="nav-title">Start here</p><ul><li><a href="/docs/">What is zan?</a></li><li><a href="/docs/installation">Install zan</a></li><li><a href="/docs/first-steps">Your first project</a></li><li><a href="/docs/guides/mathlib">Use Mathlib</a></li></ul><p class="nav-title">Everyday use</p><ul><li><a href="/docs/guides/toolchains">Choose a Lean version</a></li><li><a href="/docs/guides/existing-project">Work on an existing project</a></li><li><a href="/docs/guides/vscode">Set up VS Code</a></li><li><a href="/docs/guides/disk-space">Free disk space</a></li><li><a href="/docs/guides/update-and-uninstall">Update or remove zan</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/guides/elan">Coming from elan</a></li><li><a href="/docs/guides/troubleshooting" aria-current="page">Fix a problem</a></li><li><a href="/docs/faq">Questions</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/settings">Settings</a></li><li><a href="/docs/errors/">Error codes</a></li></ul></nav></details>
+  <main id="main" class="doc">
+    <article>
+      <h1>Fix a problem</h1>
+      <p>Start here:</p>
+<div class="code" data-lang="sh"><pre><code>zan doctor</code></pre></div>
+<p>It checks your setup and prints one line for each check. When something is wrong, the line below it starts with <code>fix:</code> and tells you what to do.</p>
+<h2 id="lean-or-lake-is-not-found"><code>lean</code> or <code>lake</code> is not found<a class="anchor" href="#lean-or-lake-is-not-found" aria-label="Link to this section">#</a></h2>
+<p>Your terminal doesn't know where zan is. Open a new terminal first. If that doesn't help, check the <code>PATH</code> step on the <a href="/docs/installation">install page</a>.</p>
+<h2 id="the-wrong-version-of-lean-runs">The wrong version of Lean runs<a class="anchor" href="#the-wrong-version-of-lean-runs" aria-label="Link to this section">#</a></h2>
+<div class="code" data-lang="sh"><pre><code>zan toolchain show</code></pre></div>
+<p>This tells you which version is in use and which file decided it. If zan is right but <code>lean --version</code> says something else, another program provides <code>lean</code>. See <a href="/docs/guides/elan#which-one-runs">Which one runs?</a></p>
+<h2 id="lake-builds-all-of-mathlib">Lake builds all of Mathlib<a class="anchor" href="#lake-builds-all-of-mathlib" aria-label="Link to this section">#</a></h2>
+<p>Stop it with Ctrl+C and run <code>zan cache get</code>. See <a href="/docs/guides/mathlib#if-lake-starts-to-build-mathlib">Use Mathlib</a>.</p>
+<h2 id="unknown-module-prefix-mathlib"><code>unknown module prefix &#x27;Mathlib&#x27;</code><a class="anchor" href="#unknown-module-prefix-mathlib" aria-label="Link to this section">#</a></h2>
+<p>The project doesn't have Mathlib yet, or you are in the wrong folder. Go to the folder with <code>lean-toolchain</code> and run <code>lake update</code>. If <code>lakefile.toml</code> doesn't mention Mathlib, <a href="/docs/guides/mathlib">start a project that does</a>.</p>
+<h2 id="a-download-fails">A download fails<a class="anchor" href="#a-download-fails" aria-label="Link to this section">#</a></h2>
+<p>Run the command again. If you are behind a company proxy with its own certificate, tell zan where the certificate file is:</p>
+<div class="code" data-lang="sh"><pre><code>export ZAN_CA_BUNDLE=/path/to/certificate.pem</code></pre></div>
+<h2 id="the-disk-is-full">The disk is full<a class="anchor" href="#the-disk-is-full" aria-label="Link to this section">#</a></h2>
+<p>See <a href="/docs/guides/disk-space">Free disk space</a>.</p>
+<h2 id="an-error-has-a-code">An error has a code<a class="anchor" href="#an-error-has-a-code" aria-label="Link to this section">#</a></h2>
+<p>Errors from zan have a code such as <code>Z0501</code>. Ask zan about it, or look it up in the <a href="/docs/errors/">list of codes</a>:</p>
+<div class="code" data-lang="sh"><pre><code>zan help Z0501</code></pre></div>
+<h2 id="ask-for-help">Ask for help<a class="anchor" href="#ask-for-help" aria-label="Link to this section">#</a></h2>
+<p>Run <code>zan doctor --report</code>. It prints a summary of your setup without your name, your folders or any passwords. Paste it into a <a href="https://github.com/tamnd/zan/issues">new issue</a> and describe what happened.</p>
+<p>For questions about Lean itself, the <a href="https://leanprover.zulipchat.com">Lean Zulip chat</a> is friendly to beginners.</p>
+      <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/guides/elan"><span>Previous</span>Coming from elan</a><a class="next" href="/docs/faq"><span>Next</span>Questions</a></nav>
+      <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/guides/troubleshooting.md">Edit this page on GitHub</a></p>
+    </article>
+  </main>
+  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#lean-or-lake-is-not-found">lean or lake is not found</a></li><li class="l2"><a href="#the-wrong-version-of-lean-runs">The wrong version of Lean runs</a></li><li class="l2"><a href="#lake-builds-all-of-mathlib">Lake builds all of Mathlib</a></li><li class="l2"><a href="#unknown-module-prefix-mathlib">unknown module prefix &#x27;Mathlib&#x27;</a></li><li class="l2"><a href="#a-download-fails">A download fails</a></li><li class="l2"><a href="#the-disk-is-full">The disk is full</a></li><li class="l2"><a href="#an-error-has-a-code">An error has a code</a></li><li class="l2"><a href="#ask-for-help">Ask for help</a></li></ul></aside>
+</div>
+<footer class="site-footer">
+  <div class="bar">
+    <p>zan is free and open source. It is not an official Lean project.</p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases">Releases</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
+  </div>
+</footer>
+</body>
+</html>

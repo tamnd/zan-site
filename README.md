@@ -46,15 +46,17 @@ The server maps `/why` to `why.html` and serves `404.html` for unknown paths, as
 
 ## Writing docs
 
-Write in Simple Technical English, as in zan's `STYLE.md`. Show real commands and their real output from a build of zan's main branch. Do not document a flag or a behavior that the code does not have.
+Write for someone who is new to Lean. Say what to do, show the command, and stop. Explain a Lean word the first time it appears, and leave out how zan works inside: that belongs in the zan repository. Use the Simple Technical English of zan's `STYLE.md`.
 
-Each page starts with front matter. `status` is `available`, `library` or `planned`, with an optional release, for example `status: planned v0.1`. A heading can carry a badge, such as `[[available]]` or `[[planned v0.2]]`.
+Show real commands and their real output from a build of zan's main branch. Do not document a flag or a behavior that the code does not have.
+
+Each page starts with front matter that holds its title and description. `docs/nav.toml` sets the order of the pages. Only document what works today. Plans go on the roadmap page.
 
 Write math as LaTeX between `$...$` for inline formulas and `$$...$$` for display formulas. The build turns it into MathML, so the pages have no math script.
 
 ## Fonts
 
-Text uses the system font. Code uses [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono). Formulas use a subset of [STIX Two Math](https://github.com/stipub/stixfonts). Both fonts are under the SIL Open Font License 1.1. The license texts are in `site/fonts/`.
+Text uses [Source Sans 3](https://github.com/adobe-fonts/source-sans). Code uses [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono). Formulas use a subset of [STIX Two Math](https://github.com/stipub/stixfonts). All three are under the SIL Open Font License 1.1. The license texts are in `site/fonts/`.
 
 ## License
 

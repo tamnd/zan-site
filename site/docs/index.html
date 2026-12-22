@@ -3,29 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Introduction · zan</title>
-<meta name="description" content="What zan is, what works on the main branch today, and where to start.">
+<title>What is zan? · zan</title>
+<meta name="description" content="A short introduction to Lean, Lake, Mathlib and zan, for people who are new to all four.">
 <link rel="canonical" href="https://zan.tamnd.com/docs/">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="zan">
-<meta property="og:title" content="Introduction · zan">
-<meta property="og:description" content="What zan is, what works on the main branch today, and where to start.">
+<meta property="og:title" content="What is zan? · zan">
+<meta property="og:description" content="A short introduction to Lean, Lake, Mathlib and zan, for people who are new to all four.">
 <meta property="og:url" content="https://zan.tamnd.com/docs/">
 <meta property="og:image" content="https://zan.tamnd.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/jetbrains-mono-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-sans-3-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/math.css">
 <script src="/docs.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="bar">
-    <a class="brand" href="/" aria-label="zan home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="mark-bg" width="32" height="32" rx="5"/><path class="mark-z" d="M7.5 9.5H21M11 22.5h13.5"/><path class="mark-d" d="M20.5 6.5H27L7.5 26.5H5z"/></svg><span>zan</span></a>
+    <a class="brand" href="/" aria-label="zan home"><svg class="wordmark" viewBox="0 0 70 24" aria-hidden="true"><path d="M2 3.2H17L3 20.8H18M24 3L34 20.5L44 3M28 10H40M51 21.5V4L67 20V2.5"/></svg></a>
     <div class="search" role="search"><input id="search" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><div id="search-results" class="search-results" hidden></div></div>
     <nav class="top" aria-label="Site">
       <a href="/docs/" aria-current="page">Docs</a>
@@ -36,34 +37,40 @@
   </div>
 </header>
 <div class="docs">
-  <nav class="sidebar" aria-label="Docs"><p class="nav-title">Getting started</p><ul><li><a href="/docs/" aria-current="page">Introduction</a></li><li><a href="/docs/installation">Installation</a></li><li><a href="/docs/first-steps">First steps</a></li></ul><p class="nav-title">Guides</p><ul><li><a href="/docs/guides/toolchains">Install and switch toolchains</a></li><li><a href="/docs/guides/pin-a-toolchain">Pin a toolchain</a></li><li><a href="/docs/guides/existing-project">Use zan with a Lake project</a></li><li><a href="/docs/guides/proxies">How the proxies work</a></li><li><a href="/docs/guides/fast-lake-env">Fast lake env and setup-file</a></li><li><a href="/docs/guides/elan">Use zan next to elan</a></li><li><a href="/docs/guides/vscode">Editors (VS Code)</a></li><li><a href="/docs/guides/ci">CI</a></li><li><a href="/docs/guides/shell-completions">Shell completions</a></li><li><a href="/docs/guides/cache-get">zan cache get</a></li><li><a href="/docs/guides/disk-space">See and free disk space <span class="tag">planned</span></a></li><li><a href="/docs/guides/new-project">zan new and zan init <span class="tag">planned</span></a></li><li><a href="/docs/guides/doctor">zan doctor <span class="tag">planned</span></a></li><li><a href="/docs/guides/update-and-uninstall">Update and remove zan <span class="tag">planned</span></a></li></ul><p class="nav-title">Concepts</p><ul><li><a href="/docs/concepts/toolchain-resolution">Toolchain resolution</a></li><li><a href="/docs/concepts/store">The store</a></li><li><a href="/docs/concepts/caches">Caches and records</a></li><li><a href="/docs/concepts/traces">Lake traces and hashes</a></li><li><a href="/docs/concepts/compatibility">Compatibility</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/environment">Environment variables</a></li><li><a href="/docs/reference/files">Files and directories</a></li><li><a href="/docs/reference/exit-codes">Exit codes</a></li><li><a href="/docs/errors/">Error codes</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/faq">FAQ</a></li></ul></nav>
-  <details class="docs-menu"><summary>Menu</summary><nav aria-label="Docs"><p class="nav-title">Getting started</p><ul><li><a href="/docs/" aria-current="page">Introduction</a></li><li><a href="/docs/installation">Installation</a></li><li><a href="/docs/first-steps">First steps</a></li></ul><p class="nav-title">Guides</p><ul><li><a href="/docs/guides/toolchains">Install and switch toolchains</a></li><li><a href="/docs/guides/pin-a-toolchain">Pin a toolchain</a></li><li><a href="/docs/guides/existing-project">Use zan with a Lake project</a></li><li><a href="/docs/guides/proxies">How the proxies work</a></li><li><a href="/docs/guides/fast-lake-env">Fast lake env and setup-file</a></li><li><a href="/docs/guides/elan">Use zan next to elan</a></li><li><a href="/docs/guides/vscode">Editors (VS Code)</a></li><li><a href="/docs/guides/ci">CI</a></li><li><a href="/docs/guides/shell-completions">Shell completions</a></li><li><a href="/docs/guides/cache-get">zan cache get</a></li><li><a href="/docs/guides/disk-space">See and free disk space <span class="tag">planned</span></a></li><li><a href="/docs/guides/new-project">zan new and zan init <span class="tag">planned</span></a></li><li><a href="/docs/guides/doctor">zan doctor <span class="tag">planned</span></a></li><li><a href="/docs/guides/update-and-uninstall">Update and remove zan <span class="tag">planned</span></a></li></ul><p class="nav-title">Concepts</p><ul><li><a href="/docs/concepts/toolchain-resolution">Toolchain resolution</a></li><li><a href="/docs/concepts/store">The store</a></li><li><a href="/docs/concepts/caches">Caches and records</a></li><li><a href="/docs/concepts/traces">Lake traces and hashes</a></li><li><a href="/docs/concepts/compatibility">Compatibility</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/environment">Environment variables</a></li><li><a href="/docs/reference/files">Files and directories</a></li><li><a href="/docs/reference/exit-codes">Exit codes</a></li><li><a href="/docs/errors/">Error codes</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/faq">FAQ</a></li></ul></nav></details>
+  <nav class="sidebar" aria-label="Docs"><p class="nav-title">Start here</p><ul><li><a href="/docs/" aria-current="page">What is zan?</a></li><li><a href="/docs/installation">Install zan</a></li><li><a href="/docs/first-steps">Your first project</a></li><li><a href="/docs/guides/mathlib">Use Mathlib</a></li></ul><p class="nav-title">Everyday use</p><ul><li><a href="/docs/guides/toolchains">Choose a Lean version</a></li><li><a href="/docs/guides/existing-project">Work on an existing project</a></li><li><a href="/docs/guides/vscode">Set up VS Code</a></li><li><a href="/docs/guides/disk-space">Free disk space</a></li><li><a href="/docs/guides/update-and-uninstall">Update or remove zan</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/guides/elan">Coming from elan</a></li><li><a href="/docs/guides/troubleshooting">Fix a problem</a></li><li><a href="/docs/faq">Questions</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/settings">Settings</a></li><li><a href="/docs/errors/">Error codes</a></li></ul></nav>
+  <details class="docs-menu"><summary>Menu</summary><nav aria-label="Docs"><p class="nav-title">Start here</p><ul><li><a href="/docs/" aria-current="page">What is zan?</a></li><li><a href="/docs/installation">Install zan</a></li><li><a href="/docs/first-steps">Your first project</a></li><li><a href="/docs/guides/mathlib">Use Mathlib</a></li></ul><p class="nav-title">Everyday use</p><ul><li><a href="/docs/guides/toolchains">Choose a Lean version</a></li><li><a href="/docs/guides/existing-project">Work on an existing project</a></li><li><a href="/docs/guides/vscode">Set up VS Code</a></li><li><a href="/docs/guides/disk-space">Free disk space</a></li><li><a href="/docs/guides/update-and-uninstall">Update or remove zan</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/guides/elan">Coming from elan</a></li><li><a href="/docs/guides/troubleshooting">Fix a problem</a></li><li><a href="/docs/faq">Questions</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/settings">Settings</a></li><li><a href="/docs/errors/">Error codes</a></li></ul></nav></details>
   <main id="main" class="doc">
     <article>
-      
-      <h1>Introduction</h1>
-      
-      <p>zan is a toolchain manager and package manager for Lean 4. It is written in Rust. It replaces elan, and later it will replace the command line of Lake. zan works with the files that a Lean project has today: <code>lean-toolchain</code>, <code>lakefile.lean</code> or <code>lakefile.toml</code>, and <code>lake-manifest.json</code>. You do not change your project to use it.</p>
-<div class="callout important"><p class="callout-title">Important</p><p>zan is in early development. The features on these pages are on the main branch, and you must build zan from source to get them. The latest release, v0.0.2, does not have them. Each page tells you if its content is available on main or planned.</p></div>
-<h2 id="what-works-today">What works today<a class="anchor" href="#what-works-today" aria-label="Link to this section">#</a></h2>
-<p>A build of the main branch can do these things:</p>
-<ul><li>Install, list and remove Lean toolchains. See <a href="/docs/guides/toolchains">Install and switch toolchains</a>.</li><li>Select the toolchain for a directory with the same rules as elan. See <a href="/docs/concepts/toolchain-resolution">Toolchain resolution</a>.</li><li>Write <code>lean-toolchain</code> for a project and set a default toolchain. See <a href="/docs/guides/pin-a-toolchain">Pin a toolchain</a>.</li><li>Run <code>lean</code>, <code>lake</code>, <code>leanc</code> and <code>leanchecker</code> from the correct toolchain through small links to the <code>zan</code> binary. See <a href="/docs/guides/proxies">How the proxies work</a>.</li><li>Answer <code>lake env</code> and <code>lake setup-file</code> from a record when nothing changed. In a small project, <code>lake env</code> went from 217 ms to 11 ms. See <a href="/docs/guides/fast-lake-env">Fast lake env and lake setup-file</a>.</li><li>Use the toolchains that elan installed, without a copy, and answer the <code>elan</code> commands that the VS Code extension runs. See <a href="/docs/guides/elan">Use zan next to elan</a>.</li><li>Download the build outputs of dependencies from a Lake cache service with <code>zan cache get --lake</code>. See <a href="/docs/guides/cache-get">zan cache get</a>.</li></ul>
-<h2 id="what-comes-next">What comes next<a class="anchor" href="#what-comes-next" aria-label="Link to this section">#</a></h2>
-<p>The 0.1 release adds <code>zan cache get</code> for Mathlib, commands to see and free disk space, <code>zan new</code>, <code>zan doctor</code>, <code>zan self update</code> and installers. The guides for these features are in the sidebar and are marked "planned". The <a href="/roadmap">roadmap</a> has the full plan.</p>
-<h2 id="where-to-start">Where to start<a class="anchor" href="#where-to-start" aria-label="Link to this section">#</a></h2>
-<ol><li><a href="/docs/installation">Install zan from source</a>.</li><li>Follow <a href="/docs/first-steps">First steps</a> to install a toolchain and build a project.</li><li>If you have a Lake project, read <a href="/docs/guides/existing-project">Use zan with an existing Lake project</a>.</li></ol>
-<h2 id="get-help">Get help<a class="anchor" href="#get-help" aria-label="Link to this section">#</a></h2>
-<p>If something does not work, <a href="https://github.com/tamnd/zan/issues">open an issue</a>. Each zan error has a code, for example <code>Z0501</code>. The <a href="/docs/errors/">error codes</a> page lists them all.</p>
-      <nav class="pager" aria-label="Previous and next"><span></span><a class="next" href="/docs/installation"><span>Next</span>Installation</a></nav>
+      <h1>What is zan?</h1>
+      <p>zan installs Lean and keeps it out of your way. One command sets up a project, and zan picks the right version of Lean each time you work on it.</p>
+<p>If you have never used Lean, this page explains the words you will meet. If you know Lean already, go straight to <a href="/docs/installation">Install zan</a> or <a href="/docs/guides/elan">Coming from elan</a>.</p>
+<h2 id="the-pieces">The pieces<a class="anchor" href="#the-pieces" aria-label="Link to this section">#</a></h2>
+<p><strong>Lean</strong> is a programming language in which you can also write mathematical proofs. When a proof is wrong or has a gap, Lean tells you. Take the well-known sum of the first numbers:</p>
+<div class="math-display"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mn>2</mn><mrow><munderover><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover></mrow><mi>i</mi><mo>=</mo><mi>n</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">2 \sum_{i=0}^{n} i = n(n+1)</annotation></semantics></math></div>
+<p>In Lean, the statement and its proof look like this:</p>
+<div class="code" data-lang="lean"><pre><code>theorem two_mul_sum (n : ℕ) : 2 * ∑ i ∈ Finset.range (n + 1), i = n * (n + 1) := by
+  induction n with
+  | zero =&gt; simp
+  | succ n ih =&gt; rw [Finset.sum_range_succ, mul_add, ih]; ring</code></pre></div>
+<p><strong>A toolchain</strong> is one version of Lean with everything it needs to run. Lean has a new release about once a month, and each project says which one it uses.</p>
+<p><strong>Lake</strong> builds Lean projects. It comes with Lean, so you never install it yourself.</p>
+<p><strong>Mathlib</strong> is a large library of mathematics written in Lean by its community. The proof above uses it. Most mathematical projects do.</p>
+<h2 id="what-zan-does">What zan does<a class="anchor" href="#what-zan-does" aria-label="Link to this section">#</a></h2>
+<p>zan is the program that brings these together:</p>
+<ul><li>It downloads the version of Lean that a project asks for.</li><li>It runs that version when you type <code>lean</code> or <code>lake</code>.</li><li>It creates new projects, with Mathlib if you want it.</li><li>It downloads Mathlib already built, so you don't wait hours for your computer to do it.</li></ul>
+<p>zan doesn't change Lean or Lake, and your project stays an ordinary Lean project. Someone without zan can open it and build it.</p>
+<h2 id="where-to-go-next">Where to go next<a class="anchor" href="#where-to-go-next" aria-label="Link to this section">#</a></h2>
+<ol><li><a href="/docs/installation">Install zan</a></li><li><a href="/docs/first-steps">Make your first project</a></li><li><a href="/docs/guides/mathlib">Use Mathlib</a></li></ol>
+      <nav class="pager" aria-label="Previous and next"><span></span><a class="next" href="/docs/installation"><span>Next</span>Install zan</a></nav>
       <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/index.md">Edit this page on GitHub</a></p>
     </article>
   </main>
-  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#what-works-today">What works today</a></li><li class="l2"><a href="#what-comes-next">What comes next</a></li><li class="l2"><a href="#where-to-start">Where to start</a></li><li class="l2"><a href="#get-help">Get help</a></li></ul></aside>
+  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#the-pieces">The pieces</a></li><li class="l2"><a href="#what-zan-does">What zan does</a></li><li class="l2"><a href="#where-to-go-next">Where to go next</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="bar">
-    <p>zan is free software under the Apache 2.0 or MIT license. It is not an official Lean FRO project.</p>
-    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases">Releases</a> · <a href="https://github.com/tamnd/zan/blob/main/CHANGELOG.md">Changelog</a> · <a href="/llms.txt">llms.txt</a></p>
+    <p>zan is free and open source. It is not an official Lean project.</p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases">Releases</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
   </div>
 </footer>
 </body>

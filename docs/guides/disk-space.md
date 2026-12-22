@@ -1,36 +1,42 @@
 ---
-title: See and free disk space
-nav: See and free disk space
-description: zan cache dir, size, clean and prune, and zan gc, which remove toolchains and store data that no project uses.
-status: planned v0.1
+title: Free disk space
+description: See how much space Lean uses, and free it.
 ---
-A Lean toolchain is about 3.5 GB (3.2 GiB) unpacked, and a Mathlib project adds several more gigabytes. These commands will show where the space goes and free it. None of them is available yet.
+Lean is large. One version takes about 3.5 GB, and each project with Mathlib takes about 7 GB more.
 
-## What you can do today
-
-The store is in `~/.cache/zan`, or in `ZAN_CACHE_DIR` if you set it. You can measure it with `du`:
+## See what zan uses
 
 ```console
-$ du -sh ~/.cache/zan
-6.5G	/home/ada/.cache/zan
+$ zan cache size
+Store ~/.cache/zan        6.5 GiB on disk
+  toolchains (2)            6.5 GiB
 ```
 
-That store had two toolchains of 3.2 GiB and 3.4 GiB. `zan toolchain uninstall` removes a toolchain from the list, but its files stay in the store until `zan gc` exists. To free all the space now, remove the store. zan downloads the toolchains again when a project needs them:
+The list has a few more lines for smaller things.
+
+## Remove a version of Lean
+
+```console
+$ zan toolchain list
+$ zan toolchain uninstall v4.36.0
+```
+
+If a project needs that version later, zan installs it again.
+
+## Remove everything zan downloaded
 
 ```sh
-rm -rf ~/.cache/zan
+zan cache clean
 ```
 
-## The planned commands
+This removes all versions of Lean that zan installed and all its downloads. Your projects are safe. zan downloads what it needs the next time you use it.
 
-| Command | What it will do |
-| --- | --- |
-| `zan cache dir` | Write the path of the store |
-| `zan cache size` | Show the disk use of the store and of each project |
-| `zan cache clean [PACKAGES]` | Remove cached artifacts, of some packages only if you name them |
-| `zan cache prune [--ci]` | Remove data that no project uses. `--ci` keeps only what a CI cache needs |
-| `zan gc [--dry-run] [--keep-days N]` | Remove toolchains and store objects that no project uses |
+## Clean up a project
 
-`zan gc` will not remove a toolchain that you mark with `zan toolchain keep`. It will never remove a toolchain of elan.
+Each project keeps its libraries and build results in a folder named `.lake`. For a project you don't work on now, you can delete that folder:
 
-The options come from the command line of zan today, and they can change before the release. This page will show real output when the commands are on the main branch.
+```sh
+rm -rf .lake
+```
+
+When you come back to the project, run `zan cache get` if it uses Mathlib, and then `lake build`.

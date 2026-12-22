@@ -1,3 +1,15 @@
 /e/:code /docs/errors/:code 301
 /start /docs/installation 301
 /start/ /docs/installation 301
+/docs/guides/pin-a-toolchain /docs/guides/toolchains 301
+/docs/guides/proxies /docs/ 301
+/docs/guides/fast-lake-env /docs/ 301
+/docs/guides/ci /docs/guides/existing-project 301
+/docs/guides/shell-completions /docs/reference/commands 301
+/docs/guides/cache-get /docs/guides/mathlib 301
+/docs/guides/new-project /docs/first-steps 301
+/docs/guides/doctor /docs/guides/troubleshooting 301
+/docs/concepts/* /docs/ 301
+/docs/reference/environment /docs/reference/settings 301
+/docs/reference/files /docs/reference/settings 301
+/docs/reference/exit-codes /docs/errors/ 301

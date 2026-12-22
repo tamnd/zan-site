@@ -4,27 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>zan</title>
-<meta name="description" content="zan is a fast toolchain manager for Lean 4, written in Rust. It installs Lean, runs lean and lake from the right toolchain, and answers slow Lake calls from a record.">
+<meta name="description" content="zan installs Lean 4, picks the right version for each project and gets Mathlib ready to use.">
 <link rel="canonical" href="https://zan.tamnd.com/">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="zan">
 <meta property="og:title" content="zan">
-<meta property="og:description" content="zan is a fast toolchain manager for Lean 4, written in Rust. It installs Lean, runs lean and lake from the right toolchain, and answers slow Lake calls from a record.">
+<meta property="og:description" content="zan installs Lean 4, picks the right version for each project and gets Mathlib ready to use.">
 <meta property="og:url" content="https://zan.tamnd.com/">
 <meta property="og:image" content="https://zan.tamnd.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/jetbrains-mono-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-sans-3-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/math.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="bar">
-    <a class="brand" href="/" aria-label="zan home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="mark-bg" width="32" height="32" rx="5"/><path class="mark-z" d="M7.5 9.5H21M11 22.5h13.5"/><path class="mark-d" d="M20.5 6.5H27L7.5 26.5H5z"/></svg><span>zan</span></a>
+    <a class="brand" href="/" aria-label="zan home"><svg class="wordmark" viewBox="0 0 70 24" aria-hidden="true"><path d="M2 3.2H17L3 20.8H18M24 3L34 20.5L44 3M28 10H40M51 21.5V4L67 20V2.5"/></svg></a>
     
     <nav class="top" aria-label="Site">
       <a href="/docs/">Docs</a>
@@ -37,90 +38,74 @@
 <main id="main" class="home">
 <div class="wrap">
   <section class="hero">
-    <h1>A fast toolchain manager for Lean&nbsp;4</h1>
-    <p class="lede">zan installs Lean toolchains, runs <code>lean</code> and <code>lake</code> from the right one, and answers slow Lake calls from a record. It works with your Lake project as it is. zan is written in Rust.</p>
+    <h1>Lean, ready when you are</h1>
+    <p class="lede">zan installs Lean 4, picks the right version for each project, and gets Mathlib ready to use. You can get on with the mathematics.</p>
     <div class="actions">
-      <a class="button primary" href="/docs/installation">Install from source</a>
-      <a class="button" href="/docs/">Read the docs</a>
-      <a class="button" href="https://github.com/tamnd/zan">GitHub</a>
+      <a class="button primary" href="/docs/installation">Install zan</a>
+      <a class="button" href="/docs/">New to Lean? Start here</a>
     </div>
-    <p class="note-line">zan is in early development. The features on this site are on the main branch. The latest release, v0.0.2, does not have them yet.</p>
   </section>
 
-  <section>
-    <h2>Install a toolchain and build</h2>
-    <p>zan reads <code>lean-toolchain</code> with the same rules as elan. The <code>lean</code> and <code>lake</code> commands are small links to the <code>zan</code> binary.</p>
-<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain install stable</span>
-<span class="line out">Downloading leanprover/lean4:v4.37.1 (630.6 MiB)</span>
-<span class="line out">Installed leanprover/lean4:v4.37.1 in 41.4s (3.2 GiB; 170.6 KiB shared)</span>
-<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain default stable</span>
-<span class="line out">The default toolchain is stable (v4.37.1)</span>
-<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>lake new hello</span>
+  <section class="split">
+    <div>
+      <h2>One command to a working project</h2>
+      <p>zan creates the files and downloads Lean if you don't have it. Then you build and run.</p>
+      <p><a href="/docs/first-steps">Make your first project</a></p>
+    </div>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan new hello</span>
+<span class="line out">Created project `hello` at ./hello</span>
 <span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>cd hello</span>
-<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain show</span>
-<span class="line out">leanprover/lean4:v4.37.1 (installed)</span>
-<span class="line out">  from /home/ada/hello/lean-toolchain</span>
 <span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>lake build</span>
-<span class="line out">Build completed successfully (13 jobs).</span></code></pre></div>
-    <p class="muted">Output from a Linux machine. The <code>lake build</code> output shows only the last line. <a href="/docs/first-steps">First steps</a> has the full walk-through.</p>
+<span class="line out">Build completed successfully (13 jobs).</span>
+<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>lake exe hello</span>
+<span class="line out">Hello, world!</span></code></pre></div>
   </section>
 
-  <section>
-    <h2>What works today</h2>
-    <div class="cols">
-      <div>
-        <h3>Toolchains</h3>
-        <p>Install, list, pin and remove Lean releases. zan checks the SHA-256 of each download and keeps each file once in a shared store.</p>
-        <p><a href="/docs/guides/toolchains">Install and switch toolchains</a></p>
-      </div>
-      <div>
-        <h3>Proxies</h3>
-        <p><code>lean</code>, <code>lake</code>, <code>leanc</code> and <code>leanchecker</code> run from the active toolchain. A missing release is installed on first use.</p>
-        <p><a href="/docs/guides/proxies">How the proxies work</a></p>
-      </div>
-      <div>
-        <h3>Fast Lake calls</h3>
-        <p><code>lake env</code>, <code>lake setup-file</code> and <code>lake --version</code> come from a record when nothing changed. zan runs Lake when it cannot prove that.</p>
-        <p><a href="/docs/guides/fast-lake-env">Fast lake env and setup-file</a></p>
-      </div>
-      <div>
-        <h3>Next to elan</h3>
-        <p>zan uses the toolchains, overrides and default of elan. Its own commands never write to <code>~/.elan</code>. An optional <code>elan</code> link answers <code>elan show</code>, <code>elan default</code> and the calls of the VS Code extension.</p>
-        <p><a href="/docs/guides/elan">Use zan next to elan</a></p>
-      </div>
-      <div>
-        <h3>Lake cache downloads</h3>
-        <p><code>zan cache get --lake</code> downloads the build outputs of your dependencies from a Lake cache service. It checks each hash and keeps one copy in the store. The Mathlib cache comes in v0.1.</p>
-        <p><a href="/docs/guides/cache-get">zan cache get</a></p>
-      </div>
+  <section class="split">
+    <div>
+      <h2>Mathlib without the wait</h2>
+      <p>Mathlib is the community's library of mathematics. Building it takes hours, so zan downloads it already built. You write the statement:</p>
+      <div class="math-display"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mn>2</mn><mrow><munderover><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover></mrow><mi>i</mi><mo>=</mo><mi>n</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">2 \sum_{i=0}^{n} i = n(n+1)</annotation></semantics></math></div>
+      <p>and Lean checks the proof.</p>
+      <p><a href="/docs/guides/mathlib">Use Mathlib</a></p>
+    </div>
+<div class="code" data-lang="lean"><pre><code>import Mathlib
+
+theorem two_mul_sum (n : ℕ) :
+    2 * ∑ i ∈ Finset.range (n + 1), i
+      = n * (n + 1) := by
+  induction n with
+  | zero =&gt; simp
+  | succ n ih =&gt;
+    rw [Finset.sum_range_succ, mul_add, ih]
+    ring</code></pre></div>
+  </section>
+
+  <section class="cols">
+    <div>
+      <h3>The right version, every time</h3>
+      <p>Each project names the version of Lean it needs. zan reads it, installs it and runs it. <a href="/docs/guides/toolchains">Lean versions</a></p>
+    </div>
+    <div>
+      <h3>Works with what you have</h3>
+      <p>Your projects, VS Code and Lake stay the same. You can even keep elan. <a href="/docs/guides/elan">Coming from elan</a></p>
+    </div>
+    <div>
+      <h3>Tells you what is wrong</h3>
+      <p>Run <code>zan doctor</code>. It checks your setup and gives you the fix for each problem. <a href="/docs/guides/troubleshooting">Fix a problem</a></p>
     </div>
   </section>
 
   <section>
-    <h2>Measured</h2>
-    <p>The <code>hello</code> project from <code>lake new</code>, Lean 4.37.1, on a 4-core Linux server. Lake is the toolchain's own <code>lake</code>. zan is the <code>lake</code> link with a record in place.</p>
-    <div class="table-wrap"><table>
-      <thead><tr><th>Command</th><th class="r">Lake</th><th class="r">zan</th><th class="r">Memory, Lake</th><th class="r">Memory, zan</th></tr></thead>
-      <tbody>
-        <tr><td><code>lake env true</code></td><td class="r">217 ms</td><td class="r">10.7 ms</td><td class="r">110 MB</td><td class="r">4.4 MB</td></tr>
-        <tr><td><code>lake setup-file Main.lean</code></td><td class="r">297 ms</td><td class="r">8.1 ms</td><td class="r">111 MB</td><td class="r">4.6 MB</td></tr>
-      </tbody>
-    </table></div>
-    <p class="muted">Means of 10 runs for Lake and 100 runs for zan. The target for v0.1 is under 5 ms and under 15 MB on a Mathlib project. We have not measured a Mathlib project yet. <a href="/docs/guides/fast-lake-env#what-we-measured">How we measured</a>.</p>
-  </section>
-
-  <section>
-    <h2>What comes next</h2>
-    <p>v0.1 adds <code>zan cache get</code> for Mathlib, commands to see and free disk space, <code>zan new</code>, <code>zan doctor</code>, <code>zan self update</code> and installers. Later releases add project commands, native Lake traces and a build engine.</p>
-    <p><a href="/roadmap">Read the roadmap</a> · <a href="/why">Why zan</a></p>
+    <p class="muted">zan is in early development. The first full release, 0.1, is <a href="/roadmap">on its way</a>.</p>
   </section>
 </div>
 
 </main>
 <footer class="site-footer">
   <div class="bar">
-    <p>zan is free software under the Apache 2.0 or MIT license. It is not an official Lean FRO project.</p>
-    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases">Releases</a> · <a href="https://github.com/tamnd/zan/blob/main/CHANGELOG.md">Changelog</a> · <a href="/llms.txt">llms.txt</a></p>
+    <p>zan is free and open source. It is not an official Lean project.</p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases">Releases</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
   </div>
 </footer>
 </body>

@@ -2,48 +2,23 @@
 # tools/build.py stops if a Markdown file is not listed here.
 
 [[section]]
-title = "Getting started"
-pages = ["index", "installation", "first-steps"]
+title = "Start here"
+pages = ["index", "installation", "first-steps", "guides/mathlib"]
 
 [[section]]
-title = "Guides"
+title = "Everyday use"
 pages = [
   "guides/toolchains",
-  "guides/pin-a-toolchain",
   "guides/existing-project",
-  "guides/proxies",
-  "guides/fast-lake-env",
-  "guides/elan",
   "guides/vscode",
-  "guides/ci",
-  "guides/shell-completions",
-  "guides/cache-get",
   "guides/disk-space",
-  "guides/new-project",
-  "guides/doctor",
   "guides/update-and-uninstall",
 ]
 
 [[section]]
-title = "Concepts"
-pages = [
-  "concepts/toolchain-resolution",
-  "concepts/store",
-  "concepts/caches",
-  "concepts/traces",
-  "concepts/compatibility",
-]
+title = "Help"
+pages = ["guides/elan", "guides/troubleshooting", "faq"]
 
 [[section]]
 title = "Reference"
-pages = [
-  "reference/commands",
-  "reference/environment",
-  "reference/files",
-  "reference/exit-codes",
-  "errors/index",
-]
-
-[[section]]
-title = "Help"
-pages = ["faq"]
+pages = ["reference/commands", "reference/settings", "errors/index"]

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings · zan</title>
+<meta name="description" content="The environment variables that change how zan works.">
+<link rel="canonical" href="https://zan.tamnd.com/docs/reference/settings">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zan">
+<meta property="og:title" content="Settings · zan">
+<meta property="og:description" content="The environment variables that change how zan works.">
+<meta property="og:url" content="https://zan.tamnd.com/docs/reference/settings">
+<meta property="og:image" content="https://zan.tamnd.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/source-sans-3-roman.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="zan home"><svg class="wordmark" viewBox="0 0 70 24" aria-hidden="true"><path d="M2 3.2H17L3 20.8H18M24 3L34 20.5L44 3M28 10H40M51 21.5V4L67 20V2.5"/></svg></a>
+    <div class="search" role="search"><input id="search" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><div id="search-results" class="search-results" hidden></div></div>
+    <nav class="top" aria-label="Site">
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a href="/why">Why</a>
+      <a href="/roadmap">Roadmap</a>
+      <a class="gh" href="https://github.com/tamnd/zan" aria-label="zan on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <nav class="sidebar" aria-label="Docs"><p class="nav-title">Start here</p><ul><li><a href="/docs/">What is zan?</a></li><li><a href="/docs/installation">Install zan</a></li><li><a href="/docs/first-steps">Your first project</a></li><li><a href="/docs/guides/mathlib">Use Mathlib</a></li></ul><p class="nav-title">Everyday use</p><ul><li><a href="/docs/guides/toolchains">Choose a Lean version</a></li><li><a href="/docs/guides/existing-project">Work on an existing project</a></li><li><a href="/docs/guides/vscode">Set up VS Code</a></li><li><a href="/docs/guides/disk-space">Free disk space</a></li><li><a href="/docs/guides/update-and-uninstall">Update or remove zan</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/guides/elan">Coming from elan</a></li><li><a href="/docs/guides/troubleshooting">Fix a problem</a></li><li><a href="/docs/faq">Questions</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/settings" aria-current="page">Settings</a></li><li><a href="/docs/errors/">Error codes</a></li></ul></nav>
+  <details class="docs-menu"><summary>Menu</summary><nav aria-label="Docs"><p class="nav-title">Start here</p><ul><li><a href="/docs/">What is zan?</a></li><li><a href="/docs/installation">Install zan</a></li><li><a href="/docs/first-steps">Your first project</a></li><li><a href="/docs/guides/mathlib">Use Mathlib</a></li></ul><p class="nav-title">Everyday use</p><ul><li><a href="/docs/guides/toolchains">Choose a Lean version</a></li><li><a href="/docs/guides/existing-project">Work on an existing project</a></li><li><a href="/docs/guides/vscode">Set up VS Code</a></li><li><a href="/docs/guides/disk-space">Free disk space</a></li><li><a href="/docs/guides/update-and-uninstall">Update or remove zan</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/guides/elan">Coming from elan</a></li><li><a href="/docs/guides/troubleshooting">Fix a problem</a></li><li><a href="/docs/faq">Questions</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/settings" aria-current="page">Settings</a></li><li><a href="/docs/errors/">Error codes</a></li></ul></nav></details>
+  <main id="main" class="doc">
+    <article>
+      <h1>Settings</h1>
+      <p>zan works without any settings. If you need to change something, set one of these environment variables.</p>
+<div class="table-wrap"><table><thead><tr><th>Variable</th><th>What it does</th></tr></thead><tbody><tr><td><code>ZAN_CACHE_DIR</code></td><td>Keep Lean and all downloads in this folder, for example on a larger disk</td></tr><tr><td><code>ZAN_CONFIG_DIR</code></td><td>Keep the settings of zan in this folder</td></tr><tr><td><code>ZAN_TOOLCHAIN</code></td><td>Use this version of Lean, whatever the project says</td></tr><tr><td><code>ZAN_OFFLINE</code></td><td>Set to <code>1</code> to stop all downloads</td></tr><tr><td><code>ZAN_CA_BUNDLE</code></td><td>A certificate file, for networks with their own certificates</td></tr><tr><td><code>ZAN_HTTP_TIMEOUT</code></td><td>Seconds to wait for a server that doesn't answer. The default is 30</td></tr><tr><td><code>ZAN_NO_PROGRESS</code></td><td>Set to <code>1</code> to hide progress bars</td></tr><tr><td><code>NO_COLOR</code></td><td>Set to <code>1</code> for output without colour</td></tr></tbody></table></div>
+<p>To set one for good, add a line like this to <code>~/.bashrc</code> or <code>~/.zshrc</code>:</p>
+<div class="code" data-lang="sh"><pre><code>export ZAN_CACHE_DIR=/data/zan</code></pre></div>
+<p>zan also reads <code>ELAN_TOOLCHAIN</code> and <code>ELAN_HOME</code>, so a setup for elan keeps working.</p>
+<h2 id="where-things-are">Where things are<a class="anchor" href="#where-things-are" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Linux and macOS</th><th>Windows</th></tr></thead><tbody><tr><td>Lean and downloads</td><td><code>~/.cache/zan</code></td><td><code>%LOCALAPPDATA%\zan\cache</code></td></tr><tr><td>Settings</td><td><code>~/.config/zan</code></td><td><code>%APPDATA%\zan\config</code></td></tr></tbody></table></div>
+      <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/reference/commands"><span>Previous</span>Commands</a><a class="next" href="/docs/errors/"><span>Next</span>Error codes</a></nav>
+      <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/reference/settings.md">Edit this page on GitHub</a></p>
+    </article>
+  </main>
+  
+</div>
+<footer class="site-footer">
+  <div class="bar">
+    <p>zan is free and open source. It is not an official Lean project.</p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases">Releases</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Installation · zan</title>
-<meta name="description" content="Build zan from source with cargo, make the proxy links and put them on PATH.">
+<title>Install zan · zan</title>
+<meta name="description" content="Install zan on Linux, macOS or Windows.">
 <link rel="canonical" href="https://zan.tamnd.com/docs/installation">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="zan">
-<meta property="og:title" content="Installation · zan">
-<meta property="og:description" content="Build zan from source with cargo, make the proxy links and put them on PATH.">
+<meta property="og:title" content="Install zan · zan">
+<meta property="og:description" content="Install zan on Linux, macOS or Windows.">
 <meta property="og:url" content="https://zan.tamnd.com/docs/installation">
 <meta property="og:image" content="https://zan.tamnd.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/jetbrains-mono-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-sans-3-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script src="/docs.js" defer></script>
 </head>
@@ -25,7 +25,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="bar">
-    <a class="brand" href="/" aria-label="zan home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="mark-bg" width="32" height="32" rx="5"/><path class="mark-z" d="M7.5 9.5H21M11 22.5h13.5"/><path class="mark-d" d="M20.5 6.5H27L7.5 26.5H5z"/></svg><span>zan</span></a>
+    <a class="brand" href="/" aria-label="zan home"><svg class="wordmark" viewBox="0 0 70 24" aria-hidden="true"><path d="M2 3.2H17L3 20.8H18M24 3L34 20.5L44 3M28 10H40M51 21.5V4L67 20V2.5"/></svg></a>
     <div class="search" role="search"><input id="search" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><div id="search-results" class="search-results" hidden></div></div>
     <nav class="top" aria-label="Site">
       <a href="/docs/" aria-current="page">Docs</a>
@@ -36,75 +36,48 @@
   </div>
 </header>
 <div class="docs">
-  <nav class="sidebar" aria-label="Docs"><p class="nav-title">Getting started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/installation" aria-current="page">Installation</a></li><li><a href="/docs/first-steps">First steps</a></li></ul><p class="nav-title">Guides</p><ul><li><a href="/docs/guides/toolchains">Install and switch toolchains</a></li><li><a href="/docs/guides/pin-a-toolchain">Pin a toolchain</a></li><li><a href="/docs/guides/existing-project">Use zan with a Lake project</a></li><li><a href="/docs/guides/proxies">How the proxies work</a></li><li><a href="/docs/guides/fast-lake-env">Fast lake env and setup-file</a></li><li><a href="/docs/guides/elan">Use zan next to elan</a></li><li><a href="/docs/guides/vscode">Editors (VS Code)</a></li><li><a href="/docs/guides/ci">CI</a></li><li><a href="/docs/guides/shell-completions">Shell completions</a></li><li><a href="/docs/guides/cache-get">zan cache get</a></li><li><a href="/docs/guides/disk-space">See and free disk space <span class="tag">planned</span></a></li><li><a href="/docs/guides/new-project">zan new and zan init <span class="tag">planned</span></a></li><li><a href="/docs/guides/doctor">zan doctor <span class="tag">planned</span></a></li><li><a href="/docs/guides/update-and-uninstall">Update and remove zan <span class="tag">planned</span></a></li></ul><p class="nav-title">Concepts</p><ul><li><a href="/docs/concepts/toolchain-resolution">Toolchain resolution</a></li><li><a href="/docs/concepts/store">The store</a></li><li><a href="/docs/concepts/caches">Caches and records</a></li><li><a href="/docs/concepts/traces">Lake traces and hashes</a></li><li><a href="/docs/concepts/compatibility">Compatibility</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/environment">Environment variables</a></li><li><a href="/docs/reference/files">Files and directories</a></li><li><a href="/docs/reference/exit-codes">Exit codes</a></li><li><a href="/docs/errors/">Error codes</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/faq">FAQ</a></li></ul></nav>
-  <details class="docs-menu"><summary>Menu</summary><nav aria-label="Docs"><p class="nav-title">Getting started</p><ul><li><a href="/docs/">Introduction</a></li><li><a href="/docs/installation" aria-current="page">Installation</a></li><li><a href="/docs/first-steps">First steps</a></li></ul><p class="nav-title">Guides</p><ul><li><a href="/docs/guides/toolchains">Install and switch toolchains</a></li><li><a href="/docs/guides/pin-a-toolchain">Pin a toolchain</a></li><li><a href="/docs/guides/existing-project">Use zan with a Lake project</a></li><li><a href="/docs/guides/proxies">How the proxies work</a></li><li><a href="/docs/guides/fast-lake-env">Fast lake env and setup-file</a></li><li><a href="/docs/guides/elan">Use zan next to elan</a></li><li><a href="/docs/guides/vscode">Editors (VS Code)</a></li><li><a href="/docs/guides/ci">CI</a></li><li><a href="/docs/guides/shell-completions">Shell completions</a></li><li><a href="/docs/guides/cache-get">zan cache get</a></li><li><a href="/docs/guides/disk-space">See and free disk space <span class="tag">planned</span></a></li><li><a href="/docs/guides/new-project">zan new and zan init <span class="tag">planned</span></a></li><li><a href="/docs/guides/doctor">zan doctor <span class="tag">planned</span></a></li><li><a href="/docs/guides/update-and-uninstall">Update and remove zan <span class="tag">planned</span></a></li></ul><p class="nav-title">Concepts</p><ul><li><a href="/docs/concepts/toolchain-resolution">Toolchain resolution</a></li><li><a href="/docs/concepts/store">The store</a></li><li><a href="/docs/concepts/caches">Caches and records</a></li><li><a href="/docs/concepts/traces">Lake traces and hashes</a></li><li><a href="/docs/concepts/compatibility">Compatibility</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/environment">Environment variables</a></li><li><a href="/docs/reference/files">Files and directories</a></li><li><a href="/docs/reference/exit-codes">Exit codes</a></li><li><a href="/docs/errors/">Error codes</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/faq">FAQ</a></li></ul></nav></details>
+  <nav class="sidebar" aria-label="Docs"><p class="nav-title">Start here</p><ul><li><a href="/docs/">What is zan?</a></li><li><a href="/docs/installation" aria-current="page">Install zan</a></li><li><a href="/docs/first-steps">Your first project</a></li><li><a href="/docs/guides/mathlib">Use Mathlib</a></li></ul><p class="nav-title">Everyday use</p><ul><li><a href="/docs/guides/toolchains">Choose a Lean version</a></li><li><a href="/docs/guides/existing-project">Work on an existing project</a></li><li><a href="/docs/guides/vscode">Set up VS Code</a></li><li><a href="/docs/guides/disk-space">Free disk space</a></li><li><a href="/docs/guides/update-and-uninstall">Update or remove zan</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/guides/elan">Coming from elan</a></li><li><a href="/docs/guides/troubleshooting">Fix a problem</a></li><li><a href="/docs/faq">Questions</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/settings">Settings</a></li><li><a href="/docs/errors/">Error codes</a></li></ul></nav>
+  <details class="docs-menu"><summary>Menu</summary><nav aria-label="Docs"><p class="nav-title">Start here</p><ul><li><a href="/docs/">What is zan?</a></li><li><a href="/docs/installation" aria-current="page">Install zan</a></li><li><a href="/docs/first-steps">Your first project</a></li><li><a href="/docs/guides/mathlib">Use Mathlib</a></li></ul><p class="nav-title">Everyday use</p><ul><li><a href="/docs/guides/toolchains">Choose a Lean version</a></li><li><a href="/docs/guides/existing-project">Work on an existing project</a></li><li><a href="/docs/guides/vscode">Set up VS Code</a></li><li><a href="/docs/guides/disk-space">Free disk space</a></li><li><a href="/docs/guides/update-and-uninstall">Update or remove zan</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/guides/elan">Coming from elan</a></li><li><a href="/docs/guides/troubleshooting">Fix a problem</a></li><li><a href="/docs/faq">Questions</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/settings">Settings</a></li><li><a href="/docs/errors/">Error codes</a></li></ul></nav></details>
   <main id="main" class="doc">
     <article>
-      <p class="crumb">Getting started</p>
-      <h1>Installation</h1>
-      <p class="status"><span class="badge available">Available on main</span> <span class="status-note">This works in a build of the main branch. It is not in a release yet.</span></p>
-      <p>There is no installer yet. To get the features on these pages, build zan from the main branch with cargo. The build took between 5 and 7 minutes on a 4-core machine.</p>
-<div class="callout note"><p class="callout-title">Note</p><p>The v0.0.2 release archives on GitHub only show help, error codes and completions. Do not use them with these docs. Installers and <code>zan self update</code> are <a href="/docs/guides/update-and-uninstall">planned for v0.1</a>.</p></div>
-<h2 id="requirements">Requirements<a class="anchor" href="#requirements" aria-label="Link to this section">#</a></h2>
-<ul><li>Rust 1.98 or newer. Get it from <a href="https://rustup.rs">rustup.rs</a>. Check your version with <code>cargo --version</code>.</li><li>Linux or macOS. zan also builds on Windows, but the fast <code>lake env</code> and <code>lake setup-file</code> paths work on Linux and macOS only.</li><li>About 3.5 GB of free disk for each Lean toolchain.</li></ul>
-<h2 id="build-and-install-zan">Build and install zan<a class="anchor" href="#build-and-install-zan" aria-label="Link to this section">#</a></h2>
-<p>This command builds zan from the main branch and puts the binary in <code>~/.local/bin</code>:</p>
+      <h1>Install zan</h1>
+      <p>zan is young, and there is no ready-made download of the version in this guide yet. For now you build it yourself. That takes three commands and about 6 minutes.</p>
+<p>You need <a href="https://rustup.rs">Rust</a> 1.98 or newer and about 5 GB of free disk space for zan and one version of Lean.</p>
+<h2 id="linux-and-macos">Linux and macOS<a class="anchor" href="#linux-and-macos" aria-label="Link to this section">#</a></h2>
+<p>Build zan:</p>
 <div class="code" data-lang="sh"><pre><code>cargo install --git https://github.com/tamnd/zan zan --locked --root ~/.local</code></pre></div>
-<p>The output ends with these lines:</p>
-<div class="code console" data-lang="console"><pre><code><span class="line out">    Finished `release` profile [optimized] target(s) in 6m 22s</span>
-<span class="line out">  Installing /home/ada/.local/bin/zan</span>
-<span class="line out">   Installed package `zan v0.0.2 (https://github.com/tamnd/zan#8a9892a6)` (executable `zan`)</span></code></pre></div>
-<p>If you leave out <code>--root ~/.local</code>, cargo puts the binary in <code>~/.cargo/bin</code>. The rest of this page uses <code>~/.local/bin</code>. Use your directory if it is different.</p>
-<p>Check the binary:</p>
-<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>~/.local/bin/zan --version</span>
-<span class="line out">zan 0.0.2</span></code></pre></div>
-<p>The version stays 0.0.2 until the next release.</p>
-<h2 id="make-the-proxy-links">Make the proxy links<a class="anchor" href="#make-the-proxy-links" aria-label="Link to this section">#</a></h2>
-<p>zan does what its file name tells it to do. When you start it as <code>lean</code>, it runs <code>lean</code> from the correct toolchain. When you start it as <code>lake</code>, it runs Lake. So you make a link with each name:</p>
+<p>Add the <code>lean</code> and <code>lake</code> commands. They are links to zan:</p>
 <div class="code" data-lang="sh"><pre><code>cd ~/.local/bin
 for tool in lean lake leanc leanchecker; do ln -sf zan &quot;$tool&quot;; done</code></pre></div>
-<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>ls -l ~/.local/bin</span>
-<span class="line out">total 7180</span>
-<span class="line out">lrwxrwxrwx 1 ada ada       3 Dec 22 00:14 lake -&gt; zan</span>
-<span class="line out">lrwxrwxrwx 1 ada ada       3 Dec 22 00:14 lean -&gt; zan</span>
-<span class="line out">lrwxrwxrwx 1 ada ada       3 Dec 22 00:14 leanc -&gt; zan</span>
-<span class="line out">lrwxrwxrwx 1 ada ada       3 Dec 22 00:14 leanchecker -&gt; zan</span>
-<span class="line out">-rwxrwxr-x 1 ada ada 7348248 Dec 22 00:13 zan</span></code></pre></div>
-<p>Use symbolic links. When you build zan again, cargo replaces the <code>zan</code> file, and symbolic links follow the new file. Hard links keep the old binary.</p>
-<p>An <code>elan</code> link is optional. It answers the few elan commands that the VS Code extension runs. Read <a href="/docs/guides/elan#the-elan-proxy">Use zan next to elan</a> before you make it.</p>
-<h2 id="put-the-directory-on-path">Put the directory on PATH<a class="anchor" href="#put-the-directory-on-path" aria-label="Link to this section">#</a></h2>
-<p>The directory with the links must come before <code>~/.elan/bin</code> on <code>PATH</code>. Add this line to <code>~/.bashrc</code>, <code>~/.zshrc</code> or the file for your shell:</p>
+<p>Then add this line to the end of <code>~/.bashrc</code>, or <code>~/.zshrc</code> on a Mac, so that your terminal can find them:</p>
 <div class="code" data-lang="sh"><pre><code>export PATH=&quot;$HOME/.local/bin:$PATH&quot;</code></pre></div>
-<p>Open a new terminal and make sure that the shell finds the links:</p>
-<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>command -v lean</span>
-<span class="line out">/home/ada/.local/bin/lean</span></code></pre></div>
-<p>If you see <code>~/.elan/bin/lean</code>, the elan directory comes first. Move the <code>export</code> line to the end of the file.</p>
 <h2 id="windows">Windows<a class="anchor" href="#windows" aria-label="Link to this section">#</a></h2>
-<p>On Windows, cargo puts <code>zan.exe</code> in the <code>bin</code> directory of the <code>--root</code> that you give. Make a hard link for each proxy in the same directory, in PowerShell:</p>
-<div class="code" data-lang="ps1"><pre><code>foreach ($tool in &quot;lean&quot;, &quot;lake&quot;, &quot;leanc&quot;, &quot;leanchecker&quot;) {
+<p>In PowerShell, build zan and add the commands:</p>
+<div class="code" data-lang="ps1"><pre><code>cargo install --git https://github.com/tamnd/zan zan --locked --root &quot;$HOME\.local&quot;
+cd &quot;$HOME\.local\bin&quot;
+foreach ($tool in &quot;lean&quot;, &quot;lake&quot;, &quot;leanc&quot;, &quot;leanchecker&quot;) {
   New-Item -ItemType HardLink -Path &quot;$tool.exe&quot; -Target zan.exe -Force
 }</code></pre></div>
-<p>A hard link keeps the old binary when cargo replaces <code>zan.exe</code>. Make the links again after each build.</p>
-<h2 id="update-zan">Update zan<a class="anchor" href="#update-zan" aria-label="Link to this section">#</a></h2>
-<p>Run the same <code>cargo install</code> command again. cargo builds the newest commit of the main branch and replaces the binary. The symbolic links stay correct.</p>
-<h2 id="remove-zan">Remove zan<a class="anchor" href="#remove-zan" aria-label="Link to this section">#</a></h2>
-<p>Remove the binary, the links and the data of zan:</p>
-<div class="code" data-lang="sh"><pre><code>rm ~/.local/bin/{zan,lean,lake,leanc,leanchecker}
-rm -rf ~/.cache/zan ~/.config/zan</code></pre></div>
-<p><code>~/.cache/zan</code> holds the toolchains that zan installed. <code>~/.config/zan</code> holds the default toolchain and the overrides. If you set <code>ZAN_CACHE_DIR</code> or <code>ZAN_CONFIG_DIR</code>, remove those directories instead. Each project also has a <code>.lake/zan</code> directory with records. You can remove it or keep it.</p>
-<p>If you made the <code>elan</code> link, remove it too with <code>rm ~/.local/bin/elan</code>. The commands of zan never write to <code>~/.elan</code>, so your elan setup stays as it was. Only <code>elan default</code> and <code>elan override</code> through the link change <code>~/.elan/settings.toml</code>, and those changes stay.</p>
-<h2 id="next-step">Next step<a class="anchor" href="#next-step" aria-label="Link to this section">#</a></h2>
-<p>Follow <a href="/docs/first-steps">First steps</a> to install a toolchain and build a project.</p>
-      <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/"><span>Previous</span>Introduction</a><a class="next" href="/docs/first-steps"><span>Next</span>First steps</a></nav>
+<p>Then add <code>%USERPROFILE%\.local\bin</code> to your <code>Path</code>. Search for "environment variables" in the Start menu to find the setting.</p>
+<h2 id="check-that-it-works">Check that it works<a class="anchor" href="#check-that-it-works" aria-label="Link to this section">#</a></h2>
+<p>Open a new terminal and run:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan --version</span>
+<span class="line out">zan 0.0.2</span>
+<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain list</span>
+<span class="line out">Available: stable v4.37.1 · beta v4.38.0-rc2 · nightly nightly-2026-12-20</span></code></pre></div>
+<p>The second command shows the versions of Lean that zan can install. You don't have to install one now. zan does it when you need it.</p>
+<p>If something looks different, see <a href="/docs/guides/troubleshooting">Fix a problem</a>.</p>
+<p>Next, <a href="/docs/first-steps">make your first project</a>.</p>
+      <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/"><span>Previous</span>What is zan?</a><a class="next" href="/docs/first-steps"><span>Next</span>Your first project</a></nav>
       <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/installation.md">Edit this page on GitHub</a></p>
     </article>
   </main>
-  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#requirements">Requirements</a></li><li class="l2"><a href="#build-and-install-zan">Build and install zan</a></li><li class="l2"><a href="#make-the-proxy-links">Make the proxy links</a></li><li class="l2"><a href="#put-the-directory-on-path">Put the directory on PATH</a></li><li class="l2"><a href="#windows">Windows</a></li><li class="l2"><a href="#update-zan">Update zan</a></li><li class="l2"><a href="#remove-zan">Remove zan</a></li><li class="l2"><a href="#next-step">Next step</a></li></ul></aside>
+  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#linux-and-macos">Linux and macOS</a></li><li class="l2"><a href="#windows">Windows</a></li><li class="l2"><a href="#check-that-it-works">Check that it works</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="bar">
-    <p>zan is free software under the Apache 2.0 or MIT license. It is not an official Lean FRO project.</p>
-    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases">Releases</a> · <a href="https://github.com/tamnd/zan/blob/main/CHANGELOG.md">Changelog</a> · <a href="/llms.txt">llms.txt</a></p>
+    <p>zan is free and open source. It is not an official Lean project.</p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases">Releases</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
   </div>
 </footer>
 </body>
