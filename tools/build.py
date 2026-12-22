@@ -593,7 +593,7 @@ def code_inline(text):
     return "".join(f"<code>{html.escape(p)}</code>" if i % 2 else html.escape(p) for i, p in enumerate(parts))
 
 
-BENCH_RUN = "https://github.com/tamnd/zan/actions/runs/51012739697"
+BENCH_RUN = "https://github.com/tamnd/zan/actions/runs/51047485383"
 
 
 def at_least(ratio):
