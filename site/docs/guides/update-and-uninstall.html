@@ -43,14 +43,13 @@
       <h1>Update or remove zan</h1>
       <h2 id="update">Update<a class="anchor" href="#update" aria-label="Link to this section">#</a></h2>
 <div class="code" data-lang="sh"><pre><code>zan self update</code></pre></div>
-<p>If you installed zan another way, use that instead:</p>
-<div class="table-wrap"><table><thead><tr><th>Installed with</th><th>Update with</th></tr></thead><tbody><tr><td>Homebrew</td><td><code>brew upgrade zan</code></td></tr><tr><td>Scoop</td><td><code>scoop update zan</code></td></tr><tr><td>Cargo</td><td><code>cargo install zan --locked</code>, then <code>zan self install</code></td></tr><tr><td>Docker</td><td><code>docker pull ghcr.io/tamnd/zan</code></td></tr></tbody></table></div>
+<p>If you installed zan with Homebrew, run <code>brew upgrade zan</code> instead.</p>
 <p>A new zan also knows the newest releases of Lean. If <code>zan toolchain list</code> doesn't show a release that came out this week, update zan.</p>
 <h2 id="remove">Remove<a class="anchor" href="#remove" aria-label="Link to this section">#</a></h2>
 <p>This removes zan, the versions of Lean it installed, and its settings:</p>
 <div class="code" data-lang="sh"><pre><code>zan self uninstall --purge</code></pre></div>
 <p>Without <code>--purge</code>, the versions of Lean and the settings stay.</p>
-<p>If you used Homebrew, Scoop or Cargo, run <code>zan cache clean</code> first, then remove zan with the same tool.</p>
+<p>If you used Homebrew, run <code>zan cache clean</code> first, then <code>brew uninstall zan</code>.</p>
 <p>Your projects stay as they are, and so does elan if you have it.</p>
       <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/guides/disk-space"><span>Previous</span>Free disk space</a><a class="next" href="/docs/guides/elan"><span>Next</span>Coming from elan</a></nav>
       <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/guides/update-and-uninstall.md">Edit this page on GitHub</a></p>

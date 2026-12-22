@@ -54,17 +54,8 @@
 <p>If something looks different, see <a href="/docs/guides/troubleshooting">Fix a problem</a>.</p>
 <p>You don't have to install Lean yourself. zan downloads the right version when a project needs it. Next, <a href="/docs/first-steps">make your first project</a>.</p>
 <h2 id="other-ways-to-install">Other ways to install<a class="anchor" href="#other-ways-to-install" aria-label="Link to this section">#</a></h2>
-<p>You only need one of these if you prefer it to the commands above.</p>
 <p><strong>Homebrew</strong>, on macOS and Linux:</p>
 <div class="code" data-lang="sh"><pre><code>brew install tamnd/tap/zan</code></pre></div>
-<p><strong>Scoop</strong>, on Windows:</p>
-<div class="code" data-lang="ps1"><pre><code>scoop bucket add tamnd https://github.com/tamnd/scoop-bucket
-scoop install tamnd/zan</code></pre></div>
-<p><strong>Cargo</strong>, if you have Rust 1.98 or newer. The second command adds <code>lean</code> and <code>lake</code>:</p>
-<div class="code" data-lang="sh"><pre><code>cargo install zan --locked
-zan self install</code></pre></div>
-<p><strong>Docker</strong>. This opens a terminal in the current folder, with zan ready. The <code>zan</code> volume keeps Lean for the next time:</p>
-<div class="code" data-lang="sh"><pre><code>docker run --rm -it -v &quot;$PWD:/work&quot; -v zan:/zan ghcr.io/tamnd/zan</code></pre></div>
 <p>You can also download zan from the <a href="https://github.com/tamnd/zan/releases">releases page</a>.</p>
       <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/"><span>Previous</span>What is zan?</a><a class="next" href="/docs/first-steps"><span>Next</span>Your first project</a></nav>
       <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/installation.md">Edit this page on GitHub</a></p>

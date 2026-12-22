@@ -33,32 +33,10 @@ You don't have to install Lean yourself. zan downloads the right version when a 
 
 ## Other ways to install
 
-You only need one of these if you prefer it to the commands above.
-
 **Homebrew**, on macOS and Linux:
 
 ```sh
 brew install tamnd/tap/zan
-```
-
-**Scoop**, on Windows:
-
-```ps1
-scoop bucket add tamnd https://github.com/tamnd/scoop-bucket
-scoop install tamnd/zan
-```
-
-**Cargo**, if you have Rust 1.98 or newer. The second command adds `lean` and `lake`:
-
-```sh
-cargo install zan --locked
-zan self install
-```
-
-**Docker**. This opens a terminal in the current folder, with zan ready. The `zan` volume keeps Lean for the next time:
-
-```sh
-docker run --rm -it -v "$PWD:/work" -v zan:/zan ghcr.io/tamnd/zan
 ```
 
 You can also download zan from the [releases page](https://github.com/tamnd/zan/releases).
