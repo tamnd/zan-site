@@ -42,13 +42,12 @@
     <article>
       <h1>Z0503</h1>
       <p class="lede">The toolchain archive checksum does not match the catalogue.</p>
-
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>zan checks each download of Lean against a known checksum. Either the file didn't match, or the version is older than v4.20.0, which has no published checksum.</p>
+<h2>How to fix it</h2>
+<p>For a version before v4.20.0, install it with elan, and zan uses it:</p>
+<div class="code" data-lang="sh"><pre><code>elan toolchain install v4.19.0</code></pre></div>
+<p>Otherwise run the command again. If it fails each time, something on your network changes downloads.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

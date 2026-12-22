@@ -42,13 +42,12 @@
     <article>
       <h1>Z0405</h1>
       <p class="lede">Two packages have the same name but different sources.</p>
-
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>The project asks for a package that Mathlib also uses, such as <code>batteries</code>, but at a different version. The Mathlib build only fits the versions that Mathlib uses.</p>
+<h2>How to fix it</h2>
+<p>Remove the <code>require</code> lines for those packages from the lakefile, so that they come from Mathlib. If the hint says so, put <code>require mathlib</code> last instead. Then run:</p>
+<div class="code" data-lang="sh"><pre><code>lake update
+lake exe cache get</code></pre></div>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

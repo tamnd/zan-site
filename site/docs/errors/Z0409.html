@@ -42,13 +42,12 @@
     <article>
       <h1>Z0409</h1>
       <p class="lede">The toolchain is not a release, so Mathlib may not work with it.</p>
-<p>A new Mathlib project uses a toolchain that is not a release.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>You asked for a new Mathlib project with a version of Lean that is not a release, for example a nightly build. Mathlib has no version for it, so the new lakefile asks for the newest Mathlib, which can need another Lean.</p>
+<h2>How to fix it</h2>
+<p>Leave out the version of Lean, and zan picks the one of the newest Mathlib release:</p>
+<div class="code" data-lang="sh"><pre><code>zan new --mathlib my-project</code></pre></div>
+<p>If <code>ZAN_TOOLCHAIN</code> or <code>ELAN_TOOLCHAIN</code> is set, remove it first.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

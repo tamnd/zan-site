@@ -42,13 +42,11 @@
     <article>
       <h1>Z0404</h1>
       <p class="lede">The version, tag or revision does not exist.</p>
-
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p><code>zan self update --version</code> named a version of zan that doesn't exist, or that has no build for your system.</p>
+<h2>How to fix it</h2>
+<p>See the versions on the <a href="https://github.com/tamnd/zan/releases">releases page</a>, or leave out <code>--version</code> to get the newest:</p>
+<div class="code" data-lang="sh"><pre><code>zan self update</code></pre></div>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

@@ -42,13 +42,10 @@
     <article>
       <h1>Z0204</h1>
       <p class="lede">The imports form a cycle.</p>
-
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>Two or more files import each other, for example <code>A</code> imports <code>B</code> and <code>B</code> imports <code>A</code>. Lean can't build files that depend on each other in a circle.</p>
+<h2>How to fix it</h2>
+<p>Remove one of the imports in the circle. If both files need the same definitions, move them into a new file and import that file in both.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

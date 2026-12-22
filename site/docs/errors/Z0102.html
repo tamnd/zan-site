@@ -42,13 +42,12 @@
     <article>
       <h1>Z0102</h1>
       <p class="lede">A request failed after all retries.</p>
-
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>A download failed, and it still failed after zan tried it again several times. The server may be slow or down, or the connection broke on the way.</p>
+<h2>How to fix it</h2>
+<p>Run the command again. If your connection is slow, give the server more time to answer. The default is 30 seconds:</p>
+<div class="code" data-lang="sh"><pre><code>export ZAN_HTTP_TIMEOUT=120</code></pre></div>
+<p>If the message says <code>does not exist (HTTP 404)</code> and you set <code>MATHLIB_CACHE_GET_URL</code> or a cache service, check that URL.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

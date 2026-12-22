@@ -42,13 +42,10 @@
     <article>
       <h1>Z0105</h1>
       <p class="lede">The server rate limited the request.</p>
-<p>The server rate limited zan after backoff.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>The server got too many requests from you in a short time, and it asked zan to stop for a while.</p>
+<h2>How to fix it</h2>
+<p>Wait a few minutes and run the command again. If this happens during <code>zan self update</code>, set a GitHub token in <code>GITHUB_TOKEN</code>. GitHub allows more requests with a token.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

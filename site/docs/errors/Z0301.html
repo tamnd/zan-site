@@ -42,13 +42,12 @@
     <article>
       <h1>Z0301</h1>
       <p class="lede">A lakefile exists and zan will not overwrite it.</p>
-<p><code>zan init</code> found a lakefile and will not overwrite it.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p><code>zan new</code> or <code>zan init</code> found a <code>lakefile.toml</code> or <code>lakefile.lean</code> in the folder. The folder is a Lean project already, and zan doesn't change a lakefile that exists.</p>
+<h2>How to fix it</h2>
+<p>To work on this project, use it as it is:</p>
+<div class="code" data-lang="sh"><pre><code>lake build</code></pre></div>
+<p>To start a new project, give a new folder name, for example <code>zan new my_project</code>.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

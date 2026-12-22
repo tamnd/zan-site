@@ -42,13 +42,12 @@
     <article>
       <h1>Z0310</h1>
       <p class="lede">lean-toolchain cannot be parsed.</p>
-<p><code>lean-toolchain</code> cannot be parsed.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>zan doesn't know which version of Lean to use here. Either the folder has no project and you set no default, or the file <code>lean-toolchain</code> is empty or has a line that is not a version.</p>
+<h2>How to fix it</h2>
+<p>Outside a project, set a default version:</p>
+<div class="code" data-lang="sh"><pre><code>zan toolchain default stable</code></pre></div>
+<p>In a project, <code>lean-toolchain</code> must have one version on its first line, for example <code>leanprover/lean4:v4.37.1</code>. See <a href="/docs/guides/toolchains">Choose a Lean version</a>.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

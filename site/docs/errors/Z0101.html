@@ -42,13 +42,12 @@
     <article>
       <h1>Z0101</h1>
       <p class="lede">The operation needs data that is not in the store, and offline mode is on.</p>
-<p><code>--offline</code> is set, but the operation needs data that is not in the store.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>Offline mode is on, and zan needs to download something that it doesn't have yet. The <code>--offline</code> flag or the <code>ZAN_OFFLINE</code> variable turns offline mode on.</p>
+<h2>How to fix it</h2>
+<p>Run the same command once without <code>--offline</code>. If you set <code>ZAN_OFFLINE</code> in your shell, remove it first:</p>
+<div class="code" data-lang="sh"><pre><code>unset ZAN_OFFLINE</code></pre></div>
+<p>After that, zan has the files and the command also works offline.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

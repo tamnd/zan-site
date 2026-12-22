@@ -42,13 +42,12 @@
     <article>
       <h1>Z0304</h1>
       <p class="lede">There is no project in this directory or in a parent directory.</p>
-
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>The command works on a project, and zan found no project in this folder or in a folder above it. Some commands also need the file <code>lake-manifest.json</code>, which a project gets from <code>lake update</code>.</p>
+<h2>How to fix it</h2>
+<p>Go to the project folder, the one with <code>lean-toolchain</code> and <code>lakefile.toml</code>, and run the command again. To choose a Lean version for a folder that is not a project, use:</p>
+<div class="code" data-lang="sh"><pre><code>zan toolchain pin --override v4.37.1</code></pre></div>
+<p>If the message says <code>cannot read lake-manifest.json</code>, run <code>lake update</code> first.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

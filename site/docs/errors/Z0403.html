@@ -42,13 +42,12 @@
     <article>
       <h1>Z0403</h1>
       <p class="lede">The dependencies need different toolchains.</p>
-
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>The project asks for one version of Lean, and its Mathlib needs another. The Mathlib build only works with the version of Lean that Mathlib uses.</p>
+<h2>How to fix it</h2>
+<p>Use the version of Mathlib, then get the build:</p>
+<div class="code" data-lang="sh"><pre><code>cp .lake/packages/mathlib/lean-toolchain lean-toolchain
+lake exe cache get</code></pre></div>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

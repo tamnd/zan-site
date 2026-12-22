@@ -42,13 +42,10 @@
     <article>
       <h1>Z0107</h1>
       <p class="lede">Authentication is required or was rejected.</p>
-<p>Authentication is required, or the server rejected the credentials.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>The server wants a login, or it did not accept the one that zan sent.</p>
+<h2>How to fix it</h2>
+<p>If you set <code>GITHUB_TOKEN</code> or <code>ZAN_GITHUB_TOKEN</code>, check that the token is still valid, or remove it with <code>unset GITHUB_TOKEN ZAN_GITHUB_TOKEN</code>. If you set <code>MATHLIB_CACHE_GET_URL</code> or a cache service, check the address.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

@@ -42,13 +42,10 @@
     <article>
       <h1>Z0203</h1>
       <p class="lede">An import names a module that no package provides.</p>
-
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>A Lean file imports a module that zan can't find in the project or in its packages. zan checks the imports when it gets the Mathlib build for the files you name.</p>
+<h2>How to fix it</h2>
+<p>Check the spelling of the <code>import</code> line that the message names. If the module comes from a package, add the package to the lakefile and run <code>lake update</code>. If the name is <code>Mathlib</code>, see <a href="/docs/guides/troubleshooting#unknown-module-prefix-mathlib"><code>unknown module prefix &#x27;Mathlib&#x27;</code></a>.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

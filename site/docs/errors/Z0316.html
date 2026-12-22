@@ -42,13 +42,12 @@
     <article>
       <h1>Z0316</h1>
       <p class="lede">zan could not make a git repository.</p>
-<p><code>zan new</code> or <code>zan init</code> could not make a git repository.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>zan made the project, but it could not start a git repository in it. Usually git isn't installed. The project files are all there.</p>
+<h2>How to fix it</h2>
+<p>Install git, then run this in the project folder:</p>
+<div class="code" data-lang="sh"><pre><code>git init</code></pre></div>
+<p>Lake also needs git to download packages such as Mathlib.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

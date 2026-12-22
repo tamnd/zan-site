@@ -654,7 +654,19 @@ def bench_charts():
 
 
 
-def error_pages(codes, sections, errors_index):
+def load_error_help(codes):
+    """The help for each code that zan prints today, from docs/errors/help.toml."""
+    help_ = tomllib.loads((DOCS / "errors" / "help.toml").read_text())
+    known = {c["code"] for c in codes}
+    for code, entry in help_.items():
+        if code not in known:
+            sys.exit(f"docs/errors/help.toml: {code} is not in tools/errors.json")
+        if set(entry) != {"what", "fix"}:
+            sys.exit(f"docs/errors/help.toml: {code} needs `what` and `fix`, and nothing else")
+    return help_
+
+
+def error_pages(codes, sections, errors_index, error_help):
     out = {}
     groups = {}
     for c in codes:
@@ -689,8 +701,21 @@ def error_pages(codes, sections, errors_index):
                  {"title": c["code"], "description": c["summary"]}, "")
         p.section = "Error codes"
         p.nav_title = c["code"]
-        detail = "" if c["doc"].rstrip(".") == c["summary"].rstrip(".") else f"<p>{code_inline(c['doc'])}</p>"
-        body = f"""<p class="lede">{code_inline(c["summary"])}.</p>
+        lede = f'<p class="lede">{code_inline(c["summary"])}.</p>'
+        entry = error_help.get(c["code"])
+        if entry:
+            doc = Doc()
+            what = "\n".join(blocks(entry["what"].splitlines(), doc))
+            fix = "\n".join(blocks(entry["fix"].splitlines(), doc))
+            body = f"""{lede}
+{what}
+<h2>How to fix it</h2>
+{fix}
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
+<p><a href="/docs/errors/">All error codes</a></p>"""
+        else:
+            detail = "" if c["doc"].rstrip(".") == c["summary"].rstrip(".") else f"<p>{code_inline(c['doc'])}</p>"
+            body = f"""{lede}
 {detail}
 <h2>What to do</h2>
 <ol>
@@ -784,9 +809,14 @@ def main():
         outputs[p.out] = docs_page(p, sections, p.prev, p.next, content, doc.headings)
         outputs[p.out.with_suffix(".md")] = f"# {plain(p.title)}\n\n" + p.body.lstrip()
         search += search_entries(p, content)
-    outputs.update(error_pages(codes, sections, errors_index))
+    error_help = load_error_help(codes)
+    outputs.update(error_pages(codes, sections, errors_index, error_help))
     for c in codes:
-        search.append({"p": c["code"], "h": "", "u": f"/docs/errors/{c['code']}", "t": c["summary"]})
+        text = c["summary"]
+        if c["code"] in error_help:
+            what = re.sub(r"<[^>]+>", "", " ".join(blocks(error_help[c["code"]]["what"].splitlines(), Doc())))
+            text += ". " + html.unescape(re.sub(r"\s+", " ", what)).strip()
+        search.append({"p": c["code"], "h": "", "u": f"/docs/errors/{c['code']}", "t": text if len(text) <= 400 else text[:400].rsplit(" ", 1)[0]})
 
     plain_pages = []
     for f in sorted(PAGES.glob("*.html")):

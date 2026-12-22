@@ -42,13 +42,10 @@
     <article>
       <h1>Z0515</h1>
       <p class="lede">An elan link points to the toolchain.</p>
-<p>An elan link points to a toolchain of zan, so zan does not remove it.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>You asked zan to remove a version of Lean, but a link that you made with <code>elan toolchain link</code> points to it. zan keeps it, so the link doesn't break.</p>
+<h2>How to fix it</h2>
+<p>Delete the links that the message names, then run the command again.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       
