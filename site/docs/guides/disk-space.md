@@ -33,6 +33,8 @@ Removed leanprover/lean4:v4.37.1
 Removed 1 toolchain, 13,286 objects, 1 tree and 1 temporary entry, freed 2.9 GiB in 21.6s
 ```
 
+In zan 0.0.7, run `lake build` once in each new project before you do this. Until then zan doesn't know the project, and can remove its version of Lean. If that happens, the next `lake` command downloads it again.
+
 `--keep-days 0` frees the most space. Give a number of days to keep more, for example `zan gc --keep-days 7`.
 
 zan knows a project after you run `lake`, `lean` or `zan cache get` in it. `zan gc` never removes:

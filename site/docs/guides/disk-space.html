@@ -59,6 +59,7 @@
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan gc --keep-days 0</span>
 <span class="line out">Removed leanprover/lean4:v4.37.1</span>
 <span class="line out">Removed 1 toolchain, 13,286 objects, 1 tree and 1 temporary entry, freed 2.9 GiB in 21.6s</span></code></pre></div>
+<p>In zan 0.0.7, run <code>lake build</code> once in each new project before you do this. Until then zan doesn't know the project, and can remove its version of Lean. If that happens, the next <code>lake</code> command downloads it again.</p>
 <p><code>--keep-days 0</code> frees the most space. Give a number of days to keep more, for example <code>zan gc --keep-days 7</code>.</p>
 <p>zan knows a project after you run <code>lake</code>, <code>lean</code> or <code>zan cache get</code> in it. <code>zan gc</code> never removes:</p>
 <ul><li>the version of Lean in the <code>lean-toolchain</code> file of a project that zan knows</li><li>your default version, your overrides and the version in <code>ZAN_TOOLCHAIN</code></li><li>the versions of Lean that elan installed</li><li>files that zan downloaded in the last hour, and it tells you when to run <code>zan gc</code> again</li><li>your projects and their <code>.lake</code> folders</li></ul>
