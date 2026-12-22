@@ -17,9 +17,11 @@ Output goes to site/. The script uses the Python standard library only.
 
 import html
 import json
+import math
 import os
 import pathlib
 import re
+import statistics
 import subprocess
 import sys
 import tomllib
@@ -593,11 +595,23 @@ def code_inline(text):
     return "".join(f"<code>{html.escape(p)}</code>" if i % 2 else html.escape(p) for i, p in enumerate(parts))
 
 
-BENCH_RUN = "https://github.com/tamnd/zan/actions/runs/51047485383"
+BENCH_RUN = "https://github.com/tamnd/zan/actions/runs/51053731705"
+
+
+# The first download of Mathlib, from `cold-get.py` in the same workflow.
+COLD_RUN = "https://github.com/tamnd/zan/actions/runs/51050269641"
 
 
 def show_ms(v):
     return f"{v:.1f} ms" if v < 10 else f"{v:,.0f} ms"
+
+
+def show_cpu(machine):
+    """The name of the processor without its extras: Intel Xeon Platinum 8573C."""
+    name = re.sub(r"\(R\)|\(TM\)| (Processor|CPU|[0-9]+-Core).*", "", machine["cpu"])
+    for shout, word in [("INTEL", "Intel"), ("XEON", "Xeon"), ("PLATINUM", "Platinum")]:
+        name = name.replace(shout, word)
+    return html.escape(name)
 
 
 def show_mb(v):
@@ -613,6 +627,56 @@ def at_least(lake, zan, show):
     ratio = min(lake / zan, shown[0] / shown[1])
     step = 10 ** (len(str(int(ratio))) - 1)
     return int(ratio) // step * step
+
+
+def bar_table(label, rows, fmt):
+    """One group of bars. A row is the name, the CSS class and the value."""
+    top = max(v for _, _, v in rows)
+    bars = "".join(
+        f'<tr class="{cls}"><th scope="row">{name}</th>'
+        f'<td><span class="bar-track"><span class="bar-fill" style="width:{v / top * 100:.2f}%"></span></span></td>'
+        f"<td class=\"r\">{fmt(v)}</td></tr>"
+        for name, cls, v in rows
+    )
+    return f'<table class="bars"><caption>{label}</caption><tbody>{bars}</tbody></table>'
+
+
+def chart(title, command, gain, note, tables):
+    return (
+        f'<figure class="chart"><figcaption><strong>{title}</strong> <code>{command}</code><span class="gain">{gain}</span><span class="note">{note}</span></figcaption>'
+        f'<div class="chart-pair">{"".join(tables)}</div></figure>'
+    )
+
+
+def cold_chart():
+    """The first download of Mathlib. Gives the chart and how it was measured."""
+    data = json.loads((ROOT / "tools/cold.json").read_text())
+    runs = {
+        "zan": [r for r in data["runs"] if r["tool"] == "zan"],
+        # Lake with its cache program already built, the faster case for Lake.
+        "lake": [r for r in data["runs"] if r["cache_program"] == "built before"],
+    }
+    first = [r for r in data["runs"] if r["cache_program"] == "in the run"]
+    if any(r["exit"] != 0 for r in data["runs"]) or len(runs["zan"]) != len(runs["lake"]):
+        raise SystemExit("tools/cold.json: a run failed, or the tools have different numbers of runs")
+    median = lambda tool, key: statistics.median(r[key] for r in runs[tool])
+    seconds = lambda v: f"{v:.1f} s"
+    megabytes = lambda v: f"{v:.0f} MB"
+    zan_s, lake_s = median("zan", "wall_s"), median("lake", "wall_s")
+    zan_mb, lake_mb = median("zan", "peak_single_rss_mb"), median("lake", "peak_single_rss_mb")
+    faster = math.floor(min(lake_s / zan_s, round(lake_s, 1) / round(zan_s, 1)) * 10) / 10
+    note = (
+        "Both tools download the same files and unpack them with the same program, and most of the time goes into unpacking. "
+        f"The chart leaves out the time that Lake needs to build its download program. One run with it took {first[0]['wall_s']:.0f} seconds."
+    )
+    return chart(
+        "Download Mathlib for the first time", "lake exe cache get",
+        f"{faster} times faster, with {at_least(lake_mb, zan_mb, megabytes)} times less memory", note,
+        [
+            bar_table("Time", [("zan", "zan", zan_s), ("Lake", "lake", lake_s)], seconds),
+            bar_table("Memory", [("zan", "zan", zan_mb), ("Lake", "lake", lake_mb)], megabytes),
+        ],
+    ), data["machine"], data["network"]["mbit_per_s"], len(runs["zan"]), max(r["wall_s"] for r in runs["zan"])
 
 
 def bench_charts():
@@ -653,36 +717,30 @@ def bench_charts():
             f"Over {at_least(lake['wall_ms']['median'], zan['wall_ms']['median'], show_ms)} times faster, "
             f"with {at_least(lake['max_rss_bytes'], zan['max_rss_bytes'], show_mb)} times less memory"
         )
-        groups = []
-        for label, get, fmt in [
-            ("Time", lambda r: r["wall_ms"]["median"], show_ms),
-            ("Memory", lambda r: r["max_rss_bytes"], show_mb),
-        ]:
-            top = max(get(r) for _, _, r in rows)
-            bars = "".join(
-                f'<tr class="{cls}"><th scope="row">{name}</th>'
-                f'<td><span class="bar-track"><span class="bar-fill" style="width:{get(r) / top * 100:.2f}%"></span></span></td>'
-                f"<td class=\"r\">{fmt(get(r))}</td></tr>"
-                for name, cls, r in rows
-            )
-            groups.append(f'<table class="bars"><caption>{label}</caption><tbody>{bars}</tbody></table>')
-        out.append(
-            f'<figure class="chart"><figcaption><strong>{title}</strong> <code>{command}</code><span class="gain">{gain}</span><span class="note">{note}</span></figcaption>'
-            f'<div class="chart-pair">{"".join(groups)}</div></figure>'
-        )
+        tables = [
+            bar_table(label, [(name, cls, get(r)) for name, cls, r in rows], fmt)
+            for label, get, fmt in [
+                ("Time", lambda r: r["wall_ms"]["median"], show_ms),
+                ("Memory", lambda r: r["max_rss_bytes"], show_mb),
+            ]
+        ]
+        out.append(chart(title, command, gain, note, tables))
+    cold, cold_machine, mbit, cold_runs, slowest = cold_chart()
+    out.append(cold)
     m, runs = data["machine"], data["method"]["runs"]
     lean = re.search(r"version ([0-9.]+)", data["versions"]["lean"]).group(1)
     zan_version = data["versions"]["zan"].split()[1]
     out.append(
         "<h3>What takes as long as before</h3>"
-        "<p class=\"intro\">The first time you prepare a file, zan has to ask Lake, so it takes a little longer than Lake alone. The last chart shows both. Checking a proof, building a project and loading Mathlib also take as long as before, because Lean does that work. "
-        "We haven't compared the first download of Mathlib yet.</p>"
+        "<p class=\"intro\">In a project that zan hasn't seen before, starting a program takes about as long as with Lake. Preparing a file takes a little longer, because zan asks Lake first. Checking a proof, building a project and loading Mathlib also take as long as before, because Lean does that work."
+        "</p>"
     )
     out.append(
         f'<p class="muted small">Shorter bars are better. We used a project with Mathlib, zan {zan_version} and Lean {lean} on {m["cores"]} cores of an '
-        f'{html.escape(re.sub(r" (Processor|[0-9]+-Core).*", "", m["cpu"]))} with Linux. Times are the median of {runs} runs, '
+        f'{show_cpu(m)} with Linux. Times are the median of {runs} runs, '
         "and memory is the most that one process used. We round the gains down. "
-        f'<a href="{BENCH_RUN}">See every result</a></p>'
+        f"We ran the first download {cold_runs} times with each tool, on {cold_machine['cores']} cores of an {show_cpu(cold_machine)}, at about {round(mbit, -1):.0f} Mbit/s. The slowest zan run took {slowest:.0f} seconds. "
+        f'See every result for <a href="{COLD_RUN}">the first download</a> and for <a href="{BENCH_RUN}">everything else</a>.</p>'
     )
     return "\n".join(out)
 
