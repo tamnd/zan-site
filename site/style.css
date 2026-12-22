@@ -765,7 +765,6 @@ code.tex {
   background: #8a929d;
 }
 .zan .bar-fill {
-  border-radius: 0;
   background: var(--fg);
 }
 
