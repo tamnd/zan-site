@@ -424,6 +424,8 @@ h4:hover .anchor,
   -webkit-user-select: none;
 }
 .copy {
+  appearance: none;
+  border: 0;
   position: absolute;
   top: 0.45rem;
   right: 0.45rem;
@@ -668,6 +670,12 @@ code.tex {
 }
 .hero .install pre {
   font-size: 0.95rem;
+}
+.hero .install .copy {
+  top: 50%;
+  right: 0.75rem;
+  transform: translateY(-50%);
+  opacity: 1;
 }
 .split .code {
   margin: 0;
