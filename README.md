@@ -2,7 +2,7 @@
 
 The website for [zan](https://github.com/tamnd/zan), a Lean 4 toolchain and package manager written in Rust. It is live at <https://zan.tamnd.com>.
 
-Every push to `main` deploys `site/` to Cloudflare as a Worker with static assets (`wrangler.jsonc`). The Worker code in `worker/index.js` runs only for the installer of one release: it sends `/0.0.3/install.sh` and `/0.0.3/install.ps1` to the files of that GitHub release, and answers 404 for a path that is not a version. The workflow is `.github/workflows/deploy.yml`. Cloudflare serves `why.html` at `/why`.
+Every push to `main` deploys `site/` to Cloudflare as a Worker with static assets only (`wrangler.jsonc`). `site/_redirects` sends `/install.sh` to the installer of the latest GitHub release, and `/0.0.3/install.sh` to the installer of that release. Keep these links static: Worker code stops with an error 429 when the Cloudflare account has used its requests for the day. The workflow is `.github/workflows/deploy.yml`. Cloudflare serves `why.html` at `/why`.
 
 ## Layout
 
@@ -42,7 +42,7 @@ Commit the generated files in `site/` with the sources.
 python3 tools/serve.py 8000
 ```
 
-The server maps `/why` to `why.html` and serves `404.html` for unknown paths, as Cloudflare does. It does not use `site/_redirects`, `site/_headers` or the Worker. `wrangler dev` runs all of them on your computer.
+The server maps `/why` to `why.html` and serves `404.html` for unknown paths, as Cloudflare does. It does not use `site/_redirects` or `site/_headers`. `wrangler dev` runs both on your computer.
 
 ## Writing docs
 

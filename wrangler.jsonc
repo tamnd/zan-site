@@ -1,14 +1,11 @@
 {
-  // zan.tamnd.com is a Worker with static assets. The Worker code runs only
-  // for the links to the installer of one release, such as /0.0.3/install.sh.
+  // zan.tamnd.com is a Worker with static assets only. There is no Worker code.
   "name": "zan-site",
-  "main": "worker/index.js",
   "compatibility_date": "2025-09-01",
   "assets": {
     "directory": "./site",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page",
-    "run_worker_first": ["/*/install.sh", "/*/install.ps1"]
+    "not_found_handling": "404-page"
   },
   "routes": [
     { "pattern": "zan.tamnd.com", "custom_domain": true }
