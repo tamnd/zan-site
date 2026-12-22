@@ -39,4 +39,6 @@ Each project keeps its libraries and build results in a folder named `.lake`. Fo
 rm -rf .lake
 ```
 
-When you come back to the project, run `zan cache get` if it uses Mathlib, and then `lake build`.
+This alone frees little space, because zan keeps a copy of the build results to make the next build fast. To get the space back, run `zan cache clean` as well. It also removes the versions of Lean, and zan downloads them again when you need them.
+
+When you come back to the project, run `lake exe cache get` if it uses Mathlib, and then `lake build`.
