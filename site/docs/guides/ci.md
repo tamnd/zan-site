@@ -56,4 +56,4 @@ The first `lake build` installs the toolchain from `lean-toolchain`. The `zan to
 - Pin zan to a commit with `--rev`. Then a change on the main branch of zan does not change your CI.
 - The build of zan took between 5 and 7 minutes on a 4-core machine. The cache makes the later runs skip it.
 - A toolchain is about 3.5 GB (3.2 GiB) unpacked. The toolchain cache step saves the download, but it does not make the cache smaller.
-- Set `ZAN_NO_PROGRESS=true` if you do not want progress lines. Use `true`, not `1`: zan commands accept only `true` or `false` in this variable. zan does not show progress bars when the output is not a terminal.
+- Set `ZAN_NO_PROGRESS=1` if you do not want progress lines. zan does not show progress bars when the output is not a terminal.

@@ -40,7 +40,7 @@ The plan for v0.1 has two tiers. Tier 1 is Linux on x86_64 and aarch64, and macO
 
 ## Where does zan connect to?
 
-zan downloads toolchains from `releases.lean-lang.org`, and nightly toolchains from GitHub. It does not send usage data. With `--offline` or `ZAN_OFFLINE=true`, it does not connect at all.
+zan downloads toolchains from `releases.lean-lang.org`, and nightly toolchains from GitHub. It does not send usage data. With `--offline` or `ZAN_OFFLINE=1`, it does not connect at all.
 
 ## How do I remove zan?
 

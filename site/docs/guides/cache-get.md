@@ -49,7 +49,7 @@ artifactEndpoint = "https://127.0.0.1:8765/artifacts"
 revisionEndpoint = "https://127.0.0.1:8765/revisions"
 ```
 
-zan uses only HTTPS. Our test server had its own certificate, so we set `SSL_CERT_FILE` to the file of its CA. After `lake update`, get the outputs of `greet`:
+zan uses only HTTPS. Our test server had its own certificate, so we gave zan the file of its CA with `ZAN_CA_BUNDLE` (or `--cert`). After `lake update`, get the outputs of `greet`:
 
 ```console
 $ zan cache get --lake --service local greet

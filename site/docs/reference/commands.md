@@ -166,18 +166,12 @@ These options work on main:
 | `--color <WHEN>` | `ZAN_COLOR` | `auto`, `always` or `never` |
 | `--no-progress` | `ZAN_NO_PROGRESS` | Do not show progress bars |
 | `--json` | `ZAN_JSON` | Write one JSON event on each line of stdout |
+| `--cert <FILE>` | `ZAN_CA_BUNDLE` | A PEM file with more root certificates. Without it, zan reads `SSL_CERT_FILE` |
+| `--native-tls` | `ZAN_NATIVE_TLS` | Use the certificate store of the operating system on Linux |
 
-`ZAN_QUIET` and `ZAN_VERBOSE` take a number, for example `ZAN_QUIET=2`. They apply only when `-q` and `-v` are not on the command line. The variables for the on and off options take `true` or `false`. Other values, such as `1`, are a usage error:
+`ZAN_QUIET` and `ZAN_VERBOSE` take a number, for example `ZAN_QUIET=2`. They apply only when `-q` and `-v` are not on the command line. The variables for the on and off options take `1`, `true`, `yes` or `on` to turn the option on, and `0`, `false`, `no`, `off` or an empty value to turn it off.
 
-```console
-$ ZAN_JSON=1 zan toolchain list
-error: invalid value '1' for '--json'
-  [possible values: true, false]
-
-For more information, try '--help'.
-```
-
-zan accepts these options, but they do nothing yet: `--locked`, `--frozen`, `--refresh`, `--project`, `--link-mode`, `-j, --jobs`, `--mem`, `--mirror`, `--cert`, `--no-revocation-check`, `--preview`, `--preview-features`, `--config-file`, `--no-config`, `-R, --reconfigure` and `--show-settings`. The same is true for `--native-tls`. Use the variable `ZAN_NATIVE_TLS=true` instead, which works. See [Environment variables](/docs/reference/environment).
+zan accepts these options, but they do nothing yet: `--locked`, `--frozen`, `--refresh`, `--project`, `--link-mode`, `-j, --jobs`, `--mem`, `--mirror`, `--no-revocation-check`, `--preview`, `--preview-features`, `--config-file`, `--no-config`, `-R, --reconfigure` and `--show-settings`. See [Environment variables](/docs/reference/environment).
 
 ## Planned commands
 
