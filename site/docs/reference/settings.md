@@ -6,12 +6,14 @@ zan works without any settings. If you need to change something, set one of thes
 | --- | --- |
 | `ZAN_CACHE_DIR` | Keep Lean and all downloads in this folder, for example on a larger disk |
 | `ZAN_CONFIG_DIR` | Keep the settings of zan in this folder |
+| `ZAN_HOME` | Keep the data of zan, such as its list of projects, in this folder |
 | `ZAN_TOOLCHAIN` | Use this version of Lean, whatever the project says |
 | `ZAN_OFFLINE` | Set to `1` to stop all downloads |
 | `ZAN_CA_BUNDLE` | A certificate file, for networks with their own certificates |
 | `ZAN_HTTP_TIMEOUT` | Seconds to wait for a server that doesn't answer. The default is 30 |
 | `ZAN_LOCK_TIMEOUT` | How long to wait when another zan command uses the same files. Give seconds, or a number with `s`, `m` or `h`, for example `90s` or `30m`. `0` means don't wait. The default is 10 minutes |
 | `ZAN_NO_PROGRESS` | Set to `1` to hide progress bars |
+| `ZAN_NO_SYNC` | Set to `1` to make `zan toolchain install` faster on a machine that you throw away after the job. See [below](#zan-no-sync) |
 | `NO_COLOR` | Set to `1` for output without colour |
 
 To set one for good, add a line like this to `~/.bashrc` or `~/.zshrc`:
@@ -24,9 +26,22 @@ zan also reads `ELAN_TOOLCHAIN` and `ELAN_HOME`, so a setup for elan keeps worki
 
 If you keep a copy of the Mathlib cache on your own server, put its address in `MATHLIB_CACHE_GET_URL`. The address must start with `https://`. For a server on the same computer, `http://` works too, for example `http://127.0.0.1:8080`.
 
+## `ZAN_NO_SYNC`
+
+When zan installs a version of Lean, it waits until the disk has written all the files. With `ZAN_NO_SYNC=1`, `zan toolchain install` returns without this wait. On a GitHub-hosted runner, an install and a first `zan cache get` took about 3 seconds less, of 41.
+
+If the machine loses power before the disk has written the files, the store of zan can have damaged files. So use this only on a machine that nobody uses after the job, such as a GitHub-hosted runner:
+
+```sh
+ZAN_NO_SYNC=1 zan toolchain install stable
+```
+
+Don't set it on your own computer.
+
 ## Where things are
 
 | | Linux and macOS | Windows |
 | --- | --- | --- |
 | Lean and downloads | `~/.cache/zan` | `%LOCALAPPDATA%\zan\cache` |
 | Settings | `~/.config/zan` | `%APPDATA%\zan\config` |
+| Data, such as the list of projects | `~/.local/share/zan` | `%APPDATA%\zan\data` |

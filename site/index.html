@@ -64,6 +64,7 @@
     <div>
       <h2>One command to a working project</h2>
       <p>zan creates the files and downloads Lean if you don't have it. Then you build and run.</p>
+      <p>To use a library, run <code>zan add batteries</code>. zan picks the version that fits your Lean. <a href="/docs/guides/dependencies">Add a library</a></p>
       <p><a href="/docs/first-steps">Make your first project</a></p>
     </div>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan new hello</span>
@@ -116,7 +117,7 @@ theorem two_mul_sum (n : ℕ) :
     <div class="cols">
       <div>
         <h3>One Mathlib for all projects</h3>
-        <p>Today each project keeps its own 7 GB. The plan is to share one copy, with <code>zan add</code> to bring in other libraries. <a href="/roadmap#v0.2">0.2</a></p>
+        <p>Today each project keeps its own 7 GB. The plan is to share one copy. <a href="/roadmap#v0.2">0.2</a></p>
       </div>
       <div>
         <h3>No surprise builds</h3>

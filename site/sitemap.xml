@@ -9,6 +9,7 @@
   <url><loc>https://zan.tamnd.com/docs/guides/mathlib</loc></url>
   <url><loc>https://zan.tamnd.com/docs/guides/toolchains</loc></url>
   <url><loc>https://zan.tamnd.com/docs/guides/existing-project</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/guides/dependencies</loc></url>
   <url><loc>https://zan.tamnd.com/docs/guides/vscode</loc></url>
   <url><loc>https://zan.tamnd.com/docs/guides/github-actions</loc></url>
   <url><loc>https://zan.tamnd.com/docs/guides/disk-space</loc></url>
@@ -58,6 +59,8 @@
   <url><loc>https://zan.tamnd.com/docs/errors/Z0314</loc></url>
   <url><loc>https://zan.tamnd.com/docs/errors/Z0315</loc></url>
   <url><loc>https://zan.tamnd.com/docs/errors/Z0316</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/errors/Z0317</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/errors/Z0318</loc></url>
   <url><loc>https://zan.tamnd.com/docs/errors/Z0401</loc></url>
   <url><loc>https://zan.tamnd.com/docs/errors/Z0402</loc></url>
   <url><loc>https://zan.tamnd.com/docs/errors/Z0403</loc></url>
@@ -67,6 +70,7 @@
   <url><loc>https://zan.tamnd.com/docs/errors/Z0407</loc></url>
   <url><loc>https://zan.tamnd.com/docs/errors/Z0408</loc></url>
   <url><loc>https://zan.tamnd.com/docs/errors/Z0409</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/errors/Z0410</loc></url>
   <url><loc>https://zan.tamnd.com/docs/errors/Z0501</loc></url>
   <url><loc>https://zan.tamnd.com/docs/errors/Z0502</loc></url>
   <url><loc>https://zan.tamnd.com/docs/errors/Z0503</loc></url>
@@ -83,6 +87,7 @@
   <url><loc>https://zan.tamnd.com/docs/errors/Z0514</loc></url>
   <url><loc>https://zan.tamnd.com/docs/errors/Z0515</loc></url>
   <url><loc>https://zan.tamnd.com/docs/errors/Z0516</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/errors/Z0517</loc></url>
   <url><loc>https://zan.tamnd.com/docs/errors/Z0601</loc></url>
   <url><loc>https://zan.tamnd.com/docs/errors/Z0602</loc></url>
   <url><loc>https://zan.tamnd.com/docs/errors/Z0603</loc></url>

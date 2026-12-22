@@ -12,6 +12,39 @@ Store ~/.cache/zan        6.5 GiB on disk
 
 The list has a few more lines for smaller things.
 
+## Remove what no project uses
+
+`zan gc` removes the versions of Lean and the Mathlib downloads that none of your projects use. First run it with `--dry-run`, which only shows what it would remove:
+
+```console
+$ zan gc --dry-run
+No toolchain to remove.
+Keeping:
+  leanprover/lean4:v4.37.1  unused for 0 days (< 30)
+  leanprover/lean4:v4.37.0  used by hello, leanfile, proofs
+No other store data to remove.
+```
+
+No project uses v4.37.1 here, but zan keeps a version of Lean for 30 days after its last use. To remove it now, give `--keep-days 0`:
+
+```sh
+zan gc --keep-days 0
+```
+
+`--keep-days 0` frees the most space. Give a number of days to keep more, for example `zan gc --keep-days 7`.
+
+zan knows a project after you run `lake`, `lean` or `zan cache get` in it. `zan gc` never removes:
+
+- the version of Lean in the `lean-toolchain` file of a project that zan knows
+- your default version, your overrides and the version in `ZAN_TOOLCHAIN`
+- the versions of Lean that elan installed
+- files that zan downloaded in the last hour, and it tells you when to run `zan gc` again
+- your projects and their `.lake` folders
+
+If the folder of a project is gone, for example because it is on a disk that is not connected, zan keeps its version of Lean for `--keep-days` days. `zan gc -v` names these projects.
+
+zan also keeps a copy of the build results of your projects, which Lake calls its cache. `zan gc` shows its size, but doesn't remove it, because zan cannot tell which project uses it.
+
 ## Remove a version of Lean
 
 ```console

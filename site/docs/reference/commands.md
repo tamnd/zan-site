@@ -13,6 +13,20 @@ Add `--help` to any command to see all its options. zan also lists commands that
 
 `zan new` makes a library and a program. Choose something else with `--template`: `lib` for a library only, `exe` for a program only.
 
+## Libraries
+
+| Command | What it does |
+| --- | --- |
+| `zan add <name>` | Add a library to `lakefile.toml` and download it |
+| `zan add <name> --rev <version>` | Add this version of a library |
+| `zan remove <name>` | Remove a library |
+| `zan update --lake-compat` | Update the libraries, as `lake update` does |
+| `zan tree` | Show the libraries and the libraries they use |
+| `zan tree --toolchains` | Also show the Lean version that each one asks for |
+| `zan why <name>` | Show why a library is in the project |
+
+`zan update` without `--lake-compat` stops with an error in zan 0.0.7. With a `lakefile.lean`, `zan add` and `zan remove` show the line to change and change nothing. See [Add a library](/docs/guides/dependencies).
+
 ## Lean versions
 
 | Command | What it does |
@@ -30,6 +44,9 @@ Add `--help` to any command to see all its options. zan also lists commands that
 | Command | What it does |
 | --- | --- |
 | `zan cache size` | Show how much space zan uses |
+| `zan gc --dry-run` | Show what `zan gc` would remove |
+| `zan gc` | Remove the versions of Lean and the downloads that no project uses |
+| `zan gc --keep-days <days>` | Keep what was used in the last days, not the last 30 |
 | `zan cache dir` | Show where zan keeps its files |
 | `zan cache clean` | Remove everything zan downloaded |
 
