@@ -708,6 +708,7 @@ code.tex {
   margin-bottom: 0.75rem;
 }
 .chart figcaption code {
+  white-space: nowrap;
   margin-left: 0.4rem;
 }
 .chart-pair {
