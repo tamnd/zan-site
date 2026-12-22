@@ -610,6 +610,7 @@ def bench_charts():
     data = json.loads((ROOT / "tools/bench.json").read_text())
     scenarios = {s["id"]: s for s in data["scenarios"]}
     shown = [
+        ("cache-get", "Check that Mathlib is complete", "lake exe cache get"),
         ("lake-env", "Run a program in the project", "lake env"),
         ("setup-file-repeat", "Open a file in the editor again", "lake setup-file"),
     ]
