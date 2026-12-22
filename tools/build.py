@@ -620,6 +620,11 @@ def bench_charts():
             raise SystemExit(f"tools/bench.json: {key} was measured on a busy machine")
         tools = {r["tool"]: r for r in s["results"]}
         rows = [("zan", tools["zan"]), ("Lake", tools["elan"])]
+        zan, lake = (r for _, r in rows)
+        gains = [
+            f"{lake['wall_ms']['median'] / zan['wall_ms']['median']:.0f} times faster",
+            f"{lake['max_rss_bytes'] / zan['max_rss_bytes']:.0f} times less memory",
+        ]
         groups = []
         for label, get, fmt in [
             ("Time", lambda r: r["wall_ms"]["median"], lambda v: bench_value(ms=v)),
@@ -634,13 +639,14 @@ def bench_charts():
             )
             groups.append(f'<table class="bars"><caption>{label}</caption><tbody>{bars}</tbody></table>')
         out.append(
-            f'<figure class="chart"><figcaption><strong>{title}</strong> <code>{command}</code></figcaption>'
+            f'<figure class="chart"><figcaption><strong>{title}</strong> <code>{command}</code><span class="gain">{", ".join(gains)}</span></figcaption>'
             f'<div class="chart-pair">{"".join(groups)}</div></figure>'
         )
     m, runs = data["machine"], data["method"]["runs"]
     lean = re.search(r"version ([0-9.]+)", data["versions"]["lean"]).group(1)
+    zan_version = data["versions"]["zan"].split()[1]
     out.append(
-        f'<p class="muted small">Shorter is better. A project with Mathlib and Lean {lean}, on {m["cores"]} cores of an '
+        f'<p class="muted small">Shorter is better. A project with Mathlib, zan {zan_version} and Lean {lean}, on {m["cores"]} cores of an '
         f'{html.escape(re.sub(r" (Processor|[0-9]+-Core).*", "", m["cpu"]))} with Linux. Times are the median of {runs} runs, '
         "and memory is the highest use.</p>"
     )
