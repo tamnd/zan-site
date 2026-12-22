@@ -596,8 +596,21 @@ def code_inline(text):
 BENCH_RUN = "https://github.com/tamnd/zan/actions/runs/51047485383"
 
 
-def at_least(ratio):
-    """Round down to one digit, so that the page never promises too much: 678 is 600."""
+def show_ms(v):
+    return f"{v:.1f} ms" if v < 10 else f"{v:,.0f} ms"
+
+
+def show_mb(v):
+    return f"{v / 1e6:.0f} MB"
+
+
+def at_least(lake, zan, show):
+    """How many times more Lake uses, rounded down to one digit: 678 is 600.
+
+    Also right for the rounded numbers on the page, so that a reader who
+    divides them never gets less than the page says."""
+    shown = [float(show(v).split()[0].replace(",", "")) for v in (lake, zan)]
+    ratio = min(lake / zan, shown[0] / shown[1])
     step = 10 ** (len(str(int(ratio))) - 1)
     return int(ratio) // step * step
 
@@ -637,13 +650,13 @@ def bench_charts():
             rows.append(("zan, first time", "first", first))
         rows.append(("Lake", "lake", lake))
         gain = (
-            f"Over {at_least(lake['wall_ms']['median'] / zan['wall_ms']['median'])} times faster, "
-            f"with {at_least(lake['max_rss_bytes'] / zan['max_rss_bytes'])} times less memory"
+            f"Over {at_least(lake['wall_ms']['median'], zan['wall_ms']['median'], show_ms)} times faster, "
+            f"with {at_least(lake['max_rss_bytes'], zan['max_rss_bytes'], show_mb)} times less memory"
         )
         groups = []
         for label, get, fmt in [
-            ("Time", lambda r: r["wall_ms"]["median"], lambda v: f"{v:,.0f} ms"),
-            ("Memory", lambda r: r["max_rss_bytes"], lambda v: f"{v / 1e6:.0f} MB"),
+            ("Time", lambda r: r["wall_ms"]["median"], show_ms),
+            ("Memory", lambda r: r["max_rss_bytes"], show_mb),
         ]:
             top = max(get(r) for _, _, r in rows)
             bars = "".join(
@@ -660,11 +673,9 @@ def bench_charts():
     m, runs = data["machine"], data["method"]["runs"]
     lean = re.search(r"version ([0-9.]+)", data["versions"]["lean"]).group(1)
     zan_version = data["versions"]["zan"].split()[1]
-    first = {r["tool"]: r["wall_ms"]["median"] / 1000 for r in scenarios["setup-file-first"]["results"]}
     out.append(
         "<h3>What takes as long as before</h3>"
-        f"<p class=\"intro\">The first time you prepare a file, zan has to ask Lake. That took {first['zan']:.2f} seconds with zan and "
-        f"{first['elan']:.2f} seconds with Lake alone. Checking a proof, building a project and loading Mathlib also take as long as before, because Lean does that work. "
+        "<p class=\"intro\">The first time you prepare a file, zan has to ask Lake, so it takes a little longer than Lake alone. The last chart shows both. Checking a proof, building a project and loading Mathlib also take as long as before, because Lean does that work. "
         "We haven't compared the first download of Mathlib yet.</p>"
     )
     out.append(
