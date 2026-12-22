@@ -664,8 +664,10 @@ code.tex {
 }
 .hero .install {
   max-width: 38rem;
-  font-size: 1.05rem;
-  margin-bottom: 0.75rem;
+  margin: 2rem 0 0.75rem;
+}
+.hero .install pre {
+  font-size: 0.95rem;
 }
 .split .code {
   margin: 0;
