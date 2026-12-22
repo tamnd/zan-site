@@ -662,6 +662,11 @@ code.tex {
   gap: 4rem;
   align-items: center;
 }
+.hero .install {
+  max-width: 38rem;
+  font-size: 1.05rem;
+  margin-bottom: 0.75rem;
+}
 .split .code {
   margin: 0;
 }

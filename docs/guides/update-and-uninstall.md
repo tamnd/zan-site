@@ -4,26 +4,31 @@ description: Get the newest zan, or remove it from your computer.
 ---
 ## Update
 
-Run the build command from the [install page](/docs/installation) again:
-
 ```sh
-cargo install --git https://github.com/tamnd/zan zan --locked --root ~/.local
+zan self update
 ```
 
-On Windows, also add the `lean` and `lake` commands again, as on that page.
+If you installed zan another way, use that instead:
+
+| Installed with | Update with |
+|---|---|
+| Homebrew | `brew upgrade zan` |
+| Scoop | `scoop update zan` |
+| Cargo | `cargo install zan --locked`, then `zan self install` |
+| Docker | `docker pull ghcr.io/tamnd/zan` |
 
 A new zan also knows the newest releases of Lean. If `zan toolchain list` doesn't show a release that came out this week, update zan.
 
 ## Remove
 
-First remove the versions of Lean and the downloads, then zan itself:
+This removes zan, the versions of Lean it installed, and its settings:
 
 ```sh
-zan cache clean
-rm ~/.local/bin/{zan,lean,lake,leanc,leanchecker}
-rm -rf ~/.cache/zan ~/.config/zan
+zan self uninstall --purge
 ```
 
-Last, delete the `export PATH` line that you added to `~/.bashrc` or `~/.zshrc`.
+Without `--purge`, the versions of Lean and the settings stay.
+
+If you used Homebrew, Scoop or Cargo, run `zan cache clean` first, then remove zan with the same tool.
 
 Your projects stay as they are, and so does elan if you have it.
