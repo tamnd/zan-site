@@ -593,13 +593,13 @@ def code_inline(text):
     return "".join(f"<code>{html.escape(p)}</code>" if i % 2 else html.escape(p) for i, p in enumerate(parts))
 
 
-def bench_value(ms=None, size=None):
-    """A median time or a peak memory size, rounded for people."""
-    if size is not None:
-        return f"{size / 1e6:.0f} MB"
-    if ms >= 1000:
-        return f"{ms / 1000:.1f} s"
-    return f"{ms:.0f} ms" if ms >= 10 else f"{ms:.1f} ms"
+BENCH_RUN = "https://github.com/tamnd/zan/actions/runs/51012739697"
+
+
+def at_least(ratio):
+    """Round down to one digit, so that the page never promises too much: 678 is 600."""
+    step = 10 ** (len(str(int(ratio))) - 1)
+    return int(ratio) // step * step
 
 
 def bench_charts():
@@ -609,47 +609,69 @@ def bench_charts():
     them. BENCH_DRAFT=1 lets them through for a local preview."""
     data = json.loads((ROOT / "tools/bench.json").read_text())
     scenarios = {s["id"]: s for s in data["scenarios"]}
+    # The scenario of the first run is drawn when the data has it.
     shown = [
-        ("cache-get", "Check that Mathlib is complete", "lake exe cache get"),
-        ("lake-env", "Run a program in the project", "lake env"),
-        ("setup-file-repeat", "Open a file in the editor again", "lake setup-file"),
+        (
+            "cache-get", "cache-get-first", "Get Mathlib when you already have it", "lake exe cache get",
+            "zan checks that nothing changed since the last full download. Lake checks every file.",
+        ),
+        (
+            "lake-env", "lake-env-first", "Start a program in the project", "lake env",
+            "This is the wait before the program starts. The program itself runs as fast as before.",
+        ),
+        (
+            "setup-file-repeat", "setup-file-first", "Prepare a file for the editor", "lake setup-file",
+            "Your editor does this each time you open a file. Lean then loads the file, and that takes as long as before.",
+        ),
     ]
     out = []
-    for key, title, command in shown:
-        s = scenarios[key]
-        if s["loaded"] and not os.environ.get("BENCH_DRAFT"):
-            raise SystemExit(f"tools/bench.json: {key} was measured on a busy machine")
-        tools = {r["tool"]: r for r in s["results"]}
-        rows = [("zan", tools["zan"]), ("Lake", tools["elan"])]
-        zan, lake = (r for _, r in rows)
-        gains = [
-            f"{lake['wall_ms']['median'] / zan['wall_ms']['median']:.0f} times faster",
-            f"{lake['max_rss_bytes'] / zan['max_rss_bytes']:.0f} times less memory",
-        ]
+    for key, first_key, title, command, note in shown:
+        for k in (key, first_key):
+            if k in scenarios and scenarios[k]["loaded"] and not os.environ.get("BENCH_DRAFT"):
+                raise SystemExit(f"tools/bench.json: {k} was measured on a busy machine")
+        tools = {r["tool"]: r for r in scenarios[key]["results"]}
+        zan, lake = tools["zan"], tools["elan"]
+        rows = [("zan", "zan", zan)]
+        if first_key in scenarios:
+            first = {r["tool"]: r for r in scenarios[first_key]["results"]}["zan"]
+            rows.append(("zan, first time", "first", first))
+        rows.append(("Lake", "lake", lake))
+        gain = (
+            f"Over {at_least(lake['wall_ms']['median'] / zan['wall_ms']['median'])} times faster, "
+            f"with {at_least(lake['max_rss_bytes'] / zan['max_rss_bytes'])} times less memory"
+        )
         groups = []
         for label, get, fmt in [
-            ("Time", lambda r: r["wall_ms"]["median"], lambda v: bench_value(ms=v)),
-            ("Memory", lambda r: r["max_rss_bytes"], lambda v: bench_value(size=v)),
+            ("Time", lambda r: r["wall_ms"]["median"], lambda v: f"{v:,.0f} ms"),
+            ("Memory", lambda r: r["max_rss_bytes"], lambda v: f"{v / 1e6:.0f} MB"),
         ]:
-            top = max(get(r) for _, r in rows)
+            top = max(get(r) for _, _, r in rows)
             bars = "".join(
-                f'<tr class="{name.lower()}"><th scope="row">{name}</th>'
+                f'<tr class="{cls}"><th scope="row">{name}</th>'
                 f'<td><span class="bar-track"><span class="bar-fill" style="width:{get(r) / top * 100:.2f}%"></span></span></td>'
                 f"<td class=\"r\">{fmt(get(r))}</td></tr>"
-                for name, r in rows
+                for name, cls, r in rows
             )
             groups.append(f'<table class="bars"><caption>{label}</caption><tbody>{bars}</tbody></table>')
         out.append(
-            f'<figure class="chart"><figcaption><strong>{title}</strong> <code>{command}</code><span class="gain">{", ".join(gains)}</span></figcaption>'
+            f'<figure class="chart"><figcaption><strong>{title}</strong> <code>{command}</code><span class="gain">{gain}</span><span class="note">{note}</span></figcaption>'
             f'<div class="chart-pair">{"".join(groups)}</div></figure>'
         )
     m, runs = data["machine"], data["method"]["runs"]
     lean = re.search(r"version ([0-9.]+)", data["versions"]["lean"]).group(1)
     zan_version = data["versions"]["zan"].split()[1]
+    first = {r["tool"]: r["wall_ms"]["median"] / 1000 for r in scenarios["setup-file-first"]["results"]}
     out.append(
-        f'<p class="muted small">Shorter is better. A project with Mathlib, zan {zan_version} and Lean {lean}, on {m["cores"]} cores of an '
+        "<h3>What takes as long as before</h3>"
+        f"<p class=\"intro\">The first time you prepare a file, zan has to ask Lake. That took {first['zan']:.2f} seconds with zan and "
+        f"{first['elan']:.2f} seconds with Lake alone. Checking a proof, building a project and loading Mathlib also take as long as before, because Lean does that work. "
+        "We haven't compared the first download of Mathlib yet.</p>"
+    )
+    out.append(
+        f'<p class="muted small">Shorter bars are better. We used a project with Mathlib, zan {zan_version} and Lean {lean} on {m["cores"]} cores of an '
         f'{html.escape(re.sub(r" (Processor|[0-9]+-Core).*", "", m["cpu"]))} with Linux. Times are the median of {runs} runs, '
-        "and memory is the highest use.</p>"
+        "and memory is the most that one process used. We round the gains down. "
+        f'<a href="{BENCH_RUN}">See every result</a></p>'
     )
     return "\n".join(out)
 
