@@ -138,6 +138,20 @@ lake build
 To start a new project, give a new folder name, for example `zan new my_project`.
 """
 
+[Z0302]
+what = """
+`zan add` and `zan remove` change `lakefile.toml`, but not `lakefile.lean`. In a project with `lakefile.lean`, they show the line to add or delete instead, and change nothing.
+"""
+fix = """
+Add or delete the line that the message shows, then run the command from the hint, for example:
+
+```sh
+lake update batteries
+```
+
+See [Add a library](/docs/guides/dependencies#projects-with-lakefile-lean).
+"""
+
 [Z0303]
 what = """
 zan doesn't know the package that the command needs. Most often you ran `zan cache get` in a project that doesn't use Mathlib, or in a folder that isn't a project.
@@ -148,6 +162,8 @@ Go to the folder of your project first. For a project without Mathlib, get the b
 ```sh
 zan cache get --lake
 ```
+
+If `zan remove` says that the lakefile has no `require` with that name, check the spelling. Run `zan tree` to see the names of the libraries it uses.
 
 If the message says that a package is not in `.lake/packages` and that `lake env` failed, run `lake env` to see why Lake could not download the packages.
 """
@@ -187,6 +203,8 @@ A setting has a value that zan can't use. The message names the setting, for exa
 fix = """
 Correct the value, or remove the variable with `unset` and use the default. See [Settings](/docs/reference/settings) for each variable.
 
+If the message says that `zan update` needs `--lake-compat`, run `zan update --lake-compat`. In zan 0.0.7, plain `zan update` isn't ready yet.
+
 If `zan self update` says that it cannot change this installation, you installed zan with another tool. Update it with that tool, as the hint says. See [Update or remove zan](/docs/guides/update-and-uninstall).
 """
 
@@ -202,6 +220,14 @@ zan toolchain default stable
 ```
 
 In a project, `lean-toolchain` must have one version on its first line, for example `leanprover/lean4:v4.37.1`. See [Choose a Lean version](/docs/guides/toolchains).
+"""
+
+[Z0311]
+what = """
+This is a warning. You changed files in a library in `.lake/packages`, and the changes are not in a commit. zan doesn't delete your work.
+"""
+fix = """
+If you need the changes, copy them somewhere else. `zan update --lake-compat` moves such a folder to `.lake/zan/kept`. When you don't need the changes, delete the folder, and run `lake update` to download the library again.
 """
 
 [Z0315]
@@ -230,6 +256,24 @@ git init
 Lake also needs git to download packages such as Mathlib.
 """
 
+[Z0318]
+what = """
+`LAKE_SANDBOX=1` is set, so Lake should run the code of a `lakefile.lean` only in a sandbox. zan has no sandbox, so `zan add`, `zan remove` and `zan update --lake-compat` stop before they run that code. A `lakefile.toml` has no code, so it doesn't cause this.
+"""
+fix = """
+Lake has a sandbox from Lean v4.38. Run the Lake command instead, with `--sandbox`:
+
+```sh
+lake --sandbox update
+```
+
+With an older Lean, Lake has no sandbox. If you trust the lakefile, turn the check off for one command:
+
+```sh
+LAKE_INADVISABLY_NO_SANDBOX=1 zan update --lake-compat
+```
+"""
+
 [Z0403]
 what = """
 The project asks for one version of Lean, and its Mathlib needs another. The Mathlib build only works with the version of Lean that Mathlib uses.
@@ -245,10 +289,17 @@ lake exe cache get
 
 [Z0404]
 what = """
-`zan self update --version` named a version of zan that doesn't exist, or that has no build for your system.
+A version doesn't exist. Either `zan add` found no version of the library for your version of Lean, or `zan self update --version` named a version of zan that doesn't exist or has no build for your system.
 """
 fix = """
-See the versions on the [releases page](https://github.com/tamnd/zan/releases), or leave out `--version` to get the newest:
+For `zan add`, the message lists the versions of the library and the Lean that each one needs. Move the project to one of these versions of Lean, then add the library again:
+
+```sh
+zan toolchain pin v4.37.0
+zan add batteries
+```
+
+For `zan self update`, see the versions on the [releases page](https://github.com/tamnd/zan/releases), or leave out `--version` to get the newest:
 
 ```sh
 zan self update
@@ -431,6 +482,20 @@ On Windows, another program has a file open in the folder that zan wants to move
 """
 fix = """
 Close VS Code and other programs that use Lean, then run the command again.
+"""
+
+[Z0517]
+what = """
+zan keeps a list of the projects that you use, so that `zan gc` knows what to keep. zan could not read this file, so `zan gc` removed nothing. The message gives the path of the file, usually `~/.local/share/zan/projects.json`.
+"""
+fix = """
+If you know what is wrong in the file, correct it. Otherwise remove it:
+
+```sh
+rm ~/.local/share/zan/projects.json
+```
+
+zan adds each project to the list again the next time you use it.
 """
 
 [Z0901]

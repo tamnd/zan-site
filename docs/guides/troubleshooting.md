@@ -48,7 +48,7 @@ export ZAN_CA_BUNDLE=/path/to/certificate.pem
 
 ## `Library not loaded: @rpath/libLake_shared.dylib` on macOS
 
-With zan 0.0.4 and older, `lake` sometimes stops with this message after zan installs a version of Lean. [Update zan](/docs/guides/update-and-uninstall#update), then run the command again. The first time you run `lake` or `lean` with zan 0.0.5, it also repairs a version of Lean that an older zan installed.
+With zan 0.0.4 and older, `lake` sometimes stops with this message after zan installs a version of Lean. [Update zan](/docs/guides/update-and-uninstall#update), then run the command again. The first time you run `lake` or `lean` with zan 0.0.5 or later, it also repairs a version of Lean that an older zan installed.
 
 If you can't update yet, run the command again. The next run usually works.
 

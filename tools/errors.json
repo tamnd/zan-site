@@ -234,6 +234,18 @@
   "doc": "`zan new` or `zan init` could not make a git repository."
  },
  {
+  "code": "Z0317",
+  "level": "error",
+  "summary": "zan cannot make this change to lakefile.toml",
+  "doc": "zan cannot make an edit of the `[[require]]` entries of `lakefile.toml`."
+ },
+ {
+  "code": "Z0318",
+  "level": "error",
+  "summary": "LAKE_SANDBOX is set, and zan will not run lakefile code outside a sandbox",
+  "doc": "`LAKE_SANDBOX=1` asks for a sandbox, and zan would run the code of a `lakefile.lean` outside one."
+ },
+ {
   "code": "Z0401",
   "level": "error",
   "summary": "No set of versions satisfies the requirements",
@@ -286,6 +298,12 @@
   "level": "warning",
   "summary": "The toolchain is not a release, so Mathlib may not work with it",
   "doc": "A new Mathlib project uses a toolchain that is not a release."
+ },
+ {
+  "code": "Z0410",
+  "level": "error",
+  "summary": "A package path leaves its directory",
+  "doc": "A package name or a path from a manifest, a lakefile or Reservoir leaves the directory that must hold it."
  },
  {
   "code": "Z0501",
@@ -382,6 +400,12 @@
   "level": "error",
   "summary": "Another process uses a file in the directory",
   "doc": "On Windows, another process has a file of the directory open, so zan cannot move the directory."
+ },
+ {
+  "code": "Z0517",
+  "level": "error",
+  "summary": "zan cannot read its record of projects",
+  "doc": "zan cannot read its record of projects in `$ZAN_HOME`, so `zan gc` removes nothing."
  },
  {
   "code": "Z0601",

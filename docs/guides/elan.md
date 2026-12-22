@@ -25,6 +25,12 @@ zan never deletes anything that belongs to elan.
 | `elan toolchain uninstall v4.36.0` | `zan toolchain uninstall v4.36.0` |
 | `lake new hello` | `zan new hello`, or as before |
 | `lake exe cache get` | The same |
+| Add a `require` to `lakefile.toml`, then `lake update` | `zan add batteries` |
+| Delete the `require`, then `lake update` | `zan remove batteries` |
+| `lake update` | `zan update --lake-compat`, or as before |
+| `elan toolchain gc` | `zan gc` |
+
+zan also has `zan tree` and `zan why`, which show the libraries of a project and why each one is there. See [Add a library](/docs/guides/dependencies).
 
 ## Which one runs?
 

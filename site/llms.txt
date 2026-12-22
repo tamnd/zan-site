@@ -20,6 +20,7 @@
 
 - [Choose a Lean version](https://zan.tamnd.com/docs/guides/toolchains.md): Install, switch and remove versions of Lean.
 - [Work on an existing project](https://zan.tamnd.com/docs/guides/existing-project.md): Clone a Lean project and build it with zan.
+- [Add a library](https://zan.tamnd.com/docs/guides/dependencies.md): Add, update and remove the libraries that your project uses.
 - [Set up VS Code](https://zan.tamnd.com/docs/guides/vscode.md): Use zan with VS Code and the Lean 4 extension.
 - [Check your project on GitHub](https://zan.tamnd.com/docs/guides/github-actions.md): Build a Lean project with GitHub Actions each time you push.
 - [Free disk space](https://zan.tamnd.com/docs/guides/disk-space.md): See how much space Lean uses, and free it.

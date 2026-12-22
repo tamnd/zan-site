@@ -10,6 +10,7 @@ title = "Everyday use"
 pages = [
   "guides/toolchains",
   "guides/existing-project",
+  "guides/dependencies",
   "guides/vscode",
   "guides/github-actions",
   "guides/disk-space",
