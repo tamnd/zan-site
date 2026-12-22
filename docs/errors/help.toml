@@ -203,7 +203,7 @@ A setting has a value that zan can't use. The message names the setting, for exa
 fix = """
 Correct the value, or remove the variable with `unset` and use the default. See [Settings](/docs/reference/settings) for each variable.
 
-If the message says that `zan update` needs `--lake-compat`, run `zan update --lake-compat`. In zan 0.0.7, plain `zan update` isn't ready yet.
+If the message says that `zan update` needs `--lake-compat`, run `zan update --lake-compat`. In zan 0.0.8, plain `zan update` isn't ready yet.
 
 If `zan self update` says that it cannot change this installation, you installed zan with another tool. Update it with that tool, as the hint says. See [Update or remove zan](/docs/guides/update-and-uninstall).
 """

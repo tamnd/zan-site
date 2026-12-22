@@ -102,7 +102,7 @@ note: delete it yourself when you do not need its changes</code></pre></div>
 <span class="line out">the manifest is up to date</span></code></pre></div>
 <p>This does what <code>lake update</code> does. It moves each library to the newest version that <code>lakefile.toml</code> allows, and writes <code>lake-manifest.json</code> and <code>lean-toolchain</code>. Here nothing changed, because <code>rev = &quot;v4.37.0&quot;</code> asks for that one version. Change the line to get another one.</p>
 <p>If you changed files in a library, zan moves its folder to <code>.lake/zan/kept</code> and warns with <a href="/docs/errors/Z0311">Z0311</a>.</p>
-<p>In zan 0.0.7, <code>zan update</code> works only with <code>--lake-compat</code>:</p>
+<p>In zan 0.0.8, <code>zan update</code> works only with <code>--lake-compat</code>:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan update</span>
 <span class="line out">error[Z0309]: this version of `zan update` needs `--lake-compat`: zan has no resolver of its own yet</span>
 <span class="line out">hint: Run `zan update --lake-compat`, which chooses as `lake update` does</span></code></pre></div>

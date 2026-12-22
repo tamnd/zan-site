@@ -110,7 +110,7 @@ This does what `lake update` does. It moves each library to the newest version t
 
 If you changed files in a library, zan moves its folder to `.lake/zan/kept` and warns with [Z0311](/docs/errors/Z0311).
 
-In zan 0.0.7, `zan update` works only with `--lake-compat`:
+In zan 0.0.8, `zan update` works only with `--lake-compat`:
 
 ```console
 $ zan update
