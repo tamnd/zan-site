@@ -59,6 +59,8 @@
 <p><strong>Scoop</strong>, on Windows:</p>
 <div class="code" data-lang="ps1"><pre><code>scoop bucket add tamnd https://github.com/tamnd/scoop-bucket
 scoop install tamnd/zan</code></pre></div>
+<p><strong>Docker</strong>. This opens a terminal in the current folder, with zan ready. The <code>zan</code> volume keeps Lean for the next time:</p>
+<div class="code" data-lang="sh"><pre><code>docker run --rm -it -v &quot;$PWD:/work&quot; -v zan:/zan ghcr.io/tamnd/zan</code></pre></div>
 <p>You can also download zan from the <a href="https://github.com/tamnd/zan/releases">releases page</a>.</p>
       <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/"><span>Previous</span>What is zan?</a><a class="next" href="/docs/first-steps"><span>Next</span>Your first project</a></nav>
       <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/installation.md">Edit this page on GitHub</a></p>

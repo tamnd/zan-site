@@ -8,7 +8,7 @@ description: Get the newest zan, or remove it from your computer.
 zan self update
 ```
 
-If you installed zan with Homebrew, run `brew upgrade zan` instead. With Scoop, run `scoop update zan`.
+If you installed zan with Homebrew, run `brew upgrade zan` instead. With Scoop, run `scoop update zan`. With Docker, run `docker pull ghcr.io/tamnd/zan`.
 
 A new zan also knows the newest releases of Lean. If `zan toolchain list` doesn't show a release that came out this week, update zan.
 
