@@ -15,3 +15,5 @@
 /docs/reference/environment /docs/reference/settings 301
 /docs/reference/files /docs/reference/settings 301
 /docs/reference/exit-codes /docs/errors/ 301
+/:version/install.sh https://github.com/tamnd/zan/releases/download/v:version/install.sh 302
+/:version/install.ps1 https://github.com/tamnd/zan/releases/download/v:version/install.ps1 302
