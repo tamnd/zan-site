@@ -46,6 +46,7 @@
 <p>To set one for good, add a line like this to <code>~/.bashrc</code> or <code>~/.zshrc</code>:</p>
 <div class="code" data-lang="sh"><pre><code>export ZAN_CACHE_DIR=/data/zan</code></pre></div>
 <p>zan also reads <code>ELAN_TOOLCHAIN</code> and <code>ELAN_HOME</code>, so a setup for elan keeps working.</p>
+<p>If you keep a copy of the Mathlib cache on your own server, put its address in <code>MATHLIB_CACHE_GET_URL</code>. The address must start with <code>https://</code>. For a server on the same computer, <code>http://</code> works too, for example <code>http://127.0.0.1:8080</code>.</p>
 <h2 id="where-things-are">Where things are<a class="anchor" href="#where-things-are" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table><thead><tr><th></th><th>Linux and macOS</th><th>Windows</th></tr></thead><tbody><tr><td>Lean and downloads</td><td><code>~/.cache/zan</code></td><td><code>%LOCALAPPDATA%\zan\cache</code></td></tr><tr><td>Settings</td><td><code>~/.config/zan</code></td><td><code>%APPDATA%\zan\config</code></td></tr></tbody></table></div>
       <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/reference/commands"><span>Previous</span>Commands</a><a class="next" href="/docs/errors/"><span>Next</span>Error codes</a></nav>

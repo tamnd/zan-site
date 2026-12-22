@@ -49,8 +49,7 @@
 <p>This removes zan, the versions of Lean it installed, and its settings:</p>
 <div class="code" data-lang="sh"><pre><code>zan self uninstall --purge</code></pre></div>
 <p>Without <code>--purge</code>, the versions of Lean and the settings stay.</p>
-<p>If you used Homebrew or Scoop, run <code>zan cache clean</code> first, then <code>brew uninstall zan</code> or <code>scoop uninstall zan</code>.</p>
-<p>If you used Cargo, run <code>zan cache clean</code>, then <code>zan self uninstall</code>, which removes <code>lean</code> and <code>lake</code>. Finish with <code>cargo uninstall zan</code>.</p>
+<p>If you installed zan with Homebrew, Scoop or Cargo, run that command first. Then remove the program itself with <code>brew uninstall zan</code>, <code>scoop uninstall zan</code> or <code>cargo uninstall zan</code>.</p>
 <p>Your projects stay as they are, and so does elan if you have it.</p>
       <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/guides/disk-space"><span>Previous</span>Free disk space</a><a class="next" href="/docs/guides/elan"><span>Next</span>Coming from elan</a></nav>
       <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/guides/update-and-uninstall.md">Edit this page on GitHub</a></p>

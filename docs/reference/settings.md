@@ -24,6 +24,8 @@ export ZAN_CACHE_DIR=/data/zan
 
 zan also reads `ELAN_TOOLCHAIN` and `ELAN_HOME`, so a setup for elan keeps working.
 
+If you keep a copy of the Mathlib cache on your own server, put its address in `MATHLIB_CACHE_GET_URL`. The address must start with `https://`. For a server on the same computer, `http://` works too, for example `http://127.0.0.1:8080`.
+
 ## Where things are
 
 | | Linux and macOS | Windows |

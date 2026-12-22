@@ -20,8 +20,6 @@ zan self uninstall --purge
 
 Without `--purge`, the versions of Lean and the settings stay.
 
-If you used Homebrew or Scoop, run `zan cache clean` first, then `brew uninstall zan` or `scoop uninstall zan`.
-
-If you used Cargo, run `zan cache clean`, then `zan self uninstall`, which removes `lean` and `lake`. Finish with `cargo uninstall zan`.
+If you installed zan with Homebrew, Scoop or Cargo, run that command first. Then remove the program itself with `brew uninstall zan`, `scoop uninstall zan` or `cargo uninstall zan`.
 
 Your projects stay as they are, and so does elan if you have it.
