@@ -2,7 +2,7 @@
 
 The website for [zan](https://github.com/tamnd/zan), a Lean 4 toolchain and package manager written in Rust. It is live at <https://zan.tamnd.com>.
 
-Every push to `main` deploys `site/` to Cloudflare as a Worker with static assets only (`wrangler.jsonc`). `site/_redirects` sends `/install.sh` to the installer of the latest GitHub release, and `/0.0.3/install.sh` to the installer of that release. Keep these links static: Worker code stops with an error 429 when the Cloudflare account has used its requests for the day. The workflow is `.github/workflows/deploy.yml`. Cloudflare serves `why.html` at `/why`.
+Every push to `main` deploys `site/` to Cloudflare as a Worker with static assets only (`wrangler.jsonc`). `site/_redirects` sends `/install.sh` to the installer of the latest GitHub release, and `/0.0.4/install.sh` to the installer of that release. Keep these links static: Worker code stops with an error 429 when the Cloudflare account has used its requests for the day. The workflow is `.github/workflows/deploy.yml`. Cloudflare serves `why.html` at `/why`.
 
 ## Layout
 
