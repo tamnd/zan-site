@@ -49,6 +49,15 @@
     </div>
   </section>
 
+  <section class="bench" id="speed">
+    <h2>Up to 200 times faster, with 100 times less memory</h2>
+    <p class="intro">In a project with Mathlib, Lake reads everything again each time your editor or a script asks it something. zan remembers the answer and uses it until the project changes.</p>
+<figure class="chart"><figcaption><strong>Run a program in the project</strong> <code>lake env</code><span class="gain">275 times faster, 119 times less memory</span></figcaption><div class="chart-pair"><table class="bars"><caption>Time</caption><tbody><tr class="zan"><th scope="row">zan</th><td><span class="bar-track"><span class="bar-fill" style="width:0.36%"></span></span></td><td class="r">2.2 ms</td></tr><tr class="lake"><th scope="row">Lake</th><td><span class="bar-track"><span class="bar-fill" style="width:100.00%"></span></span></td><td class="r">611 ms</td></tr></tbody></table><table class="bars"><caption>Memory</caption><tbody><tr class="zan"><th scope="row">zan</th><td><span class="bar-track"><span class="bar-fill" style="width:0.84%"></span></span></td><td class="r">6 MB</td></tr><tr class="lake"><th scope="row">Lake</th><td><span class="bar-track"><span class="bar-fill" style="width:100.00%"></span></span></td><td class="r">719 MB</td></tr></tbody></table></div></figure>
+<figure class="chart"><figcaption><strong>Open a file in the editor again</strong> <code>lake setup-file</code><span class="gain">72 times faster, 86 times less memory</span></figcaption><div class="chart-pair"><table class="bars"><caption>Time</caption><tbody><tr class="zan"><th scope="row">zan</th><td><span class="bar-track"><span class="bar-fill" style="width:1.38%"></span></span></td><td class="r">11 ms</td></tr><tr class="lake"><th scope="row">Lake</th><td><span class="bar-track"><span class="bar-fill" style="width:100.00%"></span></span></td><td class="r">814 ms</td></tr></tbody></table><table class="bars"><caption>Memory</caption><tbody><tr class="zan"><th scope="row">zan</th><td><span class="bar-track"><span class="bar-fill" style="width:1.16%"></span></span></td><td class="r">9 MB</td></tr><tr class="lake"><th scope="row">Lake</th><td><span class="bar-track"><span class="bar-fill" style="width:100.00%"></span></span></td><td class="r">752 MB</td></tr></tbody></table></div></figure>
+<p class="muted small">Shorter is better. A project with Mathlib, zan 0.0.3 and Lean 4.37.1, on 4 cores of an AMD EPYC 9V74 with Linux. Times are the median of 20 runs, and memory is the highest use.</p>
+    <p class="muted small">The first time, zan has to ask Lake, so you wait about as long as before. Checking a proof also takes the same time, because Lean does that work. <a href="https://github.com/tamnd/zan/actions/runs/50992796544">See the full results</a></p>
+  </section>
+
   <section class="split">
     <div>
       <h2>One command to a working project</h2>
@@ -100,7 +109,22 @@ theorem two_mul_sum (n : ℕ) :
   </section>
 
   <section>
-    <p class="muted">zan is in early development. The first full release, 0.1, is <a href="/roadmap">on its way</a>.</p>
+    <h2>What we are working on</h2>
+    <p class="intro">zan is young. These parts are planned, in this order.</p>
+    <div class="cols">
+      <div>
+        <h3>One Mathlib for all projects</h3>
+        <p>Today each project keeps its own 7 GB. The plan is to share one copy, with <code>zan add</code> to bring in other libraries. <a href="/roadmap#v0.2">0.2</a></p>
+      </div>
+      <div>
+        <h3>No surprise builds</h3>
+        <p>zan will tell you what a build is about to do, and stop before it spends hours on Mathlib by accident. <a href="/roadmap#v0.3">0.3</a></p>
+      </div>
+      <div>
+        <h3>Faster builds</h3>
+        <p>We are designing our own build engine. It must give the same results as Lake, or we won't ship it. <a href="/roadmap#v0.4">0.4</a></p>
+      </div>
+    </div>
   </section>
 </div>
 

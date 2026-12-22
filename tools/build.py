@@ -17,6 +17,7 @@ Output goes to site/. The script uses the Python standard library only.
 
 import html
 import json
+import os
 import pathlib
 import re
 import subprocess
@@ -592,6 +593,67 @@ def code_inline(text):
     return "".join(f"<code>{html.escape(p)}</code>" if i % 2 else html.escape(p) for i, p in enumerate(parts))
 
 
+def bench_value(ms=None, size=None):
+    """A median time or a peak memory size, rounded for people."""
+    if size is not None:
+        return f"{size / 1e6:.0f} MB"
+    if ms >= 1000:
+        return f"{ms / 1000:.1f} s"
+    return f"{ms:.0f} ms" if ms >= 10 else f"{ms:.1f} ms"
+
+
+def bench_charts():
+    """The charts of the home page, from the JSON file of `zan-dev bench`.
+
+    Times from a busy machine are not fair to anyone, so the build refuses
+    them. BENCH_DRAFT=1 lets them through for a local preview."""
+    data = json.loads((ROOT / "tools/bench.json").read_text())
+    scenarios = {s["id"]: s for s in data["scenarios"]}
+    shown = [
+        ("lake-env", "Run a program in the project", "lake env"),
+        ("setup-file-repeat", "Open a file in the editor again", "lake setup-file"),
+    ]
+    out = []
+    for key, title, command in shown:
+        s = scenarios[key]
+        if s["loaded"] and not os.environ.get("BENCH_DRAFT"):
+            raise SystemExit(f"tools/bench.json: {key} was measured on a busy machine")
+        tools = {r["tool"]: r for r in s["results"]}
+        rows = [("zan", tools["zan"]), ("Lake", tools["elan"])]
+        zan, lake = (r for _, r in rows)
+        gains = [
+            f"{lake['wall_ms']['median'] / zan['wall_ms']['median']:.0f} times faster",
+            f"{lake['max_rss_bytes'] / zan['max_rss_bytes']:.0f} times less memory",
+        ]
+        groups = []
+        for label, get, fmt in [
+            ("Time", lambda r: r["wall_ms"]["median"], lambda v: bench_value(ms=v)),
+            ("Memory", lambda r: r["max_rss_bytes"], lambda v: bench_value(size=v)),
+        ]:
+            top = max(get(r) for _, r in rows)
+            bars = "".join(
+                f'<tr class="{name.lower()}"><th scope="row">{name}</th>'
+                f'<td><span class="bar-track"><span class="bar-fill" style="width:{get(r) / top * 100:.2f}%"></span></span></td>'
+                f"<td class=\"r\">{fmt(get(r))}</td></tr>"
+                for name, r in rows
+            )
+            groups.append(f'<table class="bars"><caption>{label}</caption><tbody>{bars}</tbody></table>')
+        out.append(
+            f'<figure class="chart"><figcaption><strong>{title}</strong> <code>{command}</code><span class="gain">{", ".join(gains)}</span></figcaption>'
+            f'<div class="chart-pair">{"".join(groups)}</div></figure>'
+        )
+    m, runs = data["machine"], data["method"]["runs"]
+    lean = re.search(r"version ([0-9.]+)", data["versions"]["lean"]).group(1)
+    zan_version = data["versions"]["zan"].split()[1]
+    out.append(
+        f'<p class="muted small">Shorter is better. A project with Mathlib, zan {zan_version} and Lean {lean}, on {m["cores"]} cores of an '
+        f'{html.escape(re.sub(r" (Processor|[0-9]+-Core).*", "", m["cpu"]))} with Linux. Times are the median of {runs} runs, '
+        "and memory is the highest use.</p>"
+    )
+    return "\n".join(out)
+
+
+
 def error_pages(codes, sections, errors_index):
     out = {}
     groups = {}
@@ -650,6 +712,8 @@ def error_pages(codes, sections, errors_index):
 def plain_page(path):
     meta, body = front_matter(path.read_text())
     body = re.sub(r"\{\{tex: (.+?)\}\}", lambda m: render_math(m.group(1), False), body)
+    if "{{bench}}" in body:
+        body = body.replace("{{bench}}", bench_charts())
     body = re.sub(r"\{\{texd: (.+?)\}\}", lambda m: f'<div class="math-display">{render_math(m.group(1), True)}</div>', body)
     url = meta["path"]
     return (

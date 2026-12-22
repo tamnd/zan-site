@@ -1,0 +1,498 @@
+{
+  "date": 1797923372,
+  "machine": {
+    "hostname": "runnervmee2he",
+    "os": "linux",
+    "arch": "x86_64",
+    "kernel": "7.0.0-1024-azure",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "cores": 4,
+    "memory_bytes": 16759402496
+  },
+  "versions": {
+    "zan": "zan 0.0.3",
+    "elan": "elan 4.5.0 (36ddaff58 2026-11-30)",
+    "lean": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+    "lake": "Lake version 5.0.0-src+6be762c (Lean version 4.37.1)"
+  },
+  "project": {
+    "path": "/home/runner/work/_temp/bench",
+    "toolchain": "leanprover/lean4:v4.37.1",
+    "revision": "b31b2dcec2cd0db1a1d0aef053c22c305e36ac24",
+    "mathlib": true
+  },
+  "method": {
+    "warmup": 3,
+    "runs": 20,
+    "order": "alternating",
+    "loaded_above": "a 1-minute load of 0.5 for each core"
+  },
+  "scenarios": [
+    {
+      "id": "lean-version",
+      "what": "`lean --version` through the proxy (S1)",
+      "load_before": {
+        "1m": 0.06689453125,
+        "5m": 0.6865234375,
+        "15m": 0.5625
+      },
+      "load_after": {
+        "1m": 0.06689453125,
+        "5m": 0.6865234375,
+        "15m": 0.5625
+      },
+      "loaded": false,
+      "results": [
+        {
+          "tool": "zan",
+          "command": "/home/runner/work/_temp/zan-bin/lean --version",
+          "first_run": false,
+          "exit_codes": [
+            0
+          ],
+          "failure": null,
+          "wall_ms": {
+            "n": 20,
+            "median": 30.109631999999998,
+            "p2.5": 29.288119525000003,
+            "p95": 31.7808182,
+            "p97.5": 31.8723336,
+            "min": 29.278905,
+            "max": 31.963849000000003
+          },
+          "cpu_ms": {
+            "n": 20,
+            "median": 30.0905,
+            "p2.5": 29.268725,
+            "p95": 31.7661,
+            "p97.5": 31.86205,
+            "min": 29.253999999999998,
+            "max": 31.958000000000002
+          },
+          "max_rss_bytes": 106897408
+        },
+        {
+          "tool": "elan",
+          "command": "/home/runner/.elan/bin/lean --version",
+          "first_run": false,
+          "exit_codes": [
+            0
+          ],
+          "failure": null,
+          "wall_ms": {
+            "n": 20,
+            "median": 33.578875999999994,
+            "p2.5": 33.160103425,
+            "p95": 34.184696100000004,
+            "p97.5": 34.38170805,
+            "min": 33.138423,
+            "max": 34.57872
+          },
+          "cpu_ms": {
+            "n": 20,
+            "median": 33.5675,
+            "p2.5": 33.14495,
+            "p95": 34.16885,
+            "p97.5": 34.366924999999995,
+            "min": 33.125,
+            "max": 34.565
+          },
+          "max_rss_bytes": 97755136
+        },
+        {
+          "tool": "direct",
+          "command": "/home/runner/.cache/zan/toolchains-v1/leanprover--lean4---v4.37.1/bin/lean --version",
+          "first_run": false,
+          "exit_codes": [
+            0
+          ],
+          "failure": null,
+          "wall_ms": {
+            "n": 20,
+            "median": 29.0832315,
+            "p2.5": 27.936506675,
+            "p95": 30.163461200000004,
+            "p97.5": 31.2507286,
+            "min": 27.890530000000002,
+            "max": 32.337996000000004
+          },
+          "cpu_ms": {
+            "n": 20,
+            "median": 29.0655,
+            "p2.5": 27.93365,
+            "p95": 30.128700000000002,
+            "p97.5": 31.237349999999996,
+            "min": 27.889,
+            "max": 32.346
+          },
+          "max_rss_bytes": 106893312
+        }
+      ]
+    },
+    {
+      "id": "lake-env",
+      "what": "`lake env true` in the project (S2)",
+      "load_before": {
+        "1m": 0.06689453125,
+        "5m": 0.6865234375,
+        "15m": 0.5625
+      },
+      "load_after": {
+        "1m": 0.33251953125,
+        "5m": 0.7080078125,
+        "15m": 0.572265625
+      },
+      "loaded": false,
+      "results": [
+        {
+          "tool": "zan",
+          "command": "/home/runner/work/_temp/zan-bin/lake env true",
+          "first_run": false,
+          "exit_codes": [
+            0
+          ],
+          "failure": null,
+          "wall_ms": {
+            "n": 20,
+            "median": 2.2207939999999997,
+            "p2.5": 1.863574375,
+            "p95": 3.6600490500000005,
+            "p97.5": 3.869781024999999,
+            "min": 1.861919,
+            "max": 4.0795129999999995
+          },
+          "cpu_ms": {
+            "n": 20,
+            "median": 2.109,
+            "p2.5": 1.78895,
+            "p95": 3.53425,
+            "p97.5": 3.736124999999999,
+            "min": 1.788,
+            "max": 3.9379999999999997
+          },
+          "max_rss_bytes": 6057984
+        },
+        {
+          "tool": "elan",
+          "command": "/home/runner/.elan/bin/lake env true",
+          "first_run": false,
+          "exit_codes": [
+            0
+          ],
+          "failure": null,
+          "wall_ms": {
+            "n": 20,
+            "median": 611.285396,
+            "p2.5": 605.045641425,
+            "p95": 627.9643467,
+            "p97.5": 633.09089535,
+            "min": 604.79142,
+            "max": 638.217444
+          },
+          "cpu_ms": {
+            "n": 20,
+            "median": 633.6625,
+            "p2.5": 626.82705,
+            "p95": 651.9289,
+            "p97.5": 656.4024499999999,
+            "min": 626.239,
+            "max": 660.876
+          },
+          "max_rss_bytes": 718888960
+        }
+      ]
+    },
+    {
+      "id": "setup-file-first",
+      "what": "`lake setup-file` with no record (the first request)",
+      "load_before": {
+        "1m": 0.33251953125,
+        "5m": 0.7080078125,
+        "15m": 0.572265625
+      },
+      "load_after": {
+        "1m": 0.8935546875,
+        "5m": 0.81787109375,
+        "15m": 0.6162109375
+      },
+      "loaded": false,
+      "results": [
+        {
+          "tool": "zan",
+          "command": "/home/runner/work/_temp/zan-bin/lake setup-file Bench/Real.lean -",
+          "first_run": true,
+          "exit_codes": [
+            0
+          ],
+          "failure": null,
+          "wall_ms": {
+            "n": 20,
+            "median": 861.702996,
+            "p2.5": 849.783544075,
+            "p95": 879.646152,
+            "p97.5": 888.7879735,
+            "min": 849.435665,
+            "max": 897.929795
+          },
+          "cpu_ms": {
+            "n": 20,
+            "median": 1112.074,
+            "p2.5": 1096.2101750000002,
+            "p95": 1135.2057,
+            "p97.5": 1144.3798499999998,
+            "min": 1095.9,
+            "max": 1153.5539999999999
+          },
+          "max_rss_bytes": 752197632
+        },
+        {
+          "tool": "elan",
+          "command": "/home/runner/.elan/bin/lake setup-file Bench/Real.lean -",
+          "first_run": false,
+          "exit_codes": [
+            0
+          ],
+          "failure": null,
+          "wall_ms": {
+            "n": 20,
+            "median": 816.3773055,
+            "p2.5": 807.061854575,
+            "p95": 829.3560805999999,
+            "p97.5": 830.6493783,
+            "min": 806.7156570000001,
+            "max": 831.942676
+          },
+          "cpu_ms": {
+            "n": 20,
+            "median": 1054.958,
+            "p2.5": 1041.8441500000001,
+            "p95": 1072.5961499999999,
+            "p97.5": 1073.6235749999998,
+            "min": 1039.9089999999999,
+            "max": 1074.651
+          },
+          "max_rss_bytes": 752476160
+        }
+      ]
+    },
+    {
+      "id": "setup-file-repeat",
+      "what": "`lake setup-file` again with no change (S3)",
+      "load_before": {
+        "1m": 0.8935546875,
+        "5m": 0.81787109375,
+        "15m": 0.6162109375
+      },
+      "load_after": {
+        "1m": 0.9248046875,
+        "5m": 0.83056640625,
+        "15m": 0.6259765625
+      },
+      "loaded": false,
+      "results": [
+        {
+          "tool": "zan",
+          "command": "/home/runner/work/_temp/zan-bin/lake setup-file Bench/Real.lean -",
+          "first_run": false,
+          "exit_codes": [
+            0
+          ],
+          "failure": null,
+          "wall_ms": {
+            "n": 20,
+            "median": 11.2366665,
+            "p2.5": 9.825637025,
+            "p95": 12.55234905,
+            "p97.5": 12.575121025,
+            "min": 9.803626,
+            "max": 12.597893000000001
+          },
+          "cpu_ms": {
+            "n": 20,
+            "median": 28.2455,
+            "p2.5": 24.60285,
+            "p95": 29.7033,
+            "p97.5": 29.87715,
+            "min": 24.6,
+            "max": 30.051000000000002
+          },
+          "max_rss_bytes": 8740864
+        },
+        {
+          "tool": "elan",
+          "command": "/home/runner/.elan/bin/lake setup-file Bench/Real.lean -",
+          "first_run": false,
+          "exit_codes": [
+            0
+          ],
+          "failure": null,
+          "wall_ms": {
+            "n": 20,
+            "median": 813.8506560000001,
+            "p2.5": 804.1570332,
+            "p95": 836.6504044000001,
+            "p97.5": 836.6626157,
+            "min": 802.6336739999999,
+            "max": 836.6748269999999
+          },
+          "cpu_ms": {
+            "n": 20,
+            "median": 1052.071,
+            "p2.5": 1038.25825,
+            "p95": 1075.1940499999998,
+            "p97.5": 1075.527025,
+            "min": 1036.553,
+            "max": 1075.8600000000001
+          },
+          "max_rss_bytes": 752365568
+        }
+      ]
+    },
+    {
+      "id": "elan-show",
+      "what": "`elan show` in the project",
+      "load_before": {
+        "1m": 0.9248046875,
+        "5m": 0.83056640625,
+        "15m": 0.6259765625
+      },
+      "load_after": {
+        "1m": 0.9248046875,
+        "5m": 0.83056640625,
+        "15m": 0.6259765625
+      },
+      "loaded": false,
+      "results": [
+        {
+          "tool": "zan",
+          "command": "/home/runner/work/_temp/zan-bin/elan show",
+          "first_run": false,
+          "exit_codes": [
+            0
+          ],
+          "failure": null,
+          "wall_ms": {
+            "n": 20,
+            "median": 31.8047995,
+            "p2.5": 31.748990699999997,
+            "p95": 31.859494950000002,
+            "p97.5": 31.898159475,
+            "min": 31.738971999999997,
+            "max": 31.936824
+          },
+          "cpu_ms": {
+            "n": 20,
+            "median": 30.1325,
+            "p2.5": 29.330800000000004,
+            "p95": 30.5199,
+            "p97.5": 30.74695,
+            "min": 29.194000000000003,
+            "max": 30.974
+          },
+          "max_rss_bytes": 106901504
+        },
+        {
+          "tool": "elan",
+          "command": "/home/runner/.elan/bin/elan show",
+          "first_run": false,
+          "exit_codes": [
+            0
+          ],
+          "failure": null,
+          "wall_ms": {
+            "n": 20,
+            "median": 33.881174,
+            "p2.5": 33.181726725000004,
+            "p95": 34.550724699999996,
+            "p97.5": 34.63741885,
+            "min": 33.125073,
+            "max": 34.724113
+          },
+          "cpu_ms": {
+            "n": 20,
+            "median": 33.9375,
+            "p2.5": 33.23155,
+            "p95": 34.57365,
+            "p97.5": 34.665325,
+            "min": 33.185,
+            "max": 34.757000000000005
+          },
+          "max_rss_bytes": 97755136
+        }
+      ]
+    },
+    {
+      "id": "cache-get",
+      "what": "`lake exe cache get` with all files there (S6)",
+      "load_before": {
+        "1m": 0.9248046875,
+        "5m": 0.83056640625,
+        "15m": 0.6259765625
+      },
+      "load_after": {
+        "1m": 1.15673828125,
+        "5m": 0.92431640625,
+        "15m": 0.6796875
+      },
+      "loaded": false,
+      "results": [
+        {
+          "tool": "zan",
+          "command": "/home/runner/work/_temp/zan-bin/lake exe cache get",
+          "first_run": false,
+          "exit_codes": [
+            0
+          ],
+          "failure": null,
+          "wall_ms": {
+            "n": 20,
+            "median": 198.31178749999998,
+            "p2.5": 192.91552595000002,
+            "p95": 213.3394833,
+            "p97.5": 215.54069314999998,
+            "min": 191.60566500000002,
+            "max": 217.74190299999998
+          },
+          "cpu_ms": {
+            "n": 20,
+            "median": 518.1975,
+            "p2.5": 512.4083,
+            "p95": 536.4239,
+            "p97.5": 538.4369499999999,
+            "min": 511.42600000000004,
+            "max": 540.4499999999999
+          },
+          "max_rss_bytes": 30347264
+        },
+        {
+          "tool": "elan",
+          "command": "/home/runner/.elan/bin/lake exe cache get",
+          "first_run": false,
+          "exit_codes": [
+            0
+          ],
+          "failure": null,
+          "wall_ms": {
+            "n": 20,
+            "median": 3557.8806514999997,
+            "p2.5": 3526.277888475,
+            "p95": 3625.4016706999996,
+            "p97.5": 3632.68689485,
+            "min": 3525.8119890000003,
+            "max": 3639.972119
+          },
+          "cpu_ms": {
+            "n": 20,
+            "median": 3494.5815000000002,
+            "p2.5": 3462.2212999999997,
+            "p95": 3559.8239,
+            "p97.5": 3567.6794499999996,
+            "min": 3461.41,
+            "max": 3575.535
+          },
+          "max_rss_bytes": 728408064
+        }
+      ]
+    }
+  ]
+}
