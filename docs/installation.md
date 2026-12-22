@@ -48,6 +48,13 @@ scoop bucket add tamnd https://github.com/tamnd/scoop-bucket
 scoop install tamnd/zan
 ```
 
+**Cargo**, if you have Rust 1.98 or newer. This builds zan on your computer, which takes a few minutes. The second command adds `lean` and `lake`:
+
+```sh
+cargo install zan --locked
+zan self install
+```
+
 **Docker**. This opens a terminal in the current folder, with zan ready. The `zan` volume keeps Lean for the next time:
 
 ```sh
