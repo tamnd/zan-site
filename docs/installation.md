@@ -46,4 +46,10 @@ scoop bucket add tamnd https://github.com/tamnd/scoop-bucket
 scoop install tamnd/zan
 ```
 
+**Docker**. This opens a terminal in the current folder, with zan ready. The `zan` volume keeps Lean for the next time:
+
+```sh
+docker run --rm -it -v "$PWD:/work" -v zan:/zan ghcr.io/tamnd/zan
+```
+
 You can also download zan from the [releases page](https://github.com/tamnd/zan/releases).
