@@ -69,7 +69,7 @@ name = &quot;local&quot;
 kind = &quot;s3&quot;
 artifactEndpoint = &quot;https://127.0.0.1:8765/artifacts&quot;
 revisionEndpoint = &quot;https://127.0.0.1:8765/revisions&quot;</code></pre></div>
-<p>zan uses only HTTPS. Our test server had its own certificate, so we set <code>SSL_CERT_FILE</code> to the file of its CA. After <code>lake update</code>, get the outputs of <code>greet</code>:</p>
+<p>zan uses only HTTPS. Our test server had its own certificate, so we gave zan the file of its CA with <code>ZAN_CA_BUNDLE</code> (or <code>--cert</code>). After <code>lake update</code>, get the outputs of <code>greet</code>:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan cache get --lake --service local greet</span>
 <span class="line out">greet: 3 artifacts downloaded (4.9 KiB), 0 in the cache</span></code></pre></div>
 <p>This took 0.14 s. A second run finds the files and downloads nothing. It took 0.018 s:</p>

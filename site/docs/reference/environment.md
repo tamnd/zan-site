@@ -28,8 +28,8 @@ This page lists only the variables that the code on main reads. A command-line o
 | `ZAN_QUIET` | A number. `1` is the same as `-q`, `2` is the same as `-qq` |
 | `ZAN_VERBOSE` | A number. `1` to `3` are the same as `-v` to `-vvv` |
 | `ZAN_COLOR` | `auto`, `always` or `never`. The same as `--color` |
-| `ZAN_JSON` | `true` writes JSON events. The same as `--json` |
-| `ZAN_NO_PROGRESS` | `true` turns off progress bars. The same as `--no-progress` |
+| `ZAN_JSON` | On writes JSON events. The same as `--json` |
+| `ZAN_NO_PROGRESS` | On turns off progress bars. The same as `--no-progress` |
 | `NO_COLOR` | Any value that is not empty turns off colour, unless `--color always` is given |
 | `FORCE_COLOR` | Any value that is not empty turns on colour, unless `--color never` is given |
 | `TERM` | `dumb` turns off colour |
@@ -40,20 +40,27 @@ zan reads `ZAN_QUIET` and `ZAN_VERBOSE` only when `-q` and `-v` are not on the c
 
 | Variable | Effect |
 | --- | --- |
-| `ZAN_OFFLINE` | `true` stops all downloads. A command that needs a download fails with [Z0101](/docs/errors/Z0101) |
+| `ZAN_OFFLINE` | On stops all downloads. A command that needs a download fails with [Z0101](/docs/errors/Z0101) |
 | `ZAN_HTTP_TIMEOUT` | The longest time between two reads, in seconds. The default is 30 |
-| `ZAN_NATIVE_TLS` | `true` uses the certificate store of the operating system on Linux. macOS and Windows always use it |
-| `SSL_CERT_FILE` | A PEM file with more root certificates, for example for a company proxy |
+| `ZAN_NATIVE_TLS` | On uses the certificate store of the operating system on Linux. macOS and Windows always use it. Same as `--native-tls` |
+| `ZAN_CA_BUNDLE` | A PEM file with more root certificates, for example for a company proxy. Same as `--cert` |
+| `SSL_CERT_FILE` | Used when `--cert` and `ZAN_CA_BUNDLE` are not set |
 
-> [!WARNING]
-> For zan commands, `ZAN_JSON`, `ZAN_NO_PROGRESS`, `ZAN_OFFLINE` and `ZAN_NATIVE_TLS` accept only `true` or `false`. A value such as `1` or `yes` stops the command with a usage error and exit code 2. The proxies accept `1` too. Use `true` so that both work.
+The variables for on and off options, such as `ZAN_OFFLINE`, `ZAN_JSON` and `ZAN_NO_PROGRESS`, take the same values in zan commands and in the proxies. An empty value, `0`, `false`, `no` and `off` turn the option off, in upper or lower case. All other values turn it on:
 
 ```console
-$ ZAN_OFFLINE=1 zan toolchain list
-error: invalid value '1' for '--offline'
-  [possible values: true, false]
+$ ZAN_OFFLINE=1 zan toolchain install v4.36.0
+Downloading leanprover/lean4:v4.36.0 (579.5 MiB)
+error[Z0101]: offline mode is on, so zan cannot download https://releases.lean-lang.org/lean4/v4.36.0/lean-4.36.0-linux.tar.zst
+hint: Run the same command once without --offline
+```
 
-For more information, try '--help'.
+A certificate file that zan cannot read stops the command:
+
+```console
+$ zan --cert /nope toolchain install v4.36.0
+error[Z0309]: the value `/nope` of --cert, ZAN_CA_BUNDLE or SSL_CERT_FILE is not valid; use a readable PEM file with at least one certificate
+  cause: No such file or directory (os error 2)
 ```
 
 ## Lake
@@ -81,6 +88,6 @@ A proxy sets these variables for the program that it starts:
 
 ## Accepted but not used yet
 
-zan accepts these variables, because the planned options have them. They have no effect on main: `ZAN_LOCKED`, `ZAN_FROZEN`, `ZAN_REFRESH`, `ZAN_PROJECT`, `ZAN_LINK_MODE`, `ZAN_JOBS`, `ZAN_MEM`, `ZAN_MIRROR`, `ZAN_CA_BUNDLE`, `ZAN_TLS_NO_REVOCATION`, `ZAN_PREVIEW`, `ZAN_CONFIG_FILE` and `ZAN_NO_CONFIG`.
+zan accepts these variables, because the planned options have them. They have no effect on main: `ZAN_LOCKED`, `ZAN_FROZEN`, `ZAN_REFRESH`, `ZAN_PROJECT`, `ZAN_LINK_MODE`, `ZAN_JOBS`, `ZAN_MEM`, `ZAN_MIRROR`, `ZAN_TLS_NO_REVOCATION`, `ZAN_PREVIEW`, `ZAN_CONFIG_FILE` and `ZAN_NO_CONFIG`.
 
 zan still checks their values. For example, `ZAN_JOBS=many` is a usage error.
