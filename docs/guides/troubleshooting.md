@@ -32,11 +32,25 @@ The project doesn't have Mathlib yet, or you are in the wrong folder. Go to the 
 
 ## A download fails
 
-Run the command again. If you are behind a company proxy with its own certificate, tell zan where the certificate file is:
+Run the command again. If it still fails, check that zan can reach each server that it downloads from:
+
+```sh
+zan doctor --network
+```
+
+You get one line for each server, for example `releases.lean-lang.org answers (toolchains, 120 ms)`. A server that doesn't answer gets an error code that you can look up.
+
+If you are behind a company proxy with its own certificate, tell zan where the certificate file is:
 
 ```sh
 export ZAN_CA_BUNDLE=/path/to/certificate.pem
 ```
+
+## `Library not loaded: @rpath/libLake_shared.dylib` on macOS
+
+With zan 0.0.4 and older, `lake` sometimes stops with this message after zan installs a version of Lean. [Update zan](/docs/guides/update-and-uninstall#update), then run the command again. zan 0.0.5 repairs a version of Lean that an older zan installed the first time you run `lake` or `lean`.
+
+If you can't update yet, run the command again. The next run usually works.
 
 ## The disk is full
 

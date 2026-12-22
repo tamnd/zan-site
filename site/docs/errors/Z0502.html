@@ -44,7 +44,7 @@
       <p class="lede">The toolchain has no build for this platform.</p>
 <p>Lean has no ready-made build for your computer. Lean publishes builds for Linux and Windows on x86-64, Linux on ARM64, and macOS. Older Lean versions have builds for fewer systems.</p>
 <h2>How to fix it</h2>
-<p>If the message names a version, try a newer one. See <a href="/docs/guides/toolchains">Choose a Lean version</a>. If your system isn't in the list above, you need to build Lean from its source code.</p>
+<p>If the message names a version, try a newer one. See <a href="/docs/guides/toolchains">Choose a Lean version</a>. If your system isn't in the list above, build Lean from its source code. Then write the path of its folder, the one with <code>bin/lean</code>, in <code>lean-toolchain</code>.</p>
 <p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       

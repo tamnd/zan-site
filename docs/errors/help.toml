@@ -90,7 +90,7 @@ what = """
 zan could not connect to the server at all. Your computer may be offline, or a proxy or firewall blocks the connection.
 """
 fix = """
-Check that you are online, for example by opening a web page. On a network that needs a proxy, set `HTTPS_PROXY` to its address. `zan doctor` shows the proxy variables that zan sees. Then run the command again.
+Check that you are online, for example by opening a web page. On a network that needs a proxy, set `HTTPS_PROXY` to its address. `zan doctor` shows the proxy variables that zan sees, and `zan doctor --network` checks each server that zan downloads from. Then run the command again.
 """
 
 [Z0203]
@@ -301,7 +301,7 @@ what = """
 Lean has no ready-made build for your computer. Lean publishes builds for Linux and Windows on x86-64, Linux on ARM64, and macOS. Older Lean versions have builds for fewer systems.
 """
 fix = """
-If the message names a version, try a newer one. See [Choose a Lean version](/docs/guides/toolchains). If your system isn't in the list above, you need to build Lean from its source code.
+If the message names a version, try a newer one. See [Choose a Lean version](/docs/guides/toolchains). If your system isn't in the list above, build Lean from its source code. Then write the path of its folder, the one with `bin/lean`, in `lean-toolchain`.
 """
 
 [Z0503]
@@ -342,13 +342,19 @@ zan cache size
 
 [Z0507]
 what = """
-Another program held a lock on the same files for more than 10 minutes. This is usually a second zan or Lake command that downloads or installs the same thing. The message gives its process number.
+Another program held a lock on the same files for longer than zan waits, which is 10 minutes unless you change it. This is usually a second zan or Lake command that downloads or installs the same thing. The message gives its process number.
 """
 fix = """
 Let the other command finish, then run yours again. To see what the process is, put its number from the message in place of `1234`:
 
 ```sh
 ps -p 1234
+```
+
+If the other command needs more time, for example a large download on a slow connection, let zan wait longer:
+
+```sh
+export ZAN_LOCK_TIMEOUT=30m
 ```
 
 A lock goes away when its process stops, so there is no lock file to delete.

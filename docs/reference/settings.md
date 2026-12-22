@@ -12,6 +12,7 @@ zan works without any settings. If you need to change something, set one of thes
 | `ZAN_OFFLINE` | Set to `1` to stop all downloads |
 | `ZAN_CA_BUNDLE` | A certificate file, for networks with their own certificates |
 | `ZAN_HTTP_TIMEOUT` | Seconds to wait for a server that doesn't answer. The default is 30 |
+| `ZAN_LOCK_TIMEOUT` | How long to wait when another zan command uses the same files. Give seconds, or a number with `s`, `m` or `h`, for example `90s` or `30m`. `0` means don't wait. The default is 10 minutes |
 | `ZAN_NO_PROGRESS` | Set to `1` to hide progress bars |
 | `NO_COLOR` | Set to `1` for output without colour |
 

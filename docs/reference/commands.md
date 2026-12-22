@@ -40,6 +40,7 @@ Add `--help` to any command to see all its options. zan also lists commands that
 | Command | What it does |
 | --- | --- |
 | `zan doctor` | Check your setup and suggest fixes |
+| `zan doctor --network` | Also check that zan can reach each server it downloads from |
 | `zan help <command>` | Explain a command |
 | `zan help <code>` | Explain an error code |
 | `zan --version` | Show the version of zan |

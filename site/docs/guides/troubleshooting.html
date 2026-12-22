@@ -54,8 +54,14 @@
 <h2 id="unknown-module-prefix-mathlib"><code>unknown module prefix &#x27;Mathlib&#x27;</code><a class="anchor" href="#unknown-module-prefix-mathlib" aria-label="Link to this section">#</a></h2>
 <p>The project doesn't have Mathlib yet, or you are in the wrong folder. Go to the folder with <code>lean-toolchain</code> and run <code>lake update</code>. If <code>lakefile.toml</code> doesn't mention Mathlib, <a href="/docs/guides/mathlib">start a project that does</a>.</p>
 <h2 id="a-download-fails">A download fails<a class="anchor" href="#a-download-fails" aria-label="Link to this section">#</a></h2>
-<p>Run the command again. If you are behind a company proxy with its own certificate, tell zan where the certificate file is:</p>
+<p>Run the command again. If it still fails, check that zan can reach each server that it downloads from:</p>
+<div class="code" data-lang="sh"><pre><code>zan doctor --network</code></pre></div>
+<p>You get one line for each server, for example <code>releases.lean-lang.org answers (toolchains, 120 ms)</code>. A server that doesn't answer gets an error code that you can look up.</p>
+<p>If you are behind a company proxy with its own certificate, tell zan where the certificate file is:</p>
 <div class="code" data-lang="sh"><pre><code>export ZAN_CA_BUNDLE=/path/to/certificate.pem</code></pre></div>
+<h2 id="library-not-loaded-rpath-liblake-shared-dylib-on-macos"><code>Library not loaded: @rpath/libLake_shared.dylib</code> on macOS<a class="anchor" href="#library-not-loaded-rpath-liblake-shared-dylib-on-macos" aria-label="Link to this section">#</a></h2>
+<p>With zan 0.0.4 and older, <code>lake</code> sometimes stops with this message after zan installs a version of Lean. <a href="/docs/guides/update-and-uninstall#update">Update zan</a>, then run the command again. zan 0.0.5 repairs a version of Lean that an older zan installed the first time you run <code>lake</code> or <code>lean</code>.</p>
+<p>If you can't update yet, run the command again. The next run usually works.</p>
 <h2 id="the-disk-is-full">The disk is full<a class="anchor" href="#the-disk-is-full" aria-label="Link to this section">#</a></h2>
 <p>See <a href="/docs/guides/disk-space">Free disk space</a>.</p>
 <h2 id="an-error-has-a-code">An error has a code<a class="anchor" href="#an-error-has-a-code" aria-label="Link to this section">#</a></h2>
@@ -68,7 +74,7 @@
       <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/guides/troubleshooting.md">Edit this page on GitHub</a></p>
     </article>
   </main>
-  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#lean-or-lake-is-not-found">lean or lake is not found</a></li><li class="l2"><a href="#the-wrong-version-of-lean-runs">The wrong version of Lean runs</a></li><li class="l2"><a href="#lake-builds-all-of-mathlib">Lake builds all of Mathlib</a></li><li class="l2"><a href="#unknown-module-prefix-mathlib">unknown module prefix &#x27;Mathlib&#x27;</a></li><li class="l2"><a href="#a-download-fails">A download fails</a></li><li class="l2"><a href="#the-disk-is-full">The disk is full</a></li><li class="l2"><a href="#an-error-has-a-code">An error has a code</a></li><li class="l2"><a href="#ask-for-help">Ask for help</a></li></ul></aside>
+  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#lean-or-lake-is-not-found">lean or lake is not found</a></li><li class="l2"><a href="#the-wrong-version-of-lean-runs">The wrong version of Lean runs</a></li><li class="l2"><a href="#lake-builds-all-of-mathlib">Lake builds all of Mathlib</a></li><li class="l2"><a href="#unknown-module-prefix-mathlib">unknown module prefix &#x27;Mathlib&#x27;</a></li><li class="l2"><a href="#a-download-fails">A download fails</a></li><li class="l2"><a href="#library-not-loaded-rpath-liblake-shared-dylib-on-macos">Library not loaded: @rpath/libLake_shared.dylib on macOS</a></li><li class="l2"><a href="#the-disk-is-full">The disk is full</a></li><li class="l2"><a href="#an-error-has-a-code">An error has a code</a></li><li class="l2"><a href="#ask-for-help">Ask for help</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="bar">
