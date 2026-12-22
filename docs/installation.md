@@ -18,6 +18,8 @@ In PowerShell:
 powershell -ExecutionPolicy ByPass -c "irm https://zan.tamnd.com/install.ps1 | iex"
 ```
 
+To install one version of zan, put the version in the link, for example `https://zan.tamnd.com/0.0.3/install.sh` or `https://zan.tamnd.com/0.0.3/install.ps1`.
+
 ## Check that it works
 
 Open a new terminal and run:
