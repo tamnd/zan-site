@@ -11,6 +11,7 @@ pages = [
   "guides/toolchains",
   "guides/existing-project",
   "guides/vscode",
+  "guides/github-actions",
   "guides/disk-space",
   "guides/update-and-uninstall",
 ]
