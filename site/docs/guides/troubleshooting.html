@@ -50,7 +50,7 @@
 <div class="code" data-lang="sh"><pre><code>zan toolchain show</code></pre></div>
 <p>This tells you which version is in use and which file decided it. If zan is right but <code>lean --version</code> says something else, another program provides <code>lean</code>. See <a href="/docs/guides/elan#which-one-runs">Which one runs?</a></p>
 <h2 id="lake-builds-all-of-mathlib">Lake builds all of Mathlib<a class="anchor" href="#lake-builds-all-of-mathlib" aria-label="Link to this section">#</a></h2>
-<p>Stop it with Ctrl+C and run <code>zan cache get</code>. See <a href="/docs/guides/mathlib#if-lake-starts-to-build-mathlib">Use Mathlib</a>.</p>
+<p>Stop it with Ctrl+C and run <code>lake exe cache get</code>. See <a href="/docs/guides/mathlib#if-lake-starts-to-build-mathlib">Use Mathlib</a>.</p>
 <h2 id="unknown-module-prefix-mathlib"><code>unknown module prefix &#x27;Mathlib&#x27;</code><a class="anchor" href="#unknown-module-prefix-mathlib" aria-label="Link to this section">#</a></h2>
 <p>The project doesn't have Mathlib yet, or you are in the wrong folder. Go to the folder with <code>lean-toolchain</code> and run <code>lake update</code>. If <code>lakefile.toml</code> doesn't mention Mathlib, <a href="/docs/guides/mathlib">start a project that does</a>.</p>
 <h2 id="a-download-fails">A download fails<a class="anchor" href="#a-download-fails" aria-label="Link to this section">#</a></h2>

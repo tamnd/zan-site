@@ -13,7 +13,7 @@ lake build
 If the project uses Mathlib, download the finished build first:
 
 ```sh
-zan cache get
+lake exe cache get
 lake build
 ```
 
@@ -33,3 +33,5 @@ zan init
 ```
 
 zan adds the missing files and leaves yours alone.
+
+`lake build` checks `Main.lean` and the files it imports. To have your other files checked too, move them into the new `Notes` folder, add a line such as `import Notes.Algebra` to `Notes.lean` for each one, and run `lake build Notes`.

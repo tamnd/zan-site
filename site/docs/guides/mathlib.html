@@ -53,20 +53,20 @@ example : Nat.Prime 37 := by norm_num</code></pre></div>
 <p>Then check it:</p>
 <div class="code" data-lang="sh"><pre><code>cd my-project
 lake build</code></pre></div>
+<p>The last line should be <code>Build completed successfully</code>. You may see some warnings about copyright and file headers above it. They are style rules for Mathlib's own files, and you can ignore them.</p>
 <h2 id="open-a-project-you-have">Open a project you have<a class="anchor" href="#open-a-project-you-have" aria-label="Link to this section">#</a></h2>
 <p>In a project that already uses Mathlib, such as one you cloned from GitHub, run this before the first build:</p>
-<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan cache get</span>
-<span class="line out">Got the Mathlib cache for 9,235 modules in 8m 53s: downloaded 9,235 files (464.1 MiB), unpacked 9,235 files</span>
-<span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>lake build</span></code></pre></div>
-<p><code>lake exe cache get</code>, which you will see in other guides, works too.</p>
+<div class="code" data-lang="sh"><pre><code>lake exe cache get
+lake build</code></pre></div>
+<p>The first command fetches Mathlib and the finished build. The download is about 460 MB.</p>
 <h2 id="update-mathlib">Update Mathlib<a class="anchor" href="#update-mathlib" aria-label="Link to this section">#</a></h2>
 <p>In the project folder:</p>
 <div class="code" data-lang="sh"><pre><code>lake update
-zan cache get</code></pre></div>
+lake exe cache get</code></pre></div>
 <p><code>lake update</code> moves the project to the newest Mathlib that its <code>lakefile.toml</code> allows. It may also change the version of Lean, because each Mathlib needs a particular one. zan installs that version by itself.</p>
 <h2 id="if-lake-starts-to-build-mathlib">If Lake starts to build Mathlib<a class="anchor" href="#if-lake-starts-to-build-mathlib" aria-label="Link to this section">#</a></h2>
-<p>You will see lines like <code>Building Mathlib.Algebra...</code> with a counter in the thousands. Press Ctrl+C, run <code>zan cache get</code>, and build again.</p>
-<p>If that doesn't help, the version of Lean and the version of Mathlib may not match. Run <code>lake update</code> and then <code>zan cache get</code>.</p>
+<p>You will see many lines like <code>✔ [512/18451] Built Mathlib.Algebra.Group.Defs (3.1s)</code>. Press Ctrl+C, run <code>lake exe cache get</code>, and build again.</p>
+<p>If that doesn't help, the version of Lean and the version of Mathlib may not match. Run <code>lake update</code> and then <code>lake exe cache get</code>.</p>
       <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/first-steps"><span>Previous</span>Your first project</a><a class="next" href="/docs/guides/toolchains"><span>Next</span>Choose a Lean version</a></nav>
       <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/guides/mathlib.md">Edit this page on GitHub</a></p>
     </article>

@@ -45,10 +45,12 @@
       <p>This page takes you from an empty folder to a running Lean program and a small proof. You need <a href="/docs/installation">zan</a> and <a href="https://git-scm.com">Git</a>.</p>
 <h2 id="create-it">Create it<a class="anchor" href="#create-it" aria-label="Link to this section">#</a></h2>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan new hello</span>
+<span class="line out">Downloading leanprover/lean4:v4.37.1 (630.6 MiB)</span>
+<span class="line out">Installed leanprover/lean4:v4.37.1 in 1m 43s (3.2 GiB; 170.6 KiB shared)</span>
 <span class="line out">Created project `hello` at ./hello</span>
 <span class="line out">Toolchain leanprover/lean4:v4.37.1 (installed)</span>
 <span class="line out">Ready: cd ./hello &amp;&amp; lake build</span></code></pre></div>
-<p>The first time, zan also downloads Lean. That is about 630 MB, and it takes 3.5 GB on disk. Later projects use the same copy.</p>
+<p>The download happens only the first time. Lean takes about 3.5 GB on disk, and later projects use the same copy.</p>
 <h2 id="run-it">Run it<a class="anchor" href="#run-it" aria-label="Link to this section">#</a></h2>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>cd hello</span>
 <span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>lake build</span>

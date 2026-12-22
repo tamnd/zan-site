@@ -27,4 +27,4 @@ To see what the extension found, press Ctrl+Shift+P (Cmd+Shift+P on a Mac) and r
 
 ## If the first file is slow
 
-A file that imports Mathlib needs the finished build. Run `zan cache get` in the project, then use **Lean 4: Server: Restart File**.
+A file that imports Mathlib needs the finished build. Run `lake exe cache get` in the project, then use **Lean 4: Server: Restart File**.
