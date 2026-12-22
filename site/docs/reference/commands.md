@@ -25,7 +25,7 @@ Add `--help` to any command to see all its options. zan also lists commands that
 | `zan tree --toolchains` | Also show the Lean version that each one asks for |
 | `zan why <name>` | Show why a library is in the project |
 
-`zan update` without `--lake-compat` stops with an error in zan 0.0.7. With a `lakefile.lean`, `zan add` and `zan remove` show the line to change and change nothing. See [Add a library](/docs/guides/dependencies).
+`zan update` without `--lake-compat` stops with an error in zan 0.0.8. With a `lakefile.lean`, `zan add` and `zan remove` show the line to change and change nothing. See [Add a library](/docs/guides/dependencies).
 
 ## Lean versions
 
