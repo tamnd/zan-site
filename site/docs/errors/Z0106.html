@@ -42,13 +42,10 @@
     <article>
       <h1>Z0106</h1>
       <p class="lede">Downloaded content failed verification.</p>
-<p>Downloaded content failed verification. Nothing was stored.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>A download was not what zan expected, so zan threw it away and kept nothing. Often a network login page or a proxy sends a web page in place of the file. The file can also break on the way.</p>
+<h2>How to fix it</h2>
+<p>If the message says <code>received HTML instead of an archive</code>, open a web page in your browser. If a login page appears, log in, then run the command again. Otherwise, run the command again. If it fails each time, check your proxy settings with <code>zan doctor</code>.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

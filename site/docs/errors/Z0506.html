@@ -42,13 +42,12 @@
     <article>
       <h1>Z0506</h1>
       <p class="lede">There is not enough free disk space.</p>
-
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>The disk is full, so zan could not write a file.</p>
+<h2>How to fix it</h2>
+<p>See how much space zan uses, then free some:</p>
+<div class="code" data-lang="sh"><pre><code>zan cache size</code></pre></div>
+<p><a href="/docs/guides/disk-space">Free disk space</a> shows how to remove old versions of Lean or everything zan downloaded. You can also keep zan's files on a bigger disk with <code>ZAN_CACHE_DIR</code>.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

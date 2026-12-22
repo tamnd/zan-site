@@ -42,13 +42,13 @@
     <article>
       <h1>Z0510</h1>
       <p class="lede">zan could not reflink or hardlink, and uses copies.</p>
-
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p><code>zan doctor</code> found that zan can only copy files from its store into your projects. Each project then takes the full space. This happens when the store and the projects are on different disks.</p>
+<h2>How to fix it</h2>
+<p>Keep zan's files on the disk of your projects. Remove the old store first, then set the new place in <code>~/.bashrc</code> or <code>~/.zshrc</code>:</p>
+<div class="code" data-lang="sh"><pre><code>zan cache clean
+export ZAN_CACHE_DIR=/data/zan</code></pre></div>
+<p><code>zan cache clean</code> also removes the versions of Lean that zan installed. zan downloads them again when you need them. Your projects are safe.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

@@ -42,13 +42,12 @@
     <article>
       <h1>Z0507</h1>
       <p class="lede">zan waited too long for a lock.</p>
-
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>Another program held a lock on the same files for more than 10 minutes. This is usually a second zan or Lake command that downloads or installs the same thing. The message gives its process number.</p>
+<h2>How to fix it</h2>
+<p>Let the other command finish, then run yours again. To see what the process is, put its number from the message in place of <code>1234</code>:</p>
+<div class="code" data-lang="sh"><pre><code>ps -p 1234</code></pre></div>
+<p>A lock goes away when its process stops, so there is no lock file to delete.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

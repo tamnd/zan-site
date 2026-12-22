@@ -34,7 +34,7 @@
 
 - [Commands](https://zan.tamnd.com/docs/reference/commands.md): The zan commands on one page.
 - [Settings](https://zan.tamnd.com/docs/reference/settings.md): The environment variables that change how zan works.
-- [Error codes](https://zan.tamnd.com/docs/errors/): Every error and warning code that zan can show.
+- [Error codes](https://zan.tamnd.com/docs/errors/): The error and warning codes that zan shows, and how to fix each one.
 
 ## Source
 

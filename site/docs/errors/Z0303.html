@@ -42,13 +42,12 @@
     <article>
       <h1>Z0303</h1>
       <p class="lede">The package name is not known.</p>
-
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>zan doesn't know the package that the command needs. Most often you ran <code>zan cache get</code> in a project that doesn't use Mathlib, or in a folder that isn't a project.</p>
+<h2>How to fix it</h2>
+<p>Go to the folder of your project first. For a project without Mathlib, get the builds of its packages with:</p>
+<div class="code" data-lang="sh"><pre><code>zan cache get --lake</code></pre></div>
+<p>If the message says that a package is not in <code>.lake/packages</code> and that <code>lake env</code> failed, run <code>lake env</code> to see why Lake could not download the packages.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

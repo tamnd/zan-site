@@ -1,0 +1,468 @@
+# Help for the error codes that zan prints today.
+#
+# tools/build.py reads this file. Each table is one code: `what` says what
+# happened, and `fix` says what to do. Both are Markdown. A code that has no
+# table here gets the general steps.
+#
+# Each command here must exist in zan main. Check it in crates/zan-cli/src/args.rs
+# or with a zan binary before you add it.
+
+[Z0101]
+what = """
+Offline mode is on, and zan needs to download something that it doesn't have yet. The `--offline` flag or the `ZAN_OFFLINE` variable turns offline mode on.
+"""
+fix = """
+Run the same command once without `--offline`. If you set `ZAN_OFFLINE` in your shell, remove it first:
+
+```sh
+unset ZAN_OFFLINE
+```
+
+After that, zan has the files and the command also works offline.
+"""
+
+[Z0102]
+what = """
+A download failed, and it still failed after zan tried it again several times. The server may be slow or down, or the connection broke on the way.
+"""
+fix = """
+Run the command again. If your connection is slow, give the server more time to answer. The default is 30 seconds:
+
+```sh
+export ZAN_HTTP_TIMEOUT=120
+```
+
+If the message says `does not exist (HTTP 404)` and you set `MATHLIB_CACHE_GET_URL` or a cache service, check that URL.
+"""
+
+[Z0103]
+what = """
+zan could not check the certificate of a server, so it stopped the download. This happens most often on a company or school network that puts its own certificate in front of the internet.
+"""
+fix = """
+Ask for the certificate file of your network (a `.pem` file) and tell zan where it is:
+
+```sh
+export ZAN_CA_BUNDLE=/path/to/certificate.pem
+```
+
+On Linux, you can instead let zan use the certificates of your system with `export ZAN_NATIVE_TLS=1`. Run `zan doctor` to see which certificates zan uses.
+"""
+
+[Z0104]
+what = """
+zan sent the request through a proxy, and the proxy refused it. The proxy address may be wrong, or the proxy wants a user name and password.
+"""
+fix = """
+Check the variables `HTTPS_PROXY`, `HTTP_PROXY`, `ALL_PROXY` and `NO_PROXY`. `zan doctor` lists the ones that are set. If the proxy needs a login, put it in the address:
+
+```sh
+export HTTPS_PROXY=http://user:password@proxy.example.com:8080
+```
+"""
+
+[Z0105]
+what = """
+The server got too many requests from you in a short time, and it asked zan to stop for a while.
+"""
+fix = """
+Wait a few minutes and run the command again. If this happens during `zan self update`, set a GitHub token in `GITHUB_TOKEN`. GitHub allows more requests with a token.
+"""
+
+[Z0106]
+what = """
+A download was not what zan expected, so zan threw it away and kept nothing. Often a network login page or a proxy sends a web page in place of the file. The file can also break on the way.
+"""
+fix = """
+If the message says `received HTML instead of an archive`, open a web page in your browser. If a login page appears, log in, then run the command again. Otherwise, run the command again. If it fails each time, check your proxy settings with `zan doctor`.
+"""
+
+[Z0107]
+what = """
+The server wants a login, or it did not accept the one that zan sent.
+"""
+fix = """
+If you set `GITHUB_TOKEN` or `ZAN_GITHUB_TOKEN`, check that the token is still valid, or remove it with `unset GITHUB_TOKEN ZAN_GITHUB_TOKEN`. If you set `MATHLIB_CACHE_GET_URL` or a cache service, check the address.
+"""
+
+[Z0108]
+what = """
+zan could not connect to the server at all. Your computer may be offline, or a proxy or firewall blocks the connection.
+"""
+fix = """
+Check that you are online, for example by opening a web page. On a network that needs a proxy, set `HTTPS_PROXY` to its address. `zan doctor` shows the proxy variables that zan sees. Then run the command again.
+"""
+
+[Z0203]
+what = """
+A Lean file imports a module that zan can't find in the project or in its packages. zan checks the imports when it gets the Mathlib build for the files you name.
+"""
+fix = """
+Check the spelling of the `import` line that the message names. If the module comes from a package, add the package to the lakefile and run `lake update`. If the name is `Mathlib`, see [`unknown module prefix 'Mathlib'`](/docs/guides/troubleshooting#unknown-module-prefix-mathlib).
+"""
+
+[Z0204]
+what = """
+Two or more files import each other, for example `A` imports `B` and `B` imports `A`. Lean can't build files that depend on each other in a circle.
+"""
+fix = """
+Remove one of the imports in the circle. If both files need the same definitions, move them into a new file and import that file in both.
+"""
+
+[Z0206]
+what = """
+The Mathlib build comes in packed files, and zan unpacks them with the `leantar` program from your version of Lean. Your version of Lean doesn't have `leantar`. It comes with Lean versions from March 2026 and later.
+"""
+fix = """
+Move the project to a newer Mathlib and Lean, then get the build again:
+
+```sh
+lake update
+lake exe cache get
+```
+
+See [Update Mathlib](/docs/guides/mathlib#update-mathlib).
+"""
+
+[Z0301]
+what = """
+`zan new` or `zan init` found a `lakefile.toml` or `lakefile.lean` in the folder. The folder is a Lean project already, and zan doesn't change a lakefile that exists.
+"""
+fix = """
+To work on this project, use it as it is:
+
+```sh
+lake build
+```
+
+To start a new project, give a new folder name, for example `zan new my_project`.
+"""
+
+[Z0303]
+what = """
+zan doesn't know the package that the command needs. Most often you ran `zan cache get` in a project that doesn't use Mathlib, or in a folder that isn't a project.
+"""
+fix = """
+Go to the folder of your project first. For a project without Mathlib, get the builds of its packages with:
+
+```sh
+zan cache get --lake
+```
+
+If the message says that a package is not in `.lake/packages` and that `lake env` failed, run `lake env` to see why Lake could not download the packages.
+"""
+
+[Z0304]
+what = """
+The command works on a project, and zan found no project in this folder or in a folder above it. Some commands also need the file `lake-manifest.json`, which a project gets from `lake update`.
+"""
+fix = """
+Go to the project folder, the one with `lean-toolchain` and `lakefile.toml`, and run the command again. To choose a Lean version for a folder that is not a project, use:
+
+```sh
+zan toolchain pin --override v4.37.1
+```
+
+If the message says `cannot read lake-manifest.json`, run `lake update` first.
+"""
+
+[Z0307]
+what = """
+The file `lake-manifest.json` is missing, or it isn't valid JSON. This file lists the exact version of each package. A git merge can leave conflict lines in it.
+"""
+fix = """
+If the project is in git, get the copy of your last commit back. This also works in the middle of a merge:
+
+```sh
+git checkout HEAD -- lake-manifest.json
+```
+
+Otherwise run `lake update`, which writes a new manifest. It can also move the packages to newer versions.
+"""
+
+[Z0309]
+what = """
+A setting has a value that zan can't use. The message names the setting, for example an environment variable such as `ZAN_HTTP_TIMEOUT`, and says what it should be.
+"""
+fix = """
+Correct the value, or remove the variable with `unset` and use the default. See [Settings](/docs/reference/settings) for each variable.
+
+If `zan self update` says that it cannot change this installation, you installed zan with another tool. Update it with that tool, as the hint says. See [Update or remove zan](/docs/guides/update-and-uninstall).
+"""
+
+[Z0310]
+what = """
+zan doesn't know which version of Lean to use here. Either the folder has no project and you set no default, or the file `lean-toolchain` is empty or has a line that is not a version.
+"""
+fix = """
+Outside a project, set a default version:
+
+```sh
+zan toolchain default stable
+```
+
+In a project, `lean-toolchain` must have one version on its first line, for example `leanprover/lean4:v4.37.1`. See [Choose a Lean version](/docs/guides/toolchains).
+"""
+
+[Z0315]
+what = """
+The name of the new project can't be used as a Lean package name. Lake keeps the names `init`, `lean`, `lake` and `main` for itself. A part of the name can't be a number, so `foo.1` doesn't work either.
+"""
+fix = """
+Choose another name:
+
+```sh
+zan new my_project
+```
+"""
+
+[Z0316]
+what = """
+zan made the project, but it could not start a git repository in it. Usually git isn't installed. The project files are all there.
+"""
+fix = """
+Install git, then run this in the project folder:
+
+```sh
+git init
+```
+
+Lake also needs git to download packages such as Mathlib.
+"""
+
+[Z0403]
+what = """
+The project asks for one version of Lean, and its Mathlib needs another. The Mathlib build only works with the version of Lean that Mathlib uses.
+"""
+fix = """
+Use the version of Mathlib, then get the build:
+
+```sh
+cp .lake/packages/mathlib/lean-toolchain lean-toolchain
+lake exe cache get
+```
+"""
+
+[Z0404]
+what = """
+`zan self update --version` named a version of zan that doesn't exist, or that has no build for your system.
+"""
+fix = """
+See the versions on the [releases page](https://github.com/tamnd/zan/releases), or leave out `--version` to get the newest:
+
+```sh
+zan self update
+```
+"""
+
+[Z0405]
+what = """
+The project asks for a package that Mathlib also uses, such as `batteries`, but at a different version. The Mathlib build only fits the versions that Mathlib uses.
+"""
+fix = """
+Remove the `require` lines for those packages from the lakefile, so that they come from Mathlib. If the hint says so, put `require mathlib` last instead. Then run:
+
+```sh
+lake update
+lake exe cache get
+```
+"""
+
+[Z0409]
+what = """
+You asked for a new Mathlib project with a version of Lean that is not a release, for example a nightly build. Mathlib has no version for it, so the new lakefile asks for the newest Mathlib, which can need another Lean.
+"""
+fix = """
+Leave out the version of Lean, and zan picks the one of the newest Mathlib release:
+
+```sh
+zan new --mathlib my-project
+```
+
+If `ZAN_TOOLCHAIN` or `ELAN_TOOLCHAIN` is set, remove it first.
+"""
+
+[Z0501]
+what = """
+zan doesn't know the Lean version that you named. The name may have a typo, or the release is newer than this zan.
+"""
+fix = """
+See the versions that zan knows:
+
+```sh
+zan toolchain list
+```
+
+If a new release is missing, update zan with `zan self update`. See [Names you can use](/docs/guides/toolchains#names-you-can-use).
+"""
+
+[Z0502]
+what = """
+Lean has no ready-made build for your computer. Lean publishes builds for Linux and Windows on x86-64, Linux on ARM64, and macOS. Older Lean versions have builds for fewer systems.
+"""
+fix = """
+If the message names a version, try a newer one. See [Choose a Lean version](/docs/guides/toolchains). If your system isn't in the list above, you need to build Lean from its source code.
+"""
+
+[Z0503]
+what = """
+zan checks each download of Lean against a known checksum. Either the file didn't match, or the version is older than v4.20.0, which has no published checksum.
+"""
+fix = """
+For a version before v4.20.0, install it with elan, and zan uses it:
+
+```sh
+elan toolchain install v4.19.0
+```
+
+Otherwise run the command again. If it fails each time, something on your network changes downloads.
+"""
+
+[Z0504]
+what = """
+A downloaded archive has a file that would land outside its folder, or a file that is far too large. zan stopped and wrote nothing.
+"""
+fix = """
+Run the command again. If it happens again, [open an issue](https://github.com/tamnd/zan/issues) with the full message.
+"""
+
+[Z0506]
+what = """
+The disk is full, so zan could not write a file.
+"""
+fix = """
+See how much space zan uses, then free some:
+
+```sh
+zan cache size
+```
+
+[Free disk space](/docs/guides/disk-space) shows how to remove old versions of Lean or everything zan downloaded. You can also keep zan's files on a bigger disk with `ZAN_CACHE_DIR`.
+"""
+
+[Z0507]
+what = """
+Another program held a lock on the same files for more than 10 minutes. This is usually a second zan or Lake command that downloads or installs the same thing. The message gives its process number.
+"""
+fix = """
+Let the other command finish, then run yours again. To see what the process is, put its number from the message in place of `1234`:
+
+```sh
+ps -p 1234
+```
+
+A lock goes away when its process stops, so there is no lock file to delete.
+"""
+
+[Z0508]
+what = """
+zan was not allowed to read or write a file. Often you ran zan with `sudo` once, and now some of its files belong to the root user.
+"""
+fix = """
+Give the files back to your user:
+
+```sh
+sudo chown -R "$USER" "$(zan cache dir)"
+```
+
+If the message names a file in a project, do the same for the project folder.
+"""
+
+[Z0509]
+what = """
+A newer zan wrote zan's files, and this older zan can't read them. This can happen when two versions of zan are installed.
+"""
+fix = """
+Update this zan:
+
+```sh
+zan self update
+```
+"""
+
+[Z0510]
+what = """
+`zan doctor` found that zan can only copy files from its store into your projects. Each project then takes the full space. This happens when the store and the projects are on different disks.
+"""
+fix = """
+Keep zan's files on the disk of your projects. Remove the old store first, then set the new place in `~/.bashrc` or `~/.zshrc`:
+
+```sh
+zan cache clean
+export ZAN_CACHE_DIR=/data/zan
+```
+
+`zan cache clean` also removes the versions of Lean that zan installed. zan downloads them again when you need them. Your projects are safe.
+"""
+
+[Z0511]
+what = """
+`zan doctor` found another `lean` or `lake` in your `PATH` that comes before the one from zan, most often the one from elan. Your terminal runs that one.
+"""
+fix = """
+Move the `export PATH` line of zan to the end of your `~/.bashrc` or `~/.zshrc`, and open a new terminal. Or remove elan with `elan self uninstall`. See [Which one runs?](/docs/guides/elan#which-one-runs)
+"""
+
+[Z0514]
+what = """
+A Lean version that you linked with `elan toolchain link` points to a folder that no longer exists, or that has no `bin/lean`.
+"""
+fix = """
+Build Lean again in that folder, or delete the link that the message names. If the message names a release, you can install it instead with `zan toolchain install` and that release.
+"""
+
+[Z0515]
+what = """
+You asked zan to remove a version of Lean, but a link that you made with `elan toolchain link` points to it. zan keeps it, so the link doesn't break.
+"""
+fix = """
+Delete the links that the message names, then run the command again.
+"""
+
+[Z0516]
+what = """
+On Windows, another program has a file open in the folder that zan wants to move or remove. This is often VS Code or a Lean server.
+"""
+fix = """
+Close VS Code and other programs that use Lean, then run the command again.
+"""
+
+[Z0901]
+what = """
+Something happened that zan doesn't handle. This is a bug in zan, or the system refused an action for a reason that zan doesn't know. The lines below the message give the reason.
+"""
+fix = """
+If the message says that `HOME` is not set, set it and try again. Otherwise [open an issue](https://github.com/tamnd/zan/issues) with the full message and the output of:
+
+```sh
+zan doctor --report
+```
+"""
+
+[Z0902]
+what = """
+A program from your version of Lean failed or gave output that zan can't read. Most often this is `leantar`, which unpacks the Mathlib build.
+"""
+fix = """
+Check that the disk has free space, then download and unpack the build again:
+
+```sh
+lake exe cache get!
+```
+"""
+
+[Z0903]
+what = """
+A file in zan's store is damaged or missing. A crash or a disk problem can cause this.
+"""
+fix = """
+Remove the store, then run your command again:
+
+```sh
+zan cache clean
+```
+
+This also removes the versions of Lean that zan installed. zan downloads them again when you need them. Your projects are safe.
+
+If it happens again, check the disk, and [open an issue](https://github.com/tamnd/zan/issues).
+"""

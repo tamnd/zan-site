@@ -42,13 +42,10 @@
     <article>
       <h1>Z0514</h1>
       <p class="lede">The target of a linked toolchain is missing.</p>
-<p>A linked toolchain of elan points to a directory that is missing or has no <code>bin/lean</code>.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>A Lean version that you linked with <code>elan toolchain link</code> points to a folder that no longer exists, or that has no <code>bin/lean</code>.</p>
+<h2>How to fix it</h2>
+<p>Build Lean again in that folder, or delete the link that the message names. If the message names a release, you can install it instead with <code>zan toolchain install</code> and that release.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

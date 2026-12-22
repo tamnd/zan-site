@@ -42,13 +42,13 @@
     <article>
       <h1>Z0903</h1>
       <p class="lede">An invariant check failed.</p>
-<p>An invariant check failed in the store or in <code>.lake/zan</code>.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>A file in zan's store is damaged or missing. A crash or a disk problem can cause this.</p>
+<h2>How to fix it</h2>
+<p>Remove the store, then run your command again:</p>
+<div class="code" data-lang="sh"><pre><code>zan cache clean</code></pre></div>
+<p>This also removes the versions of Lean that zan installed. zan downloads them again when you need them. Your projects are safe.</p>
+<p>If it happens again, check the disk, and <a href="https://github.com/tamnd/zan/issues">open an issue</a>.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

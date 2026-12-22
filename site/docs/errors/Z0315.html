@@ -42,13 +42,11 @@
     <article>
       <h1>Z0315</h1>
       <p class="lede">The package name is not valid.</p>
-<p>The name of a new package is not valid.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>The name of the new project can't be used as a Lean package name. Lake keeps the names <code>init</code>, <code>lean</code>, <code>lake</code> and <code>main</code> for itself. A part of the name can't be a number, so <code>foo.1</code> doesn't work either.</p>
+<h2>How to fix it</h2>
+<p>Choose another name:</p>
+<div class="code" data-lang="sh"><pre><code>zan new my_project</code></pre></div>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

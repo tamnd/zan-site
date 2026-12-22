@@ -42,13 +42,12 @@
     <article>
       <h1>Z0103</h1>
       <p class="lede">TLS certificate verification failed.</p>
-
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>zan could not check the certificate of a server, so it stopped the download. This happens most often on a company or school network that puts its own certificate in front of the internet.</p>
+<h2>How to fix it</h2>
+<p>Ask for the certificate file of your network (a <code>.pem</code> file) and tell zan where it is:</p>
+<div class="code" data-lang="sh"><pre><code>export ZAN_CA_BUNDLE=/path/to/certificate.pem</code></pre></div>
+<p>On Linux, you can instead let zan use the certificates of your system with <code>export ZAN_NATIVE_TLS=1</code>. Run <code>zan doctor</code> to see which certificates zan uses.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

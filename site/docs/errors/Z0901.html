@@ -42,13 +42,11 @@
     <article>
       <h1>Z0901</h1>
       <p class="lede">zan hit an internal error.</p>
-<p>An internal error. This is a bug in zan.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>Something happened that zan doesn't handle. This is a bug in zan, or the system refused an action for a reason that zan doesn't know. The lines below the message give the reason.</p>
+<h2>How to fix it</h2>
+<p>If the message says that <code>HOME</code> is not set, set it and try again. Otherwise <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of:</p>
+<div class="code" data-lang="sh"><pre><code>zan doctor --report</code></pre></div>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

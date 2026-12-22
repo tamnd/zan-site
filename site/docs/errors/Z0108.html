@@ -42,13 +42,10 @@
     <article>
       <h1>Z0108</h1>
       <p class="lede">The host is not reachable.</p>
-
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>zan could not connect to the server at all. Your computer may be offline, or a proxy or firewall blocks the connection.</p>
+<h2>How to fix it</h2>
+<p>Check that you are online, for example by opening a web page. On a network that needs a proxy, set <code>HTTPS_PROXY</code> to its address. <code>zan doctor</code> shows the proxy variables that zan sees. Then run the command again.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

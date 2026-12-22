@@ -42,13 +42,10 @@
     <article>
       <h1>Z0511</h1>
       <p class="lede">Another toolchain manager comes before zan on PATH.</p>
-<p>Another toolchain manager comes before zan on <code>PATH</code>.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p><code>zan doctor</code> found another <code>lean</code> or <code>lake</code> in your <code>PATH</code> that comes before the one from zan, most often the one from elan. Your terminal runs that one.</p>
+<h2>How to fix it</h2>
+<p>Move the <code>export PATH</code> line of zan to the end of your <code>~/.bashrc</code> or <code>~/.zshrc</code>, and open a new terminal. Or remove elan with <code>elan self uninstall</code>. See <a href="/docs/guides/elan#which-one-runs">Which one runs?</a></p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

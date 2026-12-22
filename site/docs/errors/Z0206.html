@@ -42,13 +42,13 @@
     <article>
       <h1>Z0206</h1>
       <p class="lede">An artifact that the build needs is not on disk.</p>
-
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>The Mathlib build comes in packed files, and zan unpacks them with the <code>leantar</code> program from your version of Lean. Your version of Lean doesn't have <code>leantar</code>. It comes with Lean versions from March 2026 and later.</p>
+<h2>How to fix it</h2>
+<p>Move the project to a newer Mathlib and Lean, then get the build again:</p>
+<div class="code" data-lang="sh"><pre><code>lake update
+lake exe cache get</code></pre></div>
+<p>See <a href="/docs/guides/mathlib#update-mathlib">Update Mathlib</a>.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       
