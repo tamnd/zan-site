@@ -171,10 +171,10 @@ what = """
 The file `lake-manifest.json` is missing, or it isn't valid JSON. This file lists the exact version of each package. A git merge can leave conflict lines in it.
 """
 fix = """
-If the project is in git, get the last good copy back:
+If the project is in git, get the copy of your last commit back. This also works in the middle of a merge:
 
 ```sh
-git checkout -- lake-manifest.json
+git checkout HEAD -- lake-manifest.json
 ```
 
 Otherwise run `lake update`, which writes a new manifest. It can also move the packages to newer versions.
@@ -385,12 +385,14 @@ what = """
 `zan doctor` found that zan can only copy files from its store into your projects. Each project then takes the full space. This happens when the store and the projects are on different disks.
 """
 fix = """
-Keep zan's files on the disk of your projects. Free the old store first, then set the new place in `~/.bashrc` or `~/.zshrc`:
+Keep zan's files on the disk of your projects. Remove the old store first, then set the new place in `~/.bashrc` or `~/.zshrc`:
 
 ```sh
 zan cache clean
 export ZAN_CACHE_DIR=/data/zan
 ```
+
+`zan cache clean` also removes the versions of Lean that zan installed. zan downloads them again when you need them. Your projects are safe.
 """
 
 [Z0511]
@@ -454,11 +456,13 @@ what = """
 A file in zan's store is damaged or missing. A crash or a disk problem can cause this.
 """
 fix = """
-Remove the store and run your command again. zan downloads what it needs:
+Remove the store, then run your command again:
 
 ```sh
 zan cache clean
 ```
+
+This also removes the versions of Lean that zan installed. zan downloads them again when you need them. Your projects are safe.
 
 If it happens again, check the disk, and [open an issue](https://github.com/tamnd/zan/issues).
 """

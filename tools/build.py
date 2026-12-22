@@ -669,8 +669,11 @@ def load_error_help(codes):
 def error_pages(codes, sections, errors_index, error_help):
     out = {}
     groups = {}
+    # The index lists only the codes that zan prints today. The other codes
+    # keep their page, because their URLs must not change.
     for c in codes:
-        groups.setdefault(int(c["code"][1:3]), []).append(c)
+        if c["code"] in error_help:
+            groups.setdefault(int(c["code"][1:3]), []).append(c)
     rows = []
     headings = []
     for fam in sorted(groups):

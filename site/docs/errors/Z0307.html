@@ -44,8 +44,8 @@
       <p class="lede">lake-manifest.json cannot be read.</p>
 <p>The file <code>lake-manifest.json</code> is missing, or it isn't valid JSON. This file lists the exact version of each package. A git merge can leave conflict lines in it.</p>
 <h2>How to fix it</h2>
-<p>If the project is in git, get the last good copy back:</p>
-<div class="code" data-lang="sh"><pre><code>git checkout -- lake-manifest.json</code></pre></div>
+<p>If the project is in git, get the copy of your last commit back. This also works in the middle of a merge:</p>
+<div class="code" data-lang="sh"><pre><code>git checkout HEAD -- lake-manifest.json</code></pre></div>
 <p>Otherwise run <code>lake update</code>, which writes a new manifest. It can also move the packages to newer versions.</p>
 <p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
