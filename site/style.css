@@ -801,6 +801,10 @@ code.tex {
 }
 
 @media (max-width: 30rem) {
+  .hero .install pre {
+    white-space: pre-wrap;
+    padding-right: 4.75rem;
+  }
   .bar:has(.search) nav.top a:not(.gh):not([href="/docs/"]) {
     display: none;
   }
