@@ -222,6 +222,18 @@
   "doc": "`lakefile.toml` has a key that zan does not know."
  },
  {
+  "code": "Z0315",
+  "level": "error",
+  "summary": "The package name is not valid",
+  "doc": "The name of a new package is not valid."
+ },
+ {
+  "code": "Z0316",
+  "level": "warning",
+  "summary": "zan could not make a git repository",
+  "doc": "`zan new` or `zan init` could not make a git repository."
+ },
+ {
   "code": "Z0401",
   "level": "error",
   "summary": "No set of versions satisfies the requirements",
@@ -268,6 +280,12 @@
   "level": "warning",
   "summary": "A parent package pins this package, so the update has no effect",
   "doc": "A transitive pin conflict, or an update that has no effect."
+ },
+ {
+  "code": "Z0409",
+  "level": "warning",
+  "summary": "The toolchain is not a release, so Mathlib may not work with it",
+  "doc": "A new Mathlib project uses a toolchain that is not a release."
  },
  {
   "code": "Z0501",
@@ -346,6 +364,24 @@
   "level": "warning",
   "summary": "Old files were in use during a tree swap",
   "doc": "On Windows, old files were in use during a tree swap."
+ },
+ {
+  "code": "Z0514",
+  "level": "error",
+  "summary": "The target of a linked toolchain is missing",
+  "doc": "A linked toolchain of elan points to a directory that is missing or has no `bin/lean`."
+ },
+ {
+  "code": "Z0515",
+  "level": "error",
+  "summary": "An elan link points to the toolchain",
+  "doc": "An elan link points to a toolchain of zan, so zan does not remove it."
+ },
+ {
+  "code": "Z0516",
+  "level": "error",
+  "summary": "Another process uses a file in the directory",
+  "doc": "On Windows, another process has a file of the directory open, so zan cannot move the directory."
  },
  {
   "code": "Z0601",
