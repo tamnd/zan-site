@@ -424,6 +424,8 @@ h4:hover .anchor,
   -webkit-user-select: none;
 }
 .copy {
+  appearance: none;
+  border: 0;
   position: absolute;
   top: 0.45rem;
   right: 0.45rem;
@@ -662,6 +664,19 @@ code.tex {
   gap: 4rem;
   align-items: center;
 }
+.hero .install {
+  max-width: 38rem;
+  margin: 2rem 0 0.75rem;
+}
+.hero .install pre {
+  font-size: 0.95rem;
+}
+.hero .install .copy {
+  top: 50%;
+  right: 0.75rem;
+  transform: translateY(-50%);
+  opacity: 1;
+}
 .split .code {
   margin: 0;
 }
@@ -786,6 +801,10 @@ code.tex {
 }
 
 @media (max-width: 30rem) {
+  .hero .install pre {
+    white-space: pre-wrap;
+    padding-right: 4.75rem;
+  }
   .bar:has(.search) nav.top a:not(.gh):not([href="/docs/"]) {
     display: none;
   }

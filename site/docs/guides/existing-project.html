@@ -47,7 +47,7 @@ cd project
 lake build</code></pre></div>
 <p><code>lake</code> finds the right version of Lean and installs it if it's missing.</p>
 <p>If the project uses Mathlib, download the finished build first:</p>
-<div class="code" data-lang="sh"><pre><code>zan cache get
+<div class="code" data-lang="sh"><pre><code>lake exe cache get
 lake build</code></pre></div>
 <p>To find out, look for the word <code>mathlib</code> in <code>lakefile.toml</code> or <code>lakefile.lean</code>.</p>
 <h2 id="working-with-others">Working with others<a class="anchor" href="#working-with-others" aria-label="Link to this section">#</a></h2>
@@ -57,6 +57,7 @@ lake build</code></pre></div>
 <div class="code" data-lang="sh"><pre><code>cd notes
 zan init</code></pre></div>
 <p>zan adds the missing files and leaves yours alone.</p>
+<p><code>lake build</code> checks <code>Main.lean</code> and the files it imports. To have your other files checked too, move them into the new <code>Notes</code> folder, add a line such as <code>import Notes.Algebra</code> to <code>Notes.lean</code> for each one, and run <code>lake build Notes</code>.</p>
       <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/guides/toolchains"><span>Previous</span>Choose a Lean version</a><a class="next" href="/docs/guides/vscode"><span>Next</span>Set up VS Code</a></nav>
       <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/guides/existing-project.md">Edit this page on GitHub</a></p>
     </article>

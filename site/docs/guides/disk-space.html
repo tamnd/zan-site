@@ -57,7 +57,8 @@
 <h2 id="clean-up-a-project">Clean up a project<a class="anchor" href="#clean-up-a-project" aria-label="Link to this section">#</a></h2>
 <p>Each project keeps its libraries and build results in a folder named <code>.lake</code>. For a project you don't work on now, you can delete that folder:</p>
 <div class="code" data-lang="sh"><pre><code>rm -rf .lake</code></pre></div>
-<p>When you come back to the project, run <code>zan cache get</code> if it uses Mathlib, and then <code>lake build</code>.</p>
+<p>This alone frees little space, because zan keeps a copy of the build results to make the next build fast. To get the space back, run <code>zan cache clean</code> as well. It also removes the versions of Lean, and zan downloads them again when you need them.</p>
+<p>When you come back to the project, run <code>lake exe cache get</code> if it uses Mathlib, and then <code>lake build</code>.</p>
       <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/guides/vscode"><span>Previous</span>Set up VS Code</a><a class="next" href="/docs/guides/update-and-uninstall"><span>Next</span>Update or remove zan</a></nav>
       <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/guides/disk-space.md">Edit this page on GitHub</a></p>
     </article>

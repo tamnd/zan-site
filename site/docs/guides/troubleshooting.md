@@ -22,7 +22,7 @@ This tells you which version is in use and which file decided it. If zan is righ
 
 ## Lake builds all of Mathlib
 
-Stop it with Ctrl+C and run `zan cache get`. See [Use Mathlib](/docs/guides/mathlib#if-lake-starts-to-build-mathlib).
+Stop it with Ctrl+C and run `lake exe cache get`. See [Use Mathlib](/docs/guides/mathlib#if-lake-starts-to-build-mathlib).
 
 ## `unknown module prefix 'Mathlib'`
 

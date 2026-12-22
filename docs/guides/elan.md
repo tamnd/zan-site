@@ -24,7 +24,7 @@ zan never deletes anything that belongs to elan.
 | `elan override set v4.37.1` | `zan toolchain pin --override v4.37.1` |
 | `elan toolchain uninstall v4.36.0` | `zan toolchain uninstall v4.36.0` |
 | `lake new hello` | `zan new hello`, or as before |
-| `lake exe cache get` | `zan cache get`, or as before |
+| `lake exe cache get` | The same |
 
 ## Which one runs?
 
@@ -45,4 +45,4 @@ If you see `.elan` in the path, elan comes first. Move the `export PATH` line of
 
 zan installs Lean 4.20 and newer. For an older version, install it with elan, and zan will use it.
 
-The first `zan cache get` downloads Mathlib again, even if you have it from elan. zan keeps its own copy.
+The first time, zan downloads Mathlib again, even if you have it from elan. zan keeps its own copy.

@@ -653,7 +653,7 @@ def plain_page(path):
     body = re.sub(r"\{\{texd: (.+?)\}\}", lambda m: f'<div class="math-display">{render_math(m.group(1), True)}</div>', body)
     url = meta["path"]
     return (
-        head(meta["title"], meta.get("description", ""), url, math_link(body))
+        head(meta["title"], meta.get("description", ""), url, math_link(body) + ('\n<script src="/docs.js" defer></script>' if url == "/" else ""))
         + header(meta.get("active", ""))
         + f'<main id="main" class="{meta.get("class", "page")}">\n{body}\n</main>\n'
         + FOOT

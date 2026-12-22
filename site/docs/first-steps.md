@@ -6,12 +6,14 @@ This page takes you from an empty folder to a running Lean program and a small p
 
 ```console
 $ zan new hello
+Downloading leanprover/lean4:v4.37.1 (630.6 MiB)
+Installed leanprover/lean4:v4.37.1 in 1m 43s (3.2 GiB; 170.6 KiB shared)
 Created project `hello` at ./hello
 Toolchain leanprover/lean4:v4.37.1 (installed)
 Ready: cd ./hello && lake build
 ```
 
-The first time, zan also downloads Lean. That is about 630 MB, and it takes 3.5 GB on disk. Later projects use the same copy.
+The download happens only the first time. Lean takes about 3.5 GB on disk, and later projects use the same copy.
 
 ## Run it
 

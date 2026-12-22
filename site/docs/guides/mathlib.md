@@ -27,17 +27,18 @@ cd my-project
 lake build
 ```
 
+The last line should be `Build completed successfully`. You may see some warnings about copyright and file headers above it. They are style rules for Mathlib's own files, and you can ignore them.
+
 ## Open a project you have
 
 In a project that already uses Mathlib, such as one you cloned from GitHub, run this before the first build:
 
-```console
-$ zan cache get
-Got the Mathlib cache for 9,235 modules in 8m 53s: downloaded 9,235 files (464.1 MiB), unpacked 9,235 files
-$ lake build
+```sh
+lake exe cache get
+lake build
 ```
 
-`lake exe cache get`, which you will see in other guides, works too.
+The first command fetches Mathlib and the finished build. The download is about 460 MB.
 
 ## Update Mathlib
 
@@ -45,13 +46,13 @@ In the project folder:
 
 ```sh
 lake update
-zan cache get
+lake exe cache get
 ```
 
 `lake update` moves the project to the newest Mathlib that its `lakefile.toml` allows. It may also change the version of Lean, because each Mathlib needs a particular one. zan installs that version by itself.
 
 ## If Lake starts to build Mathlib
 
-You will see lines like `Building Mathlib.Algebra...` with a counter in the thousands. Press Ctrl+C, run `zan cache get`, and build again.
+You will see many lines like `✔ [512/18451] Built Mathlib.Algebra.Group.Defs (3.1s)`. Press Ctrl+C, run `lake exe cache get`, and build again.
 
-If that doesn't help, the version of Lean and the version of Mathlib may not match. Run `lake update` and then `zan cache get`.
+If that doesn't help, the version of Lean and the version of Mathlib may not match. Run `lake update` and then `lake exe cache get`.
