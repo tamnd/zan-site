@@ -39,4 +39,11 @@ You don't have to install Lean yourself. zan downloads the right version when a 
 brew install tamnd/tap/zan
 ```
 
+**Scoop**, on Windows:
+
+```ps1
+scoop bucket add tamnd https://github.com/tamnd/scoop-bucket
+scoop install tamnd/zan
+```
+
 You can also download zan from the [releases page](https://github.com/tamnd/zan/releases).
