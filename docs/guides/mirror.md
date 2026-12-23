@@ -66,7 +66,7 @@ Ask the people who run the mirror to add the file.
 
 ## What doesn't use the mirror
 
-Lake doesn't know the mirror. When `lake` downloads something itself, for example in `lake update` or `lake exe cache get`, it asks the servers on the internet. The zan commands, such as `zan update` and `zan cache get`, use the mirror.
+Lake doesn't know the mirror. When `lake` downloads something itself, for example in `lake update`, it asks the servers on the internet. The zan commands use the mirror, so run `zan update` in place of `lake update`, and `zan cache get` to download Mathlib.
 
 `zan self update` stops with [Z0309](/docs/errors/Z0309) when there is a mirror for `https://github.com`. zan would get the checksum of the new zan from the same mirror, so it could not check the download:
 

@@ -68,7 +68,7 @@
 <p>Ask the people who run the mirror to add the file.</p>
 <p><code>releases.lean-lang.org</code> sends zan on to GitHub for the versions of Lean. zan doesn't follow it there when GitHub has a mirror, so with only a mirror for <code>https://github.com</code>, <code>zan toolchain install</code> stops. Add a <code>toolchains=</code> mirror, as the hint of the error says.</p>
 <h2 id="what-doesn-t-use-the-mirror">What doesn't use the mirror<a class="anchor" href="#what-doesn-t-use-the-mirror" aria-label="Link to this section">#</a></h2>
-<p>Lake doesn't know the mirror. When <code>lake</code> downloads something itself, for example in <code>lake update</code> or <code>lake exe cache get</code>, it asks the servers on the internet. The zan commands, such as <code>zan update</code> and <code>zan cache get</code>, use the mirror.</p>
+<p>Lake doesn't know the mirror. When <code>lake</code> downloads something itself, for example in <code>lake update</code>, it asks the servers on the internet. The zan commands use the mirror, so run <code>zan update</code> in place of <code>lake update</code>, and <code>zan cache get</code> to download Mathlib.</p>
 <p><code>zan self update</code> stops with <a href="/docs/errors/Z0309">Z0309</a> when there is a mirror for <code>https://github.com</code>. zan would get the checksum of the new zan from the same mirror, so it could not check the download:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan self update</span>
 <span class="line out">error[Z0309]: `zan self update` cannot use the mirror of https://github.com</span>
