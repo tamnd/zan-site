@@ -82,10 +82,7 @@
 <p><code>--locked</code> works with every zan command, and <code>ZAN_LOCKED=1</code> does the same. Set it once for the whole job, and no zan command in it can change <code>lake-manifest.json</code> or <code>lean-toolchain</code>:</p>
 <div class="code" data-lang="yaml"><pre><code>    env:
       ZAN_LOCKED: 1</code></pre></div>
-<p><code>zan add</code>, <code>remove</code>, <code>update</code>, <code>upgrade</code> and <code>lock</code> then stop before they use the network:</p>
-<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan add batteries</span>
-<span class="line out">error[Z0308]: `zan add` changes the lakefile and the manifest, and `--locked` does not allow a change</span>
-<span class="line out">hint: Run `zan add` without `--locked` and `ZAN_LOCKED`</span></code></pre></div>
+<p><code>zan add</code>, <code>remove</code>, <code>update</code>, <code>upgrade</code> and <code>lock</code> then stop with error Z0308 before they use the network. The message names the command, for example "<code>zan lock</code> can change the manifest, and <code>--locked</code> does not allow a change".</p>
 <p><code>zan toolchain pin</code>, <code>zan new</code> and <code>zan init</code> stop only if they would change one of the two files. <code>lake</code> doesn't read <code>ZAN_LOCKED</code>, so a <code>lake update</code> that you run still writes the manifest.</p>
 <p><code>--frozen</code> and <code>ZAN_FROZEN=1</code> hold the same two files. With them, <code>zan sync</code> doesn't compare the manifest with the lakefile at all. It checks out the commits that the manifest names, as they are.</p>
 <h2 id="work-without-the-internet">Work without the internet<a class="anchor" href="#work-without-the-internet" aria-label="Link to this section">#</a></h2>
