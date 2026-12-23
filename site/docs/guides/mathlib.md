@@ -2,7 +2,7 @@
 
 Mathlib has thousands of files, and building them takes hours. You don't have to. The community publishes a finished build, and zan downloads it for you.
 
-Keep about 7 GB of disk space free for each project that uses Mathlib.
+Keep about 8 GB of disk space free for each project that uses Mathlib.
 
 ## Start a new project
 
