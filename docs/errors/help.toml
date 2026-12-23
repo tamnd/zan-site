@@ -201,6 +201,8 @@ Otherwise run `lake update`, which writes a new manifest. It can also move the p
 [Z0308]
 what = """
 `lake-manifest.json` no longer matches `lakefile.toml`. Someone changed a `require` in the lakefile, or added one, and didn't update the manifest. `zan lock --check` and `zan sync --locked` stop with this error.
+
+`zan sync --locked` also stops with it when a library in `.lake/packages` has changes or commits of yours, so zan can't move it to the commit of the manifest. Save your work in another place, remove the folder of the library, and run `zan sync --locked` again.
 """
 fix = """
 Write the manifest again so that it matches, and commit it together with `lakefile.toml`:

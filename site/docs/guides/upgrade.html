@@ -46,7 +46,6 @@
 <p>This project uses Mathlib v4.36.0. In the project folder, run:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan upgrade --dry-run</span>
 <span class="line out">Target: mathlib v4.37.1 (toolchain leanprover/lean4:v4.37.1, from leanprover/lean4:v4.36.0)</span>
-<span class="line out">info: toolchain not updated; already up-to-date</span>
 <span class="line out">Updated requirement mathlib: rev &quot;v4.36.0&quot; → &quot;v4.37.1&quot;</span>
 <span class="line out">Package           Old      New      Why</span>
 <span class="line out">mathlib           fc4f59e  58f6e1a  inputRev is now &quot;v4.37.1&quot;</span>
@@ -66,11 +65,13 @@
 <h2 id="upgrade">Upgrade<a class="anchor" href="#upgrade" aria-label="Link to this section">#</a></h2>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan upgrade</span>
 <span class="line out">Target: mathlib v4.37.1 (toolchain leanprover/lean4:v4.37.1, from leanprover/lean4:v4.36.0)</span>
-<span class="line out">info: toolchain not updated; already up-to-date</span>
 <span class="line out">Updated requirement mathlib: rev &quot;v4.36.0&quot; → &quot;v4.37.1&quot;</span>
 <span class="line out">Updated lake-manifest.json (9 packages changed)</span>
-<span class="line out">Updated lean-toolchain to leanprover/lean4:v4.37.1</span></code></pre></div>
-<p>zan changes the <code>rev</code> of Mathlib in <code>lakefile.toml</code>, writes <code>lake-manifest.json</code> and <code>lean-toolchain</code>, and checks out the new libraries. Then it downloads the finished build of the new Mathlib and runs <code>lake build</code> with the new version of Lean.</p>
+<span class="line out">Updated lean-toolchain to leanprover/lean4:v4.37.1</span>
+<span class="line out">Checked out 9 packages in 1390ms</span></code></pre></div>
+<p>zan changes the <code>rev</code> of Mathlib in <code>lakefile.toml</code>, writes <code>lake-manifest.json</code> and <code>lean-toolchain</code>, and checks out the new libraries. Then it prints the same table as <code>--dry-run</code>, downloads the finished build of the new Mathlib and runs <code>lake build</code> with the new version of Lean. The last lines are:</p>
+<div class="code"><pre><code>Build completed successfully (18451 jobs).
+Upgraded mathlib to v4.37.1</code></pre></div>
 <p>If your proofs build, zan keeps the change. Commit <code>lakefile.toml</code>, <code>lake-manifest.json</code> and <code>lean-toolchain</code> together.</p>
 <p>If a step fails, for example because a lemma that you use got a new name, zan puts the old files and the old libraries back and stops with <a href="/docs/errors/Z0402">Z0402</a>. Your project is as it was before. Fix the proofs on a branch with the new Mathlib, or wait for the next release.</p>
 <p>When the project uses the newest Mathlib already, zan says so and changes nothing:</p>

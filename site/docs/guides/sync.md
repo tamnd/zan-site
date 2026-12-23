@@ -60,13 +60,15 @@ error[Z0308]: lake-manifest.json does not match lakefile.toml, and --locked does
 hint: Run `zan sync` without --locked to write the new pins and check them out
 ```
 
-So a pull request that changes `lakefile.toml` and forgets `lake-manifest.json` fails the check. Add it before the build:
+A pull request that changes `lakefile.toml` and forgets `lake-manifest.json` fails the check. Add it before the build:
 
 ```yaml
       - uses: tamnd/setup-zan@v1
       - run: zan sync --locked
       - run: lake build
 ```
+
+A library in `.lake/packages` that is at another commit goes back to the commit of the manifest. If it has changes or commits of yours, zan leaves it alone and stops with the same error.
 
 ## Work without the internet
 
@@ -96,5 +98,17 @@ hint: Run `zan toolchain install leanprover/lean4:v4.37.1`
 note: zan did not check the build of algebra and batteries: `lake build` can need the network for a cloud release of one of them
 zan sync --offline cannot finish: 1 part is missing on this machine
 ```
+
+In a fresh clone of a project that uses Mathlib, the libraries are not in `.lake/packages` yet, so zan can't check the finished build of Mathlib:
+
+```console
+$ zan sync --check
+error[Z0101]: zan cannot check the Mathlib archives, because mathlib, plausible, LeanSearchClient, importGraph, proofwidgets, aesop, Qq, batteries and Cli are not at their pin
+hint: Run `zan sync --offline --no-artifacts`, then check again
+note: zan did not check the build of mathdemo, mathlib, plausible, LeanSearchClient, importGraph, proofwidgets, aesop, Qq, batteries and Cli: `lake build` can need the network for a cloud release of one of them
+zan sync --offline cannot finish: 1 part is missing on this machine
+```
+
+If this computer has their commits, `zan sync --offline --no-artifacts` puts the libraries in place without the network. Then `zan sync --check` can check the rest.
 
 Run `zan sync` once while you are online. After that, `zan sync --offline` works without the network.

@@ -9,7 +9,6 @@ This project uses Mathlib v4.36.0. In the project folder, run:
 ```console
 $ zan upgrade --dry-run
 Target: mathlib v4.37.1 (toolchain leanprover/lean4:v4.37.1, from leanprover/lean4:v4.36.0)
-info: toolchain not updated; already up-to-date
 Updated requirement mathlib: rev "v4.36.0" → "v4.37.1"
 Package           Old      New      Why
 mathlib           fc4f59e  58f6e1a  inputRev is now "v4.37.1"
@@ -34,13 +33,18 @@ The first line gives the newest Mathlib release and the version of Lean that it 
 ```console
 $ zan upgrade
 Target: mathlib v4.37.1 (toolchain leanprover/lean4:v4.37.1, from leanprover/lean4:v4.36.0)
-info: toolchain not updated; already up-to-date
 Updated requirement mathlib: rev "v4.36.0" → "v4.37.1"
 Updated lake-manifest.json (9 packages changed)
 Updated lean-toolchain to leanprover/lean4:v4.37.1
+Checked out 9 packages in 1390ms
 ```
 
-zan changes the `rev` of Mathlib in `lakefile.toml`, writes `lake-manifest.json` and `lean-toolchain`, and checks out the new libraries. Then it downloads the finished build of the new Mathlib and runs `lake build` with the new version of Lean.
+zan changes the `rev` of Mathlib in `lakefile.toml`, writes `lake-manifest.json` and `lean-toolchain`, and checks out the new libraries. Then it prints the same table as `--dry-run`, downloads the finished build of the new Mathlib and runs `lake build` with the new version of Lean. The last lines are:
+
+```
+Build completed successfully (18451 jobs).
+Upgraded mathlib to v4.37.1
+```
 
 If your proofs build, zan keeps the change. Commit `lakefile.toml`, `lake-manifest.json` and `lean-toolchain` together.
 
