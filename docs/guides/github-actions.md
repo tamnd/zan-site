@@ -23,7 +23,27 @@ jobs:
 
 Commit the file and push it. Then open the Actions tab of your project on GitHub to watch the build.
 
-The `setup-zan` step installs zan and the version of Lean that your project asks for. If the project uses Mathlib, it downloads the finished build of Mathlib too. It also keeps the build of your own files, so the next run only builds what changed.
+The `setup-zan` step installs zan and the version of Lean that your project asks for. If the project uses Mathlib, it downloads the finished build of the Mathlib modules that your project imports. It also keeps the build of your own files, so the next run only builds what changed.
+
+## How long a run takes
+
+We built a small Mathlib project 5 times for each kind of run on `ubuntu-latest`, with setup-zan v1.2.0 and zan 0.0.10, and with lean-action v1.8.0. The table gives the median time of the whole job:
+
+| Run | setup-zan | setup-zan, `mathlib-cache: all` | lean-action v1.8.0 |
+|---|---|---|---|
+| Cold: no cache | 36 s | 76 s | 136 s |
+| Warm: the same commit again | 31 s | 52 s | 72 s |
+| A new commit | 34 s | 59 s | 93 s |
+
+By default setup-zan gets only the Mathlib modules that the project imports, here 2,131 of 9,211. lean-action gets all of them, and so does setup-zan with `mathlib-cache: all`. With the default, lean-action took over 3.7 times as long on a cold run, 2.3 times on a warm run and 2.7 times on a new commit. The setup-zan cache holds about 0.2 MiB, the build of the project. The lean-action cache holds all of `.lake`, about 2.1 GiB. [The method and every run](https://github.com/tamnd/setup-zan/blob/main/docs/speed.md).
+
+If a later step imports a Mathlib module that no file of your project imports, Lake builds that module from source. Then set `mathlib-cache: all`:
+
+```yaml
+      - uses: tamnd/setup-zan@v1
+        with:
+          mathlib-cache: all
+```
 
 ## Run tests
 
