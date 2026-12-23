@@ -18,6 +18,8 @@ powershell -ExecutionPolicy ByPass -c "irm https://zan.tamnd.com/install.ps1 | i
 
 To install one version of zan, put the version in the link, for example `https://zan.tamnd.com/0.0.9/install.sh` or `https://zan.tamnd.com/0.0.9/install.ps1`.
 
+Keep your projects in a folder with a short path. Lean and Lake fail on paths over 260 characters, and the Windows setting `LongPathsEnabled` doesn't change that. `zan doctor` warns you when a project's path is too long.
+
 ## Check that it works
 
 Open a new terminal and run:
