@@ -35,24 +35,30 @@ A mirror for `https://github.com` doesn't cover libraries that a lakefile names 
 zan doctor --network
 ```
 
-Among its lines are the ones for the network:
+Among its lines are these:
 
 ```console
   ✓ network: no proxy variables, https://releases.lean-lang.org/lean4 from the mirror https://lean.mirror.example.edu/leanprover/lean4, https://github.com/leanprover/lean4/releases/download from the mirror https://lean.mirror.example.edu/leanprover/lean4, https://github.com/leanprover/lean4-nightly/releases/download from the mirror https://lean.mirror.example.edu/leanprover/lean4-nightly, https://github.com from the mirror https://git.mirror.example.edu/github, the CA roots in zan
-  ✓ network: lean.mirror.example.edu answers (mirror for toolchains, 408 ms)
-  ✓ network: release.lean-lang.org answers (release list, 393 ms)
-  ✓ network: reservoir.lean-lang.org answers (Reservoir, 896 ms)
-  ✓ network: cache.mathlib.org answers (Mathlib cache, 582 ms)
-  ✓ network: git.mirror.example.edu answers (mirror of https://github.com, 323 ms)
+  ✓ network: lean.mirror.example.edu answers (mirror of releases.lean-lang.org/lean4 for toolchains; mirror of github.com/leanprover/lean4-nightly/releases/download for nightlies, 299 ms)
+  ✓ network: git.mirror.example.edu answers (mirror of github.com, 140 ms)
 ```
 
-The first line lists each server that has a mirror. zan checks the mirror in place of that server. The other servers, here the list of Lean releases, Reservoir and the Mathlib cache, are still asked on the internet.
+The first line lists each server that has a mirror. zan checks the mirror in place of that server. Servers without a mirror, here Reservoir and the Mathlib cache, get their own line and are asked on the internet.
 
 From now on, use zan as before. `zan new hello` downloads Lean from the mirror, and `zan add` and `zan sync` get the code of libraries on GitHub from the copy.
 
 ## When the mirror lacks a file
 
-zan never goes around the mirror. If the mirror doesn't have a file, the command stops, and the error names the mirror and the server that it stands in for. Ask the people who run the mirror to add the file.
+zan never goes around the mirror. If the mirror doesn't have a file, the command stops, and the error names the mirror and the server that it stands in for:
+
+```console
+$ zan toolchain install v4.36.0
+Downloading leanprover/lean4:v4.36.0 (579.5 MiB)
+error[Z0102]: https://lean.mirror.example.edu/leanprover/lean4/v4.36.0/lean-4.36.0-linux.tar.zst does not exist (HTTP 404); zan uses a mirror of https://releases.lean-lang.org/lean4
+hint: Add the file to the mirror, or remove the mirror from --mirror and ZAN_MIRROR
+```
+
+Ask the people who run the mirror to add the file.
 
 `releases.lean-lang.org` sends zan on to GitHub for the versions of Lean. zan doesn't follow it there when GitHub has a mirror, so with only a mirror for `https://github.com`, `zan toolchain install` stops. Add a `toolchains=` mirror, as the hint of the error says.
 
@@ -60,7 +66,16 @@ zan never goes around the mirror. If the mirror doesn't have a file, the command
 
 Lake doesn't know the mirror. When `lake` downloads something itself, for example in `lake update` or `lake exe cache get`, it asks the servers on the internet. The zan commands, such as `zan update` and `zan cache get`, use the mirror.
 
-`zan self update` stops with [Z0309](/docs/errors/Z0309) when there is a mirror for `https://github.com`. zan would get the checksum of the new zan from the same mirror, so it could not check the download. Run it once without the mirror:
+`zan self update` stops with [Z0309](/docs/errors/Z0309) when there is a mirror for `https://github.com`. zan would get the checksum of the new zan from the same mirror, so it could not check the download:
+
+```console
+$ zan self update
+error[Z0309]: `zan self update` cannot use the mirror of https://github.com
+  cause: the SHA-256 of a release would also come from the mirror, so zan cannot check the release
+hint: Set `ZAN_INSTALLER_DOWNLOAD_URL` to the URL of the releases on a server that you trust
+```
+
+`zan doctor` gives a warning for the same reason. Run the update once without the mirror:
 
 ```sh
 env -u ZAN_MIRROR zan self update

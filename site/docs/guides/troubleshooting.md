@@ -48,6 +48,13 @@ Planproj.A may rebuild because an import may change:
 
 When nothing changed, it says `Planproj.Basic is up to date.` For a file that came from the Mathlib download, zan can say that it changed, but not which input. `zan why-rebuild` uses no network and changes nothing.
 
+zan 0.0.10 knows how Lake works in Lean v4.32.0, v4.36.0, v4.37.0 and v4.38.0-rc2. With another version, it tells you that it can't answer:
+
+```console
+$ zan why-rebuild Planproj.Basic
+zan does not know if Planproj.Basic rebuilds: zan does not compute traces for Lake v4.37.1
+```
+
 ## `unknown module prefix 'Mathlib'`
 
 The project doesn't have Mathlib yet, or you are in the wrong folder. Go to the folder with `lean-toolchain` and run `lake update`. If `lakefile.toml` doesn't mention Mathlib, [start a project that does](/docs/guides/mathlib).
@@ -92,14 +99,15 @@ This takes longer than `zan doctor`. It only reads and repairs nothing. When it 
 
 ```console
 $ zan doctor --deep
-  ✗ store: 1 of 1 package packs have changed bytes: b4b25a3…; these packages have a damaged pack as a hard link: ~/hello/.lake/packages/batteries
-      fix: delete ~/.cache/zan/git-v1/…/zan-packs/b4b25a3….pack with the .idx and .tags files of the same name, remove ~/hello/.lake/packages/batteries (save your own changes in each package first), then run `zan sync` in each project
+  ✗ store: 1 of 1 package packs have changed bytes: 18769424d1fbdc9c879be31a1c59d2f3aa5622b1; these packages have a damaged pack as a hard link: ~/hello/.lake/packages/batteries
+      fix: delete ~/.cache/zan/git-v1/11ce37b35d63ade4/zan-packs/18769424d1fbdc9c879be31a1c59d2f3aa5622b1.pack with the .idx and .tags files of the same name, remove ~/hello/.lake/packages/batteries (save your own changes in each package first), then run `zan sync` in each project
 ```
 
 If you changed files in the library in `.lake/packages`, copy them somewhere safe first. Then delete what the fix names, and let `zan sync` get the code again:
 
 ```console
-$ rm ~/.cache/zan/git-v1/…/zan-packs/b4b25a3….pack ~/.cache/zan/git-v1/…/zan-packs/b4b25a3….idx ~/.cache/zan/git-v1/…/zan-packs/b4b25a3….tags
+$ cd ~/.cache/zan/git-v1/11ce37b35d63ade4/zan-packs
+$ rm 18769424d1fbdc9c879be31a1c59d2f3aa5622b1.pack 18769424d1fbdc9c879be31a1c59d2f3aa5622b1.idx 18769424d1fbdc9c879be31a1c59d2f3aa5622b1.tags
 $ rm -rf ~/hello/.lake/packages/batteries
 $ cd ~/hello
 $ zan sync

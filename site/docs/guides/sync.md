@@ -77,7 +77,13 @@ A library in `.lake/packages` that is at another commit goes back to the commit 
       ZAN_LOCKED: 1
 ```
 
-`zan add`, `remove`, `update`, `upgrade` and `lock` then stop with error Z0308 before they use the network. The message names the command, for example "`zan lock` can change the manifest, and `--locked` does not allow a change".
+`zan add`, `remove`, `update`, `upgrade` and `lock` then stop before they use the network:
+
+```console
+$ zan add aesop
+error[Z0308]: `zan add` changes the lakefile and the manifest, and `--locked` does not allow a change
+hint: Run `zan add` without `--locked` and `ZAN_LOCKED`
+```
 
 `zan toolchain pin`, `zan new` and `zan init` stop only if they would change one of the two files. `lake` doesn't read `ZAN_LOCKED`, so a `lake update` that you run still writes the manifest.
 

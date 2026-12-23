@@ -53,21 +53,28 @@
 <p>A mirror for <code>https://github.com</code> doesn't cover libraries that a lakefile names with an ssh address such as <code>git@github.com:owner/name</code>. For those, add a mirror for <code>ssh://github.com</code> too.</p>
 <h2 id="check-that-it-works">Check that it works<a class="anchor" href="#check-that-it-works" aria-label="Link to this section">#</a></h2>
 <div class="code" data-lang="sh"><pre><code>zan doctor --network</code></pre></div>
-<p>Among its lines are the ones for the network:</p>
+<p>Among its lines are these:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line out">  ✓ network: no proxy variables, https://releases.lean-lang.org/lean4 from the mirror https://lean.mirror.example.edu/leanprover/lean4, https://github.com/leanprover/lean4/releases/download from the mirror https://lean.mirror.example.edu/leanprover/lean4, https://github.com/leanprover/lean4-nightly/releases/download from the mirror https://lean.mirror.example.edu/leanprover/lean4-nightly, https://github.com from the mirror https://git.mirror.example.edu/github, the CA roots in zan</span>
-<span class="line out">  ✓ network: lean.mirror.example.edu answers (mirror for toolchains, 408 ms)</span>
-<span class="line out">  ✓ network: release.lean-lang.org answers (release list, 393 ms)</span>
-<span class="line out">  ✓ network: reservoir.lean-lang.org answers (Reservoir, 896 ms)</span>
-<span class="line out">  ✓ network: cache.mathlib.org answers (Mathlib cache, 582 ms)</span>
-<span class="line out">  ✓ network: git.mirror.example.edu answers (mirror of https://github.com, 323 ms)</span></code></pre></div>
-<p>The first line lists each server that has a mirror. zan checks the mirror in place of that server. The other servers, here the list of Lean releases, Reservoir and the Mathlib cache, are still asked on the internet.</p>
+<span class="line out">  ✓ network: lean.mirror.example.edu answers (mirror of releases.lean-lang.org/lean4 for toolchains; mirror of github.com/leanprover/lean4-nightly/releases/download for nightlies, 299 ms)</span>
+<span class="line out">  ✓ network: git.mirror.example.edu answers (mirror of github.com, 140 ms)</span></code></pre></div>
+<p>The first line lists each server that has a mirror. zan checks the mirror in place of that server. Servers without a mirror, here Reservoir and the Mathlib cache, get their own line and are asked on the internet.</p>
 <p>From now on, use zan as before. <code>zan new hello</code> downloads Lean from the mirror, and <code>zan add</code> and <code>zan sync</code> get the code of libraries on GitHub from the copy.</p>
 <h2 id="when-the-mirror-lacks-a-file">When the mirror lacks a file<a class="anchor" href="#when-the-mirror-lacks-a-file" aria-label="Link to this section">#</a></h2>
-<p>zan never goes around the mirror. If the mirror doesn't have a file, the command stops, and the error names the mirror and the server that it stands in for. Ask the people who run the mirror to add the file.</p>
+<p>zan never goes around the mirror. If the mirror doesn't have a file, the command stops, and the error names the mirror and the server that it stands in for:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan toolchain install v4.36.0</span>
+<span class="line out">Downloading leanprover/lean4:v4.36.0 (579.5 MiB)</span>
+<span class="line out">error[Z0102]: https://lean.mirror.example.edu/leanprover/lean4/v4.36.0/lean-4.36.0-linux.tar.zst does not exist (HTTP 404); zan uses a mirror of https://releases.lean-lang.org/lean4</span>
+<span class="line out">hint: Add the file to the mirror, or remove the mirror from --mirror and ZAN_MIRROR</span></code></pre></div>
+<p>Ask the people who run the mirror to add the file.</p>
 <p><code>releases.lean-lang.org</code> sends zan on to GitHub for the versions of Lean. zan doesn't follow it there when GitHub has a mirror, so with only a mirror for <code>https://github.com</code>, <code>zan toolchain install</code> stops. Add a <code>toolchains=</code> mirror, as the hint of the error says.</p>
 <h2 id="what-doesn-t-use-the-mirror">What doesn't use the mirror<a class="anchor" href="#what-doesn-t-use-the-mirror" aria-label="Link to this section">#</a></h2>
 <p>Lake doesn't know the mirror. When <code>lake</code> downloads something itself, for example in <code>lake update</code> or <code>lake exe cache get</code>, it asks the servers on the internet. The zan commands, such as <code>zan update</code> and <code>zan cache get</code>, use the mirror.</p>
-<p><code>zan self update</code> stops with <a href="/docs/errors/Z0309">Z0309</a> when there is a mirror for <code>https://github.com</code>. zan would get the checksum of the new zan from the same mirror, so it could not check the download. Run it once without the mirror:</p>
+<p><code>zan self update</code> stops with <a href="/docs/errors/Z0309">Z0309</a> when there is a mirror for <code>https://github.com</code>. zan would get the checksum of the new zan from the same mirror, so it could not check the download:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan self update</span>
+<span class="line out">error[Z0309]: `zan self update` cannot use the mirror of https://github.com</span>
+<span class="line out">  cause: the SHA-256 of a release would also come from the mirror, so zan cannot check the release</span>
+<span class="line out">hint: Set `ZAN_INSTALLER_DOWNLOAD_URL` to the URL of the releases on a server that you trust</span></code></pre></div>
+<p><code>zan doctor</code> gives a warning for the same reason. Run the update once without the mirror:</p>
 <div class="code" data-lang="sh"><pre><code>env -u ZAN_MIRROR zan self update</code></pre></div>
 <h2 id="what-zan-checks">What zan checks<a class="anchor" href="#what-zan-checks" aria-label="Link to this section">#</a></h2>
 <p>zan checks each download that has a known SHA-256, such as a version of Lean, as it does without a mirror. Some data has none: the branches and tags of libraries, the answers of Reservoir and the files of the Mathlib cache. For these, zan trusts the mirror, so use a mirror that you trust. zan sends the mirror no password of the server that it stands in for.</p>
