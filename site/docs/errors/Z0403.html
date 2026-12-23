@@ -42,11 +42,16 @@
     <article>
       <h1>Z0403</h1>
       <p class="lede">The dependencies need different toolchains.</p>
-<p>The project asks for one version of Lean, and its Mathlib needs another. The Mathlib build only works with the version of Lean that Mathlib uses.</p>
+<p>Two parts of the project need different versions of Lean. The error names each part, the version of Lean that it needs, and the file that says so. There are two common cases.</p>
+<p>A library needs a newer Lean than your project. For example, <code>lakefile.toml</code> asks for Batteries <code>v4.38.0-rc2</code>, and that version of Batteries needs Lean v4.38.0-rc2 or newer, but <code>lean-toolchain</code> says v4.37.1. <code>zan lock</code> stops here because it doesn't change <code>lean-toolchain</code>. It says <code>the new pins need the toolchain leanprover/lean4:v4.38.0-rc2</code>.</p>
+<p>Mathlib needs another Lean than your project. The finished build of Mathlib only works with the exact version of Lean that Mathlib uses.</p>
 <h2>How to fix it</h2>
-<p>Use the version of Mathlib, then get the build:</p>
+<p>For a library, move the project to the Lean that the library needs. <code>zan update</code> with the name of the library changes the library and <code>lean-toolchain</code> together:</p>
+<div class="code" data-lang="sh"><pre><code>zan update batteries</code></pre></div>
+<p>To keep your version of Lean, ask for an older version of the library in <code>lakefile.toml</code>. <code>zan outdated</code> shows the newest one that fits your Lean, in the column <code>Compatible</code>.</p>
+<p>For Mathlib, use the version of Lean that Mathlib uses, then get the build:</p>
 <div class="code" data-lang="sh"><pre><code>cp .lake/packages/mathlib/lean-toolchain lean-toolchain
-lake exe cache get</code></pre></div>
+zan cache get</code></pre></div>
 <p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       

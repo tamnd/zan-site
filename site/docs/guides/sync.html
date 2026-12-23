@@ -56,14 +56,15 @@
 <span class="line out">lake-manifest.json does not match lakefile.toml: 1 difference</span></code></pre></div>
 <p>It uses no network and changes nothing. <code>zan lock</code> writes the new commit into the manifest:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan lock</span>
-<span class="line out">info: toolchain not updated; already up-to-date</span>
 <span class="line out">Package    Old      New      Why</span>
 <span class="line out">batteries  1876942  b4b25a3  inputRev is now &quot;v4.36.0&quot;</span>
 <span class="line out">wrote lake-manifest.json. zan checked out nothing: Lake checks out the new pins at the next `lake build`</span></code></pre></div>
 <p><code>zan lock</code> changes only what the lakefile now asks for, and keeps every other commit. That is the difference from <a href="/docs/guides/dependencies#update-the-libraries"><code>zan update</code></a>, which moves each library to its newest commit. If the new commits need another version of Lean, <code>zan lock</code> stops and tells you which <code>zan update</code> command to run.</p>
 <p>You can also skip <code>zan lock</code> and run <code>zan sync</code>. It writes the manifest in the same way, then checks out the libraries:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan sync</span>
-<span class="line out">Synced 2 packages with lake-manifest.json: checked out 1 package</span></code></pre></div>
+<span class="line out">Package    Old      New      Why</span>
+<span class="line out">batteries  1876942  b4b25a3  inputRev is now &quot;v4.36.0&quot;</span>
+<span class="line out">Synced 1 package with lake-manifest.json: wrote lake-manifest.json, checked out 1 package</span></code></pre></div>
 <p>A <code>require</code> that you add by hand works the same way. zan reports it as <code>lake-manifest.json has no entry for aesop, which lakefile.toml requires</code>, and <code>zan lock</code> adds it.</p>
 <h2 id="in-ci">In CI<a class="anchor" href="#in-ci" aria-label="Link to this section">#</a></h2>
 <p>With <code>--locked</code>, <code>zan sync</code> doesn't write the manifest. It stops with exit code 1 when the manifest doesn't match the lakefile:</p>
@@ -73,7 +74,7 @@
 <span class="line out">hint: Run `zan update batteries --dry-run` to see each pin that changes</span>
 <span class="line out">error[Z0308]: lake-manifest.json does not match lakefile.toml, and --locked does not allow zan sync to change it</span>
 <span class="line out">hint: Run `zan sync` without --locked to write the new pins and check them out</span></code></pre></div>
-<p>It also stops when a library in <code>.lake/packages</code> is not at the commit of the manifest. So a pull request that changes <code>lakefile.toml</code> and forgets <code>lake-manifest.json</code> fails the check. Add it before the build:</p>
+<p>So a pull request that changes <code>lakefile.toml</code> and forgets <code>lake-manifest.json</code> fails the check. Add it before the build:</p>
 <div class="code" data-lang="yaml"><pre><code>      - uses: tamnd/setup-zan@v1
       - run: zan sync --locked
       - run: lake build</code></pre></div>
@@ -81,6 +82,11 @@
 <p><code>zan sync --check</code> tells you if this computer has all that the project needs. It uses no network and changes nothing:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan sync --check</span>
 <span class="line out">note: zan did not check the build of algebra and batteries: `lake build` can need the network for a cloud release of one of them</span>
+<span class="line out">This machine has what zan sync --offline needs: the toolchain and 1 pinned commit</span></code></pre></div>
+<p>Add <code>--hashes</code> to also check that no file of the libraries in <code>.lake/packages</code>, and no file of the finished build of Mathlib, has changed. A changed file is error <a href="/docs/errors/Z0319">Z0319</a>:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan sync --check --hashes</span>
+<span class="line out">note: zan did not check the build of algebra and batteries: `lake build` can need the network for a cloud release of one of them</span>
+<span class="line out">zan hashed the files of 1 clone and the build files of 0 modules</span>
 <span class="line out">This machine has what zan sync --offline needs: the toolchain and 1 pinned commit</span></code></pre></div>
 <p>When something is missing, it says what, with exit code 1:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan sync --check</span>

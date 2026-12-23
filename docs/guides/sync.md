@@ -31,7 +31,6 @@ It uses no network and changes nothing. `zan lock` writes the new commit into th
 
 ```console
 $ zan lock
-info: toolchain not updated; already up-to-date
 Package    Old      New      Why
 batteries  1876942  b4b25a3  inputRev is now "v4.36.0"
 wrote lake-manifest.json. zan checked out nothing: Lake checks out the new pins at the next `lake build`
@@ -43,7 +42,9 @@ You can also skip `zan lock` and run `zan sync`. It writes the manifest in the s
 
 ```console
 $ zan sync
-Synced 2 packages with lake-manifest.json: checked out 1 package
+Package    Old      New      Why
+batteries  1876942  b4b25a3  inputRev is now "v4.36.0"
+Synced 1 package with lake-manifest.json: wrote lake-manifest.json, checked out 1 package
 ```
 
 A `require` that you add by hand works the same way. zan reports it as `lake-manifest.json has no entry for aesop, which lakefile.toml requires`, and `zan lock` adds it.
@@ -61,7 +62,7 @@ error[Z0308]: lake-manifest.json does not match lakefile.toml, and --locked does
 hint: Run `zan sync` without --locked to write the new pins and check them out
 ```
 
-It also stops when a library in `.lake/packages` is not at the commit of the manifest. So a pull request that changes `lakefile.toml` and forgets `lake-manifest.json` fails the check. Add it before the build:
+So a pull request that changes `lakefile.toml` and forgets `lake-manifest.json` fails the check. Add it before the build:
 
 ```yaml
       - uses: tamnd/setup-zan@v1
@@ -76,6 +77,15 @@ It also stops when a library in `.lake/packages` is not at the commit of the man
 ```console
 $ zan sync --check
 note: zan did not check the build of algebra and batteries: `lake build` can need the network for a cloud release of one of them
+This machine has what zan sync --offline needs: the toolchain and 1 pinned commit
+```
+
+Add `--hashes` to also check that no file of the libraries in `.lake/packages`, and no file of the finished build of Mathlib, has changed. A changed file is error [Z0319](/docs/errors/Z0319):
+
+```console
+$ zan sync --check --hashes
+note: zan did not check the build of algebra and batteries: `lake build` can need the network for a cloud release of one of them
+zan hashed the files of 1 clone and the build files of 0 modules
 This machine has what zan sync --offline needs: the toolchain and 1 pinned commit
 ```
 

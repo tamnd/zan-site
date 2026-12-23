@@ -49,10 +49,9 @@
 <span class="line out">note: batteries has no revision for leanprover/lean4:v4.37.1; using v4.37.0, which was made for v4.37.0</span>
 <span class="line out">note: batteries v4.38.0-rc2 is newer but needs leanprover/lean4:v4.38.0-rc2 (you have v4.37.1)</span>
 <span class="line out">info: proofs: no previous manifest, creating one from scratch</span>
-<span class="line out">info: toolchain not updated; already up-to-date</span>
 <span class="line out">Added `batteries` to lakefile.toml</span>
 <span class="line out">Updated lake-manifest.json (1 package added)</span>
-<span class="line out">Checked out 1 package in 20143ms</span></code></pre></div>
+<span class="line out">Checked out 1 package in 3620ms</span></code></pre></div>
 <p>zan picks the newest version of Batteries that works with your version of Lean. This project uses Lean v4.37.1, and Batteries has no version for it. So zan takes the one for v4.37.0, the same minor version, and says so in the first <code>note:</code> line. The second <code>note:</code> tells you that a newer Batteries exists for a newer Lean.</p>
 <p>zan adds these lines to <code>lakefile.toml</code>:</p>
 <div class="code" data-lang="toml"><pre><code>[[require]]
@@ -84,7 +83,7 @@ zan add mathlib</code></pre></div>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan remove aesop</span>
 <span class="line out">Removed `aesop` from lakefile.toml</span>
 <span class="line out">Updated lake-manifest.json (1 package removed)</span>
-<span class="line out">Checked out 1 package in 21ms</span>
+<span class="line out">Checked out 1 package in 1128ms</span>
 <span class="line out">Removed .lake/packages/aesop</span></code></pre></div>
 <p>If you changed files in <code>.lake/packages/aesop</code>, zan leaves that folder alone:</p>
 <div class="code"><pre><code>note: zan kept .lake/packages/aesop: it has changes that are not in a commit
@@ -93,21 +92,18 @@ note: delete it yourself when you do not need its changes</code></pre></div>
 <p>This project asks for Batteries v4.36.0, an older version:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan outdated</span>
 <span class="line out">Package    Current             Compatible (v4.37.1)   Latest       Latest needs</span>
-<span class="line out">batteries  v4.36.0  (b4b25a3)  v4.37.0 (for v4.37.0)  v4.38.0-rc2  leanprover/lean4:v4.38.0-rc2</span>
-<span class="line out">Checked 1 package in 55.2s</span></code></pre></div>
-<p><code>Current</code> is the version that the project uses now. <code>Compatible</code> is the newest version that works with your Lean, the one that <code>zan add</code> would pick. <code>Latest</code> is the newest version of all, and the last column gives the Lean that it needs. <code>none</code> means that no version fits, and <code>?</code> means that zan could not reach the server of the library. <code>zan outdated</code> changes nothing.</p>
+<span class="line out">batteries  v4.36.0  (b4b25a3)  v4.37.0 (for v4.37.0)  v4.38.0-rc2  leanprover/lean4:v4.38.0-rc2</span></code></pre></div>
+<p><code>Current</code> is the version that the project uses now. <code>Compatible</code> is the newest version that works with your Lean, the one that <code>zan add</code> would pick. <code>Latest</code> is the newest version of all, and the last column gives the Lean that it needs. <code>none</code> means that no version fits, and <code>?</code> means that zan could not reach the server of the library. <code>zan outdated</code> asks the server of each library for its versions, so it needs the internet. It changes nothing.</p>
 <h2 id="update-the-libraries">Update the libraries<a class="anchor" href="#update-the-libraries" aria-label="Link to this section">#</a></h2>
 <p>To move Batteries to v4.37.0, change its line in <code>lakefile.toml</code> to <code>rev = &quot;v4.37.0&quot;</code>, then run:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan update</span>
-<span class="line out">info: toolchain not updated; already up-to-date</span>
 <span class="line out">Package    Old      New      Why</span>
 <span class="line out">batteries  b4b25a3  1876942  inputRev is now &quot;v4.37.0&quot;</span>
 <span class="line out">wrote lake-manifest.json</span></code></pre></div>
 <p><code>zan update</code> does what <code>lake update</code> does. It moves each library to the newest commit that <code>lakefile.toml</code> allows, and writes <code>lake-manifest.json</code>. The table shows each library that changed, with its old and new commit and the reason. Add <code>--dry-run</code> to see the table and change nothing.</p>
 <p>When there is nothing to change, zan says so:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan update</span>
-<span class="line out">info: toolchain not updated; already up-to-date</span>
-<span class="line out">Already up to date (1 package checked in 13311ms)</span></code></pre></div>
+<span class="line out">Already up to date (1 package checked in 6155ms)</span></code></pre></div>
 <p>To update one library, give its name, for example <code>zan update batteries</code>. A name that the project doesn't use is an error:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan update foo</span>
 <span class="line out">error[Z0303]: `foo` is not a dependency of this project</span>
@@ -117,23 +113,22 @@ note: delete it yourself when you do not need its changes</code></pre></div>
 <h2 id="a-library-that-another-library-chooses">A library that another library chooses<a class="anchor" href="#a-library-that-another-library-chooses" aria-label="Link to this section">#</a></h2>
 <p>Here the project asks only for Aesop, and Aesop chooses the version of Batteries. Updating Batteries alone then changes nothing, and zan tells you why:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan update batteries</span>
-<span class="line out">info: toolchain not updated; already up-to-date</span>
 <span class="line out">warning[Z0408]: batteries is pinned by aesop, not by your lakefile; updating it alone has no effect</span>
 <span class="line out">  the manifest of aesop pins batteries at 1876942 (inputRev &quot;v4.37.0&quot;)</span>
 <span class="line out">hint: To override the pin, make it a direct dependency: `zan update batteries --promote`</span>
-<span class="line out">Already up to date (2 packages checked in 8760ms)</span></code></pre></div>
+<span class="line out">Already up to date (2 packages checked in 1821ms)</span></code></pre></div>
 <p>To choose the version of Batteries yourself, add <code>--promote</code>:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan update batteries --promote</span>
-<span class="line out">info: toolchain not updated; already up-to-date</span>
 <span class="line out">Added `batteries` to lakefile.toml</span>
 <span class="line out">Updated lake-manifest.json (no package changed)</span>
-<span class="line out">Checked out 2 packages in 302ms</span></code></pre></div>
+<span class="line out">Checked out 2 packages in 181ms</span></code></pre></div>
 <p>zan adds a <code>require</code> for Batteries to <code>lakefile.toml</code>, at the version that Aesop asked for. From now on your lakefile decides, and you can change its <code>rev</code>.</p>
 <h2 id="projects-with-lakefile-lean">Projects with <code>lakefile.lean</code><a class="anchor" href="#projects-with-lakefile-lean" aria-label="Link to this section">#</a></h2>
 <p>zan doesn't change a <code>lakefile.lean</code>. It shows you the line to add instead:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan add batteries</span>
-<span class="line out">Resolved batteries → leanprover-community/batteries@v4.37.0 (rev 1876942, toolchain matches)</span>
-<span class="line out">note: batteries v4.38.0-rc2 is newer but needs leanprover/lean4:v4.38.0-rc2 (you have v4.37.0)</span>
+<span class="line out">Resolved batteries → leanprover-community/batteries@v4.37.0 (rev 1876942, same minor version)</span>
+<span class="line out">note: batteries has no revision for leanprover/lean4:v4.37.1; using v4.37.0, which was made for v4.37.0</span>
+<span class="line out">note: batteries v4.38.0-rc2 is newer but needs leanprover/lean4:v4.38.0-rc2 (you have v4.37.1)</span>
 <span class="line out">error[Z0302]: zan does not edit lakefile.lean. Add this to it:</span>
 <span class="line out">  require &quot;leanprover-community&quot; / &quot;batteries&quot; @ git &quot;v4.37.0&quot;</span>
 <span class="line out">hint: Then run `lake update batteries`</span></code></pre></div>

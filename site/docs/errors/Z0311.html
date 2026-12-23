@@ -44,7 +44,7 @@
       <p class="lede">A package in .lake/packages was changed by hand.</p>
 <p>This is a warning. You changed files in a library in <code>.lake/packages</code>, and the changes are not in a commit. zan doesn't delete your work.</p>
 <h2>How to fix it</h2>
-<p>If you need the changes, copy them somewhere else. <code>zan sync</code> leaves such a folder where it is, and <code>zan update --lake-compat</code> moves it to <code>.lake/zan/kept</code>. When you don't need the changes, delete the folder, and run <code>lake update</code> to download the library again.</p>
+<p>If you need the changes, copy them somewhere else. <code>zan sync</code> leaves such a folder where it is, and <code>zan update --lake-compat</code> moves it to <code>.lake/zan/kept</code>. When you don't need the changes, delete the folder, and run <code>zan sync</code> to get the library again.</p>
 <p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       

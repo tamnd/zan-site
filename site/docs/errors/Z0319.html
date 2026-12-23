@@ -42,13 +42,16 @@
     <article>
       <h1>Z0319</h1>
       <p class="lede">A file does not match its pin or its trace.</p>
-<p>A file of a package is not as in its pin, or a build file is not as in its trace.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p><code>zan sync --check --hashes</code> found a file that is not as zan put it there. Either a file of a library in <code>.lake/packages</code> differs from the commit in <code>lake-manifest.json</code>, or a file of the finished build of Mathlib differs from what its build record says. The error names the files:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan sync --check --hashes</span>
+<span class="line out">error[Z0319]: 1 file of batteries is not as in its pin b4b25a3886a1: `README.md`</span>
+<span class="line out">hint: Save your work in another place, remove `.lake/packages/batteries`, and run `zan sync` again</span></code></pre></div>
+<h2>How to fix it</h2>
+<p>If you need the change, copy it somewhere else. Then remove the folder of the library and get it again:</p>
+<div class="code" data-lang="sh"><pre><code>rm -rf .lake/packages/batteries
+zan sync</code></pre></div>
+<p><code>zan sync</code> alone doesn't help, because it leaves a library with changes where it is.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

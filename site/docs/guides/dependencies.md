@@ -12,10 +12,9 @@ Resolved batteries → leanprover-community/batteries@v4.37.0 (rev 1876942, same
 note: batteries has no revision for leanprover/lean4:v4.37.1; using v4.37.0, which was made for v4.37.0
 note: batteries v4.38.0-rc2 is newer but needs leanprover/lean4:v4.38.0-rc2 (you have v4.37.1)
 info: proofs: no previous manifest, creating one from scratch
-info: toolchain not updated; already up-to-date
 Added `batteries` to lakefile.toml
 Updated lake-manifest.json (1 package added)
-Checked out 1 package in 20143ms
+Checked out 1 package in 3620ms
 ```
 
 zan picks the newest version of Batteries that works with your version of Lean. This project uses Lean v4.37.1, and Batteries has no version for it. So zan takes the one for v4.37.0, the same minor version, and says so in the first `note:` line. The second `note:` tells you that a newer Batteries exists for a newer Lean.
@@ -74,7 +73,7 @@ The first line says which file chose the version: line 5 of your `lakefile.toml`
 $ zan remove aesop
 Removed `aesop` from lakefile.toml
 Updated lake-manifest.json (1 package removed)
-Checked out 1 package in 21ms
+Checked out 1 package in 1128ms
 Removed .lake/packages/aesop
 ```
 
@@ -93,10 +92,9 @@ This project asks for Batteries v4.36.0, an older version:
 $ zan outdated
 Package    Current             Compatible (v4.37.1)   Latest       Latest needs
 batteries  v4.36.0  (b4b25a3)  v4.37.0 (for v4.37.0)  v4.38.0-rc2  leanprover/lean4:v4.38.0-rc2
-Checked 1 package in 55.2s
 ```
 
-`Current` is the version that the project uses now. `Compatible` is the newest version that works with your Lean, the one that `zan add` would pick. `Latest` is the newest version of all, and the last column gives the Lean that it needs. `none` means that no version fits, and `?` means that zan could not reach the server of the library. `zan outdated` changes nothing.
+`Current` is the version that the project uses now. `Compatible` is the newest version that works with your Lean, the one that `zan add` would pick. `Latest` is the newest version of all, and the last column gives the Lean that it needs. `none` means that no version fits, and `?` means that zan could not reach the server of the library. `zan outdated` asks the server of each library for its versions, so it needs the internet. It changes nothing.
 
 ## Update the libraries
 
@@ -104,7 +102,6 @@ To move Batteries to v4.37.0, change its line in `lakefile.toml` to `rev = "v4.3
 
 ```console
 $ zan update
-info: toolchain not updated; already up-to-date
 Package    Old      New      Why
 batteries  b4b25a3  1876942  inputRev is now "v4.37.0"
 wrote lake-manifest.json
@@ -116,8 +113,7 @@ When there is nothing to change, zan says so:
 
 ```console
 $ zan update
-info: toolchain not updated; already up-to-date
-Already up to date (1 package checked in 13311ms)
+Already up to date (1 package checked in 6155ms)
 ```
 
 To update one library, give its name, for example `zan update batteries`. A name that the project doesn't use is an error:
@@ -138,21 +134,19 @@ Here the project asks only for Aesop, and Aesop chooses the version of Batteries
 
 ```console
 $ zan update batteries
-info: toolchain not updated; already up-to-date
 warning[Z0408]: batteries is pinned by aesop, not by your lakefile; updating it alone has no effect
   the manifest of aesop pins batteries at 1876942 (inputRev "v4.37.0")
 hint: To override the pin, make it a direct dependency: `zan update batteries --promote`
-Already up to date (2 packages checked in 8760ms)
+Already up to date (2 packages checked in 1821ms)
 ```
 
 To choose the version of Batteries yourself, add `--promote`:
 
 ```console
 $ zan update batteries --promote
-info: toolchain not updated; already up-to-date
 Added `batteries` to lakefile.toml
 Updated lake-manifest.json (no package changed)
-Checked out 2 packages in 302ms
+Checked out 2 packages in 181ms
 ```
 
 zan adds a `require` for Batteries to `lakefile.toml`, at the version that Aesop asked for. From now on your lakefile decides, and you can change its `rev`.
@@ -163,8 +157,9 @@ zan doesn't change a `lakefile.lean`. It shows you the line to add instead:
 
 ```console
 $ zan add batteries
-Resolved batteries → leanprover-community/batteries@v4.37.0 (rev 1876942, toolchain matches)
-note: batteries v4.38.0-rc2 is newer but needs leanprover/lean4:v4.38.0-rc2 (you have v4.37.0)
+Resolved batteries → leanprover-community/batteries@v4.37.0 (rev 1876942, same minor version)
+note: batteries has no revision for leanprover/lean4:v4.37.1; using v4.37.0, which was made for v4.37.0
+note: batteries v4.38.0-rc2 is newer but needs leanprover/lean4:v4.38.0-rc2 (you have v4.37.1)
 error[Z0302]: zan does not edit lakefile.lean. Add this to it:
   require "leanprover-community" / "batteries" @ git "v4.37.0"
 hint: Then run `lake update batteries`

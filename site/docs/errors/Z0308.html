@@ -42,7 +42,7 @@
     <article>
       <h1>Z0308</h1>
       <p class="lede">The manifest does not match the lakefile, and --locked is set.</p>
-<p><code>lake-manifest.json</code> no longer matches <code>lakefile.toml</code>. Someone changed a <code>require</code> in the lakefile, or added one, and didn't update the manifest. <code>zan lock --check</code> and <code>zan sync --locked</code> stop with this error. <code>zan sync --locked</code> also stops when a library in <code>.lake/packages</code> is not at the commit of the manifest.</p>
+<p><code>lake-manifest.json</code> no longer matches <code>lakefile.toml</code>. Someone changed a <code>require</code> in the lakefile, or added one, and didn't update the manifest. <code>zan lock --check</code> and <code>zan sync --locked</code> stop with this error.</p>
 <h2>How to fix it</h2>
 <p>Write the manifest again so that it matches, and commit it together with <code>lakefile.toml</code>:</p>
 <div class="code" data-lang="sh"><pre><code>zan lock</code></pre></div>
