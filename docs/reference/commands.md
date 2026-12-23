@@ -79,7 +79,8 @@ See [Sync a project](/docs/guides/sync).
 | `zan doctor` | Check your setup and suggest fixes |
 | `zan doctor --network` | Also check that zan can reach each server it downloads from |
 | `zan doctor --deep` | Also check the files in the store for damage |
-| `zan why-rebuild <module>` | Show why `lake build` builds a module again. See [Fix a problem](/docs/guides/troubleshooting#lake-builds-a-module-again) |
+| `zan plan [target]` | Show what `lake build` would build, without running it. See [Why did Lean rebuild that?](/docs/guides/rebuilds#see-what-lake-build-would-do) |
+| `zan why-rebuild <module>` | Show why `lake build` builds a module again. See [Why did Lean rebuild that?](/docs/guides/rebuilds#ask-why-one-file-builds) |
 | `zan help <command>` | Explain a command |
 | `zan help <code>` | Explain an error code |
 | `zan --version` | Show the version of zan |

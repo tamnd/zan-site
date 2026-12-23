@@ -46,7 +46,7 @@ Planproj.A may rebuild because an import may change:
       current: 5cfa38a0ae9b9fa3
 ```
 
-When nothing changed, it says `Planproj.Basic is up to date.` For a file that came from the Mathlib download, zan can say that it changed, but not which input. `zan why-rebuild` uses no network and changes nothing.
+[Why did Lean rebuild that?](/docs/guides/rebuilds) says more about what makes Lake build a file again. When nothing changed, it says `Planproj.Basic is up to date.` For a file that came from the Mathlib download, zan can say that it changed, but not which input. `zan why-rebuild` uses no network and changes nothing.
 
 zan 0.0.10 knows how Lake works in Lean v4.32.0, v4.36.0, v4.37.0 and v4.38.0-rc2. With another version, it tells you that it can't answer:
 
