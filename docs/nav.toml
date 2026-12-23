@@ -11,6 +11,7 @@ pages = [
   "guides/toolchains",
   "guides/existing-project",
   "guides/dependencies",
+  "guides/sync",
   "guides/vscode",
   "guides/github-actions",
   "guides/disk-space",
@@ -23,4 +24,4 @@ pages = ["guides/elan", "guides/troubleshooting", "faq"]
 
 [[section]]
 title = "Reference"
-pages = ["reference/commands", "reference/settings", "errors/index"]
+pages = ["reference/commands", "reference/lake", "reference/settings", "errors/index"]

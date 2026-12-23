@@ -10,16 +10,19 @@ In the project folder, run:
 
 ```console
 $ zan add batteries
-Resolved batteries → leanprover-community/batteries@v4.37.0 (rev 1876942, toolchain matches)
-note: batteries v4.38.0-rc2 is newer but needs leanprover/lean4:v4.38.0-rc2 (you have v4.37.0)
+Resolved batteries → leanprover-community/batteries@v4.37.0 (rev 1876942, same minor version)
+note: batteries has no revision for leanprover/lean4:v4.37.1; using v4.37.0, which was made for v4.37.0
+note: batteries v4.38.0-rc2 is newer but needs leanprover/lean4:v4.38.0-rc2 (you have v4.37.1)
 info: proofs: no previous manifest, creating one from scratch
 info: toolchain not updated; already up-to-date
 Added `batteries` to lakefile.toml
 Updated lake-manifest.json (1 package added)
-Checked out 1 package in 175ms
+Checked out 1 package in 20143ms
 ```
 
-zan picks the newest version of Batteries that works with your version of Lean. It adds these lines to `lakefile.toml`:
+zan picks the newest version of Batteries that works with your version of Lean. This project uses Lean v4.37.1, and Batteries has no version for it. So zan takes the one for v4.37.0, the same minor version, and says so in the first `note:` line. The second `note:` tells you that a newer Batteries exists for a newer Lean.
+
+zan adds these lines to `lakefile.toml`:
 
 ```toml
 [[require]]
@@ -30,27 +33,13 @@ rev = "v4.37.0"
 
 It also writes the exact version in `lake-manifest.json` and downloads Batteries into `.lake/packages`. Put `import Batteries` at the top of a Lean file to use it, and run `lake build`.
 
-The `note:` line tells you that a newer Batteries exists for a newer Lean.
-
 ## If no version fits your Lean
 
-A library makes a version for each release of Lean, and sometimes it has none for yours yet:
-
-```console
-$ zan add batteries
-error[Z0404]: batteries has no revision for leanprover/lean4:v4.37.1
-  v4.37.0-rc1 needs leanprover/lean4:v4.37.0-rc1
-  v4.37.0-rc2 needs leanprover/lean4:v4.37.0-rc2
-  v4.37.0 needs leanprover/lean4:v4.37.0
-  v4.38.0-rc1 needs leanprover/lean4:v4.38.0-rc1
-  v4.38.0-rc2 needs leanprover/lean4:v4.38.0-rc2
-```
-
-Move the project to a version of Lean from the list, then add the library again:
+Mathlib, and the libraries that need Mathlib, must have a version for your exact version of Lean. If there is none, zan stops with [Z0404](/docs/errors/Z0404) and lists the versions that exist, each with the Lean that it needs. Move the project to one of these versions of Lean, then add the library again:
 
 ```sh
 zan toolchain pin v4.37.0
-zan add batteries
+zan add mathlib
 ```
 
 You can also ask for one version with `--rev`, for example `zan add batteries --rev v4.37.0`. zan then doesn't check that it fits your Lean.
@@ -74,9 +63,9 @@ Each line is a library, its version and the start of its commit. A library that 
 
 ```console
 $ zan why batteries
-batteries v4.37.0 (1876942), pinned by proofs's lakefile.toml:5
+batteries v4.37.0 (1876942), pinned by lakefile.toml:5 of proofs
   proofs (lakefile.toml:5) -> batteries "v4.37.0"
-  proofs (lakefile.toml:10) -> aesop "v4.37.0" (lakefile.toml:7) -> batteries "v4.37.0"   (not used: proofs's require wins)
+  proofs (lakefile.toml:10) -> aesop "v4.37.0" (lakefile.toml:7) -> batteries "v4.37.0"   (not used: the require of proofs wins)
 ```
 
 The first line says which file chose the version: line 5 of your `lakefile.toml`. Each line below is one way from your project to Batteries. Aesop asks for Batteries too, but the `require` of your project comes first.
@@ -98,27 +87,77 @@ note: zan kept .lake/packages/aesop: it has changes that are not in a commit
 note: delete it yourself when you do not need its changes
 ```
 
-## Update the libraries
+## See which libraries have newer versions
+
+This project asks for Batteries v4.36.0, an older version:
 
 ```console
-$ zan update --lake-compat
-info: toolchain not updated; already up-to-date
-the manifest is up to date
+$ zan outdated
+Package    Current             Compatible (v4.37.1)   Latest       Latest needs
+batteries  v4.36.0  (b4b25a3)  v4.37.0 (for v4.37.0)  v4.38.0-rc2  leanprover/lean4:v4.38.0-rc2
+Checked 1 package in 55.2s
 ```
 
-This does what `lake update` does. It moves each library to the newest version that `lakefile.toml` allows, and writes `lake-manifest.json` and `lean-toolchain`. Here nothing changed, because `rev = "v4.37.0"` asks for that one version. Change the line to get another one.
+`Current` is the version that the project uses now. `Compatible` is the newest version that works with your Lean, the one that `zan add` would pick. `Latest` is the newest version of all, and the last column gives the Lean that it needs. `none` means that no version fits, and `?` means that zan could not reach the server of the library. `zan outdated` changes nothing.
 
-If you changed files in a library, zan moves its folder to `.lake/zan/kept` and warns with [Z0311](/docs/errors/Z0311).
+## Update the libraries
 
-In zan 0.0.8, `zan update` works only with `--lake-compat`:
+To move Batteries to v4.37.0, change its line in `lakefile.toml` to `rev = "v4.37.0"`, then run:
 
 ```console
 $ zan update
-error[Z0309]: this version of `zan update` needs `--lake-compat`: zan has no resolver of its own yet
-hint: Run `zan update --lake-compat`, which chooses as `lake update` does
+info: toolchain not updated; already up-to-date
+Package    Old      New      Why
+batteries  b4b25a3  1876942  inputRev is now "v4.37.0"
+wrote lake-manifest.json
 ```
 
-`lake update` also works as before.
+`zan update` does what `lake update` does. It moves each library to the newest commit that `lakefile.toml` allows, and writes `lake-manifest.json`. The table shows each library that changed, with its old and new commit and the reason. Add `--dry-run` to see the table and change nothing.
+
+When there is nothing to change, zan says so:
+
+```console
+$ zan update
+info: toolchain not updated; already up-to-date
+Already up to date (1 package checked in 13311ms)
+```
+
+To update one library, give its name, for example `zan update batteries`. A name that the project doesn't use is an error:
+
+```console
+$ zan update foo
+error[Z0303]: `foo` is not a dependency of this project
+hint: Run `zan tree` to see the dependencies
+```
+
+`zan update --lake-compat` gives the same result, with the messages of `lake update` and no table. `lake update` also works as before.
+
+Commit `lakefile.toml` and `lake-manifest.json` together. Your colleagues then run `zan sync` to get the same versions. See [Sync a project](/docs/guides/sync).
+
+## A library that another library chooses
+
+Here the project asks only for Aesop, and Aesop chooses the version of Batteries. Updating Batteries alone then changes nothing, and zan tells you why:
+
+```console
+$ zan update batteries
+info: toolchain not updated; already up-to-date
+warning[Z0408]: batteries is pinned by aesop, not by your lakefile; updating it alone has no effect
+  the manifest of aesop pins batteries at 1876942 (inputRev "v4.37.0")
+hint: To override the pin, make it a direct dependency: `zan update batteries --promote`
+Already up to date (2 packages checked in 8760ms)
+```
+
+To choose the version of Batteries yourself, add `--promote`:
+
+```console
+$ zan update batteries --promote
+info: toolchain not updated; already up-to-date
+Added `batteries` to lakefile.toml
+Updated lake-manifest.json (no package changed)
+Checked out 2 packages in 302ms
+```
+
+zan adds a `require` for Batteries to `lakefile.toml`, at the version that Aesop asked for. From now on your lakefile decides, and you can change its `rev`.
 
 ## Projects with `lakefile.lean`
 
