@@ -12,10 +12,10 @@ lake build
 
 `lake` finds the right version of Lean and installs it if it's missing.
 
-If the project uses Mathlib, download the finished build first:
+If the project uses Mathlib, run `zan sync` first. It gets the libraries at the versions in `lake-manifest.json` and downloads the finished build of Mathlib:
 
 ```sh
-lake exe cache get
+zan sync
 lake build
 ```
 

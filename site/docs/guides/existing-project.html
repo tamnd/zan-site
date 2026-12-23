@@ -46,8 +46,8 @@
 cd project
 lake build</code></pre></div>
 <p><code>lake</code> finds the right version of Lean and installs it if it's missing.</p>
-<p>If the project uses Mathlib, download the finished build first:</p>
-<div class="code" data-lang="sh"><pre><code>lake exe cache get
+<p>If the project uses Mathlib, run <code>zan sync</code> first. It gets the libraries at the versions in <code>lake-manifest.json</code> and downloads the finished build of Mathlib:</p>
+<div class="code" data-lang="sh"><pre><code>zan sync
 lake build</code></pre></div>
 <p>To find out, look for the word <code>mathlib</code> in <code>lakefile.toml</code> or <code>lakefile.lean</code>.</p>
 <h2 id="working-with-others">Working with others<a class="anchor" href="#working-with-others" aria-label="Link to this section">#</a></h2>
