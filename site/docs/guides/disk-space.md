@@ -89,3 +89,11 @@ zan cache get
 A second project with the same Mathlib then needs about 300 MiB more, not 6.7 GiB. Put the `export` line in your shell profile so that `lake exe cache get`, `zan sync` and `zan new --mathlib` link too. This works for Lean 4.29 or newer. For an older version, zan copies the files into the project as before. `zan gc` removes the shared copy when no project uses it.
 
 Other projects see a change to a linked file. Lake 4.29 and newer leaves these files alone, but an older Lake can write into them. So if a project with linked files moves to a Lean older than 4.29, run Lake there only through zan's `lake`, which copies the files into the project first. A `lake` that doesn't go through zan, such as the one of elan, skips that step, and as root it can change files that other projects share.
+
+To give a project its own copies of the files again, for example before you run another `lake` in it, run this in the project:
+
+```sh
+zan cache get --link-mode copy
+```
+
+It also works offline. `ZAN_LINK_MODE=copy` does the same. Without a link mode, zan keeps the links.
