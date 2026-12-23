@@ -15,6 +15,7 @@ pages = [
   "guides/upgrade",
   "guides/vscode",
   "guides/github-actions",
+  "guides/mirror",
   "guides/disk-space",
   "guides/update-and-uninstall",
 ]

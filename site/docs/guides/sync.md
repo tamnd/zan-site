@@ -70,6 +70,25 @@ A pull request that changes `lakefile.toml` and forgets `lake-manifest.json` fai
 
 A library in `.lake/packages` that is at another commit goes back to the commit of the manifest. If it has changes or commits of yours, zan leaves it alone and stops with the same error.
 
+`--locked` works with every zan command, and `ZAN_LOCKED=1` does the same. Set it once for the whole job, and no zan command in it can change `lake-manifest.json` or `lean-toolchain`:
+
+```yaml
+    env:
+      ZAN_LOCKED: 1
+```
+
+`zan add`, `remove`, `update`, `upgrade` and `lock` then stop before they use the network:
+
+```console
+$ zan add aesop
+error[Z0308]: `zan add` changes the lakefile and the manifest, and `--locked` does not allow a change
+hint: Run `zan add` without `--locked` and `ZAN_LOCKED`
+```
+
+`zan toolchain pin`, `zan new` and `zan init` stop only if they would change one of the two files. `lake` doesn't read `ZAN_LOCKED`, so a `lake update` that you run still writes the manifest.
+
+`--frozen` and `ZAN_FROZEN=1` hold the same two files. With them, `zan sync` doesn't compare the manifest with the lakefile at all. It checks out the commits that the manifest names, as they are.
+
 ## Work without the internet
 
 `zan sync --check` tells you if this computer has all that the project needs. It uses no network and changes nothing:
