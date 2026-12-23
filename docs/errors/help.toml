@@ -288,6 +288,23 @@ LAKE_INADVISABLY_NO_SANDBOX=1 zan update --lake-compat
 ```
 """
 
+[Z0402]
+what = """
+`zan upgrade` moved the project to a newer version, but a step after that failed, most often `lake build`. zan put the old `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` and libraries back, so the project is as it was before. The lines above the error show what failed.
+"""
+fix = """
+If your proofs don't build with the new version, fix them on a branch. Make the change without the build, then build and read the errors:
+
+```sh
+git switch -c new-mathlib
+zan upgrade --no-build
+zan cache get
+lake build
+```
+
+If a download failed, check your connection and run `zan upgrade` again.
+"""
+
 [Z0403]
 what = """
 The project asks for one version of Lean, and its Mathlib needs another. The Mathlib build only works with the version of Lean that Mathlib uses.

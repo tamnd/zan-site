@@ -27,7 +27,7 @@ $ zan toolchain pin beta
 Pinned beta (v4.38.0-rc2) in /home/ada/hello/lean-toolchain
 ```
 
-If the project uses Mathlib, change Mathlib instead, with `lake update`. Mathlib decides which Lean it needs.
+If the project uses Mathlib, change Mathlib instead, with [`zan upgrade`](/docs/guides/upgrade). Mathlib decides which Lean it needs.
 
 ## Set a version for everything else
 

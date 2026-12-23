@@ -12,6 +12,7 @@ pages = [
   "guides/existing-project",
   "guides/dependencies",
   "guides/sync",
+  "guides/upgrade",
   "guides/vscode",
   "guides/github-actions",
   "guides/disk-space",

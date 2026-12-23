@@ -4,7 +4,7 @@ description: A short introduction to Lean, Lake, Mathlib and zan, for people who
 ---
 zan installs Lean and keeps it out of your way. One command sets up a project, and zan picks the right version of Lean each time you work on it.
 
-If you have never used Lean, this page explains the words you will meet. If you know Lean already, go straight to [Install zan](/docs/installation) or [Coming from elan](/docs/guides/elan).
+If you have never used Lean, this page explains the words you will meet. If you know Lean already, go straight to [Install zan](/docs/installation) or [Coming from elan and Lake](/docs/guides/elan).
 
 ## The pieces
 
