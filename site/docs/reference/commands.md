@@ -10,6 +10,7 @@ Add `--help` to any command to see all its options. zan also lists commands that
 | `zan new --mathlib <name>` | Create a project with Mathlib |
 | `zan init` | Make the current folder a project |
 | `zan cache get` | Download the finished build of Mathlib |
+| `zan cache get --needed` | Download only the part of Mathlib that the project imports, for CI |
 
 `zan new` makes a library and a program. Choose something else with `--template`: `lib` for a library only, `exe` for a program only.
 
@@ -20,12 +21,31 @@ Add `--help` to any command to see all its options. zan also lists commands that
 | `zan add <name>` | Add a library to `lakefile.toml` and download it |
 | `zan add <name> --rev <version>` | Add this version of a library |
 | `zan remove <name>` | Remove a library |
-| `zan update --lake-compat` | Update the libraries, as `lake update` does |
+| `zan outdated` | Show the libraries that have newer versions |
+| `zan update` | Update the libraries, as `lake update` does |
+| `zan update <name>` | Update one library |
+| `zan update --dry-run` | Show what `zan update` would change |
+| `zan update <name> --promote` | Add a `require` for a library that another library chooses |
+| `zan update --resolver pubgrub` | Preview: choose the versions in another way, which also looks at what each library needs |
+| `zan upgrade` | Move the project to the newest Mathlib and its version of Lean |
 | `zan tree` | Show the libraries and the libraries they use |
 | `zan tree --toolchains` | Also show the Lean version that each one asks for |
 | `zan why <name>` | Show why a library is in the project |
 
-`zan update` without `--lake-compat` stops with an error in zan 0.0.8. With a `lakefile.lean`, `zan add` and `zan remove` show the line to change and change nothing. See [Add a library](/docs/guides/dependencies).
+With a `lakefile.lean`, `zan add` and `zan remove` show the line to change and change nothing. See [Add a library](/docs/guides/dependencies).
+
+## Sync
+
+| Command | What it does |
+| --- | --- |
+| `zan sync` | Make the project match `lake-manifest.json` |
+| `zan sync --locked` | The same, but stop if the manifest doesn't match the lakefile |
+| `zan sync --check` | Check that this computer has all that the project needs, without the network |
+| `zan sync --check --hashes` | The same, and check that no file of the libraries or of the Mathlib build has changed |
+| `zan lock` | Write `lake-manifest.json` again after you edit the lakefile |
+| `zan lock --check` | Check that `lake-manifest.json` matches the lakefile |
+
+See [Sync a project](/docs/guides/sync).
 
 ## Lean versions
 

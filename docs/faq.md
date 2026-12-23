@@ -12,7 +12,7 @@ It works, but it is young. The first real release, 0.1, isn't out yet. Your proj
 
 ## Do I still need elan?
 
-No. If you have it, you can keep it. See [Coming from elan](/docs/guides/elan).
+No. If you have it, you can keep it. See [Coming from elan and Lake](/docs/guides/elan).
 
 ## Do I still need Lake?
 

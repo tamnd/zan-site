@@ -36,8 +36,8 @@
   </div>
 </header>
 <div class="docs">
-  <nav class="sidebar" aria-label="Docs"><p class="nav-title">Start here</p><ul><li><a href="/docs/">What is zan?</a></li><li><a href="/docs/installation">Install zan</a></li><li><a href="/docs/first-steps">Your first project</a></li><li><a href="/docs/guides/mathlib">Use Mathlib</a></li></ul><p class="nav-title">Everyday use</p><ul><li><a href="/docs/guides/toolchains">Choose a Lean version</a></li><li><a href="/docs/guides/existing-project">Work on an existing project</a></li><li><a href="/docs/guides/dependencies" aria-current="page">Add a library</a></li><li><a href="/docs/guides/vscode">Set up VS Code</a></li><li><a href="/docs/guides/github-actions">Check your project on GitHub</a></li><li><a href="/docs/guides/disk-space">Free disk space</a></li><li><a href="/docs/guides/update-and-uninstall">Update or remove zan</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/guides/elan">Coming from elan</a></li><li><a href="/docs/guides/troubleshooting">Fix a problem</a></li><li><a href="/docs/faq">Questions</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/settings">Settings</a></li><li><a href="/docs/errors/">Error codes</a></li></ul></nav>
-  <details class="docs-menu"><summary>Menu</summary><nav aria-label="Docs"><p class="nav-title">Start here</p><ul><li><a href="/docs/">What is zan?</a></li><li><a href="/docs/installation">Install zan</a></li><li><a href="/docs/first-steps">Your first project</a></li><li><a href="/docs/guides/mathlib">Use Mathlib</a></li></ul><p class="nav-title">Everyday use</p><ul><li><a href="/docs/guides/toolchains">Choose a Lean version</a></li><li><a href="/docs/guides/existing-project">Work on an existing project</a></li><li><a href="/docs/guides/dependencies" aria-current="page">Add a library</a></li><li><a href="/docs/guides/vscode">Set up VS Code</a></li><li><a href="/docs/guides/github-actions">Check your project on GitHub</a></li><li><a href="/docs/guides/disk-space">Free disk space</a></li><li><a href="/docs/guides/update-and-uninstall">Update or remove zan</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/guides/elan">Coming from elan</a></li><li><a href="/docs/guides/troubleshooting">Fix a problem</a></li><li><a href="/docs/faq">Questions</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/settings">Settings</a></li><li><a href="/docs/errors/">Error codes</a></li></ul></nav></details>
+  <nav class="sidebar" aria-label="Docs"><p class="nav-title">Start here</p><ul><li><a href="/docs/">What is zan?</a></li><li><a href="/docs/installation">Install zan</a></li><li><a href="/docs/first-steps">Your first project</a></li><li><a href="/docs/guides/mathlib">Use Mathlib</a></li></ul><p class="nav-title">Everyday use</p><ul><li><a href="/docs/guides/toolchains">Choose a Lean version</a></li><li><a href="/docs/guides/existing-project">Work on an existing project</a></li><li><a href="/docs/guides/dependencies" aria-current="page">Add a library</a></li><li><a href="/docs/guides/sync">Sync a project</a></li><li><a href="/docs/guides/upgrade">Move to a newer Mathlib</a></li><li><a href="/docs/guides/vscode">Set up VS Code</a></li><li><a href="/docs/guides/github-actions">Check your project on GitHub</a></li><li><a href="/docs/guides/disk-space">Free disk space</a></li><li><a href="/docs/guides/update-and-uninstall">Update or remove zan</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/guides/elan">Coming from elan and Lake</a></li><li><a href="/docs/guides/troubleshooting">Fix a problem</a></li><li><a href="/docs/faq">Questions</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/lake">Lake and zan</a></li><li><a href="/docs/reference/settings">Settings</a></li><li><a href="/docs/errors/">Error codes</a></li></ul></nav>
+  <details class="docs-menu"><summary>Menu</summary><nav aria-label="Docs"><p class="nav-title">Start here</p><ul><li><a href="/docs/">What is zan?</a></li><li><a href="/docs/installation">Install zan</a></li><li><a href="/docs/first-steps">Your first project</a></li><li><a href="/docs/guides/mathlib">Use Mathlib</a></li></ul><p class="nav-title">Everyday use</p><ul><li><a href="/docs/guides/toolchains">Choose a Lean version</a></li><li><a href="/docs/guides/existing-project">Work on an existing project</a></li><li><a href="/docs/guides/dependencies" aria-current="page">Add a library</a></li><li><a href="/docs/guides/sync">Sync a project</a></li><li><a href="/docs/guides/upgrade">Move to a newer Mathlib</a></li><li><a href="/docs/guides/vscode">Set up VS Code</a></li><li><a href="/docs/guides/github-actions">Check your project on GitHub</a></li><li><a href="/docs/guides/disk-space">Free disk space</a></li><li><a href="/docs/guides/update-and-uninstall">Update or remove zan</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/guides/elan">Coming from elan and Lake</a></li><li><a href="/docs/guides/troubleshooting">Fix a problem</a></li><li><a href="/docs/faq">Questions</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/lake">Lake and zan</a></li><li><a href="/docs/reference/settings">Settings</a></li><li><a href="/docs/errors/">Error codes</a></li></ul></nav></details>
   <main id="main" class="doc">
     <article>
       <h1>Add a library</h1>
@@ -45,32 +45,24 @@
 <h2 id="add-a-library">Add a library<a class="anchor" href="#add-a-library" aria-label="Link to this section">#</a></h2>
 <p>In the project folder, run:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan add batteries</span>
-<span class="line out">Resolved batteries → leanprover-community/batteries@v4.37.0 (rev 1876942, toolchain matches)</span>
-<span class="line out">note: batteries v4.38.0-rc2 is newer but needs leanprover/lean4:v4.38.0-rc2 (you have v4.37.0)</span>
+<span class="line out">Resolved batteries → leanprover-community/batteries@v4.37.0 (rev 1876942, same minor version)</span>
+<span class="line out">note: batteries has no revision for leanprover/lean4:v4.37.1; using v4.37.0, which was made for v4.37.0</span>
+<span class="line out">note: batteries v4.38.0-rc2 is newer but needs leanprover/lean4:v4.38.0-rc2 (you have v4.37.1)</span>
 <span class="line out">info: proofs: no previous manifest, creating one from scratch</span>
-<span class="line out">info: toolchain not updated; already up-to-date</span>
 <span class="line out">Added `batteries` to lakefile.toml</span>
 <span class="line out">Updated lake-manifest.json (1 package added)</span>
-<span class="line out">Checked out 1 package in 175ms</span></code></pre></div>
-<p>zan picks the newest version of Batteries that works with your version of Lean. It adds these lines to <code>lakefile.toml</code>:</p>
+<span class="line out">Checked out 1 package in 3620ms</span></code></pre></div>
+<p>zan picks the newest version of Batteries that works with your version of Lean. This project uses Lean v4.37.1, and Batteries has no version for it. So zan takes the one for v4.37.0, the same minor version, and says so in the first <code>note:</code> line. The second <code>note:</code> tells you that a newer Batteries exists for a newer Lean.</p>
+<p>zan adds these lines to <code>lakefile.toml</code>:</p>
 <div class="code" data-lang="toml"><pre><code>[[require]]
 name = &quot;batteries&quot;
 scope = &quot;leanprover-community&quot;
 rev = &quot;v4.37.0&quot;</code></pre></div>
 <p>It also writes the exact version in <code>lake-manifest.json</code> and downloads Batteries into <code>.lake/packages</code>. Put <code>import Batteries</code> at the top of a Lean file to use it, and run <code>lake build</code>.</p>
-<p>The <code>note:</code> line tells you that a newer Batteries exists for a newer Lean.</p>
 <h2 id="if-no-version-fits-your-lean">If no version fits your Lean<a class="anchor" href="#if-no-version-fits-your-lean" aria-label="Link to this section">#</a></h2>
-<p>A library makes a version for each release of Lean, and sometimes it has none for yours yet:</p>
-<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan add batteries</span>
-<span class="line out">error[Z0404]: batteries has no revision for leanprover/lean4:v4.37.1</span>
-<span class="line out">  v4.37.0-rc1 needs leanprover/lean4:v4.37.0-rc1</span>
-<span class="line out">  v4.37.0-rc2 needs leanprover/lean4:v4.37.0-rc2</span>
-<span class="line out">  v4.37.0 needs leanprover/lean4:v4.37.0</span>
-<span class="line out">  v4.38.0-rc1 needs leanprover/lean4:v4.38.0-rc1</span>
-<span class="line out">  v4.38.0-rc2 needs leanprover/lean4:v4.38.0-rc2</span></code></pre></div>
-<p>Move the project to a version of Lean from the list, then add the library again:</p>
+<p>Mathlib, and the libraries that need Mathlib, must have a version for your exact version of Lean. If there is none, zan stops with <a href="/docs/errors/Z0404">Z0404</a> and lists the versions that exist, each with the Lean that it needs. Move the project to one of these versions of Lean, then add the library again:</p>
 <div class="code" data-lang="sh"><pre><code>zan toolchain pin v4.37.0
-zan add batteries</code></pre></div>
+zan add mathlib</code></pre></div>
 <p>You can also ask for one version with <code>--rev</code>, for example <code>zan add batteries --rev v4.37.0</code>. zan then doesn't check that it fits your Lean.</p>
 <h2 id="see-what-your-project-uses">See what your project uses<a class="anchor" href="#see-what-your-project-uses" aria-label="Link to this section">#</a></h2>
 <p>Here the project also uses Aesop, a library that uses Batteries itself:</p>
@@ -83,44 +75,69 @@ zan add batteries</code></pre></div>
 <p>Each line is a library, its version and the start of its commit. A library that is indented one step more is one that the library above it uses. Add <code>--toolchains</code> to see the version of Lean that each one asks for.</p>
 <h2 id="find-out-why-a-library-is-there">Find out why a library is there<a class="anchor" href="#find-out-why-a-library-is-there" aria-label="Link to this section">#</a></h2>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan why batteries</span>
-<span class="line out">batteries v4.37.0 (1876942), pinned by proofs&#x27;s lakefile.toml:5</span>
+<span class="line out">batteries v4.37.0 (1876942), pinned by lakefile.toml:5 of proofs</span>
 <span class="line out">  proofs (lakefile.toml:5) -&gt; batteries &quot;v4.37.0&quot;</span>
-<span class="line out">  proofs (lakefile.toml:10) -&gt; aesop &quot;v4.37.0&quot; (lakefile.toml:7) -&gt; batteries &quot;v4.37.0&quot;   (not used: proofs&#x27;s require wins)</span></code></pre></div>
+<span class="line out">  proofs (lakefile.toml:10) -&gt; aesop &quot;v4.37.0&quot; (lakefile.toml:7) -&gt; batteries &quot;v4.37.0&quot;   (not used: the require of proofs wins)</span></code></pre></div>
 <p>The first line says which file chose the version: line 5 of your <code>lakefile.toml</code>. Each line below is one way from your project to Batteries. Aesop asks for Batteries too, but the <code>require</code> of your project comes first.</p>
 <h2 id="remove-a-library">Remove a library<a class="anchor" href="#remove-a-library" aria-label="Link to this section">#</a></h2>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan remove aesop</span>
 <span class="line out">Removed `aesop` from lakefile.toml</span>
 <span class="line out">Updated lake-manifest.json (1 package removed)</span>
-<span class="line out">Checked out 1 package in 21ms</span>
+<span class="line out">Checked out 1 package in 1128ms</span>
 <span class="line out">Removed .lake/packages/aesop</span></code></pre></div>
 <p>If you changed files in <code>.lake/packages/aesop</code>, zan leaves that folder alone:</p>
 <div class="code"><pre><code>note: zan kept .lake/packages/aesop: it has changes that are not in a commit
 note: delete it yourself when you do not need its changes</code></pre></div>
+<h2 id="see-which-libraries-have-newer-versions">See which libraries have newer versions<a class="anchor" href="#see-which-libraries-have-newer-versions" aria-label="Link to this section">#</a></h2>
+<p>This project asks for Batteries v4.36.0, an older version:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan outdated</span>
+<span class="line out">Package    Current             Compatible (v4.37.1)   Latest       Latest needs</span>
+<span class="line out">batteries  v4.36.0  (b4b25a3)  v4.37.0 (for v4.37.0)  v4.38.0-rc2  leanprover/lean4:v4.38.0-rc2</span></code></pre></div>
+<p><code>Current</code> is the version that the project uses now. <code>Compatible</code> is the newest version that works with your Lean, the one that <code>zan add</code> would pick. <code>Latest</code> is the newest version of all, and the last column gives the Lean that it needs. <code>none</code> means that no version fits, and <code>?</code> means that zan could not reach the server of the library. <code>zan outdated</code> asks the server of each library for its versions, so it needs the internet. It changes nothing.</p>
 <h2 id="update-the-libraries">Update the libraries<a class="anchor" href="#update-the-libraries" aria-label="Link to this section">#</a></h2>
-<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan update --lake-compat</span>
-<span class="line out">info: toolchain not updated; already up-to-date</span>
-<span class="line out">the manifest is up to date</span></code></pre></div>
-<p>This does what <code>lake update</code> does. It moves each library to the newest version that <code>lakefile.toml</code> allows, and writes <code>lake-manifest.json</code> and <code>lean-toolchain</code>. Here nothing changed, because <code>rev = &quot;v4.37.0&quot;</code> asks for that one version. Change the line to get another one.</p>
-<p>If you changed files in a library, zan moves its folder to <code>.lake/zan/kept</code> and warns with <a href="/docs/errors/Z0311">Z0311</a>.</p>
-<p>In zan 0.0.8, <code>zan update</code> works only with <code>--lake-compat</code>:</p>
+<p>To move Batteries to v4.37.0, change its line in <code>lakefile.toml</code> to <code>rev = &quot;v4.37.0&quot;</code>, then run:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan update</span>
-<span class="line out">error[Z0309]: this version of `zan update` needs `--lake-compat`: zan has no resolver of its own yet</span>
-<span class="line out">hint: Run `zan update --lake-compat`, which chooses as `lake update` does</span></code></pre></div>
-<p><code>lake update</code> also works as before.</p>
+<span class="line out">Package    Old      New      Why</span>
+<span class="line out">batteries  b4b25a3  1876942  inputRev is now &quot;v4.37.0&quot;</span>
+<span class="line out">wrote lake-manifest.json</span></code></pre></div>
+<p><code>zan update</code> does what <code>lake update</code> does. It moves each library to the newest commit that <code>lakefile.toml</code> allows, and writes <code>lake-manifest.json</code>. The table shows each library that changed, with its old and new commit and the reason. Add <code>--dry-run</code> to see the table and change nothing.</p>
+<p>When there is nothing to change, zan says so:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan update</span>
+<span class="line out">Already up to date (1 package checked in 6155ms)</span></code></pre></div>
+<p>To update one library, give its name, for example <code>zan update batteries</code>. A name that the project doesn't use is an error:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan update foo</span>
+<span class="line out">error[Z0303]: `foo` is not a dependency of this project</span>
+<span class="line out">hint: Run `zan tree` to see the dependencies</span></code></pre></div>
+<p><code>zan update --lake-compat</code> gives the same result, with the messages of <code>lake update</code> and no table. <code>lake update</code> also works as before.</p>
+<p>Commit <code>lakefile.toml</code> and <code>lake-manifest.json</code> together. Your colleagues then run <code>zan sync</code> to get the same versions. See <a href="/docs/guides/sync">Sync a project</a>.</p>
+<h2 id="a-library-that-another-library-chooses">A library that another library chooses<a class="anchor" href="#a-library-that-another-library-chooses" aria-label="Link to this section">#</a></h2>
+<p>Here the project asks only for Aesop, and Aesop chooses the version of Batteries. Updating Batteries alone then changes nothing, and zan tells you why:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan update batteries</span>
+<span class="line out">warning[Z0408]: batteries is pinned by aesop, not by your lakefile; updating it alone has no effect</span>
+<span class="line out">  the manifest of aesop pins batteries at 1876942 (inputRev &quot;v4.37.0&quot;)</span>
+<span class="line out">hint: To override the pin, make it a direct dependency: `zan update batteries --promote`</span>
+<span class="line out">Already up to date (2 packages checked in 1821ms)</span></code></pre></div>
+<p>To choose the version of Batteries yourself, add <code>--promote</code>:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan update batteries --promote</span>
+<span class="line out">Added `batteries` to lakefile.toml</span>
+<span class="line out">Updated lake-manifest.json (no package changed)</span>
+<span class="line out">Checked out 2 packages in 181ms</span></code></pre></div>
+<p>zan adds a <code>require</code> for Batteries to <code>lakefile.toml</code>, at the version that Aesop asked for. From now on your lakefile decides, and you can change its <code>rev</code>.</p>
 <h2 id="projects-with-lakefile-lean">Projects with <code>lakefile.lean</code><a class="anchor" href="#projects-with-lakefile-lean" aria-label="Link to this section">#</a></h2>
 <p>zan doesn't change a <code>lakefile.lean</code>. It shows you the line to add instead:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan add batteries</span>
-<span class="line out">Resolved batteries → leanprover-community/batteries@v4.37.0 (rev 1876942, toolchain matches)</span>
-<span class="line out">note: batteries v4.38.0-rc2 is newer but needs leanprover/lean4:v4.38.0-rc2 (you have v4.37.0)</span>
+<span class="line out">Resolved batteries → leanprover-community/batteries@v4.37.0 (rev 1876942, same minor version)</span>
+<span class="line out">note: batteries has no revision for leanprover/lean4:v4.37.1; using v4.37.0, which was made for v4.37.0</span>
+<span class="line out">note: batteries v4.38.0-rc2 is newer but needs leanprover/lean4:v4.38.0-rc2 (you have v4.37.1)</span>
 <span class="line out">error[Z0302]: zan does not edit lakefile.lean. Add this to it:</span>
 <span class="line out">  require &quot;leanprover-community&quot; / &quot;batteries&quot; @ git &quot;v4.37.0&quot;</span>
 <span class="line out">hint: Then run `lake update batteries`</span></code></pre></div>
 <p><code>zan remove</code> works the same way: it tells you the line to delete. <code>zan tree</code> and <code>zan why</code> work with both kinds of lakefile.</p>
-      <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/guides/existing-project"><span>Previous</span>Work on an existing project</a><a class="next" href="/docs/guides/vscode"><span>Next</span>Set up VS Code</a></nav>
+      <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/guides/existing-project"><span>Previous</span>Work on an existing project</a><a class="next" href="/docs/guides/sync"><span>Next</span>Sync a project</a></nav>
       <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/guides/dependencies.md">Edit this page on GitHub</a></p>
     </article>
   </main>
-  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#add-a-library">Add a library</a></li><li class="l2"><a href="#if-no-version-fits-your-lean">If no version fits your Lean</a></li><li class="l2"><a href="#see-what-your-project-uses">See what your project uses</a></li><li class="l2"><a href="#find-out-why-a-library-is-there">Find out why a library is there</a></li><li class="l2"><a href="#remove-a-library">Remove a library</a></li><li class="l2"><a href="#update-the-libraries">Update the libraries</a></li><li class="l2"><a href="#projects-with-lakefile-lean">Projects with lakefile.lean</a></li></ul></aside>
+  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#add-a-library">Add a library</a></li><li class="l2"><a href="#if-no-version-fits-your-lean">If no version fits your Lean</a></li><li class="l2"><a href="#see-what-your-project-uses">See what your project uses</a></li><li class="l2"><a href="#find-out-why-a-library-is-there">Find out why a library is there</a></li><li class="l2"><a href="#remove-a-library">Remove a library</a></li><li class="l2"><a href="#see-which-libraries-have-newer-versions">See which libraries have newer versions</a></li><li class="l2"><a href="#update-the-libraries">Update the libraries</a></li><li class="l2"><a href="#a-library-that-another-library-chooses">A library that another library chooses</a></li><li class="l2"><a href="#projects-with-lakefile-lean">Projects with lakefile.lean</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="bar">

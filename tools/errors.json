@@ -246,6 +246,12 @@
   "doc": "`LAKE_SANDBOX=1` asks for a sandbox, and zan would run the code of a `lakefile.lean` outside one."
  },
  {
+  "code": "Z0319",
+  "level": "error",
+  "summary": "A file does not match its pin or its trace",
+  "doc": "A file of a package is not as in its pin, or a build file is not as in its trace."
+ },
+ {
   "code": "Z0401",
   "level": "error",
   "summary": "No set of versions satisfies the requirements",
@@ -304,6 +310,12 @@
   "level": "error",
   "summary": "A package path leaves its directory",
   "doc": "A package name or a path from a manifest, a lakefile or Reservoir leaves the directory that must hold it."
+ },
+ {
+  "code": "Z0411",
+  "level": "warning",
+  "summary": "zan did not check all the requirements of the dependencies",
+  "doc": "The `PubGrub` solver cannot see what a dependency needs."
  },
  {
   "code": "Z0501",

@@ -10,6 +10,8 @@
 [Z0101]
 what = """
 Offline mode is on, and zan needs to download something that it doesn't have yet. The `--offline` flag or the `ZAN_OFFLINE` variable turns offline mode on.
+
+`zan sync --check` also uses this code for each part that the project needs and this computer doesn't have.
 """
 fix = """
 Run the same command once without `--offline`. If you set `ZAN_OFFLINE` in your shell, remove it first:
@@ -18,7 +20,7 @@ Run the same command once without `--offline`. If you set `ZAN_OFFLINE` in your 
 unset ZAN_OFFLINE
 ```
 
-After that, zan has the files and the command also works offline.
+After that, zan has the files and the command also works offline. For a project, `zan sync` gets all that it needs at once. See [Work without the internet](/docs/guides/sync#work-without-the-internet).
 """
 
 [Z0102]
@@ -163,7 +165,7 @@ Go to the folder of your project first. For a project without Mathlib, get the b
 zan cache get --lake
 ```
 
-If `zan remove` says that the lakefile has no `require` with that name, check the spelling. Run `zan tree` to see the names of the libraries it uses.
+If `zan remove` says that the lakefile has no `require` with that name, or `zan update` says that a name is not a dependency of this project, check the spelling. Run `zan tree` to see the names of the libraries it uses.
 
 If the message says that a package is not in `.lake/packages` and that `lake env` failed, run `lake env` to see why Lake could not download the packages.
 """
@@ -196,14 +198,28 @@ git checkout HEAD -- lake-manifest.json
 Otherwise run `lake update`, which writes a new manifest. It can also move the packages to newer versions.
 """
 
+[Z0308]
+what = """
+`lake-manifest.json` no longer matches `lakefile.toml`. Someone changed a `require` in the lakefile, or added one, and didn't update the manifest. `zan lock --check` and `zan sync --locked` stop with this error.
+
+`zan sync --locked` also stops with it when a library in `.lake/packages` has changes or commits of yours, so zan can't move it to the commit of the manifest. Save your work in another place, remove the folder of the library, and run `zan sync --locked` again.
+"""
+fix = """
+Write the manifest again so that it matches, and commit it together with `lakefile.toml`:
+
+```sh
+zan lock
+```
+
+Or run `zan sync` without `--locked`. It writes the manifest in the same way and checks out the libraries. See [Sync a project](/docs/guides/sync).
+"""
+
 [Z0309]
 what = """
 A setting has a value that zan can't use. The message names the setting, for example an environment variable such as `ZAN_HTTP_TIMEOUT`, and says what it should be.
 """
 fix = """
 Correct the value, or remove the variable with `unset` and use the default. See [Settings](/docs/reference/settings) for each variable.
-
-If the message says that `zan update` needs `--lake-compat`, run `zan update --lake-compat`. In zan 0.0.8, plain `zan update` isn't ready yet.
 
 If `zan self update` says that it cannot change this installation, you installed zan with another tool. Update it with that tool, as the hint says. See [Update or remove zan](/docs/guides/update-and-uninstall).
 """
@@ -227,7 +243,7 @@ what = """
 This is a warning. You changed files in a library in `.lake/packages`, and the changes are not in a commit. zan doesn't delete your work.
 """
 fix = """
-If you need the changes, copy them somewhere else. `zan update --lake-compat` moves such a folder to `.lake/zan/kept`. When you don't need the changes, delete the folder, and run `lake update` to download the library again.
+If you need the changes, copy them somewhere else. `zan sync` leaves such a folder where it is, and `zan update --lake-compat` moves it to `.lake/zan/kept`. When you don't need the changes, delete the folder, and run `zan sync` to get the library again.
 """
 
 [Z0315]
@@ -274,16 +290,66 @@ LAKE_INADVISABLY_NO_SANDBOX=1 zan update --lake-compat
 ```
 """
 
-[Z0403]
+[Z0319]
 what = """
-The project asks for one version of Lean, and its Mathlib needs another. The Mathlib build only works with the version of Lean that Mathlib uses.
+`zan sync --check --hashes` found a file that is not as zan put it there. Either a file of a library in `.lake/packages` differs from the commit in `lake-manifest.json`, or a file of the finished build of Mathlib differs from what its build record says. The error names the files:
+
+```console
+$ zan sync --check --hashes
+error[Z0319]: 1 file of batteries is not as in its pin b4b25a3886a1: `README.md`
+hint: Save your work in another place, remove `.lake/packages/batteries`, and run `zan sync` again
+```
 """
 fix = """
-Use the version of Mathlib, then get the build:
+If you need the change, copy it somewhere else. Then remove the folder of the library and get it again:
+
+```sh
+rm -rf .lake/packages/batteries
+zan sync
+```
+
+`zan sync` alone doesn't help, because it leaves a library with changes where it is.
+"""
+
+[Z0402]
+what = """
+`zan upgrade` moved the project to a newer version, but a step after that failed, most often `lake build`. zan put the old `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` and libraries back, so the project is as it was before. The lines above the error show what failed.
+"""
+fix = """
+If your proofs don't build with the new version, fix them on a branch. Make the change without the build, then build and read the errors:
+
+```sh
+git switch -c new-mathlib
+zan upgrade --no-build
+zan cache get
+lake build
+```
+
+If a download failed, check your connection and run `zan upgrade` again.
+"""
+
+[Z0403]
+what = """
+Two parts of the project need different versions of Lean. The error names each part, the version of Lean that it needs, and the file that says so. There are two common cases.
+
+A library needs a newer Lean than your project. For example, `lakefile.toml` asks for Batteries `v4.38.0-rc2`, and that version of Batteries needs Lean v4.38.0-rc2 or newer, but `lean-toolchain` says v4.37.1. `zan lock` stops here because it doesn't change `lean-toolchain`. It says `the new pins need the toolchain leanprover/lean4:v4.38.0-rc2`.
+
+Mathlib needs another Lean than your project. The finished build of Mathlib only works with the exact version of Lean that Mathlib uses.
+"""
+fix = """
+For a library, move the project to the Lean that the library needs. `zan update` with the name of the library changes the library and `lean-toolchain` together:
+
+```sh
+zan update batteries
+```
+
+To keep your version of Lean, ask for an older version of the library in `lakefile.toml`. `zan outdated` shows the newest one that fits your Lean, in the column `Compatible`.
+
+For Mathlib, use the version of Lean that Mathlib uses, then get the build:
 
 ```sh
 cp .lake/packages/mathlib/lean-toolchain lean-toolchain
-lake exe cache get
+zan cache get
 ```
 """
 
@@ -292,11 +358,11 @@ what = """
 A version doesn't exist. Either `zan add` found no version of the library for your version of Lean, or `zan self update --version` named a version of zan that doesn't exist or has no build for your system.
 """
 fix = """
-For `zan add`, the message lists the versions of the library and the Lean that each one needs. Move the project to one of these versions of Lean, then add the library again:
+For `zan add`, the message lists the versions of the library and the Lean that each one needs. This happens with Mathlib and the libraries that need Mathlib, because they must have a version for your exact Lean. Move the project to one of these versions of Lean, then add the library again:
 
 ```sh
 zan toolchain pin v4.37.0
-zan add batteries
+zan add mathlib
 ```
 
 For `zan self update`, see the versions on the [releases page](https://github.com/tamnd/zan/releases), or leave out `--version` to get the newest:
@@ -317,6 +383,22 @@ Remove the `require` lines for those packages from the lakefile, so that they co
 lake update
 lake exe cache get
 ```
+"""
+
+[Z0408]
+what = """
+This is a warning. You asked to update a library, but another library chooses its version, so the update changes nothing. Lake keeps the version that it meets first, and that one comes from a library that your project uses, not from your lakefile.
+
+zan shows the warning only when this can matter to you, for example when you named the library, or when Mathlib asks for the version that Lake ignores. Then the finished build of Mathlib may not fit. `zan update -v` shows each version that Lake ignores.
+"""
+fix = """
+To choose the version yourself, make the library a direct dependency of your project:
+
+```sh
+zan update batteries --promote
+```
+
+zan adds a `require` for it to `lakefile.toml`, and you can then change its `rev`. See [A library that another library chooses](/docs/guides/dependencies#a-library-that-another-library-chooses).
 """
 
 [Z0409]

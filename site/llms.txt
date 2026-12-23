@@ -21,6 +21,8 @@
 - [Choose a Lean version](https://zan.tamnd.com/docs/guides/toolchains.md): Install, switch and remove versions of Lean.
 - [Work on an existing project](https://zan.tamnd.com/docs/guides/existing-project.md): Clone a Lean project and build it with zan.
 - [Add a library](https://zan.tamnd.com/docs/guides/dependencies.md): Add, update and remove the libraries that your project uses.
+- [Sync a project](https://zan.tamnd.com/docs/guides/sync.md): Get the exact libraries that a project names, and check them in CI.
+- [Move to a newer Mathlib](https://zan.tamnd.com/docs/guides/upgrade.md): Move a project to the newest Mathlib and the version of Lean that it needs, with one command.
 - [Set up VS Code](https://zan.tamnd.com/docs/guides/vscode.md): Use zan with VS Code and the Lean 4 extension.
 - [Check your project on GitHub](https://zan.tamnd.com/docs/guides/github-actions.md): Build a Lean project with GitHub Actions each time you push.
 - [Free disk space](https://zan.tamnd.com/docs/guides/disk-space.md): See how much space Lean uses, and free it.
@@ -28,13 +30,14 @@
 
 ## Help
 
-- [Coming from elan](https://zan.tamnd.com/docs/guides/elan.md): What stays the same and what changes when you use zan instead of elan.
+- [Coming from elan and Lake](https://zan.tamnd.com/docs/guides/elan.md): Move from elan and Lake to zan. Your projects need no change.
 - [Fix a problem](https://zan.tamnd.com/docs/guides/troubleshooting.md): Let zan check your setup, and find answers to common problems.
 - [Questions](https://zan.tamnd.com/docs/faq.md): Short answers to common questions about zan.
 
 ## Reference
 
 - [Commands](https://zan.tamnd.com/docs/reference/commands.md): The zan commands on one page.
+- [Lake and zan](https://zan.tamnd.com/docs/reference/lake.md): Each Lake command, and the zan command to use for it.
 - [Settings](https://zan.tamnd.com/docs/reference/settings.md): The environment variables that change how zan works.
 - [Error codes](https://zan.tamnd.com/docs/errors/): The error and warning codes that zan shows, and how to fix each one.
 

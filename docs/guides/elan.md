@@ -1,18 +1,32 @@
 ---
-title: Coming from elan
-description: What stays the same and what changes when you use zan instead of elan.
+title: Coming from elan and Lake
+description: Move from elan and Lake to zan. Your projects need no change.
 ---
-elan is the usual installer for Lean. zan does the same job, so most of what you know still works. You can keep elan installed and use both.
+elan installs Lean, and Lake builds projects and gets their libraries. zan replaces elan, and adds commands for the libraries next to Lake. `lean`, `lake` and your projects work as before, and you can keep elan installed.
+
+## Move to zan
+
+1. [Install zan](/docs/installation), and open a new terminal.
+2. Check that the terminal runs the `lean` of zan:
+
+   ```console
+   $ command -v lean
+   /home/ada/.local/bin/lean
+   ```
+
+   If you see `.elan` in the path, see [Which one runs?](#which-one-runs)
+3. In each project, run `lake build` as before. If the project uses Mathlib, run `zan cache get` first.
+
+That's all. There is nothing to convert. zan finds the versions of Lean that elan installed, and doesn't download them again. Your elan default and overrides still count. zan never deletes anything that belongs to elan.
 
 ## What stays the same
 
-- `lean`, `lake` and the `lean-toolchain` file work as before.
-- zan finds the versions of Lean that elan installed, and doesn't download them again.
-- Your elan default and overrides still count.
+- `lean`, `lake` and the `lean-toolchain` file.
+- `lakefile.toml`, `lakefile.lean` and `lake-manifest.json`. zan writes them in the format of Lake.
+- VS Code and the Lean extension.
+- Your colleagues and your CI. They don't need zan, because the project files are the same with zan, elan and Lake.
 
-zan never deletes anything that belongs to elan.
-
-## The commands
+## elan commands
 
 | With elan | With zan |
 | --- | --- |
@@ -23,25 +37,26 @@ zan never deletes anything that belongs to elan.
 | `elan which lean` | `zan toolchain which lean` |
 | `elan override set v4.37.1` | `zan toolchain pin --override v4.37.1` |
 | `elan toolchain uninstall v4.36.0` | `zan toolchain uninstall v4.36.0` |
-| `lake new hello` | `zan new hello`, or as before |
-| `lake exe cache get` | The same |
+| `elan toolchain gc` | `zan gc` |
+| `elan self update` | `zan self update` |
+
+## Lake commands
+
+Keep using `lake build`, `lake test`, `lake exe` and the other commands that build and run code. For the libraries of a project, zan has its own commands:
+
+| With Lake | With zan |
+| --- | --- |
 | Add a `require` to `lakefile.toml`, then `lake update` | `zan add batteries` |
 | Delete the `require`, then `lake update` | `zan remove batteries` |
-| `lake update` | `zan update --lake-compat`, or as before |
-| `elan toolchain gc` | `zan gc` |
+| `lake update` | `zan update` |
+| `lake update batteries` | `zan update batteries` |
+| `lake exe cache get` | `zan cache get` |
 
-zan also has `zan tree` and `zan why`, which show the libraries of a project and why each one is there. See [Add a library](/docs/guides/dependencies).
+[Lake and zan](/docs/reference/lake) lists each Lake command.
 
 ## Which one runs?
 
-Both programs provide `lean` and `lake`. Your terminal runs the one it finds first:
-
-```console
-$ command -v lean
-/home/ada/.local/bin/lean
-```
-
-If you see `.elan` in the path, elan comes first. Move the `export PATH` line of zan to the end of your `~/.bashrc` or `~/.zshrc`, and open a new terminal.
+Both programs provide `lean` and `lake`. Your terminal runs the one it finds first. If `command -v lean` shows `.elan` in the path, elan comes first. Move the `export PATH` line of zan to the end of your `~/.bashrc` or `~/.zshrc`, and open a new terminal.
 
 ## Go back
 
