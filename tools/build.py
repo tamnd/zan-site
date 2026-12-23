@@ -595,11 +595,8 @@ def code_inline(text):
     return "".join(f"<code>{html.escape(p)}</code>" if i % 2 else html.escape(p) for i, p in enumerate(parts))
 
 
-BENCH_RUN = "https://github.com/tamnd/zan/actions/runs/51053731705"
-
-
-# The first download of Mathlib, from `cold-get.py` in the same workflow.
-COLD_RUN = "https://github.com/tamnd/zan/actions/runs/51050269641"
+# The run of bench.yml that made tools/bench.json and tools/cold.json.
+BENCH_RUN = "https://github.com/tamnd/zan/actions/runs/51351489795"
 
 
 def show_ms(v):
@@ -651,12 +648,15 @@ def chart(title, command, gain, note, tables):
 def cold_chart():
     """The first download of Mathlib. Gives the chart and how it was measured."""
     data = json.loads((ROOT / "tools/cold.json").read_text())
+    # Only the downloads from the cache server; a run from a mirror on the
+    # runner is a different case.
+    network = [r for r in data["runs"] if r["kind"] == "network"]
     runs = {
-        "zan": [r for r in data["runs"] if r["tool"] == "zan"],
+        "zan": [r for r in network if r["tool"] == "zan"],
         # Lake with its cache program already built, the faster case for Lake.
-        "lake": [r for r in data["runs"] if r["cache_program"] == "built before"],
+        "lake": [r for r in network if r["cache_program"] == "built before"],
     }
-    first = [r for r in data["runs"] if r["cache_program"] == "in the run"]
+    first = [r for r in network if r["cache_program"] == "in the run"]
     if any(r["exit"] != 0 for r in data["runs"]) or len(runs["zan"]) != len(runs["lake"]):
         raise SystemExit("tools/cold.json: a run failed, or the tools have different numbers of runs")
     median = lambda tool, key: statistics.median(r[key] for r in runs[tool])
@@ -730,17 +730,20 @@ def bench_charts():
     m, runs = data["machine"], data["method"]["runs"]
     lean = re.search(r"version ([0-9.]+)", data["versions"]["lean"]).group(1)
     zan_version = data["versions"]["zan"].split()[1]
+    elan_version = data["versions"]["elan"].split()[1]
     out.append(
         "<h3>What takes as long as before</h3>"
         "<p class=\"intro\">In a project that zan hasn't seen before, starting a program takes about as long as with Lake. Preparing a file takes a little longer, because zan asks Lake first. Checking a proof, building a project and loading Mathlib also take as long as before, because Lean does that work."
         "</p>"
     )
     out.append(
-        f'<p class="muted small">Shorter bars are better. We used a project with Mathlib, zan {zan_version} and Lean {lean} on {m["cores"]} cores of an '
+        f'<p class="muted small">Shorter bars are better. The Lake bars show the same command, started through elan {elan_version}. We used a project with Mathlib, zan {zan_version} and Lean {lean} on {m["cores"]} cores of an '
         f'{show_cpu(m)} with Linux. Times are the median of {runs} runs, '
         "and memory is the most that one process used. We round the gains down. "
-        f"We ran the first download {cold_runs} times with each tool, on {cold_machine['cores']} cores of an {show_cpu(cold_machine)}, at about {round(mbit, -1):.0f} Mbit/s. The slowest zan run took {slowest:.0f} seconds. "
-        f'See every result for <a href="{COLD_RUN}">the first download</a> and for <a href="{BENCH_RUN}">everything else</a>.</p>'
+        f"We ran the first download {cold_runs} times with each tool"
+        + ("" if (cold_machine["cores"], cold_machine["cpu"]) == (m["cores"], m["cpu"]) else f", on {cold_machine['cores']} cores of an {show_cpu(cold_machine)}")
+        + f", at about {round(mbit, -1):.0f} Mbit/s. The slowest zan run took {slowest:.0f} seconds. "
+        f'See <a href="{BENCH_RUN}">every result</a>.</p>'
     )
     return "\n".join(out)
 
