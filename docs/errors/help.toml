@@ -68,7 +68,15 @@ what = """
 The server got too many requests from you in a short time, and it asked zan to stop for a while.
 """
 fix = """
-Wait a few minutes and run the command again. If this happens during `zan self update`, set a GitHub token in `GITHUB_TOKEN`. GitHub allows more requests with a token.
+Wait a few minutes and run the command again.
+
+If this happens during `zan self update` with zan 0.0.9 or older, many people on your network asked GitHub for the list of zan releases in the same hour. Name the new version, and zan doesn't ask for the list:
+
+```sh
+zan self update --version 0.0.10
+```
+
+zan 0.0.10 and newer find the newest release without the list. A GitHub token in `GITHUB_TOKEN` also helps, because GitHub allows more requests with a token.
 """
 
 [Z0106]
@@ -222,6 +230,8 @@ fix = """
 Correct the value, or remove the variable with `unset` and use the default. See [Settings](/docs/reference/settings) for each variable.
 
 If `zan self update` says that it cannot change this installation, you installed zan with another tool. Update it with that tool, as the hint says. See [Update or remove zan](/docs/guides/update-and-uninstall).
+
+If `zan self update` says that it cannot use the mirror of `https://github.com`, run it once without the mirror: `env -u ZAN_MIRROR zan self update`. See [Use a mirror](/docs/guides/mirror#what-doesn-t-use-the-mirror).
 """
 
 [Z0310]

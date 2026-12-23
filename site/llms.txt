@@ -25,6 +25,7 @@
 - [Move to a newer Mathlib](https://zan.tamnd.com/docs/guides/upgrade.md): Move a project to the newest Mathlib and the version of Lean that it needs, with one command.
 - [Set up VS Code](https://zan.tamnd.com/docs/guides/vscode.md): Use zan with VS Code and the Lean 4 extension.
 - [Check your project on GitHub](https://zan.tamnd.com/docs/guides/github-actions.md): Build a Lean project with GitHub Actions each time you push.
+- [Use a mirror](https://zan.tamnd.com/docs/guides/mirror.md): Download Lean and libraries from a mirror on the network of your company or university.
 - [Free disk space](https://zan.tamnd.com/docs/guides/disk-space.md): See how much space Lean uses, and free it.
 - [Update or remove zan](https://zan.tamnd.com/docs/guides/update-and-uninstall.md): Get the newest zan, or remove it from your computer.
 

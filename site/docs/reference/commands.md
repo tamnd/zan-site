@@ -76,6 +76,7 @@ See [Sync a project](/docs/guides/sync).
 | --- | --- |
 | `zan doctor` | Check your setup and suggest fixes |
 | `zan doctor --network` | Also check that zan can reach each server it downloads from |
+| `zan doctor --deep` | Also check the files in the store for damage |
 | `zan help <command>` | Explain a command |
 | `zan help <code>` | Explain an error code |
 | `zan --version` | Show the version of zan |
@@ -88,6 +89,7 @@ See [Sync a project](/docs/guides/sync).
 | `-v` | Print more |
 | `-C <folder>` | Run in another folder |
 | `--offline` | Don't use the internet |
+| `--mirror NAME=URL` | Download from a mirror. See [Use a mirror](/docs/guides/mirror) |
 | `--json` | Print output for scripts |
 
 ## Tab completion

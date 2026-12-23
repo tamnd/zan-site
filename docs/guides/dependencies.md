@@ -96,7 +96,9 @@ Package    Current             Compatible (v4.37.1)   Latest       Latest needs
 batteries  v4.36.0  (b4b25a3)  v4.37.0 (for v4.37.0)  v4.38.0-rc2  leanprover/lean4:v4.38.0-rc2
 ```
 
-`Current` is the version that the project uses now. `Compatible` is the newest version that works with your Lean, the one that `zan add` would pick. `Latest` is the newest version of all, and the last column gives the Lean that it needs. `none` means that no version fits, and `?` means that zan could not reach the server of the library. `zan outdated` asks the server of each library for its versions, so it needs the internet. It changes nothing.
+`Current` is the version that the project uses now. `Compatible` is the newest version that works with your Lean, the one that `zan add` would pick. `Latest` is the newest version of all, and the last column gives the Lean that it needs. `none` means that no version fits, and `?` means that zan could not reach the server of the library. `zan outdated` asks the server of each library for its versions. It changes nothing.
+
+Without the internet, run `zan outdated --offline`. zan then uses the versions that it saw the last time it asked, and says how old that list is. A `?` marks what it doesn't know, and a warning ([Z0101](/docs/errors/Z0101)) names those libraries.
 
 ## Update the libraries
 
