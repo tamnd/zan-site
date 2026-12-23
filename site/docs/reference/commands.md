@@ -77,6 +77,7 @@ See [Sync a project](/docs/guides/sync).
 | `zan doctor` | Check your setup and suggest fixes |
 | `zan doctor --network` | Also check that zan can reach each server it downloads from |
 | `zan doctor --deep` | Also check the files in the store for damage |
+| `zan why-rebuild <module>` | Show why `lake build` builds a module again. See [Fix a problem](/docs/guides/troubleshooting#lake-builds-a-module-again) |
 | `zan help <command>` | Explain a command |
 | `zan help <code>` | Explain an error code |
 | `zan --version` | Show the version of zan |
@@ -89,6 +90,8 @@ See [Sync a project](/docs/guides/sync).
 | `-v` | Print more |
 | `-C <folder>` | Run in another folder |
 | `--offline` | Don't use the internet |
+| `--locked` | Stop if the command would change `lake-manifest.json` or `lean-toolchain` |
+| `--frozen` | Use `lake-manifest.json` as it is, without checking it against the lakefile, and never write it |
 | `--mirror NAME=URL` | Download from a mirror. See [Use a mirror](/docs/guides/mirror) |
 | `--json` | Print output for scripts |
 

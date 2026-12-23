@@ -51,6 +51,20 @@
 <p>This tells you which version is in use and which file decided it. If zan is right but <code>lean --version</code> says something else, another program provides <code>lean</code>. See <a href="/docs/guides/elan#which-one-runs">Which one runs?</a></p>
 <h2 id="lake-builds-all-of-mathlib">Lake builds all of Mathlib<a class="anchor" href="#lake-builds-all-of-mathlib" aria-label="Link to this section">#</a></h2>
 <p>Stop it with Ctrl+C and run <code>lake exe cache get</code>. See <a href="/docs/guides/mathlib#if-lake-starts-to-build-mathlib">Use Mathlib</a>.</p>
+<h2 id="lake-builds-a-module-again">Lake builds a module again<a class="anchor" href="#lake-builds-a-module-again" aria-label="Link to this section">#</a></h2>
+<p>Ask zan why. Give the name of the module, as you write it after <code>import</code>:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan why-rebuild Planproj.Basic</span>
+<span class="line out">Planproj.Basic rebuilds because the option maxRecDepth is new</span>
+<span class="line out">  recorded: (not set)</span>
+<span class="line out">  current: 600</span></code></pre></div>
+<p>Here someone added <code>maxRecDepth = 600</code> to the lakefile. zan names one cause: the version of Lean, the source file, or an option. When the cause is in a module that this one imports, it shows the chain:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan why-rebuild Planproj.A</span>
+<span class="line out">Planproj.A may rebuild because an import may change:</span>
+<span class="line out">  Planproj.B may rebuild because an import may change:</span>
+<span class="line out">    Planproj.C rebuilds because its source file changed (Planproj/C.lean, modified 0 seconds ago)</span>
+<span class="line out">      recorded: 53bd386f0d6ffcc4</span>
+<span class="line out">      current: 5cfa38a0ae9b9fa3</span></code></pre></div>
+<p>When nothing changed, it says <code>Planproj.Basic is up to date.</code> For a file that came from the Mathlib download, zan can say that it changed, but not which input. <code>zan why-rebuild</code> uses no network and changes nothing.</p>
 <h2 id="unknown-module-prefix-mathlib"><code>unknown module prefix &#x27;Mathlib&#x27;</code><a class="anchor" href="#unknown-module-prefix-mathlib" aria-label="Link to this section">#</a></h2>
 <p>The project doesn't have Mathlib yet, or you are in the wrong folder. Go to the folder with <code>lean-toolchain</code> and run <code>lake update</code>. If <code>lakefile.toml</code> doesn't mention Mathlib, <a href="/docs/guides/mathlib">start a project that does</a>.</p>
 <h2 id="a-download-fails">A download fails<a class="anchor" href="#a-download-fails" aria-label="Link to this section">#</a></h2>
@@ -89,7 +103,7 @@
       <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/guides/troubleshooting.md">Edit this page on GitHub</a></p>
     </article>
   </main>
-  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#lean-or-lake-is-not-found">lean or lake is not found</a></li><li class="l2"><a href="#the-wrong-version-of-lean-runs">The wrong version of Lean runs</a></li><li class="l2"><a href="#lake-builds-all-of-mathlib">Lake builds all of Mathlib</a></li><li class="l2"><a href="#unknown-module-prefix-mathlib">unknown module prefix &#x27;Mathlib&#x27;</a></li><li class="l2"><a href="#a-download-fails">A download fails</a></li><li class="l2"><a href="#library-not-loaded-rpath-liblake-shared-dylib-on-macos">Library not loaded: @rpath/libLake_shared.dylib on macOS</a></li><li class="l2"><a href="#the-disk-is-full">The disk is full</a></li><li class="l2"><a href="#files-in-the-store-are-damaged">Files in the store are damaged</a></li><li class="l2"><a href="#an-error-has-a-code">An error has a code</a></li><li class="l2"><a href="#ask-for-help">Ask for help</a></li></ul></aside>
+  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#lean-or-lake-is-not-found">lean or lake is not found</a></li><li class="l2"><a href="#the-wrong-version-of-lean-runs">The wrong version of Lean runs</a></li><li class="l2"><a href="#lake-builds-all-of-mathlib">Lake builds all of Mathlib</a></li><li class="l2"><a href="#lake-builds-a-module-again">Lake builds a module again</a></li><li class="l2"><a href="#unknown-module-prefix-mathlib">unknown module prefix &#x27;Mathlib&#x27;</a></li><li class="l2"><a href="#a-download-fails">A download fails</a></li><li class="l2"><a href="#library-not-loaded-rpath-liblake-shared-dylib-on-macos">Library not loaded: @rpath/libLake_shared.dylib on macOS</a></li><li class="l2"><a href="#the-disk-is-full">The disk is full</a></li><li class="l2"><a href="#files-in-the-store-are-damaged">Files in the store are damaged</a></li><li class="l2"><a href="#an-error-has-a-code">An error has a code</a></li><li class="l2"><a href="#ask-for-help">Ask for help</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="bar">

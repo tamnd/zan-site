@@ -76,11 +76,17 @@
 <div class="code" data-lang="sh"><pre><code>rm -rf .lake</code></pre></div>
 <p>This alone frees little space, because zan keeps a copy of the build results to make the next build fast. To get the space back, run <code>zan cache clean</code> as well. It also removes the versions of Lean, and zan downloads them again when you need them.</p>
 <p>When you come back to the project, run <code>lake exe cache get</code> if it uses Mathlib, and then <code>lake build</code>.</p>
+<h2 id="share-mathlib-between-projects">Share Mathlib between projects<a class="anchor" href="#share-mathlib-between-projects" aria-label="Link to this section">#</a></h2>
+<p>On Linux, zan can keep one copy of the Mathlib build files and link it into each project. This is off by default. To turn it on, set <code>ZAN_LINK_MODE</code> and get the Mathlib files with zan:</p>
+<div class="code" data-lang="sh"><pre><code>export ZAN_LINK_MODE=hardlink
+zan cache get</code></pre></div>
+<p>A second project with the same Mathlib then needs about 300 MiB more, not 6.7 GiB. Put the <code>export</code> line in your shell profile so that <code>zan sync</code> and <code>zan new --mathlib</code> link too. <code>lake exe cache get</code> doesn't read the setting. This works for Lean 4.29 or newer. For an older version, zan copies the files into the project as before. <code>zan gc</code> removes the shared copy when no project uses it.</p>
+<p>Other projects see a change to a linked file. Lake 4.29 and newer leaves these files alone, but an older Lake can write into them. So if a project with linked files moves to a Lean older than 4.29, run Lake there only through zan's <code>lake</code>, which copies the files into the project first. A <code>lake</code> that doesn't go through zan, such as the one of elan, skips that step, and as root it can change files that other projects share.</p>
       <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/guides/mirror"><span>Previous</span>Use a mirror</a><a class="next" href="/docs/guides/update-and-uninstall"><span>Next</span>Update or remove zan</a></nav>
       <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/guides/disk-space.md">Edit this page on GitHub</a></p>
     </article>
   </main>
-  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#see-what-zan-uses">See what zan uses</a></li><li class="l2"><a href="#remove-what-no-project-uses">Remove what no project uses</a></li><li class="l2"><a href="#remove-a-version-of-lean">Remove a version of Lean</a></li><li class="l2"><a href="#remove-everything-zan-downloaded">Remove everything zan downloaded</a></li><li class="l2"><a href="#clean-up-a-project">Clean up a project</a></li></ul></aside>
+  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#see-what-zan-uses">See what zan uses</a></li><li class="l2"><a href="#remove-what-no-project-uses">Remove what no project uses</a></li><li class="l2"><a href="#remove-a-version-of-lean">Remove a version of Lean</a></li><li class="l2"><a href="#remove-everything-zan-downloaded">Remove everything zan downloaded</a></li><li class="l2"><a href="#clean-up-a-project">Clean up a project</a></li><li class="l2"><a href="#share-mathlib-between-projects">Share Mathlib between projects</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="bar">

@@ -44,8 +44,10 @@
       <p class="lede">The manifest does not match the lakefile, and --locked is set.</p>
 <p><code>lake-manifest.json</code> no longer matches <code>lakefile.toml</code>. Someone changed a <code>require</code> in the lakefile, or added one, and didn't update the manifest. <code>zan lock --check</code> and <code>zan sync --locked</code> stop with this error.</p>
 <p><code>zan sync --locked</code> also stops with it when a library in <code>.lake/packages</code> has changes or commits of yours, so zan can't move it to the commit of the manifest. Save your work in another place, remove the folder of the library, and run <code>zan sync --locked</code> again.</p>
+<p>With <code>--locked</code> or <code>--frozen</code>, or with <code>ZAN_LOCKED</code> or <code>ZAN_FROZEN</code> set, any zan command that would change <code>lake-manifest.json</code> or <code>lean-toolchain</code> stops with this error, for example <code>zan add</code>. The message names the command.</p>
 <h2>How to fix it</h2>
-<p>Write the manifest again so that it matches, and commit it together with <code>lakefile.toml</code>:</p>
+<p>If the error names a command such as <code>zan add</code>, and you meant that change, run the command without <code>--locked</code> or <code>--frozen</code>, and unset <code>ZAN_LOCKED</code> and <code>ZAN_FROZEN</code>.</p>
+<p>Otherwise, write the manifest again so that it matches, and commit it together with <code>lakefile.toml</code>:</p>
 <div class="code" data-lang="sh"><pre><code>zan lock</code></pre></div>
 <p>Or run <code>zan sync</code> without <code>--locked</code>. It writes the manifest in the same way and checks out the libraries. See <a href="/docs/guides/sync">Sync a project</a>.</p>
 <p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>

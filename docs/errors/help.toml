@@ -211,9 +211,13 @@ what = """
 `lake-manifest.json` no longer matches `lakefile.toml`. Someone changed a `require` in the lakefile, or added one, and didn't update the manifest. `zan lock --check` and `zan sync --locked` stop with this error.
 
 `zan sync --locked` also stops with it when a library in `.lake/packages` has changes or commits of yours, so zan can't move it to the commit of the manifest. Save your work in another place, remove the folder of the library, and run `zan sync --locked` again.
+
+With `--locked` or `--frozen`, or with `ZAN_LOCKED` or `ZAN_FROZEN` set, any zan command that would change `lake-manifest.json` or `lean-toolchain` stops with this error, for example `zan add`. The message names the command.
 """
 fix = """
-Write the manifest again so that it matches, and commit it together with `lakefile.toml`:
+If the error names a command such as `zan add`, and you meant that change, run the command without `--locked` or `--frozen`, and unset `ZAN_LOCKED` and `ZAN_FROZEN`.
+
+Otherwise, write the manifest again so that it matches, and commit it together with `lakefile.toml`:
 
 ```sh
 zan lock
@@ -515,6 +519,8 @@ sudo chown -R "$USER" "$(zan cache dir)"
 ```
 
 If the message names a file in a project, do the same for the project folder.
+
+On Windows, another program can have the file open, such as a virus scanner, an editor or a running build. zan waits a few seconds for it, and then stops with this error. Close that program, or wait for the build to end, and run the command again.
 """
 
 [Z0509]

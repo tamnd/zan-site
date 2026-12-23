@@ -11,6 +11,9 @@ zan works without any settings. If you need to change something, set one of thes
 | `ZAN_HOME` | Keep the data of zan, such as its list of projects, in this folder |
 | `ZAN_TOOLCHAIN` | Use this version of Lean, whatever the project says |
 | `ZAN_OFFLINE` | Set to `1` to stop all downloads |
+| `ZAN_LOCKED` | Set to `1` to act as `--locked` in every zan command. See [Sync a project](/docs/guides/sync#in-ci) |
+| `ZAN_FROZEN` | Set to `1` to act as `--frozen` in every zan command |
+| `ZAN_LINK_MODE` | Set to `hardlink` to share the Mathlib build files between projects on Linux. See [Free disk space](/docs/guides/disk-space#share-mathlib-between-projects) |
 | `ZAN_MIRROR` | Download from a mirror in place of a server on the internet. See [Use a mirror](/docs/guides/mirror) |
 | `ZAN_CA_BUNDLE` | A certificate file, for networks with their own certificates |
 | `ZAN_HTTP_TIMEOUT` | Seconds to wait for a server that doesn't answer. The default is 30 |
