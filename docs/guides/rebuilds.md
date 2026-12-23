@@ -1,0 +1,169 @@
+---
+title: Why did Lean rebuild that?
+description: What makes Lake build a file again, and how zan tells you the reason.
+---
+`lake build` doesn't check every file of your project again. It builds a file only when something that the file depends on has changed. Sometimes that is more files than you expect. This page says what counts as a change, and how to find the reason with zan.
+
+## What makes Lake build a file again
+
+Lake builds a file again when one of these has changed since the last build:
+
+- The text of the file. Any change counts, even a comment or a blank line.
+- A file that it imports. When an import is built again and comes out different, every file that imports it is built again too.
+- The options in the lakefile, such as `maxRecDepth` under `[leanOptions]`. They apply to every file of your package, so all of them build again.
+- The version of Lean in `lean-toolchain`. A new version builds the whole project and its libraries again.
+- A library that the project uses, when `lake update` or `zan update` moves it to another commit. Its files change, and so do the files of yours that import them.
+
+## An example
+
+Here is a small library with four files. `Tour.Lemmas` imports `Tour.Basic`, and `Tour` imports both `Tour.Lemmas` and `Tour.Extra`:
+
+```lean
+-- Tour/Basic.lean
+def double (n : Nat) : Nat := 2 * n
+
+-- Tour/Lemmas.lean
+import Tour.Basic
+
+theorem double_add (a b : Nat) : double (a + b) = double a + double b := by
+  unfold double; omega
+
+-- Tour/Extra.lean
+def greeting : String := "hello"
+
+-- Tour.lean
+import Tour.Lemmas
+import Tour.Extra
+```
+
+After a first `lake build`, add a definition to `Tour/Basic.lean`:
+
+```lean
+def double (n : Nat) : Nat := 2 * n
+def triple (n : Nat) : Nat := 3 * n
+```
+
+Lake builds the file that changed, then the two files that depend on it. `Tour.Extra` doesn't import `Tour.Basic`, so Lake leaves it alone:
+
+```console
+$ lake build
+✔ [5/11] Built Tour.Basic (2.2s)
+✔ [7/11] Built Tour.Lemmas (1.5s)
+✔ [9/11] Built Tour (1.8s)
+Build completed successfully (11 jobs).
+```
+
+Now add only a comment at the end of `Tour/Basic.lean`. The text changed, so Lake builds `Tour.Basic` again. But the result is the same as before, so the files that import it stay as they are:
+
+```console
+$ lake build
+✔ [5/11] Built Tour.Basic (1.5s)
+Build completed successfully (11 jobs).
+```
+
+This is why one edit can build many files, or just one. A file deep in the imports, which many files depend on, can build a large part of the project again.
+
+## See what `lake build` would do
+
+`zan plan` shows what `lake build` would build, without running it. It changes nothing and uses no network. After the edit that added `triple`:
+
+```console
+$ zan plan
+toolchain v4.37.0 (8ace68f13a4e75a6379035dc8cb6366221ca8c1d), 4 modules
+       1  build
+       0  restore
+       2  may build
+       0  mismatch
+       0  unknown
+       1  up to date
+The plan is exact.
+build: Tour.Basic: its trace differs: ~/tour/Tour/Basic.lean: zan 6e4abaa3a67d920c, disk ab61d919f5ec3719
+may build: Tour: if an import gets other artifacts: Tour.Lemmas
+may build: Tour.Lemmas: if an import gets other artifacts: Tour.Basic
+```
+
+"build" means that Lake will build the file. "may build" means that Lake builds it only if an import comes out different, as with the comment above. "restore" means that Lake takes the built file from a download or from its cache. "up to date" means that Lake uses the file it has. When zan can decide for every file, it says `The plan is exact.` `zan plan` takes the same targets as `lake build`.
+
+## Ask why one file builds
+
+`zan why-rebuild` names the reason for one file. Give the name of the module, as you write it after `import`:
+
+```console
+$ zan why-rebuild Tour.Basic
+Tour.Basic rebuilds because its source file changed (Tour/Basic.lean, modified 0 seconds ago)
+  recorded: ab61d919f5ec3719
+  current: 6e4abaa3a67d920c
+```
+
+When the reason is in an import, it follows the imports down to the file that changed:
+
+```console
+$ zan why-rebuild Tour
+Tour may rebuild because an import may change:
+  Tour.Lemmas may rebuild because an import may change:
+    Tour.Basic rebuilds because its source file changed (Tour/Basic.lean, modified 0 seconds ago)
+      recorded: ab61d919f5ec3719
+      current: 6e4abaa3a67d920c
+```
+
+For a file that nothing changed, it says `Tour.Extra is up to date.` An option in the lakefile shows up like this, after someone added `maxRecDepth = 1000` under `[leanOptions]`:
+
+```console
+$ zan why-rebuild Tour.Extra
+Tour.Extra rebuilds because the option maxRecDepth is new
+  recorded: (not set)
+  current: 1000
+```
+
+## When the Mathlib download isn't used
+
+`zan cache get` downloads Mathlib already built, so that `lake build` doesn't build it on your machine. Each downloaded file matches one exact state of Mathlib: the text of the file, the files that it imports, and Mathlib's own `lean-toolchain` and `lake-manifest.json`. Lake builds a Mathlib file on your machine when:
+
+- You changed a file under `.lake/packages/mathlib`. That file, and every Mathlib file that imports it, no longer matches the download.
+- Your `lean-toolchain` names another version of Lean than Mathlib's. The download was built with Mathlib's version.
+- Mathlib is at a commit that the server has no build for.
+
+Here a project imports `Mathlib.Logic.Relation`, and someone added a comment to `Mathlib/Order/Defs/Prop.lean` inside `.lake/packages/mathlib`. `zan why-rebuild` follows the imports down to that file:
+
+```console
+$ zan why-rebuild Math
+Math may rebuild because an import may change:
+  Mathlib.Logic.Relation may rebuild because an import may change:
+    Mathlib.Order.Defs.Prop rebuilds because its depHash differs, and the recorded trace has no inputs, only the depHash, so zan cannot name the input that changed
+      recorded: d815effaa68de448
+      current: 69d0b4c537630ce6
+```
+
+The downloaded files keep only the final fingerprint, not the list of what went into it, so zan can tell that the fingerprint changed, but not which input changed it. Most of Mathlib imports this file, directly or through other files, so the download has nothing for those files either:
+
+```console
+$ zan cache get
+Got the Mathlib cache for 9,211 modules in 1m 21s: 990 files up to date
+warning: the cache server does not have 8,221 files. `lake build` builds these modules
+```
+
+Put the file back as it was, and `zan plan` shows every module up to date again.
+
+## Which versions of Lean
+
+zan 0.0.10 knows how Lake decides in Lean v4.32.0, v4.36.0, v4.37.0 and v4.38.0-rc2. With another version, `zan plan` and `zan why-rebuild` tell you that they can't answer, and `lake build` works as always. Here is the same project on v4.37.1:
+
+```console
+$ zan plan
+toolchain v4.37.1 (6be762c4573d467cf3159beda61a8e74cc269a36), 4 modules
+       0  build
+       0  restore
+       0  may build
+       0  mismatch
+       4  unknown
+       0  up to date
+The plan is not exact: 4 modules are unknown (4 untested-lake). Lake decides for these.
+unknown: Tour: zan does not compute traces for Lake v4.37.1
+unknown: Tour.Basic: zan does not compute traces for Lake v4.37.1
+unknown: Tour.Extra: zan does not compute traces for Lake v4.37.1
+unknown: Tour.Lemmas: zan does not compute traces for Lake v4.37.1
+```
+
+## How it works
+
+For each file, Lake computes a trace: a fingerprint of everything that goes into the build. It mixes the text of the file, the version of Lean, the options, and the built results of the files that it imports. After a build, Lake writes the trace next to the built file, in a file that ends in `.trace` under `.lake/build`. On the next `lake build`, it computes the trace again and compares it with the one on disk. If they are equal and the built files are there, Lake uses them. If not, it builds the file and writes the new trace. Because the trace has the built results of the imports and not their text, a comment in an import builds only that import. zan computes the same traces as Lake, which is how `zan plan` and `zan why-rebuild` can answer without building anything.
