@@ -22,38 +22,20 @@ This tells you which version is in use and which file decided it. If zan is righ
 
 ## Lake builds all of Mathlib
 
-Stop it with Ctrl+C and run `lake exe cache get`. See [Use Mathlib](/docs/guides/mathlib#if-lake-starts-to-build-mathlib).
+Stop it with Ctrl+C and run `zan cache get`. Next time, build with `zan build`, which stops before Lake starts on Mathlib. On Windows, it only warns for now. See [Use Mathlib](/docs/guides/mathlib#if-lake-starts-to-build-mathlib).
 
 ## Lake builds a module again
 
 Ask zan why. Give the name of the module, as you write it after `import`:
 
 ```console
-$ zan why-rebuild Planproj.Basic
-Planproj.Basic rebuilds because the option maxRecDepth is new
+$ zan why-rebuild Tour.Extra
+Tour.Extra rebuilds because the option maxRecDepth is new
   recorded: (not set)
-  current: 600
+  current: 1000
 ```
 
-Here someone added `maxRecDepth = 600` to the lakefile. zan names one cause: the version of Lean, the source file, or an option. When the cause is in a module that this one imports, it shows the chain:
-
-```console
-$ zan why-rebuild Planproj.A
-Planproj.A may rebuild because an import may change:
-  Planproj.B may rebuild because an import may change:
-    Planproj.C rebuilds because its source file changed (Planproj/C.lean, modified 0 seconds ago)
-      recorded: 53bd386f0d6ffcc4
-      current: 5cfa38a0ae9b9fa3
-```
-
-[Why did Lean rebuild that?](/docs/guides/rebuilds) says more about what makes Lake build a file again. When nothing changed, it says `Planproj.Basic is up to date.` For a file that came from the Mathlib download, zan can say that it changed, but not which input. `zan why-rebuild` uses no network and changes nothing.
-
-zan 0.0.10 knows how Lake works in Lean v4.32.0, v4.36.0, v4.37.0 and v4.38.0-rc2. With another version, it tells you that it can't answer:
-
-```console
-$ zan why-rebuild Planproj.Basic
-zan does not know if Planproj.Basic rebuilds: zan does not compute traces for Lake v4.37.1
-```
+Here someone added `maxRecDepth = 1000` to the lakefile. When the cause is in a module that this one imports, zan shows the chain down to the file that changed. `zan why-rebuild` uses no network and changes nothing. [Why did Lean rebuild that?](/docs/guides/rebuilds) explains what makes Lake build a file again, and which versions of Lean zan knows.
 
 ## `unknown module prefix 'Mathlib'`
 

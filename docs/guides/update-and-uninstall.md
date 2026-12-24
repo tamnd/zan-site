@@ -10,6 +10,8 @@ zan self update
 
 If you installed zan with Homebrew, run `brew upgrade zan` instead. With Scoop, run `scoop update zan`. With Cargo, run `cargo install zan --locked`, then `zan self install`. With Docker, run `docker pull ghcr.io/tamnd/zan`.
 
+If you had zan 0.0.10 or older, run `zan self install` once after the update. On a computer without elan, it makes the `elan` command that VS Code uses. See [Set up VS Code](/docs/guides/vscode).
+
 A new zan also knows the newest releases of Lean. If `zan toolchain list` doesn't show a release that came out this week, update zan.
 
 ## Remove

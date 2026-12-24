@@ -42,13 +42,10 @@
     <article>
       <h1>Z0211</h1>
       <p class="lede">A dependency will be built because --allow-build allows it.</p>
-<p><code>--allow-build</code> allowed a build of a dependency.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>A warning, not an error. You let Lake compile a library that should come from the Mathlib download, with <code>zan build --allow-build</code>, the <code>ZAN_ALLOW_BUILD</code> variable or <code>allow-build</code> in <code>zan.toml</code>. zan says so once for each library, and the build goes on.</p>
+<h2>How to fix it</h2>
+<p>Nothing, if you meant it. If not, remove the flag, the variable or the line in <code>zan.toml</code>, and run <code>zan cache get</code> before the next build. See <a href="/docs/reference/settings#allow-build">allow-build</a>.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

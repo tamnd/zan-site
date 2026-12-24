@@ -42,12 +42,15 @@
     <article>
       <h1>Z0206</h1>
       <p class="lede">An artifact that the build needs is not on disk.</p>
-<p>The Mathlib build comes in packed files, and zan unpacks them with the <code>leantar</code> program from your version of Lean. Your version of Lean doesn't have <code>leantar</code>. It comes with Lean versions from March 2026 and later.</p>
+<p>zan could not get the Mathlib build. The message says why:</p>
+<ul><li><code>the toolchain has no leantar at ...</code>: the Mathlib build comes in packed files, and zan unpacks them with the <code>leantar</code> program from your version of Lean. Versions of Lean from before March 2026 don't have it.</li><li><code>the cache server, or its mirror, does not have any of the N files, so zan got no file</code>: you set another server or a mirror, and it has none of the files.</li><li><code>Mathlib&#x27;s lake exe cache get failed</code>: zan couldn't work out the names of the files itself, so it ran Mathlib's own download, and that failed.</li></ul>
 <h2>How to fix it</h2>
-<p>Move the project to a newer Mathlib and Lean, then get the build again:</p>
+<p>For <code>leantar</code>, move the project to a newer Mathlib and Lean, then get the build again:</p>
 <div class="code" data-lang="sh"><pre><code>lake update
 lake exe cache get</code></pre></div>
 <p>See <a href="/docs/guides/mathlib#update-mathlib">Update Mathlib</a>.</p>
+<p>For a server or mirror, check <code>MATHLIB_CACHE_GET_URL</code>, <code>MATHLIB_CACHE_BASE_URL</code>, <code>MATHLIB_CACHE_FROM</code> and your mirrors, or unset them to use Mathlib's own server. See <a href="/docs/guides/mirror">Use a mirror</a>.</p>
+<p>When Mathlib's download fails, the lines it printed above the error say why. Fix that, then run <code>zan cache get</code> again.</p>
 <p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       

@@ -67,19 +67,19 @@ import Tour.Extra</code></pre></div>
 def triple (n : Nat) : Nat := 3 * n</code></pre></div>
 <p>Lake builds the file that changed, then the two files that depend on it. <code>Tour.Extra</code> doesn't import <code>Tour.Basic</code>, so Lake leaves it alone:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>lake build</span>
-<span class="line out">✔ [5/11] Built Tour.Basic (2.2s)</span>
-<span class="line out">✔ [7/11] Built Tour.Lemmas (1.5s)</span>
-<span class="line out">✔ [9/11] Built Tour (1.8s)</span>
+<span class="line out">✔ [5/11] Built Tour.Basic (2.5s)</span>
+<span class="line out">✔ [7/11] Built Tour.Lemmas (4.3s)</span>
+<span class="line out">✔ [9/11] Built Tour (2.3s)</span>
 <span class="line out">Build completed successfully (11 jobs).</span></code></pre></div>
 <p>Now add only a comment at the end of <code>Tour/Basic.lean</code>. The text changed, so Lake builds <code>Tour.Basic</code> again. But the result is the same as before, so the files that import it stay as they are:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>lake build</span>
-<span class="line out">✔ [5/11] Built Tour.Basic (1.5s)</span>
+<span class="line out">✔ [5/11] Built Tour.Basic (865ms)</span>
 <span class="line out">Build completed successfully (11 jobs).</span></code></pre></div>
 <p>This is why one edit can build many files, or just one. A file deep in the imports, which many files depend on, can build a large part of the project again.</p>
 <h2 id="see-what-lake-build-would-do">See what <code>lake build</code> would do<a class="anchor" href="#see-what-lake-build-would-do" aria-label="Link to this section">#</a></h2>
 <p><code>zan plan</code> shows what <code>lake build</code> would build, without running it. It changes nothing and uses no network. After the edit that added <code>triple</code>:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan plan</span>
-<span class="line out">toolchain v4.37.0 (8ace68f13a4e75a6379035dc8cb6366221ca8c1d), 4 modules</span>
+<span class="line out">toolchain v4.37.1 (6be762c4573d467cf3159beda61a8e74cc269a36), 4 modules</span>
 <span class="line out">       1  build</span>
 <span class="line out">       0  restore</span>
 <span class="line out">       2  may build</span>
@@ -109,6 +109,11 @@ def triple (n : Nat) : Nat := 3 * n</code></pre></div>
 <span class="line out">Tour.Extra rebuilds because the option maxRecDepth is new</span>
 <span class="line out">  recorded: (not set)</span>
 <span class="line out">  current: 1000</span></code></pre></div>
+<p>The option counts for every file, so <code>zan plan</code> then lists all four under "build". After a change of <code>lean-toolchain</code>, zan names the two versions of Lean:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan why-rebuild Tour.Basic</span>
+<span class="line out">Tour.Basic rebuilds because the Lean version changed from 4.37.1 to 4.37.0</span>
+<span class="line out">  recorded: Lean 4.37.1, commit 6be762c4573d467cf3159beda61a8e74cc269a36</span>
+<span class="line out">  current: Lean 4.37.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d</span></code></pre></div>
 <h2 id="when-the-mathlib-download-isn-t-used">When the Mathlib download isn't used<a class="anchor" href="#when-the-mathlib-download-isn-t-used" aria-label="Link to this section">#</a></h2>
 <p><code>zan cache get</code> downloads Mathlib already built, so that <code>lake build</code> doesn't build it on your machine. Each downloaded file matches one exact state of Mathlib: the text of the file, the files that it imports, and Mathlib's own <code>lean-toolchain</code> and <code>lake-manifest.json</code>. Lake builds a Mathlib file on your machine when:</p>
 <ul><li>You changed a file under <code>.lake/packages/mathlib</code>. That file, and every Mathlib file that imports it, no longer matches the download.</li><li>Your <code>lean-toolchain</code> names another version of Lean than Mathlib's. The download was built with Mathlib's version.</li><li>Mathlib is at a commit that the server has no build for.</li></ul>
@@ -117,28 +122,17 @@ def triple (n : Nat) : Nat := 3 * n</code></pre></div>
 <span class="line out">Math may rebuild because an import may change:</span>
 <span class="line out">  Mathlib.Logic.Relation may rebuild because an import may change:</span>
 <span class="line out">    Mathlib.Order.Defs.Prop rebuilds because its depHash differs, and the recorded trace has no inputs, only the depHash, so zan cannot name the input that changed</span>
-<span class="line out">      recorded: d815effaa68de448</span>
-<span class="line out">      current: 69d0b4c537630ce6</span></code></pre></div>
+<span class="line out">      recorded: 411e256bfe5f3286</span>
+<span class="line out">      current: ba24d90960ab4ca8</span></code></pre></div>
 <p>The downloaded files keep only the final fingerprint, not the list of what went into it, so zan can tell that the fingerprint changed, but not which input changed it. Most of Mathlib imports this file, directly or through other files, so the download has nothing for those files either:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan cache get</span>
-<span class="line out">Got the Mathlib cache for 9,211 modules in 1m 21s: 990 files up to date</span>
-<span class="line out">warning: the cache server does not have 8,221 files. `lake build` builds these modules</span></code></pre></div>
-<p>Put the file back as it was, and <code>zan plan</code> shows every module up to date again.</p>
+<span class="line out">Got the Mathlib cache for 990 of 9,211 modules in 1m 14s: 990 files up to date</span>
+<span class="line out">warning: the cache server does not have 8,221 files. `lake build` builds these modules, or run `zan cache get` again later to try once more</span></code></pre></div>
+<p><code>zan build</code> stops before Lake compiles the changed file, see <a href="/docs/guides/mathlib#build-with-zan-build">Build with <code>zan build</code></a>. Put the file back as it was, and the next build takes the old result again instead of compiling it.</p>
 <h2 id="which-versions-of-lean">Which versions of Lean<a class="anchor" href="#which-versions-of-lean" aria-label="Link to this section">#</a></h2>
-<p>zan 0.0.10 knows how Lake decides in Lean v4.32.0, v4.36.0, v4.37.0 and v4.38.0-rc2. With another version, <code>zan plan</code> and <code>zan why-rebuild</code> tell you that they can't answer, and <code>lake build</code> works as always. Here is the same project on v4.37.1:</p>
-<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan plan</span>
-<span class="line out">toolchain v4.37.1 (6be762c4573d467cf3159beda61a8e74cc269a36), 4 modules</span>
-<span class="line out">       0  build</span>
-<span class="line out">       0  restore</span>
-<span class="line out">       0  may build</span>
-<span class="line out">       0  mismatch</span>
-<span class="line out">       4  unknown</span>
-<span class="line out">       0  up to date</span>
-<span class="line out">The plan is not exact: 4 modules are unknown (4 untested-lake). Lake decides for these.</span>
-<span class="line out">unknown: Tour: zan does not compute traces for Lake v4.37.1</span>
-<span class="line out">unknown: Tour.Basic: zan does not compute traces for Lake v4.37.1</span>
-<span class="line out">unknown: Tour.Extra: zan does not compute traces for Lake v4.37.1</span>
-<span class="line out">unknown: Tour.Lemmas: zan does not compute traces for Lake v4.37.1</span></code></pre></div>
+<p>zan 0.0.11 knows how Lake decides in each release of Lean from v4.32.0 to v4.37.1, and in v4.38.0-rc2. It doesn't know the other release candidates. With another version, <code>zan plan</code> and <code>zan why-rebuild</code> tell you that they can't answer, and <code>lake build</code> works as always. Here is the same project on v4.38.0-rc1:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan why-rebuild Tour.Basic</span>
+<span class="line out">zan does not know if Tour.Basic rebuilds: zan does not compute traces for Lake v4.38.0-rc1</span></code></pre></div>
 <h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works" aria-label="Link to this section">#</a></h2>
 <p>For each file, Lake computes a trace: a fingerprint of everything that goes into the build. It mixes the text of the file, the version of Lean, the options, and the built results of the files that it imports. After a build, Lake writes the trace next to the built file, in a file that ends in <code>.trace</code> under <code>.lake/build</code>. On the next <code>lake build</code>, it computes the trace again and compares it with the one on disk. If they are equal and the built files are there, Lake uses them. If not, it builds the file and writes the new trace. Because the trace has the built results of the imports and not their text, a comment in an import builds only that import. zan computes the same traces as Lake, which is how <code>zan plan</code> and <code>zan why-rebuild</code> can answer without building anything.</p>
       <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/guides/vscode"><span>Previous</span>Set up VS Code</a><a class="next" href="/docs/guides/github-actions"><span>Next</span>Check your project on GitHub</a></nav>

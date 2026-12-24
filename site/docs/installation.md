@@ -8,6 +8,8 @@ You need [Git](https://git-scm.com) and about 5 GB of free disk space for zan an
 curl -LsSf https://zan.tamnd.com/install.sh | sh
 ```
 
+The installer puts `zan`, `lean` and `lake` in `~/.local/bin`. On a computer without elan, it also adds `elan`, which VS Code uses. If you have elan, see [Coming from elan and Lake](/docs/guides/elan).
+
 ## Windows
 
 In PowerShell:
@@ -18,7 +20,7 @@ powershell -ExecutionPolicy ByPass -c "irm https://zan.tamnd.com/install.ps1 | i
 
 Keep your projects in a folder with a short path. Lean and Lake fail on paths over 260 characters, and the Windows setting `LongPathsEnabled` doesn't change that. `zan doctor` warns you when a project's path is too long.
 
-To install one version of zan, put the version in the link, for example `https://zan.tamnd.com/0.0.10/install.sh` or `https://zan.tamnd.com/0.0.10/install.ps1`.
+To install one version of zan, put the version in the link, for example `https://zan.tamnd.com/0.0.11/install.sh` or `https://zan.tamnd.com/0.0.11/install.ps1`.
 
 ## Check that it works
 
@@ -26,7 +28,7 @@ Open a new terminal and run:
 
 ```console
 $ zan --version
-zan 0.0.10
+zan 0.0.11
 ```
 
 If something looks different, see [Fix a problem](/docs/guides/troubleshooting).

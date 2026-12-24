@@ -11,6 +11,8 @@ Add `--help` to any command to see all its options. zan also lists commands that
 | `zan new <name>` | Create a project in a new folder |
 | `zan new --mathlib <name>` | Create a project with Mathlib |
 | `zan init` | Make the current folder a project |
+| `zan build` | Check that Lake won't compile Mathlib, then run `lake build`. On Windows, it only warns. See [Use Mathlib](/docs/guides/mathlib#build-with-zan-build) |
+| `zan build --allow-build=<name>` | The same, but let Lake compile this library |
 | `zan cache get` | Download the finished build of Mathlib |
 | `zan cache get --needed` | Download only the part of Mathlib that the project imports, for CI |
 
@@ -71,6 +73,16 @@ See [Sync a project](/docs/guides/sync).
 | `zan gc --keep-days <days>` | Keep what was used in the last days, not the last 30 |
 | `zan cache dir` | Show where zan keeps its files |
 | `zan cache clean` | Remove everything zan downloaded |
+
+## zan itself
+
+| Command | What it does |
+| --- | --- |
+| `zan self update` | Update zan. See [Update or remove zan](/docs/guides/update-and-uninstall) |
+| `zan self install` | Make the `lean` and `lake` commands next to zan, and `elan` if elan isn't installed |
+| `zan self install --as-elan` | Also take the place of elan, so that VS Code uses zan. See [Set up VS Code](/docs/guides/vscode#if-you-also-have-elan) |
+| `zan elan restore` | Give the names that `--as-elan` took back to elan |
+| `zan self uninstall` | Remove zan |
 
 ## Help
 

@@ -42,13 +42,13 @@
     <article>
       <h1>Z0201</h1>
       <p class="lede">zan refuses to compile modules that should come from the cache.</p>
-<p>zan refuses to compile modules of a dependency that has a remote cache.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p><code>zan build</code> stopped before Lake started, because Lake would compile a file of Mathlib, or of a library that Mathlib uses, that should come from the Mathlib download. The <code>cause:</code> line names the first file and why it doesn't match the download.</p>
+<h2>How to fix it</h2>
+<p>If you haven't downloaded the Mathlib build, or Mathlib moved to another commit, get the download, then build again:</p>
+<div class="code" data-lang="sh"><pre><code>zan cache get
+zan build</code></pre></div>
+<p>If you changed a file under <code>.lake/packages</code>, put it back. To let Lake compile it anyway, run <code>zan build --allow-build=mathlib</code>, with the library name from the message. See <a href="/docs/guides/mathlib#build-with-zan-build">Build with <code>zan build</code></a>.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       
