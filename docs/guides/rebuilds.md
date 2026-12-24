@@ -176,10 +176,6 @@ zan reads the same files and computes the same fingerprints as Lake, without run
 
 When zan isn't sure, it says so. It puts the file under "may build" or "unknown", and says `The plan is not exact`. Lake then decides as always. `zan build` stops only for files that zan is sure Lake would compile.
 
-We check zan against the real Lake on GitHub Actions. Each number below comes from one run, and you can open it:
-
-- [Run 51340140998](https://github.com/tamnd/zan/actions/runs/51340140998): a project with Mathlib v4.37.1 from the download. For each of the 9,211 modules of Mathlib and the libraries it uses, zan computed the same fingerprint as the download. `zan plan` said that all 9,211 are up to date, and `lake build` then built none of them.
-- [Run 51425693575](https://github.com/tamnd/zan/actions/runs/51425693575): 1,000 scripts of random edits with Lean v4.37.1, on a small project with several libraries and on Batteries. After each script, zan said if there was anything to build, and then the real `lake build` ran. They agreed in 833 scripts and disagreed in none. In the other 167, zan said that it can't tell, 93 of them because zan doesn't plan the link of a program yet. In a few scripts with `precompileModules` or `needs` in the lakefile, zan named other files to build than Lake did. zan 0.0.11 has the fixes.
-- [Run 51443330439](https://github.com/tamnd/zan/actions/runs/51443330439): 250 such scripts. zan said "build" for 2,093 modules. Lake built every one of them that it reached, 2,044 in all. It stopped at an error before it got to the other 49.
+We check zan against the real Lake on GitHub Actions. In [run 51340140998](https://github.com/tamnd/zan/actions/runs/51340140998), a project used Mathlib v4.37.1 from the download. For each of the 9,211 modules of Mathlib and the libraries it uses, zan computed the same fingerprint as the download. `zan plan` said that all 9,211 are up to date, and `lake build` then built none of them.
 
 If you find a project where `zan plan` and `lake build` disagree, please [open an issue](https://github.com/tamnd/zan/issues) with the output of both.
