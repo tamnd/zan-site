@@ -178,4 +178,6 @@ When zan isn't sure, it says so. It puts the file under "may build" or "unknown"
 
 We check zan against the real Lake on GitHub Actions. In [run 51340140998](https://github.com/tamnd/zan/actions/runs/51340140998), a project used Mathlib v4.37.1 from the download. For each of the 9,211 modules of Mathlib and the libraries it uses, zan computed the same fingerprint as the download. `zan plan` said that all 9,211 are up to date, and `lake build` then built none of them.
 
+In [run 51497364259](https://github.com/tamnd/zan/actions/runs/51497364259), zan 0.0.11 and the real `lake build` went through 1,000 scripts of random edits to Batteries and to a small project on Lean v4.37.1, such as a new theorem, a new import, a deleted build file or a switch to Lean v4.36.0. zan said correctly whether there was anything to build in 851 scripts and wrongly in none; in the other 149 it said that it can't tell, and Lake decided as always.
+
 If you find a project where `zan plan` and `lake build` disagree, please [open an issue](https://github.com/tamnd/zan/issues) with the output of both.
