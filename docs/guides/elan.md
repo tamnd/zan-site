@@ -23,7 +23,7 @@ That's all. There is nothing to convert. zan finds the versions of Lean that ela
 
 - `lean`, `lake` and the `lean-toolchain` file.
 - `lakefile.toml`, `lakefile.lean` and `lake-manifest.json`. zan writes them in the format of Lake.
-- VS Code and the Lean extension.
+- VS Code and the Lean extension. With elan installed, VS Code keeps using elan until you run `zan self install --as-elan`. See [Set up VS Code](/docs/guides/vscode#if-you-also-have-elan).
 - Your colleagues and your CI. They don't need zan, because the project files are the same with zan, elan and Lake.
 
 ## elan commands
@@ -60,7 +60,7 @@ Both programs provide `lean` and `lake`. Your terminal runs the one it finds fir
 
 ## Go back
 
-[Remove zan](/docs/guides/update-and-uninstall#remove). elan takes over again, and your projects need no change.
+[Remove zan](/docs/guides/update-and-uninstall#remove). elan takes over again, and your projects need no change. If you ran `zan self install --as-elan`, `zan self uninstall` gives each file back to elan. To keep zan and give the names back, run `zan elan restore`.
 
 ## Good to know
 

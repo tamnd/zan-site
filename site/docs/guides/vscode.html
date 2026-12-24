@@ -46,7 +46,15 @@
 <div class="code" data-lang="sh"><pre><code>cd hello
 code .</code></pre></div>
 <ol><li>Open a <code>.lean</code> file. Click at the end of a line in a proof, and the panel on the right shows the current goal.</li></ol>
-<p>The extension uses the <code>lean</code> and <code>lake</code> commands from zan. There are no settings to change.</p>
+<p>The extension runs the <code>lean</code>, <code>lake</code> and <code>elan</code> commands. zan answers all three, so there are no settings to change. On a computer without elan, the installer of zan also makes the <code>elan</code> command:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>elan --version</span>
+<span class="line out">elan 4.5.0 (zan 0.0.11)</span></code></pre></div>
+<h2 id="if-you-also-have-elan">If you also have elan<a class="anchor" href="#if-you-also-have-elan" aria-label="Link to this section">#</a></h2>
+<p>When elan is installed, zan doesn't change it, and VS Code keeps using elan. To let VS Code use zan instead, run:</p>
+<div class="code" data-lang="sh"><pre><code>zan self install --as-elan</code></pre></div>
+<p>zan puts itself at the names in <code>~/.elan/bin</code> and keeps the files of elan. <code>zan elan restore</code> gives them back. On Linux and macOS, the installer can do the same when you install zan:</p>
+<div class="code" data-lang="sh"><pre><code>curl -LsSf https://zan.tamnd.com/install.sh | sh -s -- --as-elan</code></pre></div>
+<p>If you installed zan 0.0.10 or older, run <code>zan self install</code> once after the update, so that zan makes <code>elan</code> too.</p>
 <h2 id="open-the-project-folder">Open the project folder<a class="anchor" href="#open-the-project-folder" aria-label="Link to this section">#</a></h2>
 <p>Always open the folder that contains <code>lean-toolchain</code>, not a single file or a folder above it. Otherwise the extension can't tell which version of Lean to use, and imports fail.</p>
 <h2 id="if-the-extension-can-t-find-lean">If the extension can't find Lean<a class="anchor" href="#if-the-extension-can-t-find-lean" aria-label="Link to this section">#</a></h2>
@@ -54,11 +62,16 @@ code .</code></pre></div>
 <p>To see what the extension found, press Ctrl+Shift+P (Cmd+Shift+P on a Mac) and run <strong>Lean 4: Troubleshooting: Show Setup Information</strong>.</p>
 <h2 id="if-the-first-file-is-slow">If the first file is slow<a class="anchor" href="#if-the-first-file-is-slow" aria-label="Link to this section">#</a></h2>
 <p>A file that imports Mathlib needs the finished build. Run <code>lake exe cache get</code> in the project, then use <strong>Lean 4: Server: Restart File</strong>.</p>
+<h2 id="lean-s-own-files-are-read-only">Lean's own files are read-only<a class="anchor" href="#lean-s-own-files-are-read-only" aria-label="Link to this section">#</a></h2>
+<p>Go to Definition can open a file of Lean itself, such as <code>Init/Data/Nat/Basic.lean</code>. zan keeps these files read-only, because all your projects share them. If you type in such a file and save, VS Code says:</p>
+<div class="code"><pre><code>Failed to save &#x27;Basic.lean&#x27;: File is read-only. Select &#x27;Overwrite&#x27; to attempt to make it writeable.</code></pre></div>
+<p>Don't select <strong>Overwrite</strong>. It changes the file in zan's store, and every version of Lean that has the same file gets the change. To stop VS Code from taking any typing in these files, add this to your VS Code settings:</p>
+<div class="code" data-lang="json"><pre><code>&quot;files.readonlyFromPermissions&quot;: true</code></pre></div>
       <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/guides/upgrade"><span>Previous</span>Move to a newer Mathlib</a><a class="next" href="/docs/guides/rebuilds"><span>Next</span>Why did Lean rebuild that?</a></nav>
       <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/guides/vscode.md">Edit this page on GitHub</a></p>
     </article>
   </main>
-  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#open-the-project-folder">Open the project folder</a></li><li class="l2"><a href="#if-the-extension-can-t-find-lean">If the extension can&#x27;t find Lean</a></li><li class="l2"><a href="#if-the-first-file-is-slow">If the first file is slow</a></li></ul></aside>
+  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#if-you-also-have-elan">If you also have elan</a></li><li class="l2"><a href="#open-the-project-folder">Open the project folder</a></li><li class="l2"><a href="#if-the-extension-can-t-find-lean">If the extension can&#x27;t find Lean</a></li><li class="l2"><a href="#if-the-first-file-is-slow">If the first file is slow</a></li><li class="l2"><a href="#lean-s-own-files-are-read-only">Lean&#x27;s own files are read-only</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="bar">

@@ -67,14 +67,32 @@ lake build</code></pre></div>
 <p>In the project folder:</p>
 <div class="code" data-lang="sh"><pre><code>zan upgrade</code></pre></div>
 <p>zan moves the project to the newest Mathlib and the version of Lean that it needs, downloads the finished build and runs <code>lake build</code>. If something fails, zan puts the old files back. See <a href="/docs/guides/upgrade">Move to a newer Mathlib</a>.</p>
+<h2 id="build-with-zan-build">Build with <code>zan build</code><a class="anchor" href="#build-with-zan-build" aria-label="Link to this section">#</a></h2>
+<p><code>zan build</code> runs <code>lake build</code>, but first it checks that Lake won't compile Mathlib, or a library that Mathlib uses, when that code should come from the download. Use it in place of <code>lake build</code>:</p>
+<div class="code" data-lang="sh"><pre><code>zan build</code></pre></div>
+<p>When the download covers Mathlib, you see Lake's usual output. Here someone added a comment to <code>Mathlib/Order/Defs/Prop.lean</code> inside <code>.lake/packages/mathlib</code>. The download no longer matches that file, so Lake would compile it. zan stops before Lake starts:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan build</span>
+<span class="line out">error[Z0201]: Refusing to compile 1 module of `mathlib` that should come from the cache</span>
+<span class="line out">  Lake can also compile up to 1 more modules of `mathlib` that import them</span>
+<span class="line out">  cause: Mathlib.Order.Defs.Prop compiles because its depHash differs, and the recorded trace has no inputs, only the depHash, so zan cannot name the input that changed</span>
+<span class="line out">hint: Run `zan build --allow-build=mathlib` to compile them</span>
+<span class="line out">hint: Add `allow-build = [&quot;mathlib&quot;]` to ~/math/zan.toml to allow this in each build, or set `ZAN_BUILD_GATE=0` to turn the build gate off</span></code></pre></div>
+<p>When the download is missing, <code>zan cache get</code> fixes this. Here the change is your own, so put the file back, or let Lake compile it this once:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan build --allow-build=mathlib</span>
+<span class="line out">warning[Z0211]: Lake compiles 1 module of `mathlib` that should come from the cache, because `--allow-build` allows it</span>
+<span class="line out">warning: mathlib: repository has local changes:</span>
+<span class="line out">  ~/math/.lake/packages/mathlib</span>
+<span class="line out">✔ [311/317] Built Mathlib.Order.Defs.Prop (9.7s)</span></code></pre></div>
+<p>To allow it in every build, see <a href="/docs/reference/settings#allow-build"><code>allow-build</code></a>. <code>zan build</code> checks only projects that use Mathlib. In other projects it just runs <code>lake build</code>.</p>
+<p>On Windows, zan can't check the build yet. It warns with <code>zan cannot check this build on Windows</code> and then runs Lake, so watch for the lines below.</p>
 <h2 id="if-lake-starts-to-build-mathlib">If Lake starts to build Mathlib<a class="anchor" href="#if-lake-starts-to-build-mathlib" aria-label="Link to this section">#</a></h2>
-<p>You will see many lines like <code>✔ [512/18451] Built Mathlib.Algebra.Group.Defs (3.1s)</code>. Press Ctrl+C, run <code>zan cache get</code>, and build again.</p>
+<p>You will see many lines like <code>✔ [512/18451] Built Mathlib.Algebra.Group.Defs (3.1s)</code>. Press Ctrl+C, run <code>zan cache get</code>, and build again. <code>zan build</code> stops before this happens, except on Windows.</p>
 <p>If that doesn't help, the version of Lean and the version of Mathlib may not match. Run <code>zan update</code> and then <code>zan cache get</code>.</p>
       <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/first-steps"><span>Previous</span>Your first project</a><a class="next" href="/docs/guides/toolchains"><span>Next</span>Choose a Lean version</a></nav>
       <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/guides/mathlib.md">Edit this page on GitHub</a></p>
     </article>
   </main>
-  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#start-a-new-project">Start a new project</a></li><li class="l2"><a href="#open-a-project-you-have">Open a project you have</a></li><li class="l2"><a href="#update-mathlib">Update Mathlib</a></li><li class="l2"><a href="#if-lake-starts-to-build-mathlib">If Lake starts to build Mathlib</a></li></ul></aside>
+  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#start-a-new-project">Start a new project</a></li><li class="l2"><a href="#open-a-project-you-have">Open a project you have</a></li><li class="l2"><a href="#update-mathlib">Update Mathlib</a></li><li class="l2"><a href="#build-with-zan-build">Build with zan build</a></li><li class="l2"><a href="#if-lake-starts-to-build-mathlib">If Lake starts to build Mathlib</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="bar">

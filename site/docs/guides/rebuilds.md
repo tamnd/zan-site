@@ -45,9 +45,9 @@ Lake builds the file that changed, then the two files that depend on it. `Tour.E
 
 ```console
 $ lake build
-✔ [5/11] Built Tour.Basic (2.2s)
-✔ [7/11] Built Tour.Lemmas (1.5s)
-✔ [9/11] Built Tour (1.8s)
+✔ [5/11] Built Tour.Basic (2.5s)
+✔ [7/11] Built Tour.Lemmas (4.3s)
+✔ [9/11] Built Tour (2.3s)
 Build completed successfully (11 jobs).
 ```
 
@@ -55,7 +55,7 @@ Now add only a comment at the end of `Tour/Basic.lean`. The text changed, so Lak
 
 ```console
 $ lake build
-✔ [5/11] Built Tour.Basic (1.5s)
+✔ [5/11] Built Tour.Basic (865ms)
 Build completed successfully (11 jobs).
 ```
 
@@ -67,7 +67,7 @@ This is why one edit can build many files, or just one. A file deep in the impor
 
 ```console
 $ zan plan
-toolchain v4.37.0 (8ace68f13a4e75a6379035dc8cb6366221ca8c1d), 4 modules
+toolchain v4.37.1 (6be762c4573d467cf3159beda61a8e74cc269a36), 4 modules
        1  build
        0  restore
        2  may build
@@ -113,6 +113,15 @@ Tour.Extra rebuilds because the option maxRecDepth is new
   current: 1000
 ```
 
+The option counts for every file, so `zan plan` then lists all four under "build". After a change of `lean-toolchain`, zan names the two versions of Lean:
+
+```console
+$ zan why-rebuild Tour.Basic
+Tour.Basic rebuilds because the Lean version changed from 4.37.1 to 4.37.0
+  recorded: Lean 4.37.1, commit 6be762c4573d467cf3159beda61a8e74cc269a36
+  current: Lean 4.37.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d
+```
+
 ## When the Mathlib download isn't used
 
 `zan cache get` downloads Mathlib already built, so that `lake build` doesn't build it on your machine. Each downloaded file matches one exact state of Mathlib: the text of the file, the files that it imports, and Mathlib's own `lean-toolchain` and `lake-manifest.json`. Lake builds a Mathlib file on your machine when:
@@ -128,38 +137,27 @@ $ zan why-rebuild Math
 Math may rebuild because an import may change:
   Mathlib.Logic.Relation may rebuild because an import may change:
     Mathlib.Order.Defs.Prop rebuilds because its depHash differs, and the recorded trace has no inputs, only the depHash, so zan cannot name the input that changed
-      recorded: d815effaa68de448
-      current: 69d0b4c537630ce6
+      recorded: 411e256bfe5f3286
+      current: ba24d90960ab4ca8
 ```
 
 The downloaded files keep only the final fingerprint, not the list of what went into it, so zan can tell that the fingerprint changed, but not which input changed it. Most of Mathlib imports this file, directly or through other files, so the download has nothing for those files either:
 
 ```console
 $ zan cache get
-Got the Mathlib cache for 9,211 modules in 1m 21s: 990 files up to date
-warning: the cache server does not have 8,221 files. `lake build` builds these modules
+Got the Mathlib cache for 990 of 9,211 modules in 1m 14s: 990 files up to date
+warning: the cache server does not have 8,221 files. `lake build` builds these modules, or run `zan cache get` again later to try once more
 ```
 
-Put the file back as it was, and `zan plan` shows every module up to date again.
+`zan build` stops before Lake compiles the changed file, see [Build with `zan build`](/docs/guides/mathlib#build-with-zan-build). Put the file back as it was, and the next build takes the old result again instead of compiling it.
 
 ## Which versions of Lean
 
-zan 0.0.10 knows how Lake decides in Lean v4.32.0, v4.36.0, v4.37.0 and v4.38.0-rc2. With another version, `zan plan` and `zan why-rebuild` tell you that they can't answer, and `lake build` works as always. Here is the same project on v4.37.1:
+zan 0.0.11 knows how Lake decides in each release of Lean from v4.32.0 to v4.37.1, and in v4.38.0-rc2. It doesn't know the other release candidates. With another version, `zan plan` and `zan why-rebuild` tell you that they can't answer, and `lake build` works as always. Here is the same project on v4.38.0-rc1:
 
 ```console
-$ zan plan
-toolchain v4.37.1 (6be762c4573d467cf3159beda61a8e74cc269a36), 4 modules
-       0  build
-       0  restore
-       0  may build
-       0  mismatch
-       4  unknown
-       0  up to date
-The plan is not exact: 4 modules are unknown (4 untested-lake). Lake decides for these.
-unknown: Tour: zan does not compute traces for Lake v4.37.1
-unknown: Tour.Basic: zan does not compute traces for Lake v4.37.1
-unknown: Tour.Extra: zan does not compute traces for Lake v4.37.1
-unknown: Tour.Lemmas: zan does not compute traces for Lake v4.37.1
+$ zan why-rebuild Tour.Basic
+zan does not know if Tour.Basic rebuilds: zan does not compute traces for Lake v4.38.0-rc1
 ```
 
 ## How it works

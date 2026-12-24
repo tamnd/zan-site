@@ -252,6 +252,12 @@
   "doc": "A file of a package is not as in its pin, or a build file is not as in its trace."
  },
  {
+  "code": "Z0320",
+  "level": "error",
+  "summary": "Lake changes the packages first, so zan cannot tell what it builds",
+  "doc": "Lake changes the files of a package before it builds, so the files on the disk do not say what it builds."
+ },
+ {
   "code": "Z0401",
   "level": "error",
   "summary": "No set of versions satisfies the requirements",
@@ -393,7 +399,7 @@
   "code": "Z0513",
   "level": "warning",
   "summary": "Old files were in use during a tree swap",
-  "doc": "On Windows, old files were in use during a tree swap."
+  "doc": "Old files were in use, so zan could not remove them. A later run removes them."
  },
  {
   "code": "Z0514",
@@ -441,19 +447,19 @@
   "code": "Z0604",
   "level": "warning",
   "summary": "A pool worker was replaced",
-  "doc": "A pool worker used too much memory or crashed, and zan replaced it."
+  "doc": "A pool worker used too much memory or crashed, and zan replaced it. Reserved for the worker pool; zan does not give it yet."
  },
  {
   "code": "Z0605",
   "level": "error",
-  "summary": "The pool cannot start the workers within the memory limit",
-  "doc": "The pool cannot start the workers within `--mem`."
+  "summary": "The worker pool cannot start its workers within the memory limit",
+  "doc": "The worker pool cannot start its workers within the memory limit. Reserved for the worker pool; zan does not give it yet."
  },
  {
   "code": "Z0606",
   "level": "warning",
   "summary": "The editor expects a dump-state schema that zan does not know",
-  "doc": "The editor extension expects a `dump-state` schema that zan does not know."
+  "doc": "The editor extension expects a `dump-state` schema that zan does not know. Reserved; zan does not give it yet."
  },
  {
   "code": "Z0901",

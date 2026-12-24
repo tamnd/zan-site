@@ -44,6 +44,7 @@
       <h2 id="update">Update<a class="anchor" href="#update" aria-label="Link to this section">#</a></h2>
 <div class="code" data-lang="sh"><pre><code>zan self update</code></pre></div>
 <p>If you installed zan with Homebrew, run <code>brew upgrade zan</code> instead. With Scoop, run <code>scoop update zan</code>. With Cargo, run <code>cargo install zan --locked</code>, then <code>zan self install</code>. With Docker, run <code>docker pull ghcr.io/tamnd/zan</code>.</p>
+<p>If you had zan 0.0.10 or older, run <code>zan self install</code> once after the update. On a computer without elan, it makes the <code>elan</code> command that VS Code uses. See <a href="/docs/guides/vscode">Set up VS Code</a>.</p>
 <p>A new zan also knows the newest releases of Lean. If <code>zan toolchain list</code> doesn't show a release that came out this week, update zan.</p>
 <h2 id="remove">Remove<a class="anchor" href="#remove" aria-label="Link to this section">#</a></h2>
 <p>This removes zan, the versions of Lean it installed, and its settings:</p>

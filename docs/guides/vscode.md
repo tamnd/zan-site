@@ -15,7 +15,28 @@ code .
 
 4. Open a `.lean` file. Click at the end of a line in a proof, and the panel on the right shows the current goal.
 
-The extension uses the `lean` and `lake` commands from zan. There are no settings to change.
+The extension runs the `lean`, `lake` and `elan` commands. zan answers all three, so there are no settings to change. On a computer without elan, the installer of zan also makes the `elan` command:
+
+```console
+$ elan --version
+elan 4.5.0 (zan 0.0.11)
+```
+
+## If you also have elan
+
+When elan is installed, zan doesn't change it, and VS Code keeps using elan. To let VS Code use zan instead, run:
+
+```sh
+zan self install --as-elan
+```
+
+zan puts itself at the names in `~/.elan/bin` and keeps the files of elan. `zan elan restore` gives them back. On Linux and macOS, the installer can do the same when you install zan:
+
+```sh
+curl -LsSf https://zan.tamnd.com/install.sh | sh -s -- --as-elan
+```
+
+If you installed zan 0.0.10 or older, run `zan self install` once after the update, so that zan makes `elan` too.
 
 ## Open the project folder
 
@@ -30,3 +51,17 @@ To see what the extension found, press Ctrl+Shift+P (Cmd+Shift+P on a Mac) and r
 ## If the first file is slow
 
 A file that imports Mathlib needs the finished build. Run `lake exe cache get` in the project, then use **Lean 4: Server: Restart File**.
+
+## Lean's own files are read-only
+
+Go to Definition can open a file of Lean itself, such as `Init/Data/Nat/Basic.lean`. zan keeps these files read-only, because all your projects share them. If you type in such a file and save, VS Code says:
+
+```
+Failed to save 'Basic.lean': File is read-only. Select 'Overwrite' to attempt to make it writeable.
+```
+
+Don't select **Overwrite**. It changes the file in zan's store, and every version of Lean that has the same file gets the change. To stop VS Code from taking any typing in these files, add this to your VS Code settings:
+
+```json
+"files.readonlyFromPermissions": true
+```

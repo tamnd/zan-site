@@ -18,6 +18,9 @@ zan works without any settings. If you need to change something, set one of thes
 | `ZAN_CA_BUNDLE` | A certificate file, for networks with their own certificates |
 | `ZAN_HTTP_TIMEOUT` | Seconds to wait for a server that doesn't answer. The default is 30 |
 | `ZAN_LOCK_TIMEOUT` | How long to wait when another zan command uses the same files. Give seconds, or a number with `s`, `m` or `h`, for example `90s` or `30m`. `0` means don't wait. The default is 10 minutes |
+| `ZAN_ALLOW_BUILD` | Let `zan build` compile these libraries, for example `mathlib` or `mathlib,aesop`. `all` means every library. See [below](#allow-build) |
+| `ZAN_BUILD_GATE` | Set to `0` to turn off the check of `zan build`, so that Lake compiles whatever it must. See [below](#allow-build) |
+| `ZAN_TRACE_INDEX` | Preview, on Linux and macOS: set to `1` to let `zan plan` keep what it found in `.lake/zan-trace-index` and reuse it for the files that didn't change. `zan plan --no-index` ignores the index |
 | `ZAN_NO_PROGRESS` | Set to `1` to hide progress bars |
 | `ZAN_NO_SYNC` | Set to `1` to make `zan toolchain install` faster on a machine that you throw away after the job. See [below](#zan-no-sync) |
 | `NO_COLOR` | Set to `1` for output without colour |
@@ -43,6 +46,18 @@ ZAN_NO_SYNC=1 zan toolchain install stable
 ```
 
 Don't set it on your own computer.
+
+## `allow-build`
+
+`zan build` stops before Lake compiles a library that should come from the Mathlib download. On Windows, it only warns for now. See [Use Mathlib](/docs/guides/mathlib#build-with-zan-build). To let Lake compile a library in every build of a project, put a `zan.toml` file next to the lakefile:
+
+```toml
+allow-build = ["mathlib"]
+```
+
+`["all"]` lets Lake compile every library. A `zan.toml` in the settings folder (see below) does the same for all your projects. For one run, use `zan build --allow-build=mathlib`. The flag and `ZAN_ALLOW_BUILD` come first, then the `zan.toml` of the project, then your own.
+
+`ZAN_BUILD_GATE=0` turns the check off for everything. Lake then compiles what it must, which for all of Mathlib takes hours. `zan doctor` warns while it is set.
 
 ## Where things are
 

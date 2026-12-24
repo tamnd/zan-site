@@ -103,6 +103,21 @@ fix = """
 Check that you are online, for example by opening a web page. On a network that needs a proxy, set `HTTPS_PROXY` to its address. `zan doctor` shows the proxy variables that zan sees, and `zan doctor --network` checks each server that zan downloads from. Then run the command again.
 """
 
+[Z0201]
+what = """
+`zan build` stopped before Lake started, because Lake would compile a file of Mathlib, or of a library that Mathlib uses, that should come from the Mathlib download. The `cause:` line names the first file and why it doesn't match the download.
+"""
+fix = """
+If you haven't downloaded the Mathlib build, or Mathlib moved to another commit, get the download, then build again:
+
+```sh
+zan cache get
+zan build
+```
+
+If you changed a file under `.lake/packages`, put it back. To let Lake compile it anyway, run `zan build --allow-build=mathlib`, with the library name from the message. See [Build with `zan build`](/docs/guides/mathlib#build-with-zan-build).
+"""
+
 [Z0203]
 what = """
 A Lean file imports a module that zan can't find in the project or in its packages. zan checks the imports when it gets the Mathlib build for the files you name.
@@ -121,10 +136,14 @@ Remove one of the imports in the circle. If both files need the same definitions
 
 [Z0206]
 what = """
-The Mathlib build comes in packed files, and zan unpacks them with the `leantar` program from your version of Lean. Your version of Lean doesn't have `leantar`. It comes with Lean versions from March 2026 and later.
+zan could not get the Mathlib build. The message says why:
+
+- `the toolchain has no leantar at ...`: the Mathlib build comes in packed files, and zan unpacks them with the `leantar` program from your version of Lean. Versions of Lean from before March 2026 don't have it.
+- `the cache server, or its mirror, does not have any of the N files, so zan got no file`: you set another server or a mirror, and it has none of the files.
+- `Mathlib's lake exe cache get failed`: zan couldn't work out the names of the files itself, so it ran Mathlib's own download, and that failed.
 """
 fix = """
-Move the project to a newer Mathlib and Lean, then get the build again:
+For `leantar`, move the project to a newer Mathlib and Lean, then get the build again:
 
 ```sh
 lake update
@@ -132,6 +151,18 @@ lake exe cache get
 ```
 
 See [Update Mathlib](/docs/guides/mathlib#update-mathlib).
+
+For a server or mirror, check `MATHLIB_CACHE_GET_URL`, `MATHLIB_CACHE_BASE_URL`, `MATHLIB_CACHE_FROM` and your mirrors, or unset them to use Mathlib's own server. See [Use a mirror](/docs/guides/mirror).
+
+When Mathlib's download fails, the lines it printed above the error say why. Fix that, then run `zan cache get` again.
+"""
+
+[Z0211]
+what = """
+A warning, not an error. You let Lake compile a library that should come from the Mathlib download, with `zan build --allow-build`, the `ZAN_ALLOW_BUILD` variable or `allow-build` in `zan.toml`. zan says so once for each library, and the build goes on.
+"""
+fix = """
+Nothing, if you meant it. If not, remove the flag, the variable or the line in `zan.toml`, and run `zan cache get` before the next build. See [allow-build](/docs/reference/settings#allow-build).
 """
 
 [Z0301]
@@ -323,6 +354,14 @@ zan sync
 ```
 
 `zan sync` alone doesn't help, because it leaves a library with changes where it is.
+"""
+
+[Z0320]
+what = """
+`zan plan`, `zan why-rebuild` or `zan build` can't tell what Lake will build, because Lake would first change the files of a library. This happens when a library in `.lake/packages` is not at the commit that `lake-manifest.json` names, for example after a `git pull`. It also happens when the lakefile has a `require` and there is no `lake-manifest.json` yet.
+"""
+fix = """
+Run the command that the `hint:` line gives, then run your command again. It brings the libraries to the commits of the manifest. When the manifest is missing, the hint says `zan sync`, which writes the manifest and checks out the libraries. See [Sync a project](/docs/guides/sync).
 """
 
 [Z0402]

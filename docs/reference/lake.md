@@ -14,7 +14,7 @@ With zan, every `lake` command works as before. For the commands that create a p
 | A `require` in `lakefile.toml`, then `lake update` | `zan add batteries` |
 | Delete the `require`, then `lake update` | `zan remove batteries` |
 | `lake exe cache get` | `zan cache get` |
-| `lake build` | `lake build` |
+| `lake build` | `lake build`, or `zan build` to stop before Lake compiles Mathlib (on Windows, it only warns) |
 | `lake test` | `lake test` |
 | `lake lint` | `lake lint` |
 | `lake exe hello` | `lake exe hello` |
@@ -36,5 +36,7 @@ These zan commands have no Lake command:
 | `zan why batteries` | Show why a library is in the project |
 | `zan sync` | Make the project match `lake-manifest.json` |
 | `zan lock --check` | Check that `lake-manifest.json` matches the lakefile |
+| `zan plan` | Show what `lake build` would build |
+| `zan why-rebuild Tour.Basic` | Show why Lake builds a module again |
 
-`zan --help` also lists commands such as `zan build` and `zan test`. They are planned for later releases, and now stop with a message that says so.
+`zan --help` also lists commands such as `zan test`. They are planned for later releases, and now stop with a message that says so.
