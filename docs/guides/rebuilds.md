@@ -164,4 +164,18 @@ zan does not know if Tour.Basic rebuilds: zan does not compute traces for Lake v
 
 ## How it works
 
-For each file, Lake computes a trace: a fingerprint of everything that goes into the build. It mixes the text of the file, the version of Lean, the options, and the built results of the files that it imports. After a build, Lake writes the trace next to the built file, in a file that ends in `.trace` under `.lake/build`. On the next `lake build`, it computes the trace again and compares it with the one on disk. If they are equal and the built files are there, Lake uses them. If not, it builds the file and writes the new trace. Because the trace has the built results of the imports and not their text, a comment in an import builds only that import. zan computes the same traces as Lake, which is how `zan plan` and `zan why-rebuild` can answer without building anything.
+After Lake builds a file, it writes down what went into the build, in a file next to the result. For `Tour/Basic.lean` that is `.lake/build/lib/lean/Tour/Basic.trace`. It holds a fingerprint, a short number that mixes the text of the file, the version of Lean, the options, and the built results of the files that it imports. When Lake built the file on your computer, it also lists each of these inputs with its own fingerprint.
+
+On the next `lake build`, Lake computes the fingerprint again and compares it with the one in the `.trace` file. If they are equal and the built files are there, Lake uses them. If not, it builds the file and writes a new `.trace` file. Because the fingerprint has the built results of the imports and not their text, a comment in an import builds only that import.
+
+The Mathlib download has a `.trace` file for each built file too, but with the fingerprint only. A downloaded file fits when its fingerprint is the one that Lake computes for your copy of Mathlib. That is why `zan why-rebuild` can tell that a Mathlib file changed, but not which input changed.
+
+zan reads the same files and computes the same fingerprints as Lake, without running Lake. Then `zan plan` compares them as Lake would, and `zan why-rebuild` compares the lists of inputs to name the first one that differs.
+
+## Can you trust what zan says
+
+When zan isn't sure, it says so. It puts the file under "may build" or "unknown", and says `The plan is not exact`. Lake then decides as always. `zan build` stops only for files that zan is sure Lake would compile.
+
+We check zan against the real Lake on GitHub Actions. In [run 51340140998](https://github.com/tamnd/zan/actions/runs/51340140998), a project used Mathlib v4.37.1 from the download. For each of the 9,211 modules of Mathlib and the libraries it uses, zan computed the same fingerprint as the download. `zan plan` said that all 9,211 are up to date, and `lake build` then built none of them.
+
+If you find a project where `zan plan` and `lake build` disagree, please [open an issue](https://github.com/tamnd/zan/issues) with the output of both.
