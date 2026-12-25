@@ -17,7 +17,7 @@ The extension runs the `lean`, `lake` and `elan` commands. zan answers all three
 
 ```console
 $ elan --version
-elan 4.5.0 (zan 0.0.11)
+elan 4.5.0 (zan 0.0.12)
 ```
 
 ## If you also have elan
@@ -62,4 +62,19 @@ Don't select **Overwrite**. It changes the file in zan's store, and every versio
 
 ```json
 "files.readonlyFromPermissions": true
+```
+
+If you already selected **Overwrite**, run `zan doctor`. It finds the changed file and tells you how to put it back:
+
+```
+  ! toolchains: leanprover/lean4:v4.37.1: a source file of Lean changed: ~/.cache/zan/toolchains-v1/leanprover--lean4---v4.37.1/src/lean/Init/Data/Nat/Basic.lean
+      fix: `zan toolchain install leanprover/lean4:v4.37.1` puts the right content back
+```
+
+When more versions of Lean have the file, the `fix:` line names all of them. Run that command:
+
+```console
+$ zan toolchain install leanprover/lean4:v4.37.1
+Downloading leanprover/lean4:v4.37.1 (630.6 MiB)
+Put back 1 changed source file of leanprover/lean4:v4.37.1
 ```

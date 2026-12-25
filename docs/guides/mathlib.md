@@ -95,10 +95,12 @@ warning: mathlib: repository has local changes:
 
 To allow it in every build, see [`allow-build`](/docs/reference/settings#allow-build). `zan build` checks only projects that use Mathlib. In other projects it just runs `lake build`.
 
-On Windows, zan can't check the build yet. It warns with `zan cannot check this build on Windows` and then runs Lake, so watch for the lines below.
+`zan test`, `zan lint`, `zan check` and `zan watch` check the build in the same way. See [Build, test and watch](/docs/guides/build-and-test).
+
+On Windows, zan checks Mathlib too. When it can't tell for some files of a library, it warns with `zan cannot check this build on Windows` and then runs Lake, so watch for the lines below.
 
 ## If Lake starts to build Mathlib
 
-You will see many lines like `✔ [512/18451] Built Mathlib.Algebra.Group.Defs (3.1s)`. Press Ctrl+C, run `zan cache get`, and build again. `zan build` stops before this happens, except on Windows.
+You will see many lines like `✔ [512/18451] Built Mathlib.Algebra.Group.Defs (3.1s)`. Press Ctrl+C, run `zan cache get`, and build again. `zan build` stops before this happens, unless it warned that it cannot check the build.
 
 If that doesn't help, the version of Lean and the version of Mathlib may not match. Run `zan update` and then `zan cache get`.

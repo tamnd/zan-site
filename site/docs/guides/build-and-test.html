@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build, test and watch · zan</title>
+<meta name="description" content="Build a project, run its tests and linters, and build again each time you save.">
+<link rel="canonical" href="https://zan.tamnd.com/docs/guides/build-and-test">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zan">
+<meta property="og:title" content="Build, test and watch · zan">
+<meta property="og:description" content="Build a project, run its tests and linters, and build again each time you save.">
+<meta property="og:url" content="https://zan.tamnd.com/docs/guides/build-and-test">
+<meta property="og:image" content="https://zan.tamnd.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/source-sans-3-roman.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="zan home"><svg class="wordmark" viewBox="0 0 70 24" aria-hidden="true"><path d="M2 3.2H17L3 20.8H18M24 3L34 20.5L44 3M28 10H40M51 21.5V4L67 20V2.5"/></svg></a>
+    <div class="search" role="search"><input id="search" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><div id="search-results" class="search-results" hidden></div></div>
+    <nav class="top" aria-label="Site">
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a href="/why">Why</a>
+      <a href="/roadmap">Roadmap</a>
+      <a class="gh" href="https://github.com/tamnd/zan" aria-label="zan on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <nav class="sidebar" aria-label="Docs"><p class="nav-title">Start here</p><ul><li><a href="/docs/">What is zan?</a></li><li><a href="/docs/installation">Install zan</a></li><li><a href="/docs/first-steps">Your first project</a></li><li><a href="/docs/guides/mathlib">Use Mathlib</a></li></ul><p class="nav-title">Everyday use</p><ul><li><a href="/docs/guides/toolchains">Choose a Lean version</a></li><li><a href="/docs/guides/existing-project">Work on an existing project</a></li><li><a href="/docs/guides/dependencies">Add a library</a></li><li><a href="/docs/guides/sync">Sync a project</a></li><li><a href="/docs/guides/upgrade">Move to a newer Mathlib</a></li><li><a href="/docs/guides/vscode">Set up VS Code</a></li><li><a href="/docs/guides/build-and-test" aria-current="page">Build, test and watch</a></li><li><a href="/docs/guides/rebuilds">Why did Lean rebuild that?</a></li><li><a href="/docs/guides/github-actions">Check your project on GitHub</a></li><li><a href="/docs/guides/mirror">Use a mirror</a></li><li><a href="/docs/guides/disk-space">Free disk space</a></li><li><a href="/docs/guides/update-and-uninstall">Update or remove zan</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/guides/elan">Coming from elan and Lake</a></li><li><a href="/docs/guides/troubleshooting">Fix a problem</a></li><li><a href="/docs/faq">Questions</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/lake">Lake and zan</a></li><li><a href="/docs/reference/settings">Settings</a></li><li><a href="/docs/errors/">Error codes</a></li></ul></nav>
+  <details class="docs-menu"><summary>Menu</summary><nav aria-label="Docs"><p class="nav-title">Start here</p><ul><li><a href="/docs/">What is zan?</a></li><li><a href="/docs/installation">Install zan</a></li><li><a href="/docs/first-steps">Your first project</a></li><li><a href="/docs/guides/mathlib">Use Mathlib</a></li></ul><p class="nav-title">Everyday use</p><ul><li><a href="/docs/guides/toolchains">Choose a Lean version</a></li><li><a href="/docs/guides/existing-project">Work on an existing project</a></li><li><a href="/docs/guides/dependencies">Add a library</a></li><li><a href="/docs/guides/sync">Sync a project</a></li><li><a href="/docs/guides/upgrade">Move to a newer Mathlib</a></li><li><a href="/docs/guides/vscode">Set up VS Code</a></li><li><a href="/docs/guides/build-and-test" aria-current="page">Build, test and watch</a></li><li><a href="/docs/guides/rebuilds">Why did Lean rebuild that?</a></li><li><a href="/docs/guides/github-actions">Check your project on GitHub</a></li><li><a href="/docs/guides/mirror">Use a mirror</a></li><li><a href="/docs/guides/disk-space">Free disk space</a></li><li><a href="/docs/guides/update-and-uninstall">Update or remove zan</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/guides/elan">Coming from elan and Lake</a></li><li><a href="/docs/guides/troubleshooting">Fix a problem</a></li><li><a href="/docs/faq">Questions</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/lake">Lake and zan</a></li><li><a href="/docs/reference/settings">Settings</a></li><li><a href="/docs/errors/">Error codes</a></li></ul></nav></details>
+  <main id="main" class="doc">
+    <article>
+      <h1>Build, test and watch</h1>
+      <p>zan has a command for each Lake command that builds code: <code>zan build</code>, <code>zan test</code>, <code>zan lint</code> and <code>zan check</code>. Each one first checks that Lake won't compile a library that should come from the Mathlib download, then runs the Lake command. In a project without Mathlib, it just runs Lake. The examples on this page use a project made with <code>zan new demo</code>, as in <a href="/docs/first-steps">Your first project</a>.</p>
+<h2 id="build">Build<a class="anchor" href="#build" aria-label="Link to this section">#</a></h2>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan build</span>
+<span class="line out">Build completed successfully (13 jobs).</span></code></pre></div>
+<p>Arguments go to Lake, so <code>zan build Demo</code> builds only the library. With Mathlib, <code>zan build</code> stops when Lake would compile Mathlib. See <a href="/docs/guides/mathlib#build-with-zan-build">Build with <code>zan build</code></a>.</p>
+<h2 id="test">Test<a class="anchor" href="#test" aria-label="Link to this section">#</a></h2>
+<p>Lake runs the tests of a project with its test driver. That is a program, a script or a library that you name in <code>lakefile.toml</code>. Here it is a program called <code>demotest</code>. The <code>testDriver</code> line goes at the top of the file, before the first <code>[[...]]</code> table:</p>
+<div class="code" data-lang="toml"><pre><code>testDriver = &quot;demotest&quot;
+
+[[lean_exe]]
+name = &quot;demotest&quot;
+root = &quot;DemoTest&quot;</code></pre></div>
+<p><code>DemoTest.lean</code> checks a definition of <code>Demo</code> and returns 1 when the check fails:</p>
+<div class="code" data-lang="lean"><pre><code>import Demo
+
+def main : IO UInt32 := do
+  if hello == &quot;world&quot; then
+    IO.println &quot;1 test passed&quot;
+    return 0
+  else
+    IO.println &quot;hello is not \&quot;world\&quot;&quot;
+    return 1</code></pre></div>
+<p><code>zan test</code> builds the driver and runs it, as <code>lake test</code> does:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan test</span>
+<span class="line out">✔ [10/13] Built DemoTest (26s)</span>
+<span class="line out">✔ [12/13] Built DemoTest:c.o (5.9s)</span>
+<span class="line out">✔ [13/13] Built demotest:exe (8.9s)</span>
+<span class="line out">1 test passed</span></code></pre></div>
+<p>zan exits with the code of <code>lake test</code>, which is the code of the driver. So a failed test also fails a CI job.</p>
+<h2 id="more-than-one-test-driver">More than one test driver<a class="anchor" href="#more-than-one-test-driver" aria-label="Link to this section">#</a></h2>
+<p>Lake has room for one test driver. zan can run more. Put their names in a <code>zan.toml</code> file next to the lakefile:</p>
+<div class="code" data-lang="toml"><pre><code>[test]
+drivers = [&quot;DemoGuard&quot;]</code></pre></div>
+<p>Each one is a program, a script or a library. A library passes when it builds, so a file with <code>#guard</code> lines works as a test. <code>#guard</code> stops the build when its condition is false:</p>
+<div class="code" data-lang="lean"><pre><code>import Demo
+
+#guard hello == &quot;world&quot;</code></pre></div>
+<p>Add the library to <code>lakefile.toml</code> with <code>[[lean_lib]]</code> and <code>name = &quot;DemoGuard&quot;</code>. zan runs the driver of the lakefile first, then the ones in <code>zan.toml</code>:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan test</span>
+<span class="line out">Running the test driver `demotest`</span>
+<span class="line out">1 test passed</span>
+<span class="line out">Running the test driver `DemoGuard`</span>
+<span class="line out">✔ [8/10] Built DemoGuard (10s)</span>
+<span class="line out">Build completed successfully (10 jobs).</span>
+<span class="line out">All 2 test drivers passed</span></code></pre></div>
+<p>When one fails, zan still runs the others. At the end it names the ones that failed, and exits with the code of the first one:</p>
+<div class="code"><pre><code>1 of 2 test drivers failed: `DemoGuard`</code></pre></div>
+<p><code>zan test DemoGuard</code> runs only that driver. <code>lake test</code> doesn't read <code>zan.toml</code>, so it runs only the driver of the lakefile.</p>
+<h2 id="lint">Lint<a class="anchor" href="#lint" aria-label="Link to this section">#</a></h2>
+<p><code>zan lint</code> runs <code>lake lint</code>. Lake runs the lint driver that <code>lintDriver</code> names in the lakefile, in the same way as a test driver. Without one, Lake says so:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan lint</span>
+<span class="line out">error: no lint driver configured and builtin linting is disabled</span></code></pre></div>
+<p>To run only the linters that come with Lake, use <code>zan lint --builtin-only</code>. <code>lake help lint</code> lists all the options. zan gives them to Lake as they are.</p>
+<h2 id="check-the-proofs">Check the proofs<a class="anchor" href="#check-the-proofs" aria-label="Link to this section">#</a></h2>
+<p><code>zan check</code> runs <code>lake check</code>. Lake builds the project in a sandbox and checks the result with the kernel of Lean, the part that checks proofs. It fails when the project uses an axiom that is not one of the standard ones. Lake needs the <code>bwrap</code> program from the <code>bubblewrap</code> package for the sandbox. <code>lake help check</code> explains the options. Older versions of Lean have no <code>lake check</code>, and then the command stops with an error.</p>
+<p>Lake also needs a <code>lake-manifest.json</code>, and a first <code>zan build</code> writes one. zan checks the build of Mathlib here only if an earlier zan command, such as <code>zan build</code>, has read the project.</p>
+<h2 id="build-each-time-you-save">Build each time you save<a class="anchor" href="#build-each-time-you-save" aria-label="Link to this section">#</a></h2>
+<p><code>zan watch</code> is a preview. It builds the project, then builds it again each time you save a Lean file, the lakefile, <code>lake-manifest.json</code>, <code>lean-toolchain</code> or <code>zan.toml</code>:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan watch</span>
+<span class="line out">Watching for changes (preview). Press Ctrl-C to stop.</span>
+<span class="line out">Build completed successfully (11 jobs).</span>
+<span class="line out">Build finished in 6.1s</span>
+<span class="line out">[10:37:53] Tour/Basic.lean changed</span>
+<span class="line out">✔ [5/11] Built Tour.Basic (10s)</span>
+<span class="line out">✔ [7/11] Built Tour.Lemmas (8.1s)</span>
+<span class="line out">✔ [9/11] Built Tour (15s)</span>
+<span class="line out">Build completed successfully (11 jobs).</span>
+<span class="line out">Build finished in 37.4s</span></code></pre></div>
+<p>This is the project from <a href="/docs/guides/rebuilds#an-example">Why did Lean rebuild that?</a>, after a new definition in <code>Tour/Basic.lean</code>. Each round checks the build as <code>zan build</code> does. If you save again while Lake builds, zan stops Lake and starts over. Press Ctrl+C to stop watching.</p>
+<p>zan watches the files in the project folder. It doesn't see a library that the lakefile takes from a folder outside the project.</p>
+      <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/guides/vscode"><span>Previous</span>Set up VS Code</a><a class="next" href="/docs/guides/rebuilds"><span>Next</span>Why did Lean rebuild that?</a></nav>
+      <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/guides/build-and-test.md">Edit this page on GitHub</a></p>
+    </article>
+  </main>
+  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#build">Build</a></li><li class="l2"><a href="#test">Test</a></li><li class="l2"><a href="#more-than-one-test-driver">More than one test driver</a></li><li class="l2"><a href="#lint">Lint</a></li><li class="l2"><a href="#check-the-proofs">Check the proofs</a></li><li class="l2"><a href="#build-each-time-you-save">Build each time you save</a></li></ul></aside>
+</div>
+<footer class="site-footer">
+  <div class="bar">
+    <p>zan is free and open source. It is not an official Lean project.</p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases/tag/v0.0.12">Release 0.0.12</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
+  </div>
+</footer>
+</body>
+</html>

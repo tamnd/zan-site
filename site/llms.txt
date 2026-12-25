@@ -24,6 +24,7 @@
 - [Sync a project](https://zan.tamnd.com/docs/guides/sync.md): Get the exact libraries that a project names, and check them in CI.
 - [Move to a newer Mathlib](https://zan.tamnd.com/docs/guides/upgrade.md): Move a project to the newest Mathlib and the version of Lean that it needs, with one command.
 - [Set up VS Code](https://zan.tamnd.com/docs/guides/vscode.md): Use zan with VS Code and the Lean 4 extension.
+- [Build, test and watch](https://zan.tamnd.com/docs/guides/build-and-test.md): Build a project, run its tests and linters, and build again each time you save.
 - [Why did Lean rebuild that?](https://zan.tamnd.com/docs/guides/rebuilds.md): What makes Lake build a file again, and how zan tells you the reason.
 - [Check your project on GitHub](https://zan.tamnd.com/docs/guides/github-actions.md): Build a Lean project with GitHub Actions each time you push.
 - [Use a mirror](https://zan.tamnd.com/docs/guides/mirror.md): Download Lean and libraries from a mirror on the network of your company or university.

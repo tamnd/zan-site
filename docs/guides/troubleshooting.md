@@ -24,7 +24,11 @@ This tells you which version is in use and which file decided it. If zan is righ
 
 ## Lake builds all of Mathlib
 
-Stop it with Ctrl+C and run `zan cache get`. Next time, build with `zan build`, which stops before Lake starts on Mathlib. On Windows, it only warns for now. See [Use Mathlib](/docs/guides/mathlib#if-lake-starts-to-build-mathlib).
+Stop it with Ctrl+C and run `zan cache get`. Next time, build with `zan build`, which stops before Lake starts on Mathlib. See [Use Mathlib](/docs/guides/mathlib#if-lake-starts-to-build-mathlib).
+
+## You saved a file of Lean itself
+
+If VS Code offered to **Overwrite** a read-only file of Lean and you said yes, `zan doctor` shows a line like `a source file of Lean changed`, and a `fix:` line with the `zan toolchain install` command that puts it back. See [Lean's own files are read-only](/docs/guides/vscode#lean-s-own-files-are-read-only).
 
 ## Lake builds a module again
 

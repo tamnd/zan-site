@@ -33,6 +33,13 @@ SITE = ROOT / "site"
 TOOLS = ROOT / "tools"
 BASE = "https://zan.tamnd.com"
 REPO = "https://github.com/tamnd/zan-site"
+# The release of zan that the docs describe. Docs and pages write {{version}}
+# for it, so a new release changes only this line.
+VERSION = "0.0.12"
+
+
+def with_version(text):
+    return text.replace("{{version}}", VERSION)
 
 # Error codes ---------------------------------------------------------------
 
@@ -468,10 +475,10 @@ def header(active, search=False):
 """
 
 
-FOOT = """<footer class="site-footer">
+FOOT = f"""<footer class="site-footer">
   <div class="bar">
     <p>zan is free and open source. It is not an official Lean project.</p>
-    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases">Releases</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases/tag/v{VERSION}">Release {VERSION}</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
   </div>
 </footer>
 </body>
@@ -570,7 +577,7 @@ def load_docs():
         pages = []
         for name in sec["pages"]:
             rel = pathlib.Path(name + ".md")
-            text = (DOCS / rel).read_text()
+            text = with_version((DOCS / rel).read_text())
             meta, body = front_matter(text)
             url = url_for(rel)
             p = Page(f"docs/{rel.as_posix()}", url, out_for(url), meta, body)
@@ -833,7 +840,7 @@ def error_pages(codes, sections, errors_index, error_help):
 
 
 def plain_page(path):
-    meta, body = front_matter(path.read_text())
+    meta, body = front_matter(with_version(path.read_text()))
     body = re.sub(r"\{\{tex: (.+?)\}\}", lambda m: render_math(m.group(1), False), body)
     if "{{bench}}" in body:
         body = body.replace("{{bench}}", bench_charts())

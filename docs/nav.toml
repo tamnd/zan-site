@@ -14,6 +14,7 @@ pages = [
   "guides/sync",
   "guides/upgrade",
   "guides/vscode",
+  "guides/build-and-test",
   "guides/rebuilds",
   "guides/github-actions",
   "guides/mirror",
