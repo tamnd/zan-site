@@ -109,6 +109,8 @@ On Ubuntu 24.04, install it with `sudo apt install bubblewrap`. Ubuntu still sto
 sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
 ```
 
+This turns off a safety setting of Ubuntu for all programs, not only for `bwrap`. To turn it on again after the check, run the same command with `=1` at the end.
+
 Lake also needs a `lake-manifest.json`, and a first `zan build` writes one. zan checks the build of Mathlib here only if an earlier zan command, such as `zan build`, has read the project.
 
 ## Build each time you save
