@@ -101,6 +101,14 @@ To run only the linters that come with Lake, use `zan lint --builtin-only`. `lak
 
 `zan check` runs `lake check`. Lake builds the project in a sandbox and checks the result with the kernel of Lean, the part that checks proofs. It fails when the project uses an axiom that is not one of the standard ones. Lake needs the `bwrap` program from the `bubblewrap` package for the sandbox. `lake help check` explains the options. Older versions of Lean have no `lake check`, and then the command stops with an error.
 
+On Ubuntu 24.04, install it with `sudo apt install bubblewrap`. Ubuntu still stops `bwrap` from making the sandbox, and Lake shows the error of `bwrap`: `bwrap: loopback: Failed RTM_NEWADDR: Operation not permitted`. This command allows it until the next restart:
+
+```sh
+sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+```
+
+This turns off a safety setting of Ubuntu for all programs, not only for `bwrap`. To turn it on again after the check, run the same command with `=1` at the end.
+
 Lake also needs a `lake-manifest.json`, and a first `zan build` writes one. zan checks the build of Mathlib here only if an earlier zan command, such as `zan build`, has read the project.
 
 ## Build each time you save
