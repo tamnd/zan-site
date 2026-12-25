@@ -49,7 +49,7 @@ Don't set it on your own computer.
 
 ## `allow-build`
 
-`zan build` stops before Lake compiles a library that should come from the Mathlib download. On Windows, it only warns for now. See [Use Mathlib](/docs/guides/mathlib#build-with-zan-build). To let Lake compile a library in every build of a project, put a `zan.toml` file next to the lakefile:
+`zan build` stops before Lake compiles a library that should come from the Mathlib download. So do `zan test`, `zan lint`, `zan check` and `zan watch`. See [Use Mathlib](/docs/guides/mathlib#build-with-zan-build). To let Lake compile a library in every build of a project, put a `zan.toml` file next to the lakefile:
 
 ```toml
 allow-build = ["mathlib"]
@@ -58,6 +58,17 @@ allow-build = ["mathlib"]
 `["all"]` lets Lake compile every library. A `zan.toml` in the settings folder (see below) does the same for all your projects. For one run, use `zan build --allow-build=mathlib`. The flag and `ZAN_ALLOW_BUILD` come first, then the `zan.toml` of the project, then your own.
 
 `ZAN_BUILD_GATE=0` turns the check off for everything. Lake then compiles what it must, which for all of Mathlib takes hours. `zan doctor` warns while it is set.
+
+## Test drivers
+
+`zan test` runs the test driver of the lakefile, then the drivers listed under `[test]` in `zan.toml`:
+
+```toml
+[test]
+drivers = ["DemoGuard"]
+```
+
+To name a driver of another package, write `PKG/NAME`. See [Build, test and watch](/docs/guides/build-and-test#more-than-one-test-driver).
 
 ## Where things are
 

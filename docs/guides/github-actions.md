@@ -54,6 +54,8 @@ If your project has tests, add a line for them after the build:
       - run: lake test
 ```
 
+If you list more test drivers in `zan.toml`, run `zan test` in place of `lake test`. See [Build, test and watch](/docs/guides/build-and-test#more-than-one-test-driver).
+
 ## If the project is in a subfolder
 
 Tell both steps where it is:

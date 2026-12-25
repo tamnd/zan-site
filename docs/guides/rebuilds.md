@@ -84,6 +84,22 @@ may build: Tour.Lemmas: if an import gets other artifacts: Tour.Basic
 
 "build" means that Lake will build the file. "may build" means that Lake builds it only if an import comes out different, as with the comment above. "restore" means that Lake takes the built file from a download or from its cache. "up to date" means that Lake uses the file it has. When zan can decide for every file, it says `The plan is exact.` `zan plan` takes the same targets as `lake build`.
 
+In a project with a program, such as the one that `zan new demo` makes, the plan also counts the compiled files of the program and the step that links them:
+
+```console
+$ zan plan
+toolchain v4.37.1 (6be762c4573d467cf3159beda61a8e74cc269a36), 3 modules
+       0  build
+       0  restore
+       0  may build
+       0  mismatch
+       0  unknown
+       3  up to date
+objects: 3 (3 up to date)
+links: 1 (1 up to date)
+The plan is exact.
+```
+
 ## Ask why one file builds
 
 `zan why-rebuild` names the reason for one file. Give the name of the module, as you write it after `import`:
@@ -155,7 +171,7 @@ warning: the cache server does not have 8,221 files. `lake build` builds these m
 
 ## Which versions of Lean
 
-zan 0.0.11 knows how Lake decides in each release of Lean from v4.32.0 to v4.37.1, and in v4.38.0-rc2. It doesn't know the other release candidates. With another version, `zan plan` and `zan why-rebuild` tell you that they can't answer, and `lake build` works as always. Here is the same project on v4.38.0-rc1:
+zan {{version}} knows how Lake decides in each release of Lean from v4.32.0 to v4.37.1, and in v4.38.0-rc2. It doesn't know the other release candidates. With another version, `zan plan` and `zan why-rebuild` tell you that they can't answer, and `lake build` works as always. Here is the same project on v4.38.0-rc1:
 
 ```console
 $ zan why-rebuild Tour.Basic

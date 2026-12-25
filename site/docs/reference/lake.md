@@ -1,6 +1,6 @@
 # Lake and zan
 
-With zan, every `lake` command works as before. For the commands that create a project or change its libraries, zan has its own command. For the others, keep using `lake`.
+With zan, every `lake` command works as before. For the commands that create a project or change its libraries, zan has its own command. For the commands that build code, zan has a command that first checks that Lake won't compile Mathlib. For the others, keep using `lake`.
 
 | Lake | zan |
 | --- | --- |
@@ -12,9 +12,10 @@ With zan, every `lake` command works as before. For the commands that create a p
 | A `require` in `lakefile.toml`, then `lake update` | `zan add batteries` |
 | Delete the `require`, then `lake update` | `zan remove batteries` |
 | `lake exe cache get` | `zan cache get` |
-| `lake build` | `lake build`, or `zan build` to stop before Lake compiles Mathlib (on Windows, it only warns) |
-| `lake test` | `lake test` |
-| `lake lint` | `lake lint` |
+| `lake build` | `zan build` |
+| `lake test` | `zan test`, which can also run more test drivers |
+| `lake lint` | `zan lint` |
+| `lake check` | `zan check` |
 | `lake exe hello` | `lake exe hello` |
 | `lake env` | `lake env` |
 | `lake lean Main.lean` | `lake lean Main.lean` |
@@ -36,5 +37,8 @@ These zan commands have no Lake command:
 | `zan lock --check` | Check that `lake-manifest.json` matches the lakefile |
 | `zan plan` | Show what `lake build` would build |
 | `zan why-rebuild Tour.Basic` | Show why Lake builds a module again |
+| `zan watch` | Preview: build again each time you save a file |
 
-`zan --help` also lists commands such as `zan test`. They are planned for later releases, and now stop with a message that says so.
+[Build, test and watch](/docs/guides/build-and-test) shows the zan commands for building and testing.
+
+`zan --help` also lists commands such as `zan fmt`. They are planned for later releases, and now stop with a message that says so.

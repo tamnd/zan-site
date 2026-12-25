@@ -11,8 +11,13 @@ Add `--help` to any command to see all its options. zan also lists commands that
 | `zan new <name>` | Create a project in a new folder |
 | `zan new --mathlib <name>` | Create a project with Mathlib |
 | `zan init` | Make the current folder a project |
-| `zan build` | Check that Lake won't compile Mathlib, then run `lake build`. On Windows, it only warns. See [Use Mathlib](/docs/guides/mathlib#build-with-zan-build) |
+| `zan build` | Check that Lake won't compile Mathlib, then run `lake build`. See [Use Mathlib](/docs/guides/mathlib#build-with-zan-build) |
 | `zan build --allow-build=<name>` | The same, but let Lake compile this library |
+| `zan test` | Check the build of the test driver, then run `lake test`, and then the drivers in `zan.toml`. See [Build, test and watch](/docs/guides/build-and-test#test) |
+| `zan test <driver>` | Run only this test driver |
+| `zan lint` | Check the build of the lint driver, then run `lake lint` |
+| `zan check` | Check the build, then run `lake check`, which checks the proofs in a sandbox |
+| `zan watch` | Preview: build again each time you save a file. See [Build, test and watch](/docs/guides/build-and-test#build-each-time-you-save) |
 | `zan cache get` | Download the finished build of Mathlib |
 | `zan cache get --needed` | Download only the part of Mathlib that the project imports, for CI |
 
@@ -88,7 +93,7 @@ See [Sync a project](/docs/guides/sync).
 
 | Command | What it does |
 | --- | --- |
-| `zan doctor` | Check your setup and suggest fixes |
+| `zan doctor` | Check your setup and suggest fixes, such as a changed file of Lean |
 | `zan doctor --network` | Also check that zan can reach each server it downloads from |
 | `zan doctor --deep` | Also check the files in the store for damage |
 | `zan plan [target]` | Show what `lake build` would build, without running it. See [Why did Lean rebuild that?](/docs/guides/rebuilds#see-what-lake-build-would-do) |
