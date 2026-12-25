@@ -62,7 +62,7 @@ See [Sync a project](/docs/guides/sync).
 | --- | --- |
 | `zan pack <file>` | Write one file with all that a computer with no network needs to open the project. See [A computer with no network](/docs/guides/offline) |
 | `zan pack <file> --platform <list>` | The same, for other systems, such as `linux-x86_64,windows-x86_64` |
-| `zan pack import <file>` | Load such a file on the computer with no network |
+| `zan pack import <file> --id <id>` | Load such a file on the computer with no network. `zan pack` prints this command with the id |
 | `zan sync --offline` | Then make the project match `lake-manifest.json`, without the network |
 
 ## Tools
