@@ -77,7 +77,7 @@ def triple (n : Nat) : Nat := 3 * n</code></pre></div>
 <span class="line out">Build completed successfully (11 jobs).</span></code></pre></div>
 <p>This is why one edit can build many files, or just one. A file deep in the imports, which many files depend on, can build a large part of the project again.</p>
 <h2 id="see-what-lake-build-would-do">See what <code>lake build</code> would do<a class="anchor" href="#see-what-lake-build-would-do" aria-label="Link to this section">#</a></h2>
-<p><code>zan plan</code> shows what <code>lake build</code> would build, without running it. It changes nothing and uses no network. After the edit that added <code>triple</code>:</p>
+<p><code>zan plan</code> shows what <code>lake build</code> would build, without running it. It builds nothing and uses no network. After the edit that added <code>triple</code>:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan plan</span>
 <span class="line out">toolchain v4.37.1 (6be762c4573d467cf3159beda61a8e74cc269a36), 4 modules</span>
 <span class="line out">       1  build</span>

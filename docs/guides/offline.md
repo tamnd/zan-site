@@ -21,9 +21,7 @@ TODO: the output of the released zan 0.0.13
 
 The names are `linux-x86_64`, `linux-aarch64`, `macos-x86_64`, `macos-aarch64` and `windows-x86_64`. Put commas between them.
 
-At the end, `zan pack` prints the command that loads the bundle on the other computer. The command has the bundle id in it. Send the command in another way than the bundle, for example in a message.
-
-TODO: check these two paragraphs against the help of `zan pack import --id` (the follow-up to #322).
+At the end, `zan pack` prints the bundle id. Send the id in another way than the bundle, for example in a message, so that the other side can check that they have the right file.
 
 The bundle has no file of the project itself. Copy the project in the usual way, for example with `git clone` or a zip file.
 
@@ -58,24 +56,20 @@ TODO: the output of the released zan 0.0.13
 
 ## Load the bundle
 
-On the computer with no network, run the command that you got from the person who made the bundle:
+On the computer with no network, run:
 
 ```console
-$ zan pack import course.zanpack --id TODO-id
+$ zan pack import course.zanpack
 TODO: the output of the released zan 0.0.13
 ```
 
-zan compares the id of the bundle with the id after `--id` before it loads anything. If you have no id, `zan pack import course.zanpack` prints the id of the bundle, and you compare it yourself.
-
-TODO: check this paragraph against the help of the follow-up to #322.
+Compare the bundle id that it prints with the one that you got from the person who made the bundle. If they differ, the file isn't the one that was sent, so don't build with it.
 
 zan checks the versions of Lean against its own list, and the code of each library against its commit. It can't check that the build of Mathlib comes from the code of Mathlib, so the build is only as trustworthy as the person who made the bundle. zan never runs a program from the bundle.
 
 If the import stops halfway, run it again. It goes on from where it stopped.
 
 The build of Mathlib goes into the store of zan. Every one of your projects with the same version of Mathlib uses it, not only the project that you copied.
-
-TODO: how to remove the build files of a bundle, from the help of the follow-up to #322.
 
 Then go to the project and build it:
 

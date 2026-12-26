@@ -63,7 +63,7 @@ This is why one edit can build many files, or just one. A file deep in the impor
 
 ## See what `lake build` would do
 
-`zan plan` shows what `lake build` would build, without running it. It changes nothing and uses no network. After the edit that added `triple`:
+`zan plan` shows what `lake build` would build, without running it. It builds nothing and uses no network. After the edit that added `triple`:
 
 ```console
 $ zan plan

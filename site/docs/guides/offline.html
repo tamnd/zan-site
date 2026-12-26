@@ -49,8 +49,7 @@
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan pack course.zanpack --platform linux-x86_64,windows-x86_64</span>
 <span class="line out">TODO: the output of the released zan 0.0.13</span></code></pre></div>
 <p>The names are <code>linux-x86_64</code>, <code>linux-aarch64</code>, <code>macos-x86_64</code>, <code>macos-aarch64</code> and <code>windows-x86_64</code>. Put commas between them.</p>
-<p>At the end, <code>zan pack</code> prints the command that loads the bundle on the other computer. The command has the bundle id in it. Send the command in another way than the bundle, for example in a message.</p>
-<p>TODO: check these two paragraphs against the help of <code>zan pack import --id</code> (the follow-up to #322).</p>
+<p>At the end, <code>zan pack</code> prints the bundle id. Send the id in another way than the bundle, for example in a message, so that the other side can check that they have the right file.</p>
 <p>The bundle has no file of the project itself. Copy the project in the usual way, for example with <code>git clone</code> or a zip file.</p>
 <p><code>zan pack</code> stops when:</p>
 <ul><li>The project doesn't match its lakefile or <code>lake-manifest.json</code>. Run <code>zan sync</code> and try again.</li><li>Mathlib needs a version of Lean before v4.30.0.</li><li>A library keeps files in Git LFS.</li></ul>
@@ -66,15 +65,13 @@
 <span class="line out">TODO: the output of the released zan 0.0.13</span></code></pre></div>
 <p><code>zan self install</code> uses no network. If the folder is not on your <code>PATH</code> yet, it prints the line to add to your shell profile. On Windows, it prints a PowerShell command that does the same.</p>
 <h2 id="load-the-bundle">Load the bundle<a class="anchor" href="#load-the-bundle" aria-label="Link to this section">#</a></h2>
-<p>On the computer with no network, run the command that you got from the person who made the bundle:</p>
-<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan pack import course.zanpack --id TODO-id</span>
+<p>On the computer with no network, run:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan pack import course.zanpack</span>
 <span class="line out">TODO: the output of the released zan 0.0.13</span></code></pre></div>
-<p>zan compares the id of the bundle with the id after <code>--id</code> before it loads anything. If you have no id, <code>zan pack import course.zanpack</code> prints the id of the bundle, and you compare it yourself.</p>
-<p>TODO: check this paragraph against the help of the follow-up to #322.</p>
+<p>Compare the bundle id that it prints with the one that you got from the person who made the bundle. If they differ, the file isn't the one that was sent, so don't build with it.</p>
 <p>zan checks the versions of Lean against its own list, and the code of each library against its commit. It can't check that the build of Mathlib comes from the code of Mathlib, so the build is only as trustworthy as the person who made the bundle. zan never runs a program from the bundle.</p>
 <p>If the import stops halfway, run it again. It goes on from where it stopped.</p>
 <p>The build of Mathlib goes into the store of zan. Every one of your projects with the same version of Mathlib uses it, not only the project that you copied.</p>
-<p>TODO: how to remove the build files of a bundle, from the help of the follow-up to #322.</p>
 <p>Then go to the project and build it:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan sync --offline</span>
 <span class="line out">TODO: the output of the released zan 0.0.13</span>
