@@ -79,21 +79,41 @@ When you come back to the project, run `lake exe cache get` if it uses Mathlib, 
 
 ## Share Mathlib between projects
 
-On Linux, zan can keep one copy of the Mathlib build files and link it into each project. This is off by default. To turn it on, set `ZAN_LINK_MODE` and get the Mathlib files with zan:
+Two projects with the same Mathlib can share its build files on the disk. Each project after the first then takes much less than 7 GB.
+
+### Linux with XFS or btrfs
+
+There is nothing to set up. When zan's files and your project are on the same XFS or btrfs disk, `zan cache get` lets the projects share the files. It is faster too: from the third project on, the files are there in a few seconds.
+
+The projects stay independent. If something changes a file in one project, the others keep theirs.
+
+To see which file system you have, run `df -T ~` and look at the `Type` column. Fedora uses btrfs by default. Ubuntu uses ext4.
+
+If you want a full copy in each project, use `zan cache get --link-mode copy`, or set `ZAN_LINK_MODE=copy`.
+
+`zan cache size` can't see what is shared, so it counts these files in full.
+
+### Linux with ext4
+
+Here zan can link the files into each project. This is off by default, because linked files are not independent: if a program changes one, it changes in every project. Lake doesn't do that. To turn it on, run:
 
 ```sh
 export ZAN_LINK_MODE=hardlink
 zan cache get
 ```
 
-A second project with the same Mathlib then shares the large build files with the first one and needs far less space. Put the `export` line in your shell profile so that `lake exe cache get`, `zan sync` and `zan new --mathlib` link too. This works for Lean 4.29 or newer. For an older version, zan copies the files into the project as before. `zan gc` removes the shared copy when no project uses it.
+Put the `export` line in your shell profile so that `lake exe cache get`, `zan sync` and `zan new --mathlib` do the same. The files of zan and the project must be on the same disk.
 
-Other projects see a change to a linked file. Lake 4.29 and newer leaves these files alone, but an older Lake can write into them. So if a project with linked files moves to a Lean older than 4.29, run Lake there only through zan's `lake`, which copies the files into the project first. A `lake` that doesn't go through zan, such as the one of elan, skips that step, and as root it can change files that other projects share.
-
-To give a project its own copies of the files again, for example before you run another `lake` in it, run this in the project:
+To give a project its own copies again, run this in the project. It works offline:
 
 ```sh
 zan cache get --link-mode copy
 ```
 
-It also works offline. `ZAN_LINK_MODE=copy` does the same. Without a link mode, zan keeps the links.
+### macOS
+
+Set `ZAN_LINK_MODE=clone`. The projects then share the files and stay independent, as with btrfs. It is off by default because it takes longer the second time that you use the same Mathlib. From the third project on, it is faster.
+
+On Windows, each project has its own copy.
+
+`zan gc` removes the shared files when no project has used them for a while.

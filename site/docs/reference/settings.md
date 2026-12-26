@@ -11,14 +11,14 @@ zan works without any settings. If you need to change something, set one of thes
 | `ZAN_OFFLINE` | Set to `1` to stop all downloads |
 | `ZAN_LOCKED` | Set to `1` to act as `--locked` in every zan command. See [Sync a project](/docs/guides/sync#in-ci) |
 | `ZAN_FROZEN` | Set to `1` to act as `--frozen` in every zan command |
-| `ZAN_LINK_MODE` | Set to `hardlink` to share the Mathlib build files between projects on Linux. See [Free disk space](/docs/guides/disk-space#share-mathlib-between-projects) |
+| `ZAN_LINK_MODE` | How projects share the Mathlib build files: `clone`, `hardlink`, or `copy` for no sharing. See [Free disk space](/docs/guides/disk-space#share-mathlib-between-projects) |
 | `ZAN_MIRROR` | Download from a mirror in place of a server on the internet. See [Use a mirror](/docs/guides/mirror) |
 | `ZAN_CA_BUNDLE` | A certificate file, for networks with their own certificates |
 | `ZAN_HTTP_TIMEOUT` | Seconds to wait for a server that doesn't answer. The default is 30 |
 | `ZAN_LOCK_TIMEOUT` | How long to wait when another zan command uses the same files. Give seconds, or a number with `s`, `m` or `h`, for example `90s` or `30m`. `0` means don't wait. The default is 10 minutes |
 | `ZAN_ALLOW_BUILD` | Let `zan build` compile these libraries, for example `mathlib` or `mathlib,aesop`. `all` means every library. See [below](#allow-build) |
 | `ZAN_BUILD_GATE` | Set to `0` to turn off the check of `zan build`, so that Lake compiles whatever it must. See [below](#allow-build) |
-| `ZAN_TRACE_INDEX` | Preview, on Linux and macOS: set to `1` to let `zan plan` keep what it found in `.lake/zan-trace-index` and reuse it for the files that didn't change. `zan plan --no-index` ignores the index |
+| `ZAN_TRACE_INDEX` | On Linux and macOS, `zan plan` remembers what it read, in the `.lake` folder of the project, so that the next plan is faster. Set to `0` to turn this off. `zan plan --no-index` does the same for one run |
 | `ZAN_NO_PROGRESS` | Set to `1` to hide progress bars |
 | `ZAN_NO_SYNC` | Set to `1` to make `zan toolchain install` faster on a machine that you throw away after the job. See [below](#zan-no-sync) |
 | `NO_COLOR` | Set to `1` for output without colour |

@@ -18,6 +18,7 @@ pages = [
   "guides/rebuilds",
   "guides/github-actions",
   "guides/mirror",
+  "guides/offline",
   "guides/disk-space",
   "guides/update-and-uninstall",
 ]

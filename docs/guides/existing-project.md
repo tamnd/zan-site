@@ -2,7 +2,7 @@
 title: Work on an existing project
 description: Clone a Lean project and build it with zan.
 ---
-zan works with any Lean project as it is. There is nothing to convert.
+zan works with any Lean project as it is. There is nothing to convert. If the project uses a Lean version older than 4.30, use `lake` as before: [most of zan's own commands need 4.30 or newer](/docs/guides/elan#good-to-know).
 
 ```sh
 git clone https://github.com/someone/project

@@ -66,4 +66,6 @@ Both programs provide `lean` and `lake`. Your terminal runs the one it finds fir
 
 zan installs Lean 4.20 and newer. For an older version, install it with elan, and zan will use it.
 
+`lean` and `lake` work with all of these versions. zan's own commands, such as `zan add`, `zan sync` and `zan plan`, need a project with Lean 4.30 or newer. In an older project, `zan build`, `zan test`, `zan update` and `zan cache get` run Lake for you, and the others stop and tell you why.
+
 The first time, zan downloads Mathlib again, even if you have it from elan. zan keeps its own copy.

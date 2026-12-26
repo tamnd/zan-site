@@ -426,6 +426,12 @@
   "doc": "zan cannot read its record of projects in `$ZAN_HOME`, so `zan gc` removes nothing."
  },
  {
+  "code": "Z0518",
+  "level": "error",
+  "summary": "The Lean release is too old for this command",
+  "doc": "zan does not work on a project with a Lean release this old. The proxies such as `lake` still run it."
+ },
+ {
   "code": "Z0601",
   "level": "error",
   "summary": "The imports need a build, and the editor asked for no builds",
