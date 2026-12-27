@@ -16,8 +16,8 @@ zan works without any settings. If you need to change something, set one of thes
 | `ZAN_CA_BUNDLE` | A certificate file, for networks with their own certificates |
 | `ZAN_HTTP_TIMEOUT` | Seconds to wait for a server that doesn't answer. The default is 30 |
 | `ZAN_LOCK_TIMEOUT` | How long to wait when another zan command uses the same files. Give seconds, or a number with `s`, `m` or `h`, for example `90s` or `30m`. `0` means don't wait. The default is 10 minutes |
-| `ZAN_ALLOW_BUILD` | Let `zan build` compile these libraries, for example `mathlib` or `mathlib,aesop`. `all` means every library. See [below](#allow-build) |
-| `ZAN_BUILD_GATE` | Set to `0` to turn off the check of `zan build`, so that Lake compiles whatever it must. See [below](#allow-build) |
+| `ZAN_ALLOW_BUILD` | Let `zan build` and `lake build` compile these libraries, for example `mathlib` or `mathlib,aesop`. `all` means every library. See [below](#allow-build) |
+| `ZAN_BUILD_GATE` | Set to `0` to turn off the check of `zan build` and `lake build`, so that Lake compiles whatever it must. On Windows, `lake build` makes the check only with `1`. See [below](#allow-build) |
 | `ZAN_TRACE_INDEX` | On Linux and macOS, `zan plan` remembers what it read, in the `.lake` folder of the project, so that the next plan is faster. Set to `0` to turn this off. `zan plan --no-index` does the same for one run |
 | `ZAN_NO_PROGRESS` | Set to `1` to hide progress bars |
 | `ZAN_NO_SYNC` | Set to `1` to make `zan toolchain install` faster on a machine that you throw away after the job. See [below](#zan-no-sync) |
@@ -47,7 +47,7 @@ Don't set it on your own computer.
 
 ## `allow-build`
 
-`zan build` stops before Lake compiles a library that should come from the Mathlib download. So do `zan test`, `zan lint`, `zan check` and `zan watch`. See [Use Mathlib](/docs/guides/mathlib#build-with-zan-build). To let Lake compile a library in every build of a project, put a `zan.toml` file next to the lakefile:
+`zan build` stops before Lake compiles a library that should come from the Mathlib download. So do `zan test`, `zan lint`, `zan check` and `zan watch`, and `lake build` on Linux and macOS. See [Use Mathlib](/docs/guides/mathlib#build-with-zan-build). To let Lake compile a library in every build of a project, put a `zan.toml` file next to the lakefile:
 
 ```toml
 allow-build = ["mathlib"]

@@ -42,7 +42,7 @@ That's all. There is nothing to convert. zan finds the versions of Lean that ela
 
 ## Lake commands
 
-Keep using `lake exe` and the other commands that run code. `lake build` and `lake test` work too, and `zan build` and `zan test` do the same after a check that Lake won't compile Mathlib. For the libraries of a project, zan has its own commands:
+Keep using `lake exe` and the other commands that run code. `lake build` and `lake test` work too. On Linux and macOS, `lake build` run through zan first checks that Lake won't compile Mathlib, and `zan build` and `zan test` do this everywhere. For the libraries of a project, zan has its own commands:
 
 | With Lake | With zan |
 | --- | --- |
