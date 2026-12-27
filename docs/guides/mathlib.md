@@ -72,7 +72,7 @@ zan moves the project to the newest Mathlib and the version of Lean that it need
 zan build
 ```
 
-On Linux and macOS, `lake build` makes the same check, so you can keep typing what you're used to.
+`lake build` makes the same check, so you can keep typing what you're used to.
 
 When the download covers Mathlib, you see Lake's usual output. Here someone added a comment to `Mathlib/Order/Defs/Prop.lean` inside `.lake/packages/mathlib`. The download no longer matches that file, so Lake would compile it. zan stops before Lake starts:
 
@@ -97,7 +97,7 @@ warning: mathlib: repository has local changes:
 
 With `lake build`, write `ZAN_ALLOW_BUILD=mathlib lake build`.
 
-To allow it in every build, see [`allow-build`](/docs/reference/settings#allow-build). `zan build` checks only projects that use Mathlib. In other projects it just runs `lake build`.
+To allow it in every build, see [`allow-build`](/docs/reference/settings#allow-build). `zan build` checks only projects that use Mathlib. In other projects there is nothing to check.
 
 `zan test`, `zan lint`, `zan check` and `zan watch` check the build in the same way. See [Build, test and watch](/docs/guides/build-and-test).
 
@@ -105,6 +105,6 @@ On Windows, zan checks Mathlib too. When it can't tell for some files of a libra
 
 ## If Lake starts to build Mathlib
 
-You will see many lines like `✔ [512/18451] Built Mathlib.Algebra.Group.Defs (3.1s)`. Press Ctrl+C, run `zan cache get`, and build again. `zan build` stops before this happens, unless it warned that it cannot check the build. On Linux and macOS, so does `lake build`.
+You will see many lines like `✔ [512/18451] Built Mathlib.Algebra.Group.Defs (3.1s)`. Press Ctrl+C, run `zan cache get`, and build again. `zan build` stops before this happens, unless it warned that it cannot check the build. So does `lake build`.
 
 If that doesn't help, the version of Lean and the version of Mathlib may not match. Run `zan update` and then `zan cache get`.
