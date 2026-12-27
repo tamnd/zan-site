@@ -42,6 +42,6 @@ These zan commands have no Lake command:
 | `zan pack course.zanpack` | Write one file for a computer with no network |
 | `zan tool run repl` | Run the REPL of leanprover-community |
 
-[Build, test and watch](/docs/guides/build-and-test) shows the zan commands for building and testing.
+[Build, run and test](/docs/guides/build-and-test) shows the zan commands for building and testing.
 
 `zan --help` also lists commands such as `zan fmt`. They are planned for later releases, and now stop with a message that says so.

@@ -13,15 +13,22 @@ Add `--help` to any command to see all its options. zan also lists commands that
 | `zan init` | Make the current folder a project |
 | `zan build` | Check that Lake won't compile Mathlib, then run `lake build` if there is something to build. See [Use Mathlib](/docs/guides/mathlib#build-with-zan-build) |
 | `zan build --allow-build=<name>` | The same, but let Lake compile this library |
-| `zan test` | Check the build of the test driver, then run `lake test`, and then the drivers in `zan.toml`. See [Build, test and watch](/docs/guides/build-and-test#test) |
+| `zan build -j <n>` | Run about this many Lean processes at the same time |
+| `zan build --fail-fast` | Stop at the first module that fails |
+| `zan build --timings` | Also write a report of the times. See [See where the time goes](/docs/guides/build-and-test#see-where-the-time-goes) |
+| `zan build --engine native` | Preview: build without Lake. See [The build engine](/docs/guides/build-engine) |
+| `zan run [name] [arguments]` | Build a program of the project and run it. See [Run a program](/docs/guides/build-and-test#run-a-program) |
+| `zan test` | Check the build of the test driver, then run `lake test`, and then the drivers in `zan.toml`. See [Build, run and test](/docs/guides/build-and-test#test) |
 | `zan test <driver>` | Run only this test driver |
 | `zan lint` | Check the build of the lint driver, then run `lake lint` |
 | `zan check` | Check the build, then run `lake check`, which checks the proofs in a sandbox |
-| `zan watch` | Preview: build again each time you save a file. See [Build, test and watch](/docs/guides/build-and-test#build-each-time-you-save) |
+| `zan watch` | Preview: build again each time you save a file. See [Build, run and test](/docs/guides/build-and-test#build-each-time-you-save) |
 | `zan cache get` | Download the finished build of Mathlib |
 | `zan cache get --needed` | Download only the part of Mathlib that the project imports, for CI |
 | `zan cache stage <mappings> <folder>` | Copy the build files that a mappings file of `lake build -o` names from Lake's cache to a folder, as `lake cache stage` does |
 | `zan cache unstage <folder>` | Copy them from the folder back into Lake's cache, as `lake cache unstage` does. zan checks each file and stops at a damaged one |
+| `zan cache put <mappings>` | Upload build files to an S3 cache service, as `lake cache put` does |
+| `zan cache put-staged <folder>` | The same, from a folder that `zan cache stage` made |
 
 `zan new` makes a library and a program. Choose something else with `--template`: `lib` for a library only, `exe` for a program only.
 
@@ -73,6 +80,11 @@ See [Sync a project](/docs/guides/sync).
 | --- | --- |
 | `zan tool run repl` | Run the [REPL](https://github.com/leanprover-community/repl) of leanprover-community for the version of Lean of the project. The first run builds it, which needs the network and can take some minutes |
 | `zan tool run repl@<version>` | Run another version of it, such as `repl@v4.37.0` |
+| `zanx <owner>/<repo>` | Build a Lean tool from GitHub and run it. `zanx` is short for `zan tool run` |
+| `zanx <owner>/<repo>@<version>` | The same, for a tag or a commit |
+| `zanx --exe <name> <owner>/<repo>` | Choose the program, if the repository has more than one |
+
+To build a tool, Lake runs code from its repository on your computer. So zan first shows you the repository and the exact commit, and asks. It asks once for each commit. In a script, `--yes` answers the question.
 
 ## Lean versions
 

@@ -21,6 +21,9 @@ zan works without any settings. If you need to change something, set one of thes
 | `ZAN_ALLOW_BUILD` | Let `zan build` and `lake build` compile these libraries, for example `mathlib` or `mathlib,aesop`. `all` means every library. See [below](#allow-build) |
 | `ZAN_BUILD_GATE` | Set to `0` to turn off the check of `zan build` and `lake build`, so that Lake compiles whatever it must. See [below](#allow-build) |
 | `ZAN_TRACE_INDEX` | `zan plan` and `zan build` remember what they read, in the `.lake` folder of the project, so that the next run is faster. Set to `0` to turn this off. `zan plan --no-index` does the same for one run |
+| `ZAN_BUILD_ENGINE` | Set to `native` to build without Lake. This is a preview. See [The build engine](/docs/guides/build-engine) |
+| `ZAN_MEM` | How much memory the Lean processes of the build engine can use, for example `8GiB` or `50%` |
+| `ZAN_OBJECT_CACHE` | Set to `0` to compile the C files of packages again in each project |
 | `ZAN_NO_PROGRESS` | Set to `1` to hide progress bars |
 | `ZAN_NO_SYNC` | Set to `1` to make `zan toolchain install` faster on a machine that you throw away after the job. See [below](#zan-no-sync) |
 | `NO_COLOR` | Set to `1` for output without colour |
@@ -68,7 +71,7 @@ allow-build = ["mathlib"]
 drivers = ["DemoGuard"]
 ```
 
-To name a driver of another package, write `PKG/NAME`. See [Build, test and watch](/docs/guides/build-and-test#more-than-one-test-driver).
+To name a driver of another package, write `PKG/NAME`. See [Build, run and test](/docs/guides/build-and-test#more-than-one-test-driver).
 
 ## Where things are
 

@@ -364,6 +364,20 @@ fix = """
 Run the command that the `hint:` line gives, then run your command again. It brings the libraries to the commits of the manifest. When the manifest is missing, the hint says `zan sync`, which writes the manifest and checks out the libraries. See [Sync a project](/docs/guides/sync).
 """
 
+[Z0321]
+what = """
+`zanx OWNER/REPO` builds a tool from GitHub, and this runs code from that repository on your computer. zan asks before it does that for the first time. Here it could not ask, because the command runs in a script or in CI. The error shows the repository, the commit and the toolchain.
+"""
+fix = """
+Look at the repository first. If you trust it, run the command of the `hint:` line. It has the full commit and `--yes`:
+
+```sh
+zanx --yes OWNER/REPO@COMMIT
+```
+
+Keep the full commit in the script. `--yes` with a branch or a tag also allows what the authors put there later.
+"""
+
 [Z0402]
 what = """
 `zan upgrade` moved the project to a newer version, but a step after that failed, most often `lake build`. zan put the old `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` and libraries back, so the project is as it was before. The lines above the error show what failed.

@@ -1,4 +1,4 @@
-# Build, test and watch
+# Build, run and test
 
 zan has a command for each Lake command that builds code: `zan build`, `zan test`, `zan lint` and `zan check`. Each one first checks that Lake won't compile a library that should come from the Mathlib download, then runs the Lake command. In a project without Mathlib, it just runs Lake. The examples on this page use a project made with `zan new demo`, as in [Your first project](/docs/first-steps).
 
@@ -12,6 +12,41 @@ Build completed successfully (13 jobs).
 When nothing has changed since the last build, zan says `Up to date` and doesn't start Lake. If the last build left warnings, Lake runs, so you see them again. `zan build -v` always runs Lake.
 
 Arguments go to Lake, so `zan build Demo` builds only the library. With Mathlib, `zan build` stops when Lake would compile Mathlib. See [Build with `zan build`](/docs/guides/mathlib#build-with-zan-build).
+
+`-j 2` runs about two Lean processes at the same time, which helps on a computer with little memory. `--fail-fast` stops at the first module that fails, and without it zan builds everything that doesn't need the failed module. With Lake, `--fail-fast` needs Lean v4.35.0 or later.
+
+zan can also build without Lake. See [The build engine](/docs/guides/build-engine).
+
+## Run a program
+
+`zan run` builds a program of the project and starts it. Give the name from the lakefile. What comes after the name goes to the program:
+
+```console
+$ zan run demo --some-flag
+Hello, world!
+```
+
+If the project has only one program, `zan run` is enough. The output of the build goes to stderr, so `zan run demo > out.txt` saves only what your program prints.
+
+The first program that imports Mathlib takes a while, because the C code of all the modules it uses has to be compiled. zan keeps the result, and the next project takes it from there.
+
+## See where the time goes
+
+`zan build --timings` writes a report of the build to `.lake/zan/timings.html`. Open it in a browser:
+
+```console
+$ zan build --timings
+...
+The slowest modules:
+    1.2s  Demo.M5
+    1.1s  Demo.M1
+   633ms  Demo.Top
+Wrote the report to /home/ada/demo/.lake/zan/timings.html
+```
+
+The report shows when each module was built, how long it took, and why it was built. It also shows the longest chain of modules that import each other. If that chain takes almost as long as the whole build, more CPUs won't help. Then look at the slow modules in the chain. With the build engine of zan, the report also has the memory of each module.
+
+The same data is in `timings.json`, for scripts.
 
 ## Test
 
