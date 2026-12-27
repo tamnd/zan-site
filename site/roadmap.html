@@ -49,20 +49,20 @@
 
   <section id="v0.2">
     <h2>0.2 Look after projects</h2>
-    <p class="when">In progress</p>
-    <p>Add, update and remove <a href="/docs/guides/dependencies">libraries</a> with commands such as <code>zan add</code> and <code>zan update</code>, and bring a project up to date with <a href="/docs/guides/sync"><code>zan sync</code></a>. All of this works today. On Linux with XFS or btrfs, projects also share one copy of Mathlib. We are now making the step for <a href="/docs/guides/github-actions">GitHub Actions</a> faster. <a href="https://github.com/tamnd/zan/issues/2">Follow the work</a></p>
+    <p class="when">Released on 27 December 2026</p>
+    <p>Add, update and remove <a href="/docs/guides/dependencies">libraries</a> with commands such as <code>zan add</code> and <code>zan update</code>, and bring a project up to date with <a href="/docs/guides/sync"><code>zan sync</code></a>. On Linux with XFS or btrfs, <a href="/docs/guides/disk-space">your projects share one copy of Mathlib</a>. There is also a step for <a href="/docs/guides/github-actions">GitHub Actions</a>.</p>
   </section>
 
   <section id="v0.3">
     <h2>0.3 No more surprise builds</h2>
-    <p class="when">In progress</p>
-    <p>zan shows what a build is going to do before it starts, and stops if it would build Mathlib by accident. <code>zan plan</code> and <code>zan why-rebuild</code> are ready now, see <a href="/docs/guides/rebuilds">Why did Lean rebuild that?</a> <code>zan build</code>, <code>zan test</code>, <code>zan lint</code> and <code>zan check</code> stop before Lake compiles Mathlib. On Linux and macOS, <code>lake build</code> does too. <code>zan watch</code> is a preview, see <a href="/docs/guides/build-and-test">Build, test and watch</a>. <a href="https://github.com/tamnd/zan/issues/3">Follow the work</a></p>
+    <p class="when">Released on 28 December 2026</p>
+    <p>zan shows what a build is going to do before it starts, and stops if it would build Mathlib by accident. <code>zan plan</code> lists the files that Lake would build, and <code>zan why-rebuild</code> <a href="/docs/guides/rebuilds">names the reason for one file</a>. <code>zan build</code>, <code>zan test</code>, <code>zan lint</code>, <code>zan check</code> and <code>lake build</code> all stop before Lake compiles Mathlib. When there is nothing to build, <code>zan build</code> tells you at once. <code>zan watch</code> is a preview, see <a href="/docs/guides/build-and-test">Build, test and watch</a>.</p>
   </section>
 
   <section id="v0.4">
     <h2>0.4 Faster builds</h2>
-    <p class="when">Planned</p>
-    <p>A build engine of our own, with the same results as Lake. You choose whether to use it. <a href="https://github.com/tamnd/zan/issues/4">Read the plan</a></p>
+    <p class="when">In progress</p>
+    <p>A build engine of our own, with the same results as Lake. You choose whether to use it. <a href="https://github.com/tamnd/zan/issues/4">Follow the work</a></p>
   </section>
 
   <section id="v0.5">
@@ -82,7 +82,7 @@
 <footer class="site-footer">
   <div class="bar">
     <p>zan is free and open source. It is not an official Lean project.</p>
-    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases/tag/v0.1.0">Release 0.1.0</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases/tag/v0.3.0">Release 0.3.0</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
   </div>
 </footer>
 </body>

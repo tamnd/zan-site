@@ -9,6 +9,8 @@ $ zan build
 Build completed successfully (13 jobs).
 ```
 
+When nothing has changed since the last build, zan says `Up to date` and doesn't start Lake. If the last build left warnings, Lake runs, so you see them again. `zan build -v` always runs Lake.
+
 Arguments go to Lake, so `zan build Demo` builds only the library. With Mathlib, `zan build` stops when Lake would compile Mathlib. See [Build with `zan build`](/docs/guides/mathlib#build-with-zan-build).
 
 ## Test

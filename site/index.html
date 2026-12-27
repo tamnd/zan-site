@@ -42,7 +42,7 @@
     <h1>Lean, ready when you are</h1>
     <p class="lede">zan installs Lean 4, picks the right version for each project, and gets Mathlib ready to use. You can get on with the mathematics.</p>
     <div class="code install" data-lang="sh"><pre><code>curl -LsSf https://zan.tamnd.com/install.sh | sh</code></pre></div>
-    <p class="muted">zan 0.1.0, for Linux and macOS. On <a href="/docs/installation#windows">Windows</a>, or with <a href="/docs/installation#other-ways-to-install">Homebrew, Scoop, Cargo or Docker</a>, see the install page.</p>
+    <p class="muted">zan 0.3.0, for Linux and macOS. On <a href="/docs/installation#windows">Windows</a>, or with <a href="/docs/installation#other-ways-to-install">Homebrew, Scoop, Cargo or Docker</a>, see the install page.</p>
     <div class="actions">
       <a class="button primary" href="/docs/first-steps">Make your first project</a>
       <a class="button" href="/docs/">New to Lean? Start here</a>
@@ -113,19 +113,19 @@ theorem two_mul_sum (n : ℕ) :
 
   <section>
     <h2>What we are working on</h2>
-    <p class="intro">Version 0.1 is out. These parts come next, in this order.</p>
+    <p class="intro">Version 0.3 is out. These parts come next, in this order.</p>
     <div class="cols">
-      <div>
-        <h3>One Mathlib for all projects</h3>
-        <p>On Linux with XFS or btrfs, your projects already share one copy. On other systems each project still keeps its own 7 GB. <a href="/roadmap#v0.2">0.2</a></p>
-      </div>
-      <div>
-        <h3>No surprise builds</h3>
-        <p>zan tells you what a build is about to do, and stops before it spends hours on Mathlib by accident. We are testing it with more versions of Lean and on Windows. <a href="/roadmap#v0.3">0.3</a></p>
-      </div>
       <div>
         <h3>Faster builds</h3>
         <p>We are designing our own build engine. It must give the same results as Lake, or we won't ship it. <a href="/roadmap#v0.4">0.4</a></p>
+      </div>
+      <div>
+        <h3>Many machines</h3>
+        <p>One download for a whole class or research group, and Lean on computers with no internet access. <a href="/roadmap#v0.5">0.5</a></p>
+      </div>
+      <div>
+        <h3>Stable</h3>
+        <p>From 1.0 on, commands and files keep working the same way from one release to the next. <a href="/roadmap#v1.0">1.0</a></p>
       </div>
     </div>
   </section>
@@ -135,7 +135,7 @@ theorem two_mul_sum (n : ℕ) :
 <footer class="site-footer">
   <div class="bar">
     <p>zan is free and open source. It is not an official Lean project.</p>
-    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases/tag/v0.1.0">Release 0.1.0</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases/tag/v0.3.0">Release 0.3.0</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
   </div>
 </footer>
 </body>
