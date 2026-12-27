@@ -35,7 +35,7 @@ BASE = "https://zan.tamnd.com"
 REPO = "https://github.com/tamnd/zan-site"
 # The release of zan that the docs describe. Docs and pages write {{version}}
 # for it, so a new release changes only this line.
-VERSION = "0.0.12"
+VERSION = "0.0.13"
 
 
 def with_version(text):

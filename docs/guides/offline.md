@@ -16,7 +16,17 @@ Then write the bundle. Name the systems of the other computers with `--platform`
 
 ```console
 $ zan pack course.zanpack --platform linux-x86_64,windows-x86_64
-TODO: the output of the released zan 0.0.13
+Checking 9 Git packages
+Checking 9,211 build files of Mathlib
+Downloading zan 0.0.13 for linux-x86_64
+Downloading zan 0.0.13 for windows-x86_64
+Downloading leanprover/lean4:v4.37.1 for linux-x86_64 (630.6 MiB)
+Downloading leanprover/lean4:v4.37.1 for windows-x86_64 (656.3 MiB)
+Packed leanprover/lean4:v4.37.1 for linux-x86_64 and windows-x86_64 into /home/ada/course/course.zanpack (1.8 GiB)
+Bundle id: ecd06610f3e8cf504411fd540619e3c41d75d3462e1064f30600a977e941c7ba
+A computer with no zan can take it out of the file: `tar -xf course.zanpack zan/linux-x86_64/zan`
+note: the build files in the bundle are only as trustworthy as this computer and you. Give the bundle id to the other person in another way than the bundle
+note: the bundle has no build files of course, so Lake builds it from source
 ```
 
 The names are `linux-x86_64`, `linux-aarch64`, `macos-x86_64`, `macos-aarch64` and `windows-x86_64`. Put commas between them.
@@ -49,7 +59,8 @@ Put it in a folder on your `PATH` and let it make the commands `lean` and `lake`
 $ mkdir -p ~/.local/bin
 $ mv zan/linux-x86_64/zan ~/.local/bin/
 $ ~/.local/bin/zan self install
-TODO: the output of the released zan 0.0.13
+Made 9 proxies in ~/.local/bin: zanx, lean, lake, leanc, leanmake, leanchecker, lean-beam, lean-beam-mcp, elan
+~/.local/bin is not on PATH. To add it, add this line to ~/.bashrc and open a new shell: `export PATH="/home/ada/.local/bin:$PATH"`
 ```
 
 `zan self install` uses no network. If the folder is not on your `PATH` yet, it prints the line to add to your shell profile. On Windows, it prints a PowerShell command that does the same.
@@ -60,7 +71,13 @@ On the computer with no network, run:
 
 ```console
 $ zan pack import course.zanpack
-TODO: the output of the released zan 0.0.13
+Reading /home/ada/course.zanpack: leanprover/lean4:v4.37.1 for linux-x86_64 and windows-x86_64, made by zan 0.0.13
+Bundle id: ecd06610f3e8cf504411fd540619e3c41d75d3462e1064f30600a977e941c7ba
+note: the build files in a bundle are only as trustworthy as the person who made it. Ask that person for the bundle id, in another way than you got the bundle, and stop if it is not the same
+Installed leanprover/lean4:v4.37.1 in 22.9s (3.2 GiB; 170.6 KiB shared)
+Checking the build files of Mathlib
+Added 9 Git packages and 9,211 Mathlib build files to the store
+Run `zan sync --offline` in the project to use it
 ```
 
 Compare the bundle id that it prints with the one that you got from the person who made the bundle. If they differ, the file isn't the one that was sent, so don't build with it.
@@ -75,7 +92,12 @@ Then go to the project and build it:
 
 ```console
 $ zan sync --offline
-TODO: the output of the released zan 0.0.13
+Got the Mathlib cache for 9,211 modules in 25.6s: unpacked 9,211 files
+Building the probe of zan for v4.37.1, once for this toolchain, so that the editor gets the answer of zan
+Built the probe in 2.1s
+Synced 9 packages with lake-manifest.json: checked out 9 packages
 $ zan build
-TODO: the output of the released zan 0.0.13
+✔ [3/7] Built Course.Basic (126ms)
+✔ [5/7] Built Course (119ms)
+Build completed successfully (7 jobs).
 ```
