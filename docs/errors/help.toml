@@ -635,6 +635,22 @@ rm ~/.local/share/zan/projects.json
 zan adds each project to the list again the next time you use it.
 """
 
+[Z0518]
+what = """
+The project uses a Lean version older than 4.30, and this command of zan needs 4.30 or newer. The version is in the `lean-toolchain` file of the project.
+"""
+fix = """
+Use Lake in this project. zan runs the right version of it:
+
+```sh
+lake build
+```
+
+`lake update` and `lake exe cache get` work too.
+
+To use all of zan, move the project to Lean 4.30 or newer. Put the new version in `lean-toolchain`, ask for the matching version of Mathlib and other libraries in the lakefile, and run `lake update`.
+"""
+
 [Z0901]
 what = """
 Something happened that zan doesn't handle. This is a bug in zan, or the system refused an action for a reason that zan doesn't know. The lines below the message give the reason.

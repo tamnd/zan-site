@@ -25,6 +25,7 @@ With zan, every `lake` command works as before. For the commands that create a p
 | `lake serve` | `lake serve` |
 | `lake script run` | `lake script run` |
 | `lake pack`, `lake unpack`, `lake upload` | The same |
+| `lake cache stage`, `lake cache unstage` | `zan cache stage`, `zan cache unstage` |
 | `lake translate-config` | `lake translate-config` |
 
 These zan commands have no Lake command:
@@ -40,6 +41,8 @@ These zan commands have no Lake command:
 | `zan plan` | Show what `lake build` would build |
 | `zan why-rebuild Tour.Basic` | Show why Lake builds a module again |
 | `zan watch` | Preview: build again each time you save a file |
+| `zan pack course.zanpack` | Write one file for a computer with no network |
+| `zan tool run repl` | Run the REPL of leanprover-community |
 
 [Build, test and watch](/docs/guides/build-and-test) shows the zan commands for building and testing.
 

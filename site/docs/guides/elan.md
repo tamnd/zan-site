@@ -40,7 +40,7 @@ That's all. There is nothing to convert. zan finds the versions of Lean that ela
 
 ## Lake commands
 
-Keep using `lake exe` and the other commands that run code. `lake build` and `lake test` work too, and `zan build` and `zan test` do the same after a check that Lake won't compile Mathlib. For the libraries of a project, zan has its own commands:
+Keep using `lake exe` and the other commands that run code. `lake build` and `lake test` work too. On Linux and macOS, `lake build` run through zan first checks that Lake won't compile Mathlib, and `zan build` and `zan test` do this everywhere. For the libraries of a project, zan has its own commands:
 
 | With Lake | With zan |
 | --- | --- |
@@ -63,5 +63,7 @@ Both programs provide `lean` and `lake`. Your terminal runs the one it finds fir
 ## Good to know
 
 zan installs Lean 4.20 and newer. For an older version, install it with elan, and zan will use it.
+
+`lean` and `lake` work with all of these versions. zan's own commands, such as `zan add`, `zan sync` and `zan plan`, need a project with Lean 4.30 or newer. In an older project, `zan build`, `zan test`, `zan update` and `zan cache get` run Lake for you, and the others stop and tell you why.
 
 The first time, zan downloads Mathlib again, even if you have it from elan. zan keeps its own copy.

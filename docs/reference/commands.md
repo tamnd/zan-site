@@ -20,6 +20,8 @@ Add `--help` to any command to see all its options. zan also lists commands that
 | `zan watch` | Preview: build again each time you save a file. See [Build, test and watch](/docs/guides/build-and-test#build-each-time-you-save) |
 | `zan cache get` | Download the finished build of Mathlib |
 | `zan cache get --needed` | Download only the part of Mathlib that the project imports, for CI |
+| `zan cache stage <mappings> <folder>` | Copy the build files that a mappings file of `lake build -o` names from Lake's cache to a folder, as `lake cache stage` does |
+| `zan cache unstage <folder>` | Copy them from the folder back into Lake's cache, as `lake cache unstage` does. zan checks each file and stops at a damaged one |
 
 `zan new` makes a library and a program. Choose something else with `--template`: `lib` for a library only, `exe` for a program only.
 
@@ -55,6 +57,22 @@ With a `lakefile.lean`, `zan add` and `zan remove` show the line to change and c
 | `zan lock --check` | Check that `lake-manifest.json` matches the lakefile |
 
 See [Sync a project](/docs/guides/sync).
+
+## No network
+
+| Command | What it does |
+| --- | --- |
+| `zan pack <file>` | Write one file with all that a computer with no network needs to open the project. See [A computer with no network](/docs/guides/offline) |
+| `zan pack <file> --platform <list>` | The same, for other systems, such as `linux-x86_64,windows-x86_64` |
+| `zan pack import <file>` | Load such a file on the computer with no network |
+| `zan sync --offline` | Then make the project match `lake-manifest.json`, without the network |
+
+## Tools
+
+| Command | What it does |
+| --- | --- |
+| `zan tool run repl` | Run the [REPL](https://github.com/leanprover-community/repl) of leanprover-community for the version of Lean of the project. The first run builds it, which needs the network and can take some minutes |
+| `zan tool run repl@<version>` | Run another version of it, such as `repl@v4.37.0` |
 
 ## Lean versions
 
