@@ -8,7 +8,7 @@ No. It is independent of the Lean FRO, which makes Lean. Please report problems 
 
 ## Is it ready to use?
 
-It works, but it is young. The first real release, 0.1, isn't out yet. Your projects stay ordinary Lean projects, so you can go back to elan at any time.
+Yes. Version 0.1 is made for daily use on Linux, macOS and Windows. Until 1.0, a new release can still change a command, and the [changelog](https://github.com/tamnd/zan/blob/main/CHANGELOG.md) tells you when it does. Your projects stay ordinary Lean projects, so you can go back to elan at any time.
 
 ## Do I still need elan?
 
