@@ -53,7 +53,7 @@
 <h2 id="elan-commands">elan commands<a class="anchor" href="#elan-commands" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table><thead><tr><th>With elan</th><th>With zan</th></tr></thead><tbody><tr><td><code>elan toolchain install stable</code></td><td><code>zan toolchain install stable</code></td></tr><tr><td><code>elan toolchain list</code></td><td><code>zan toolchain list</code></td></tr><tr><td><code>elan default stable</code></td><td><code>zan toolchain default stable</code></td></tr><tr><td><code>elan show</code></td><td><code>zan toolchain show</code></td></tr><tr><td><code>elan which lean</code></td><td><code>zan toolchain which lean</code></td></tr><tr><td><code>elan override set v4.37.1</code></td><td><code>zan toolchain pin --override v4.37.1</code></td></tr><tr><td><code>elan toolchain uninstall v4.36.0</code></td><td><code>zan toolchain uninstall v4.36.0</code></td></tr><tr><td><code>elan toolchain gc</code></td><td><code>zan gc</code></td></tr><tr><td><code>elan self update</code></td><td><code>zan self update</code></td></tr></tbody></table></div>
 <h2 id="lake-commands">Lake commands<a class="anchor" href="#lake-commands" aria-label="Link to this section">#</a></h2>
-<p>Keep using <code>lake exe</code> and the other commands that run code. <code>lake build</code> and <code>lake test</code> work too. On Linux and macOS, <code>lake build</code> run through zan first checks that Lake won't compile Mathlib, and <code>zan build</code> and <code>zan test</code> do this everywhere. For the libraries of a project, zan has its own commands:</p>
+<p>Keep using <code>lake exe</code> and the other commands that run code. <code>lake build</code> and <code>lake test</code> work too. <code>lake build</code> run through zan first checks that Lake won't compile Mathlib, as <code>zan build</code> and <code>zan test</code> do. For the libraries of a project, zan has its own commands:</p>
 <div class="table-wrap"><table><thead><tr><th>With Lake</th><th>With zan</th></tr></thead><tbody><tr><td>Add a <code>require</code> to <code>lakefile.toml</code>, then <code>lake update</code></td><td><code>zan add batteries</code></td></tr><tr><td>Delete the <code>require</code>, then <code>lake update</code></td><td><code>zan remove batteries</code></td></tr><tr><td><code>lake update</code></td><td><code>zan update</code></td></tr><tr><td><code>lake update batteries</code></td><td><code>zan update batteries</code></td></tr><tr><td><code>lake exe cache get</code></td><td><code>zan cache get</code></td></tr></tbody></table></div>
 <p><a href="/docs/reference/lake">Lake and zan</a> lists each Lake command.</p>
 <h2 id="which-one-runs">Which one runs?<a class="anchor" href="#which-one-runs" aria-label="Link to this section">#</a></h2>
@@ -73,7 +73,7 @@
 <footer class="site-footer">
   <div class="bar">
     <p>zan is free and open source. It is not an official Lean project.</p>
-    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases/tag/v0.1.0">Release 0.1.0</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases/tag/v0.3.0">Release 0.3.0</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
   </div>
 </footer>
 </body>

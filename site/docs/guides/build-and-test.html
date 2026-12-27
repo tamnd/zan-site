@@ -45,6 +45,7 @@
 <h2 id="build">Build<a class="anchor" href="#build" aria-label="Link to this section">#</a></h2>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan build</span>
 <span class="line out">Build completed successfully (13 jobs).</span></code></pre></div>
+<p>When nothing has changed since the last build, zan says <code>Up to date</code> and doesn't start Lake. If the last build left warnings, Lake runs, so you see them again. <code>zan build -v</code> always runs Lake.</p>
 <p>Arguments go to Lake, so <code>zan build Demo</code> builds only the library. With Mathlib, <code>zan build</code> stops when Lake would compile Mathlib. See <a href="/docs/guides/mathlib#build-with-zan-build">Build with <code>zan build</code></a>.</p>
 <h2 id="test">Test<a class="anchor" href="#test" aria-label="Link to this section">#</a></h2>
 <p>Lake runs the tests of a project with its test driver. That is a program, a script or a library that you name in <code>lakefile.toml</code>. Here it is a program called <code>demotest</code>. The <code>testDriver</code> line goes at the top of the file, before the first <code>[[...]]</code> table:</p>
@@ -123,7 +124,7 @@ drivers = [&quot;DemoGuard&quot;]</code></pre></div>
 <footer class="site-footer">
   <div class="bar">
     <p>zan is free and open source. It is not an official Lean project.</p>
-    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases/tag/v0.1.0">Release 0.1.0</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases/tag/v0.3.0">Release 0.3.0</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
   </div>
 </footer>
 </body>

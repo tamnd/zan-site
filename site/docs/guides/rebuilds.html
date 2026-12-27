@@ -142,7 +142,7 @@ def triple (n : Nat) : Nat := 3 * n</code></pre></div>
 <span class="line out">warning: the cache server does not have 8,221 files. `lake build` builds these modules, or run `zan cache get` again later to try once more</span></code></pre></div>
 <p><code>zan build</code> stops before Lake compiles the changed file, see <a href="/docs/guides/mathlib#build-with-zan-build">Build with <code>zan build</code></a>. Put the file back as it was, and the next build takes the old result again instead of compiling it.</p>
 <h2 id="which-versions-of-lean">Which versions of Lean<a class="anchor" href="#which-versions-of-lean" aria-label="Link to this section">#</a></h2>
-<p>zan 0.1.0 knows how Lake decides in each release of Lean from v4.32.0 to v4.37.1, and in v4.38.0-rc2. It doesn't know the other release candidates. With another version, <code>zan plan</code> and <code>zan why-rebuild</code> tell you that they can't answer, and <code>lake build</code> works as always. Here is the same project on v4.38.0-rc1:</p>
+<p>zan 0.3.0 knows how Lake decides in each release of Lean from v4.32.0 to v4.37.1, and in v4.38.0-rc2. It doesn't know the other release candidates. With another version, <code>zan plan</code> and <code>zan why-rebuild</code> tell you that they can't answer, and <code>lake build</code> works as always. Here is the same project on v4.38.0-rc1:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan why-rebuild Tour.Basic</span>
 <span class="line out">zan does not know if Tour.Basic rebuilds: zan does not compute traces for Lake v4.38.0-rc1</span></code></pre></div>
 <h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works" aria-label="Link to this section">#</a></h2>
@@ -153,7 +153,7 @@ def triple (n : Nat) : Nat := 3 * n</code></pre></div>
 <h2 id="can-you-trust-what-zan-says">Can you trust what zan says<a class="anchor" href="#can-you-trust-what-zan-says" aria-label="Link to this section">#</a></h2>
 <p>When zan isn't sure, it says so. It puts the file under "may build" or "unknown", and says <code>The plan is not exact</code>. Lake then decides as always. <code>zan build</code> stops only for files that zan is sure Lake would compile.</p>
 <p>We check zan against the real Lake on GitHub Actions. In <a href="https://github.com/tamnd/zan/actions/runs/51340140998">run 51340140998</a>, a project used Mathlib v4.37.1 from the download. For each of the 9,211 modules of Mathlib and the libraries it uses, zan computed the same fingerprint as the download. <code>zan plan</code> said that all 9,211 are up to date, and <code>lake build</code> then built none of them.</p>
-<p>In <a href="https://github.com/tamnd/zan/actions/runs/51497364259">run 51497364259</a>, zan 0.0.11 and the real <code>lake build</code> went through 1,000 scripts of random edits to Batteries and to a small project on Lean v4.37.1, such as a new theorem, a new import, a deleted build file or a switch to Lean v4.36.0. zan said correctly whether there was anything to build in 851 scripts and wrongly in none; in the other 149 it said that it can't tell, and Lake decided as always.</p>
+<p>In <a href="https://github.com/tamnd/zan/actions/runs/52123964006">run 52123964006</a>, zan and the real <code>lake build</code> went through 12,480 scripts of random edits on Linux, macOS and Windows, with three versions of Lean. The edits were things like a new theorem, a new import, a deleted build file or a switch to another version of Lean. zan was never wrong about whether there was anything to build. In 772 scripts it said that it can't tell, often because the project was broken or a library wasn't checked out yet, and Lake decided as always. GitHub shows the run as failed, because our test reported three scripts by mistake. <a href="https://github.com/tamnd/zan/actions/runs/52152745690">Those three pass</a> with the corrected test.</p>
 <p>If you find a project where <code>zan plan</code> and <code>lake build</code> disagree, please <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the output of both.</p>
       <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/guides/build-and-test"><span>Previous</span>Build, test and watch</a><a class="next" href="/docs/guides/github-actions"><span>Next</span>Check your project on GitHub</a></nav>
       <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/guides/rebuilds.md">Edit this page on GitHub</a></p>
@@ -164,7 +164,7 @@ def triple (n : Nat) : Nat := 3 * n</code></pre></div>
 <footer class="site-footer">
   <div class="bar">
     <p>zan is free and open source. It is not an official Lean project.</p>
-    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases/tag/v0.1.0">Release 0.1.0</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases/tag/v0.3.0">Release 0.3.0</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
   </div>
 </footer>
 </body>

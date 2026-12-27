@@ -70,7 +70,7 @@ lake build</code></pre></div>
 <h2 id="build-with-zan-build">Build with <code>zan build</code><a class="anchor" href="#build-with-zan-build" aria-label="Link to this section">#</a></h2>
 <p><code>zan build</code> runs <code>lake build</code>, but first it checks that Lake won't compile Mathlib, or a library that Mathlib uses, when that code should come from the download:</p>
 <div class="code" data-lang="sh"><pre><code>zan build</code></pre></div>
-<p>On Linux and macOS, <code>lake build</code> makes the same check, so you can keep typing what you're used to.</p>
+<p><code>lake build</code> makes the same check, so you can keep typing what you're used to.</p>
 <p>When the download covers Mathlib, you see Lake's usual output. Here someone added a comment to <code>Mathlib/Order/Defs/Prop.lean</code> inside <code>.lake/packages/mathlib</code>. The download no longer matches that file, so Lake would compile it. zan stops before Lake starts:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan build</span>
 <span class="line out">error[Z0201]: Refusing to compile 1 module of `mathlib` that should come from the cache</span>
@@ -85,11 +85,11 @@ lake build</code></pre></div>
 <span class="line out">  ~/math/.lake/packages/mathlib</span>
 <span class="line out">✔ [311/317] Built Mathlib.Order.Defs.Prop (9.7s)</span></code></pre></div>
 <p>With <code>lake build</code>, write <code>ZAN_ALLOW_BUILD=mathlib lake build</code>.</p>
-<p>To allow it in every build, see <a href="/docs/reference/settings#allow-build"><code>allow-build</code></a>. <code>zan build</code> checks only projects that use Mathlib. In other projects it just runs <code>lake build</code>.</p>
+<p>To allow it in every build, see <a href="/docs/reference/settings#allow-build"><code>allow-build</code></a>. <code>zan build</code> checks only projects that use Mathlib. In other projects there is nothing to check.</p>
 <p><code>zan test</code>, <code>zan lint</code>, <code>zan check</code> and <code>zan watch</code> check the build in the same way. See <a href="/docs/guides/build-and-test">Build, test and watch</a>.</p>
 <p>On Windows, zan checks Mathlib too. When it can't tell for some files of a library, it warns with <code>zan cannot check this build on Windows</code> and then runs Lake, so watch for the lines below.</p>
 <h2 id="if-lake-starts-to-build-mathlib">If Lake starts to build Mathlib<a class="anchor" href="#if-lake-starts-to-build-mathlib" aria-label="Link to this section">#</a></h2>
-<p>You will see many lines like <code>✔ [512/18451] Built Mathlib.Algebra.Group.Defs (3.1s)</code>. Press Ctrl+C, run <code>zan cache get</code>, and build again. <code>zan build</code> stops before this happens, unless it warned that it cannot check the build. On Linux and macOS, so does <code>lake build</code>.</p>
+<p>You will see many lines like <code>✔ [512/18451] Built Mathlib.Algebra.Group.Defs (3.1s)</code>. Press Ctrl+C, run <code>zan cache get</code>, and build again. <code>zan build</code> stops before this happens, unless it warned that it cannot check the build. So does <code>lake build</code>.</p>
 <p>If that doesn't help, the version of Lean and the version of Mathlib may not match. Run <code>zan update</code> and then <code>zan cache get</code>.</p>
       <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/first-steps"><span>Previous</span>Your first project</a><a class="next" href="/docs/guides/toolchains"><span>Next</span>Choose a Lean version</a></nav>
       <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/guides/mathlib.md">Edit this page on GitHub</a></p>
@@ -100,7 +100,7 @@ lake build</code></pre></div>
 <footer class="site-footer">
   <div class="bar">
     <p>zan is free and open source. It is not an official Lean project.</p>
-    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases/tag/v0.1.0">Release 0.1.0</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases/tag/v0.3.0">Release 0.3.0</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
   </div>
 </footer>
 </body>

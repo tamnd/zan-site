@@ -169,7 +169,7 @@ warning: the cache server does not have 8,221 files. `lake build` builds these m
 
 ## Which versions of Lean
 
-zan 0.1.0 knows how Lake decides in each release of Lean from v4.32.0 to v4.37.1, and in v4.38.0-rc2. It doesn't know the other release candidates. With another version, `zan plan` and `zan why-rebuild` tell you that they can't answer, and `lake build` works as always. Here is the same project on v4.38.0-rc1:
+zan 0.3.0 knows how Lake decides in each release of Lean from v4.32.0 to v4.37.1, and in v4.38.0-rc2. It doesn't know the other release candidates. With another version, `zan plan` and `zan why-rebuild` tell you that they can't answer, and `lake build` works as always. Here is the same project on v4.38.0-rc1:
 
 ```console
 $ zan why-rebuild Tour.Basic
@@ -192,6 +192,6 @@ When zan isn't sure, it says so. It puts the file under "may build" or "unknown"
 
 We check zan against the real Lake on GitHub Actions. In [run 51340140998](https://github.com/tamnd/zan/actions/runs/51340140998), a project used Mathlib v4.37.1 from the download. For each of the 9,211 modules of Mathlib and the libraries it uses, zan computed the same fingerprint as the download. `zan plan` said that all 9,211 are up to date, and `lake build` then built none of them.
 
-In [run 51497364259](https://github.com/tamnd/zan/actions/runs/51497364259), zan 0.0.11 and the real `lake build` went through 1,000 scripts of random edits to Batteries and to a small project on Lean v4.37.1, such as a new theorem, a new import, a deleted build file or a switch to Lean v4.36.0. zan said correctly whether there was anything to build in 851 scripts and wrongly in none; in the other 149 it said that it can't tell, and Lake decided as always.
+In [run 52123964006](https://github.com/tamnd/zan/actions/runs/52123964006), zan and the real `lake build` went through 12,480 scripts of random edits on Linux, macOS and Windows, with three versions of Lean. The edits were things like a new theorem, a new import, a deleted build file or a switch to another version of Lean. zan was never wrong about whether there was anything to build. In 772 scripts it said that it can't tell, often because the project was broken or a library wasn't checked out yet, and Lake decided as always. GitHub shows the run as failed, because our test reported three scripts by mistake. [Those three pass](https://github.com/tamnd/zan/actions/runs/52152745690) with the corrected test.
 
 If you find a project where `zan plan` and `lake build` disagree, please [open an issue](https://github.com/tamnd/zan/issues) with the output of both.
