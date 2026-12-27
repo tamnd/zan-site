@@ -11,7 +11,7 @@ Add `--help` to any command to see all its options. zan also lists commands that
 | `zan new <name>` | Create a project in a new folder |
 | `zan new --mathlib <name>` | Create a project with Mathlib |
 | `zan init` | Make the current folder a project |
-| `zan build` | Check that Lake won't compile Mathlib, then run `lake build`. See [Use Mathlib](/docs/guides/mathlib#build-with-zan-build) |
+| `zan build` | Check that Lake won't compile Mathlib, then run `lake build` if there is something to build. See [Use Mathlib](/docs/guides/mathlib#build-with-zan-build) |
 | `zan build --allow-build=<name>` | The same, but let Lake compile this library |
 | `zan test` | Check the build of the test driver, then run `lake test`, and then the drivers in `zan.toml`. See [Build, test and watch](/docs/guides/build-and-test#test) |
 | `zan test <driver>` | Run only this test driver |
