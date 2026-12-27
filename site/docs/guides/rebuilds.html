@@ -142,7 +142,7 @@ def triple (n : Nat) : Nat := 3 * n</code></pre></div>
 <span class="line out">warning: the cache server does not have 8,221 files. `lake build` builds these modules, or run `zan cache get` again later to try once more</span></code></pre></div>
 <p><code>zan build</code> stops before Lake compiles the changed file, see <a href="/docs/guides/mathlib#build-with-zan-build">Build with <code>zan build</code></a>. Put the file back as it was, and the next build takes the old result again instead of compiling it.</p>
 <h2 id="which-versions-of-lean">Which versions of Lean<a class="anchor" href="#which-versions-of-lean" aria-label="Link to this section">#</a></h2>
-<p>zan 0.0.13 knows how Lake decides in each release of Lean from v4.32.0 to v4.37.1, and in v4.38.0-rc2. It doesn't know the other release candidates. With another version, <code>zan plan</code> and <code>zan why-rebuild</code> tell you that they can't answer, and <code>lake build</code> works as always. Here is the same project on v4.38.0-rc1:</p>
+<p>zan 0.1.0 knows how Lake decides in each release of Lean from v4.32.0 to v4.37.1, and in v4.38.0-rc2. It doesn't know the other release candidates. With another version, <code>zan plan</code> and <code>zan why-rebuild</code> tell you that they can't answer, and <code>lake build</code> works as always. Here is the same project on v4.38.0-rc1:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan why-rebuild Tour.Basic</span>
 <span class="line out">zan does not know if Tour.Basic rebuilds: zan does not compute traces for Lake v4.38.0-rc1</span></code></pre></div>
 <h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works" aria-label="Link to this section">#</a></h2>
@@ -164,7 +164,7 @@ def triple (n : Nat) : Nat := 3 * n</code></pre></div>
 <footer class="site-footer">
   <div class="bar">
     <p>zan is free and open source. It is not an official Lean project.</p>
-    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases/tag/v0.0.13">Release 0.0.13</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases/tag/v0.1.0">Release 0.1.0</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
   </div>
 </footer>
 </body>
