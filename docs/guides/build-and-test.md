@@ -1,8 +1,8 @@
 ---
-title: Build, test and watch
-description: Build a project, run its tests and linters, and build again each time you save.
+title: Build, run and test
+description: Build a project, run its programs, tests and linters, and build again each time you save.
 ---
-zan has a command for each Lake command that builds code: `zan build`, `zan test`, `zan lint` and `zan check`. Each one first checks that Lake won't compile a library that should come from the Mathlib download, then runs the Lake command. In a project without Mathlib, it just runs Lake. The examples on this page use a project made with `zan new demo`, as in [Your first project](/docs/first-steps).
+zan has a command for each Lake command that builds code: `zan build`, `zan run`, `zan test`, `zan lint` and `zan check`. Each one first checks that Lake won't compile a library that should come from the Mathlib download, then runs the Lake command. In a project without Mathlib, it just runs Lake. The examples on this page use a project made with `zan new demo`, as in [Your first project](/docs/first-steps).
 
 ## Build
 
@@ -14,6 +14,51 @@ Build completed successfully (13 jobs).
 When nothing has changed since the last build, zan says `Up to date` and doesn't start Lake. If the last build left warnings, Lake runs, so you see them again. `zan build -v` always runs Lake.
 
 Arguments go to Lake, so `zan build Demo` builds only the library. With Mathlib, `zan build` stops when Lake would compile Mathlib. See [Build with `zan build`](/docs/guides/mathlib#build-with-zan-build).
+
+`-j 2` runs about two Lean processes at the same time, which helps on a computer with little memory. `--fail-fast` stops at the first module that fails, and without it zan builds everything that doesn't need the failed module. With Lake, `--fail-fast` needs Lean v4.35.0 or later.
+
+zan can also build without Lake. See [The build engine](/docs/guides/build-engine).
+
+## Run a program
+
+`zan run` builds a program of the project and starts it. Give the name from the lakefile. What comes after the name goes to the program:
+
+```console
+$ zan run demo --some-flag
+Hello, world!
+```
+
+If the project has only one program, `zan run` is enough. The output of the build goes to stderr, so `zan run demo > out.txt` saves only what your program prints.
+
+The first program that imports Mathlib takes a while, because the C code of all the modules it uses has to be compiled. zan keeps the result, and the next project takes it from there.
+
+## Run a tool from GitHub
+
+`zanx` builds a Lean program from a GitHub repository and runs it. You don't need a project for that:
+
+```sh
+zanx OWNER/REPO
+```
+
+Building a tool runs code from its repository on your computer. So zan first shows you the commit and asks. It asks again only when the commit is a new one. `zanx OWNER/REPO@VERSION` takes a tag or a commit, and `--exe` chooses the program when there is more than one.
+
+## See where the time goes
+
+`zan build --timings` writes a report of the build to `.lake/zan/timings.html`. Open it in a browser:
+
+```console
+$ zan build --timings
+...
+The slowest modules:
+    1.2s  Demo.M5
+    1.1s  Demo.M1
+   633ms  Demo.Top
+Wrote the report to /home/ada/demo/.lake/zan/timings.html
+```
+
+The report shows when each module was built, how long it took, and why it was built. It also shows the longest chain of modules that import each other. If that chain takes almost as long as the whole build, more CPUs won't help. Then look at the slow modules in the chain. With the build engine of zan, the report also has the memory of each module.
+
+The same data is in `timings.json`, for scripts.
 
 ## Test
 

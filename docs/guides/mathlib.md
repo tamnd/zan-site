@@ -99,7 +99,7 @@ With `lake build`, write `ZAN_ALLOW_BUILD=mathlib lake build`.
 
 To allow it in every build, see [`allow-build`](/docs/reference/settings#allow-build). `zan build` checks only projects that use Mathlib. In other projects there is nothing to check.
 
-`zan test`, `zan lint`, `zan check` and `zan watch` check the build in the same way. See [Build, test and watch](/docs/guides/build-and-test).
+`zan test`, `zan lint`, `zan check` and `zan watch` check the build in the same way. See [Build, run and test](/docs/guides/build-and-test).
 
 On Windows, zan checks Mathlib too. When it can't tell for some files of a library, it warns with `zan cannot check this build on Windows` and then runs Lake, so watch for the lines below.
 

@@ -56,25 +56,25 @@
   <section id="v0.3">
     <h2>0.3 No more surprise builds</h2>
     <p class="when">Released on 28 December 2026</p>
-    <p>zan shows what a build is going to do before it starts, and stops if it would build Mathlib by accident. <code>zan plan</code> lists the files that Lake would build, and <code>zan why-rebuild</code> <a href="/docs/guides/rebuilds">names the reason for one file</a>. <code>zan build</code>, <code>zan test</code>, <code>zan lint</code>, <code>zan check</code> and <code>lake build</code> all stop before Lake compiles Mathlib. When there is nothing to build, <code>zan build</code> tells you at once. <code>zan watch</code> is a preview, see <a href="/docs/guides/build-and-test">Build, test and watch</a>.</p>
+    <p>zan shows what a build is going to do before it starts, and stops if it would build Mathlib by accident. <code>zan plan</code> lists the files that Lake would build, and <code>zan why-rebuild</code> <a href="/docs/guides/rebuilds">names the reason for one file</a>. <code>zan build</code>, <code>zan test</code>, <code>zan lint</code>, <code>zan check</code> and <code>lake build</code> all stop before Lake compiles Mathlib. When there is nothing to build, <code>zan build</code> tells you at once. <code>zan watch</code> is a preview, see <a href="/docs/guides/build-and-test">Build, run and test</a>.</p>
   </section>
 
   <section id="v0.4">
-    <h2>0.4 Faster builds</h2>
-    <p class="when">In progress</p>
-    <p>A build engine of our own, with the same results as Lake. You choose whether to use it. <a href="https://github.com/tamnd/zan/issues/4">Follow the work</a></p>
+    <h2>0.4 Build and run</h2>
+    <p class="when">Released on 28 December 2026</p>
+    <p><code>zan run</code> <a href="/docs/guides/build-and-test#run-a-program">builds a program and starts it</a>. The C code of Mathlib is compiled once, and your next project uses it again. <code>zan build --timings</code> <a href="/docs/guides/build-and-test#see-where-the-time-goes">shows where the time goes</a>. zan also has <a href="/docs/guides/build-engine">its own build engine</a> now. It is a preview for Linux and macOS, it writes the same files as Lake, and you choose whether to use it.</p>
   </section>
 
   <section id="v0.5">
     <h2>0.5 Many machines</h2>
-    <p class="when">Planned</p>
-    <p>Tools for classrooms, research groups and computers without internet access. <a href="https://github.com/tamnd/zan/issues/5">Read the plan</a></p>
+    <p class="when">In progress</p>
+    <p>Tools for classrooms, research groups and computers without internet access. <a href="https://github.com/tamnd/zan/issues/5">Follow the work</a></p>
   </section>
 
   <section id="v1.0">
     <h2>1.0 Stable</h2>
     <p class="when">Planned</p>
-    <p>From here on, commands and files keep working the same way from one release to the next. <a href="https://github.com/tamnd/zan/issues/6">Read the plan</a></p>
+    <p>The build engine becomes the default for the versions of Lean where it is proven. From here on, commands and files keep working the same way from one release to the next. <a href="https://github.com/tamnd/zan/issues/6">Read the plan</a></p>
   </section>
 </div>
 
@@ -82,7 +82,7 @@
 <footer class="site-footer">
   <div class="bar">
     <p>zan is free and open source. It is not an official Lean project.</p>
-    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases/tag/v0.3.0">Release 0.3.0</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases/tag/v0.4.0">Release 0.4.0</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
   </div>
 </footer>
 </body>
