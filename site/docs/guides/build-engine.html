@@ -65,6 +65,8 @@
 <p>If Lake would build something again, zan stops with <a href="/docs/errors/z0208">Z0208</a>. Please <a href="https://github.com/tamnd/zan/issues">tell us</a> when that happens.</p>
 <h2 id="how-we-test-it">How we test it<a class="anchor" href="#how-we-test-it" aria-label="Link to this section">#</a></h2>
 <p>We build the same project twice, once with Lake and once with zan, and compare every file in <code>.lake/build</code>. They must have the same bytes. The tests do this for clean builds of Batteries and Aesop, and for a project that uses Mathlib. After that they change a random file, build again with both, and compare again.</p>
+<p>Before a release we do the same with all of Mathlib, for each version of Lean that the engine supports.</p>
+<p>We also stop builds in the middle. The test changes a small project, starts the engine and kills it, again and again. The next build must give the same files as a build that nobody stopped.</p>
       <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/guides/build-and-test"><span>Previous</span>Build, run and test</a><a class="next" href="/docs/guides/rebuilds"><span>Next</span>Why did Lean rebuild that?</a></nav>
       <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/guides/build-engine.md">Edit this page on GitHub</a></p>
     </article>

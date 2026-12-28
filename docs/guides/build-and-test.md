@@ -2,7 +2,7 @@
 title: Build, run and test
 description: Build a project, run its programs, tests and linters, and build again each time you save.
 ---
-zan has a command for each Lake command that builds code: `zan build`, `zan test`, `zan lint` and `zan check`. Each one first checks that Lake won't compile a library that should come from the Mathlib download, then runs the Lake command. In a project without Mathlib, it just runs Lake. The examples on this page use a project made with `zan new demo`, as in [Your first project](/docs/first-steps).
+zan has a command for each Lake command that builds code: `zan build`, `zan run`, `zan test`, `zan lint` and `zan check`. Each one first checks that Lake won't compile a library that should come from the Mathlib download, then runs the Lake command. In a project without Mathlib, it just runs Lake. The examples on this page use a project made with `zan new demo`, as in [Your first project](/docs/first-steps).
 
 ## Build
 
@@ -31,6 +31,16 @@ Hello, world!
 If the project has only one program, `zan run` is enough. The output of the build goes to stderr, so `zan run demo > out.txt` saves only what your program prints.
 
 The first program that imports Mathlib takes a while, because the C code of all the modules it uses has to be compiled. zan keeps the result, and the next project takes it from there.
+
+## Run a tool from GitHub
+
+`zanx` builds a Lean program from a GitHub repository and runs it. You don't need a project for that:
+
+```sh
+zanx OWNER/REPO
+```
+
+Building a tool runs code from its repository on your computer. So zan first shows you the commit and asks. It asks again only when the commit is a new one. `zanx OWNER/REPO@VERSION` takes a tag or a commit, and `--exe` chooses the program when there is more than one.
 
 ## See where the time goes
 

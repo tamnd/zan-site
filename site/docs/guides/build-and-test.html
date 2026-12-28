@@ -41,7 +41,7 @@
   <main id="main" class="doc">
     <article>
       <h1>Build, run and test</h1>
-      <p>zan has a command for each Lake command that builds code: <code>zan build</code>, <code>zan test</code>, <code>zan lint</code> and <code>zan check</code>. Each one first checks that Lake won't compile a library that should come from the Mathlib download, then runs the Lake command. In a project without Mathlib, it just runs Lake. The examples on this page use a project made with <code>zan new demo</code>, as in <a href="/docs/first-steps">Your first project</a>.</p>
+      <p>zan has a command for each Lake command that builds code: <code>zan build</code>, <code>zan run</code>, <code>zan test</code>, <code>zan lint</code> and <code>zan check</code>. Each one first checks that Lake won't compile a library that should come from the Mathlib download, then runs the Lake command. In a project without Mathlib, it just runs Lake. The examples on this page use a project made with <code>zan new demo</code>, as in <a href="/docs/first-steps">Your first project</a>.</p>
 <h2 id="build">Build<a class="anchor" href="#build" aria-label="Link to this section">#</a></h2>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan build</span>
 <span class="line out">Build completed successfully (13 jobs).</span></code></pre></div>
@@ -55,6 +55,10 @@
 <span class="line out">Hello, world!</span></code></pre></div>
 <p>If the project has only one program, <code>zan run</code> is enough. The output of the build goes to stderr, so <code>zan run demo &gt; out.txt</code> saves only what your program prints.</p>
 <p>The first program that imports Mathlib takes a while, because the C code of all the modules it uses has to be compiled. zan keeps the result, and the next project takes it from there.</p>
+<h2 id="run-a-tool-from-github">Run a tool from GitHub<a class="anchor" href="#run-a-tool-from-github" aria-label="Link to this section">#</a></h2>
+<p><code>zanx</code> builds a Lean program from a GitHub repository and runs it. You don't need a project for that:</p>
+<div class="code" data-lang="sh"><pre><code>zanx OWNER/REPO</code></pre></div>
+<p>Building a tool runs code from its repository on your computer. So zan first shows you the commit and asks. It asks again only when the commit is a new one. <code>zanx OWNER/REPO@VERSION</code> takes a tag or a commit, and <code>--exe</code> chooses the program when there is more than one.</p>
 <h2 id="see-where-the-time-goes">See where the time goes<a class="anchor" href="#see-where-the-time-goes" aria-label="Link to this section">#</a></h2>
 <p><code>zan build --timings</code> writes a report of the build to <code>.lake/zan/timings.html</code>. Open it in a browser:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan build --timings</span>
@@ -138,7 +142,7 @@ drivers = [&quot;DemoGuard&quot;]</code></pre></div>
       <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/guides/build-and-test.md">Edit this page on GitHub</a></p>
     </article>
   </main>
-  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#build">Build</a></li><li class="l2"><a href="#run-a-program">Run a program</a></li><li class="l2"><a href="#see-where-the-time-goes">See where the time goes</a></li><li class="l2"><a href="#test">Test</a></li><li class="l2"><a href="#more-than-one-test-driver">More than one test driver</a></li><li class="l2"><a href="#lint">Lint</a></li><li class="l2"><a href="#check-the-proofs">Check the proofs</a></li><li class="l2"><a href="#build-each-time-you-save">Build each time you save</a></li></ul></aside>
+  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#build">Build</a></li><li class="l2"><a href="#run-a-program">Run a program</a></li><li class="l2"><a href="#run-a-tool-from-github">Run a tool from GitHub</a></li><li class="l2"><a href="#see-where-the-time-goes">See where the time goes</a></li><li class="l2"><a href="#test">Test</a></li><li class="l2"><a href="#more-than-one-test-driver">More than one test driver</a></li><li class="l2"><a href="#lint">Lint</a></li><li class="l2"><a href="#check-the-proofs">Check the proofs</a></li><li class="l2"><a href="#build-each-time-you-save">Build each time you save</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="bar">
