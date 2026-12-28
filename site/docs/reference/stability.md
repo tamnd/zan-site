@@ -6,6 +6,10 @@ Your scripts, your CI and your colleagues' computers all depend on zan doing tom
 
 zan reads and writes the files that Lake uses: `lean-toolchain`, the lakefile and `lake-manifest.json`. It writes them the way the Lake of your project would, and there is no format of its own that your project needs. You can stop using zan on any day and go on with elan and Lake. People you work with don't have to install zan.
 
+## You can always build with Lake
+
+`zan build --engine lake` lets Lake do the build. This is the default today. Later, zan will build many projects itself, because its [build engine](/docs/guides/build-engine) writes the same files. The option stays for all versions 1.x, so you can go back to Lake at any time, and you don't have to build your project again when you do.
+
 ## Version numbers
 
 A version of zan has three numbers, such as 0.5.0.
