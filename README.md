@@ -15,6 +15,7 @@ Every push to `main` deploys `site/` to Cloudflare as a Worker with static asset
 - `tools/math-cache.json`: the MathML for each formula. With it, a build does not need Node.
 - `tools/serve.py`: a local preview server.
 - `tools/og.html`: the template for `site/og.png`.
+- `releases/`: the job behind `releases.zan.tamnd.com`, a copy of the zan releases for the days on which GitHub does not answer. See below.
 
 ## Build
 
@@ -43,6 +44,17 @@ python3 tools/serve.py 8000
 ```
 
 The server maps `/why` to `why.html` and serves `404.html` for unknown paths, as Cloudflare does. It does not use `site/_redirects` or `site/_headers`. `wrangler dev` runs both on your computer.
+
+## The copy of the releases
+
+A small Worker, `releases/worker.mjs`, looks for a new release of zan at minutes 7 and 37 of each hour. It copies the files to the R2 bucket `zan-releases`. The bucket itself answers on `releases.zan.tamnd.com`, with no Worker, for the same reason as above: an account can use up its Worker requests for the day.
+
+The push to `main` does not deploy this Worker. After a change, test and deploy it by hand:
+
+```sh
+node --test releases/worker.test.mjs
+cd releases && wrangler deploy
+```
 
 ## Writing docs
 
