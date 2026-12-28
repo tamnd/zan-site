@@ -510,6 +510,22 @@ git init
 Lake also needs git to download packages such as Mathlib.
 """
 
+[Z0317]
+what = """
+zan can't make this change to `lakefile.toml` for you. There are three usual reasons: the file has two entries for the same package, the entry is written in a way that zan doesn't edit, or the Lake of your project is too old for what you asked. The file stays as it was.
+"""
+fix = """
+The message names the package and the reason.
+
+If the package has two `[[require]]` entries, remove the one you don't need and try again. If zan can't edit the entry, open `lakefile.toml` and make the change there. Then update the manifest:
+
+```sh
+zan update
+```
+
+If your Lake is too old, move the project to a newer version of Lean first, or take the package from another source.
+"""
+
 [Z0318]
 what = """
 `LAKE_SANDBOX=1` is set, so Lake should run the code of a `lakefile.lean` only in a sandbox. zan has no sandbox, so `zan add`, `zan remove` and `zan update --lake-compat` stop before they run that code. A `lakefile.toml` has no code, so it doesn't cause this.

@@ -42,13 +42,13 @@
     <article>
       <h1>Z0317</h1>
       <p class="lede">zan cannot make this change to lakefile.toml.</p>
-<p>zan cannot make an edit of the <code>[[require]]</code> entries of <code>lakefile.toml</code>.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>zan can't make this change to <code>lakefile.toml</code> for you. There are three usual reasons: the file has two entries for the same package, the entry is written in a way that zan doesn't edit, or the Lake of your project is too old for what you asked. The file stays as it was.</p>
+<h2>How to fix it</h2>
+<p>The message names the package and the reason.</p>
+<p>If the package has two <code>[[require]]</code> entries, remove the one you don't need and try again. If zan can't edit the entry, open <code>lakefile.toml</code> and make the change there. Then update the manifest:</p>
+<div class="code" data-lang="sh"><pre><code>zan update</code></pre></div>
+<p>If your Lake is too old, move the project to a newer version of Lean first, or take the package from another source.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       
