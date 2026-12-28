@@ -49,7 +49,7 @@ Build completed successfully: zan built 2 modules and 0 were up to date.
 Lake agrees that all is up to date
 ```
 
-If Lake would build something again, zan stops with [Z0208](/docs/errors/z0208). Please [tell us](https://github.com/tamnd/zan/issues) when that happens.
+If Lake would build something again, zan stops with [Z0208](/docs/errors/Z0208). Please [tell us](https://github.com/tamnd/zan/issues) when that happens.
 
 ## How we test it
 

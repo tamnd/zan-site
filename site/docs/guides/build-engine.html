@@ -63,7 +63,7 @@
 <span class="line out">✔ Built Demo</span>
 <span class="line out">Build completed successfully: zan built 2 modules and 0 were up to date.</span>
 <span class="line out">Lake agrees that all is up to date</span></code></pre></div>
-<p>If Lake would build something again, zan stops with <a href="/docs/errors/z0208">Z0208</a>. Please <a href="https://github.com/tamnd/zan/issues">tell us</a> when that happens.</p>
+<p>If Lake would build something again, zan stops with <a href="/docs/errors/Z0208">Z0208</a>. Please <a href="https://github.com/tamnd/zan/issues">tell us</a> when that happens.</p>
 <h2 id="how-we-test-it">How we test it<a class="anchor" href="#how-we-test-it" aria-label="Link to this section">#</a></h2>
 <p>We build the same project twice, once with Lake and once with zan, and compare every file in <code>.lake/build</code>. They must have the same bytes. The tests do this for clean builds of Batteries and Aesop, and for a project that uses Mathlib. After that they change a random file, build again with both, and compare again.</p>
 <p>When we change how the engine builds, we do the same with all of Mathlib before the release, for each version of Lean that the engine supports. For zan 0.4.0 that was 279,984 files, and <a href="https://github.com/tamnd/zan/issues/4#issuecomment-8137322861">all of them were the same</a>.</p>
