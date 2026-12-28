@@ -459,19 +459,25 @@
   "code": "Z0604",
   "level": "warning",
   "summary": "A pool worker was replaced",
-  "doc": "A pool worker used too much memory or crashed, and zan replaced it. Reserved for the worker pool; zan does not give it yet."
+  "doc": "A pool worker used too much memory or crashed, and zan replaced it."
  },
  {
   "code": "Z0605",
   "level": "error",
   "summary": "The worker pool cannot start its workers within the memory limit",
-  "doc": "The worker pool cannot start its workers within the memory limit. Reserved for the worker pool; zan does not give it yet."
+  "doc": "The worker pool cannot start its workers within the memory limit."
  },
  {
   "code": "Z0606",
   "level": "warning",
   "summary": "The editor expects a dump-state schema that zan does not know",
   "doc": "The editor extension expects a `dump-state` schema that zan does not know. Reserved; zan does not give it yet."
+ },
+ {
+  "code": "Z0607",
+  "level": "error",
+  "summary": "The worker pool did not start",
+  "doc": "The first worker of the pool did not start, or it cannot load the imports."
  },
  {
   "code": "Z0901",

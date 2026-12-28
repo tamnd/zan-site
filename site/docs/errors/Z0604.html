@@ -42,13 +42,12 @@
     <article>
       <h1>Z0604</h1>
       <p class="lede">A pool worker was replaced.</p>
-<p>A pool worker used too much memory or crashed, and zan replaced it. Reserved for the worker pool; zan does not give it yet.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>While <code>zan pool</code> ran, one or more of its workers took too long, used too much memory or crashed. zan started new ones and went on. Only the commands that ran at that moment are lost, and their answers have a <code>status</code> that says why.</p>
+<h2>How to fix it</h2>
+<p>Often there is nothing to fix, because a proof that runs forever ends this way. If good proofs are lost too, give them more time or memory:</p>
+<div class="code" data-lang="sh"><pre><code>zan pool --import Mathlib --timeout 300 --worker-mem 8GiB</code></pre></div>
+<p>See <a href="/docs/guides/pool#limits">Check many proofs</a>.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

@@ -42,13 +42,12 @@
     <article>
       <h1>Z0605</h1>
       <p class="lede">The worker pool cannot start its workers within the memory limit.</p>
-<p>The worker pool cannot start its workers within the memory limit. Reserved for the worker pool; zan does not give it yet.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p><code>zan pool</code> loaded the imports once and saw that one worker already needs more memory than it can have.</p>
+<h2>How to fix it</h2>
+<p>Start fewer workers, so that each can have more:</p>
+<div class="code" data-lang="sh"><pre><code>zan pool --import Mathlib --workers 1</code></pre></div>
+<p>If you gave <code>--mem</code> or <code>--worker-mem</code>, try a larger size. Importing only the modules you need, such as <code>--import Mathlib.Data.Real.Basic</code>, also saves memory.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

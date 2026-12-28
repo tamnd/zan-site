@@ -665,6 +665,49 @@ lake build
 To use all of zan, move the project to Lean 4.30 or newer. Put the new version in `lean-toolchain`, ask for the matching version of Mathlib and other libraries in the lakefile, and run `lake update`.
 """
 
+[Z0604]
+what = """
+While `zan pool` ran, one or more of its workers took too long, used too much memory or crashed. zan started new ones and went on. Only the commands that ran at that moment are lost, and their answers have a `status` that says why.
+"""
+fix = """
+Often there is nothing to fix, because a proof that runs forever ends this way. If good proofs are lost too, give them more time or memory:
+
+```sh
+zan pool --import Mathlib --timeout 300 --worker-mem 8GiB
+```
+
+See [Check many proofs](/docs/guides/pool#limits).
+"""
+
+[Z0605]
+what = """
+`zan pool` loaded the imports once and saw that one worker already needs more memory than it can have.
+"""
+fix = """
+Start fewer workers, so that each can have more:
+
+```sh
+zan pool --import Mathlib --workers 1
+```
+
+If you gave `--mem` or `--worker-mem`, try a larger size. Importing only the modules you need, such as `--import Mathlib.Data.Real.Basic`, also saves memory.
+"""
+
+[Z0607]
+what = """
+`zan pool` could not start Lean, or Lean could not load the modules of `--import`. The lines below the message are what Lean said.
+"""
+fix = """
+If a module is missing, get the Mathlib build, or build your own project first:
+
+```sh
+zan cache get
+zan build
+```
+
+Also check the spelling of the module, and run the command inside your project.
+"""
+
 [Z0901]
 what = """
 Something happened that zan doesn't handle. This is a bug in zan, or the system refused an action for a reason that zan doesn't know. The lines below the message give the reason.
