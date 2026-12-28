@@ -378,6 +378,20 @@ zanx --yes OWNER/REPO@COMMIT
 Keep the full commit in the script. `--yes` with a branch or a tag also allows what the authors put there later.
 """
 
+[Z0322]
+what = """
+`zan publish` found something that must change before it can publish this version. The lines above the hint name each problem, for example a file that isn't committed, a commit that isn't on the server yet, or a version that has a tag already. zan pushed nothing.
+"""
+fix = """
+Fix the problems that the error lists. Then check again without publishing:
+
+```sh
+zan publish --dry-run
+```
+
+See [Publish a library](/docs/guides/publish).
+"""
+
 [Z0402]
 what = """
 `zan upgrade` moved the project to a newer version, but a step after that failed, most often `lake build`. zan put the old `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` and libraries back, so the project is as it was before. The lines above the error show what failed.
@@ -663,6 +677,49 @@ lake build
 `lake update` and `lake exe cache get` work too.
 
 To use all of zan, move the project to Lean 4.30 or newer. Put the new version in `lean-toolchain`, ask for the matching version of Mathlib and other libraries in the lakefile, and run `lake update`.
+"""
+
+[Z0604]
+what = """
+While `zan pool` ran, one or more of its workers took too long, used too much memory or crashed. zan started new ones and went on. Only the commands that ran at that moment are lost, and their answers have a `status` that says why.
+"""
+fix = """
+Often there is nothing to fix, because a proof that runs forever ends this way. If good proofs are lost too, give them more time or memory:
+
+```sh
+zan pool --import Mathlib --timeout 300 --worker-mem 8GiB
+```
+
+See [Check many proofs](/docs/guides/pool#limits).
+"""
+
+[Z0605]
+what = """
+`zan pool` loaded the imports once and saw that one worker already needs more memory than it can have.
+"""
+fix = """
+Start fewer workers, so that each can have more:
+
+```sh
+zan pool --import Mathlib --workers 1
+```
+
+If you gave `--mem` or `--worker-mem`, try a larger size. Importing only the modules you need, such as `--import Mathlib.Data.Real.Basic`, also saves memory.
+"""
+
+[Z0607]
+what = """
+`zan pool` could not start Lean, or Lean could not load the modules of `--import`. The lines below the message are what Lean said.
+"""
+fix = """
+If a module is missing, get the Mathlib build, or build your own project first:
+
+```sh
+zan cache get
+zan build
+```
+
+Also check the spelling of the module, and run the command inside your project.
 """
 
 [Z0901]

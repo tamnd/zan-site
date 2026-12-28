@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publish a library · zan</title>
+<meta name="description" content="Check a new version of your library, tag it and make it show up on Reservoir.">
+<link rel="canonical" href="https://zan.tamnd.com/docs/guides/publish">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zan">
+<meta property="og:title" content="Publish a library · zan">
+<meta property="og:description" content="Check a new version of your library, tag it and make it show up on Reservoir.">
+<meta property="og:url" content="https://zan.tamnd.com/docs/guides/publish">
+<meta property="og:image" content="https://zan.tamnd.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/source-sans-3-roman.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="zan home"><svg class="wordmark" viewBox="0 0 70 24" aria-hidden="true"><path d="M2 3.2H17L3 20.8H18M24 3L34 20.5L44 3M28 10H40M51 21.5V4L67 20V2.5"/></svg></a>
+    <div class="search" role="search"><input id="search" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><div id="search-results" class="search-results" hidden></div></div>
+    <nav class="top" aria-label="Site">
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a href="/why">Why</a>
+      <a href="/roadmap">Roadmap</a>
+      <a class="gh" href="https://github.com/tamnd/zan" aria-label="zan on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <nav class="sidebar" aria-label="Docs"><p class="nav-title">Start here</p><ul><li><a href="/docs/">What is zan?</a></li><li><a href="/docs/installation">Install zan</a></li><li><a href="/docs/first-steps">Your first project</a></li><li><a href="/docs/guides/mathlib">Use Mathlib</a></li></ul><p class="nav-title">Everyday use</p><ul><li><a href="/docs/guides/toolchains">Choose a Lean version</a></li><li><a href="/docs/guides/existing-project">Work on an existing project</a></li><li><a href="/docs/guides/dependencies">Add a library</a></li><li><a href="/docs/guides/sync">Sync a project</a></li><li><a href="/docs/guides/upgrade">Move to a newer Mathlib</a></li><li><a href="/docs/guides/vscode">Set up VS Code</a></li><li><a href="/docs/guides/build-and-test">Build, run and test</a></li><li><a href="/docs/guides/build-engine">The build engine</a></li><li><a href="/docs/guides/pool">Check many proofs</a></li><li><a href="/docs/guides/rebuilds">Why did Lean rebuild that?</a></li><li><a href="/docs/guides/publish" aria-current="page">Publish a library</a></li><li><a href="/docs/guides/github-actions">Check your project on GitHub</a></li><li><a href="/docs/guides/mirror">Use a mirror</a></li><li><a href="/docs/guides/run-a-mirror">Run a mirror</a></li><li><a href="/docs/guides/offline">A computer with no network</a></li><li><a href="/docs/guides/vendor">Keep the libraries in your repository</a></li><li><a href="/docs/guides/containers">Containers and shared computers</a></li><li><a href="/docs/guides/classroom">Teach a class with Lean</a></li><li><a href="/docs/guides/nix">Build with Nix</a></li><li><a href="/docs/guides/disk-space">Free disk space</a></li><li><a href="/docs/guides/update-and-uninstall">Update or remove zan</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/guides/elan">Coming from elan and Lake</a></li><li><a href="/docs/guides/troubleshooting">Fix a problem</a></li><li><a href="/docs/faq">Questions</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/options">All options</a></li><li><a href="/docs/reference/lake">Lake and zan</a></li><li><a href="/docs/reference/settings">Settings</a></li><li><a href="/docs/errors/">Error codes</a></li></ul></nav>
+  <details class="docs-menu"><summary>Menu</summary><nav aria-label="Docs"><p class="nav-title">Start here</p><ul><li><a href="/docs/">What is zan?</a></li><li><a href="/docs/installation">Install zan</a></li><li><a href="/docs/first-steps">Your first project</a></li><li><a href="/docs/guides/mathlib">Use Mathlib</a></li></ul><p class="nav-title">Everyday use</p><ul><li><a href="/docs/guides/toolchains">Choose a Lean version</a></li><li><a href="/docs/guides/existing-project">Work on an existing project</a></li><li><a href="/docs/guides/dependencies">Add a library</a></li><li><a href="/docs/guides/sync">Sync a project</a></li><li><a href="/docs/guides/upgrade">Move to a newer Mathlib</a></li><li><a href="/docs/guides/vscode">Set up VS Code</a></li><li><a href="/docs/guides/build-and-test">Build, run and test</a></li><li><a href="/docs/guides/build-engine">The build engine</a></li><li><a href="/docs/guides/pool">Check many proofs</a></li><li><a href="/docs/guides/rebuilds">Why did Lean rebuild that?</a></li><li><a href="/docs/guides/publish" aria-current="page">Publish a library</a></li><li><a href="/docs/guides/github-actions">Check your project on GitHub</a></li><li><a href="/docs/guides/mirror">Use a mirror</a></li><li><a href="/docs/guides/run-a-mirror">Run a mirror</a></li><li><a href="/docs/guides/offline">A computer with no network</a></li><li><a href="/docs/guides/vendor">Keep the libraries in your repository</a></li><li><a href="/docs/guides/containers">Containers and shared computers</a></li><li><a href="/docs/guides/classroom">Teach a class with Lean</a></li><li><a href="/docs/guides/nix">Build with Nix</a></li><li><a href="/docs/guides/disk-space">Free disk space</a></li><li><a href="/docs/guides/update-and-uninstall">Update or remove zan</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/guides/elan">Coming from elan and Lake</a></li><li><a href="/docs/guides/troubleshooting">Fix a problem</a></li><li><a href="/docs/faq">Questions</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/options">All options</a></li><li><a href="/docs/reference/lake">Lake and zan</a></li><li><a href="/docs/reference/settings">Settings</a></li><li><a href="/docs/errors/">Error codes</a></li></ul></nav></details>
+  <main id="main" class="doc">
+    <article>
+      <h1>Publish a library</h1>
+      <p>In Lean, a version of a library is a Git tag such as <code>v1.2.0</code> in its repository. There is no server to upload to: <a href="https://reservoir.lean-lang.org">Reservoir</a>, the site that lists Lean libraries, looks at GitHub by itself. <code>zan publish</code> checks that the version is ready, then makes the tag and pushes it.</p>
+<h2 id="before-the-first-version">Before the first version<a class="anchor" href="#before-the-first-version" aria-label="Link to this section">#</a></h2>
+<p>Give the library a version and a short description in <code>lakefile.toml</code>:</p>
+<div class="code" data-lang="toml"><pre><code>name = &quot;my-lib&quot;
+version = &quot;0.1.0&quot;
+description = &quot;Facts about prime numbers&quot;
+license = &quot;Apache-2.0&quot;</code></pre></div>
+<p>In a <code>lakefile.lean</code>, the version is <code>version := v!&quot;0.1.0&quot;</code>.</p>
+<p>Reservoir lists a library when all of this is true:</p>
+<ul><li>Its repository is public on GitHub and isn't a fork.</li><li><code>lakefile.toml</code> and <code>lake-manifest.json</code> are in the top folder.</li><li>It has a <code>LICENSE</code> file with an open source license.</li><li>It has at least 2 stars.</li></ul>
+<p>Your library is useful without Reservoir too. Anybody can add it with its GitHub address.</p>
+<h2 id="publish-a-version">Publish a version<a class="anchor" href="#publish-a-version" aria-label="Link to this section">#</a></h2>
+<p>Commit and push your work, then try it out first:</p>
+<div class="code" data-lang="sh"><pre><code>zan publish --dry-run</code></pre></div>
+<p>This does all the checks, builds the library and runs its tests, and changes nothing. zan stops if:</p>
+<ul><li>a file isn't committed, or the last commit isn't on the server</li><li>the lakefile has no version, or that version has a tag already</li><li><code>lake-manifest.json</code> doesn't match the lakefile</li></ul>
+<p>It lists all the problems at once, so you can fix them together. Then publish:</p>
+<div class="code" data-lang="sh"><pre><code>zan publish</code></pre></div>
+<p>zan asks you before it pushes the tag. In a script, <code>--yes</code> answers the question.</p>
+<p>Reservoir looks for new versions about once a day.</p>
+<h2 id="the-next-version">The next version<a class="anchor" href="#the-next-version" aria-label="Link to this section">#</a></h2>
+<p>Raise the version in the lakefile, commit it, push it and run <code>zan publish</code> again. A version that is published doesn't change: if you find a mistake, publish a new one.</p>
+<h2 id="good-to-know">Good to know<a class="anchor" href="#good-to-know" aria-label="Link to this section">#</a></h2>
+<ul><li><code>zan publish</code> pushes to the server that your branch follows, or to <code>origin</code>. To choose another, use <code>--remote</code>.</li><li><code>--no-verify</code> skips the build and the tests, for example when your CI ran them on the same commit.</li><li><code>zan publish</code> uploads no finished builds. To save your users the build, see <code>zan cache put</code> in the <a href="/docs/reference/commands">commands</a>.</li></ul>
+      <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/guides/rebuilds"><span>Previous</span>Why did Lean rebuild that?</a><a class="next" href="/docs/guides/github-actions"><span>Next</span>Check your project on GitHub</a></nav>
+      <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/guides/publish.md">Edit this page on GitHub</a></p>
+    </article>
+  </main>
+  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#before-the-first-version">Before the first version</a></li><li class="l2"><a href="#publish-a-version">Publish a version</a></li><li class="l2"><a href="#the-next-version">The next version</a></li><li class="l2"><a href="#good-to-know">Good to know</a></li></ul></aside>
+</div>
+<footer class="site-footer">
+  <div class="bar">
+    <p>zan is free and open source. It is not an official Lean project.</p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases/tag/v0.5.0">Release 0.5.0</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -169,7 +169,7 @@ warning: the cache server does not have 8,221 files. `lake build` builds these m
 
 ## Which versions of Lean
 
-zan 0.4.0 knows how Lake decides in each release of Lean from v4.32.0 to v4.37.1, and in v4.38.0-rc2. It doesn't know the other release candidates. With another version, `zan plan` and `zan why-rebuild` tell you that they can't answer, and `lake build` works as always. Here is the same project on v4.38.0-rc1:
+zan 0.5.0 knows how Lake decides in each release of Lean from v4.32.0 to v4.37.1, and in v4.38.0-rc2. It doesn't know the other release candidates. With another version, `zan plan` and `zan why-rebuild` tell you that they can't answer, and `lake build` works as always. Here is the same project on v4.38.0-rc1:
 
 ```console
 $ zan why-rebuild Tour.Basic

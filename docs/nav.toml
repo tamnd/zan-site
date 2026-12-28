@@ -16,10 +16,17 @@ pages = [
   "guides/vscode",
   "guides/build-and-test",
   "guides/build-engine",
+  "guides/pool",
   "guides/rebuilds",
+  "guides/publish",
   "guides/github-actions",
   "guides/mirror",
+  "guides/run-a-mirror",
   "guides/offline",
+  "guides/vendor",
+  "guides/containers",
+  "guides/classroom",
+  "guides/nix",
   "guides/disk-space",
   "guides/update-and-uninstall",
 ]
@@ -30,4 +37,4 @@ pages = ["guides/elan", "guides/troubleshooting", "faq"]
 
 [[section]]
 title = "Reference"
-pages = ["reference/commands", "reference/lake", "reference/settings", "errors/index"]
+pages = ["reference/commands", "reference/options", "reference/lake", "reference/settings", "errors/index"]

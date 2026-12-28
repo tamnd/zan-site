@@ -2,7 +2,7 @@
 title: Use a mirror
 description: Download Lean and libraries from a mirror on the network of your company or university.
 ---
-Some companies and universities keep a copy of the Lean downloads on their own server, a mirror. Tell zan its address, and zan downloads from the mirror in place of the server on the internet.
+Some companies and universities keep a copy of the Lean downloads on their own server, a mirror. Tell zan its address, and zan downloads from the mirror in place of the server on the internet. To set one up yourself, see [Run a mirror](/docs/guides/run-a-mirror).
 
 ## Set the mirror
 

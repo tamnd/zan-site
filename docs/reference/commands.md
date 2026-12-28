@@ -50,6 +50,13 @@ Add `--help` to any command to see all its options. zan also lists commands that
 | `zan tree --toolchains` | Also show the Lean version that each one asks for |
 | `zan why <name>` | Show why a library is in the project |
 
+To give your own library a new version:
+
+| Command | What it does |
+| --- | --- |
+| `zan publish` | Check, build and test the library, then push the tag of its version. See [Publish a library](/docs/guides/publish) |
+| `zan publish --dry-run` | Do all the checks and push nothing |
+
 With a `lakefile.lean`, `zan add` and `zan remove` show the line to change and change nothing. See [Add a library](/docs/guides/dependencies).
 
 ## Sync
@@ -73,6 +80,10 @@ See [Sync a project](/docs/guides/sync).
 | `zan pack <file> --platform <list>` | The same, for other systems, such as `linux-x86_64,windows-x86_64` |
 | `zan pack import <file>` | Load such a file on the computer with no network |
 | `zan sync --offline` | Then make the project match `lake-manifest.json`, without the network |
+| `zan vendor [folder]` | Copy the source of the libraries into the project and build from there. See [Keep the libraries in your repository](/docs/guides/vendor) |
+| `zan vendor --check` | Check that the copies match `lake-manifest.json` and that nobody edited them |
+| `zan export nix` | Write a Nix file that builds the project with no network. See [Build with Nix](/docs/guides/nix) |
+| `zan export nix --check` | Check that the Nix file still matches the project |
 
 ## Tools
 
@@ -80,6 +91,7 @@ See [Sync a project](/docs/guides/sync).
 | --- | --- |
 | `zan tool run repl` | Run the [REPL](https://github.com/leanprover-community/repl) of leanprover-community for the version of Lean of the project. The first run builds it, which needs the network and can take some minutes |
 | `zan tool run repl@<version>` | Run another version of it, such as `repl@v4.37.0` |
+| `zan pool` | Answer Lean commands from a program, with several copies of Lean that have their imports loaded. See [Check many proofs](/docs/guides/pool) |
 | `zanx <owner>/<repo>` | Build a Lean tool from GitHub and run it. `zanx` is short for `zan tool run` |
 | `zanx <owner>/<repo>@<version>` | The same, for a tag or a commit |
 | `zanx --exe <name> <owner>/<repo>` | Choose the program, if the repository has more than one |

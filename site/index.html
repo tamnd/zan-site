@@ -42,7 +42,7 @@
     <h1>Lean, ready when you are</h1>
     <p class="lede">zan installs Lean 4, picks the right version for each project, and gets Mathlib ready to use. You can get on with the mathematics.</p>
     <div class="code install" data-lang="sh"><pre><code>curl -LsSf https://zan.tamnd.com/install.sh | sh</code></pre></div>
-    <p class="muted">zan 0.4.0, for Linux and macOS. On <a href="/docs/installation#windows">Windows</a>, or with <a href="/docs/installation#other-ways-to-install">Homebrew, Scoop, Cargo or Docker</a>, see the install page.</p>
+    <p class="muted">zan 0.5.0, for Linux and macOS. On <a href="/docs/installation#windows">Windows</a>, or with <a href="/docs/installation#other-ways-to-install">Homebrew, Scoop, Cargo or Docker</a>, see the install page.</p>
     <div class="actions">
       <a class="button primary" href="/docs/first-steps">Make your first project</a>
       <a class="button" href="/docs/">New to Lean? Start here</a>
@@ -111,14 +111,25 @@ theorem two_mul_sum (n : ℕ) :
     </div>
   </section>
 
+  <section class="cols">
+    <div>
+      <h3>One Mathlib for everybody</h3>
+      <p>On a server or in a container, many projects use the same built Mathlib. One more project takes a few megabytes. <a href="/docs/guides/containers">Containers and shared computers</a></p>
+    </div>
+    <div>
+      <h3>Check many proofs</h3>
+      <p><code>zan pool</code> keeps Lean ready with Mathlib loaded, so a grader or a proof search doesn't load it for each proof. <a href="/docs/guides/pool">Check many proofs</a></p>
+    </div>
+    <div>
+      <h3>Made for the classroom</h3>
+      <p>Give all students the same Lean and the same Mathlib, also when the network is slow. <a href="/docs/guides/classroom">Teach a class</a></p>
+    </div>
+  </section>
+
   <section>
     <h2>What we are working on</h2>
-    <p class="intro">Version 0.4 is out. These parts come next, in this order.</p>
+    <p class="intro">Version 0.5 is out. These parts come next.</p>
     <div class="cols">
-      <div>
-        <h3>Many machines</h3>
-        <p>One download for a whole class or research group, and Lean on computers with no internet access. <a href="/roadmap#v0.5">0.5</a></p>
-      </div>
       <div>
         <h3>The build engine for everyone</h3>
         <p>Today <a href="/docs/guides/build-engine">our build engine</a> is a preview for Linux and macOS. It becomes the default for the versions of Lean where it is proven. <a href="/roadmap#v1.0">1.0</a></p>
@@ -126,6 +137,10 @@ theorem two_mul_sum (n : ℕ) :
       <div>
         <h3>Stable</h3>
         <p>From 1.0 on, commands and files keep working the same way from one release to the next. <a href="/roadmap#v1.0">1.0</a></p>
+      </div>
+      <div>
+        <h3>A formatter</h3>
+        <p><code>zan fmt</code> will tidy your files with the formatter of Lean, as soon as Lean lets other tools use it. <a href="/roadmap#v1.0">1.0</a></p>
       </div>
     </div>
   </section>
@@ -135,7 +150,7 @@ theorem two_mul_sum (n : ℕ) :
 <footer class="site-footer">
   <div class="bar">
     <p>zan is free and open source. It is not an official Lean project.</p>
-    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases/tag/v0.4.0">Release 0.4.0</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases/tag/v0.5.0">Release 0.5.0</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
   </div>
 </footer>
 </body>

@@ -16,8 +16,8 @@ Then write the bundle. Name the systems of the other computers with `--platform`
 $ zan pack course.zanpack --platform linux-x86_64,windows-x86_64
 Checking 9 Git packages
 Checking 9,211 build files of Mathlib
-Downloading zan 0.4.0 for linux-x86_64
-Downloading zan 0.4.0 for windows-x86_64
+Downloading zan 0.5.0 for linux-x86_64
+Downloading zan 0.5.0 for windows-x86_64
 Downloading leanprover/lean4:v4.37.1 for linux-x86_64 (630.6 MiB)
 Downloading leanprover/lean4:v4.37.1 for windows-x86_64 (656.3 MiB)
 Packed leanprover/lean4:v4.37.1 for linux-x86_64 and windows-x86_64 into /home/ada/course/course.zanpack (1.8 GiB)
@@ -69,7 +69,7 @@ On the computer with no network, run:
 
 ```console
 $ zan pack import course.zanpack
-Reading /home/ada/course.zanpack: leanprover/lean4:v4.37.1 for linux-x86_64 and windows-x86_64, made by zan 0.4.0
+Reading /home/ada/course.zanpack: leanprover/lean4:v4.37.1 for linux-x86_64 and windows-x86_64, made by zan 0.5.0
 Bundle id: ecd06610f3e8cf504411fd540619e3c41d75d3462e1064f30600a977e941c7ba
 note: the build files in a bundle are only as trustworthy as the person who made it. Ask that person for the bundle id, in another way than you got the bundle, and stop if it is not the same
 Installed leanprover/lean4:v4.37.1 in 22.9s (3.2 GiB; 170.6 KiB shared)
