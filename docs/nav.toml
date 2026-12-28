@@ -25,6 +25,7 @@ pages = [
   "guides/offline",
   "guides/vendor",
   "guides/containers",
+  "guides/classroom",
   "guides/nix",
   "guides/disk-space",
   "guides/update-and-uninstall",

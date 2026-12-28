@@ -35,6 +35,7 @@
 - [A computer with no network](https://zan.tamnd.com/docs/guides/offline.md): Move a project with Mathlib to a computer that can't reach the internet.
 - [Keep the libraries in your repository](https://zan.tamnd.com/docs/guides/vendor.md): Copy the source of your libraries into the project, so that a build never needs their repositories.
 - [Containers and shared computers](https://zan.tamnd.com/docs/guides/containers.md): Use one built Mathlib for many projects, in container images, sandboxes and classrooms.
+- [Teach a class with Lean](https://zan.tamnd.com/docs/guides/classroom.md): Give all students the same Lean and the same Mathlib, and avoid thirty long downloads in the first hour.
 - [Build with Nix](https://zan.tamnd.com/docs/guides/nix.md): Write a Nix file that builds your Lean project with the same Lean and the same libraries.
 - [Free disk space](https://zan.tamnd.com/docs/guides/disk-space.md): See how much space Lean uses, and free it.
 - [Update or remove zan](https://zan.tamnd.com/docs/guides/update-and-uninstall.md): Get the newest zan, or remove it from your computer.
