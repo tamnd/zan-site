@@ -11,6 +11,8 @@ There are two images for each of the three newest Mathlib releases, for x64 and 
 | `ghcr.io/tamnd/zan:lean-v4.37.1` | zan and Lean |
 | `ghcr.io/tamnd/zan:mathlib-v4.37.1` | zan, Lean, Mathlib with its build, and the REPL for `zan pool` |
 
+The image with Lean is a download of 1 GB. The one with Mathlib is 3.3 GB to download and takes about 15 GB on disk.
+
 To start a project that uses the Mathlib of the image:
 
 ```sh
