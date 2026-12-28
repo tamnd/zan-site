@@ -42,13 +42,14 @@
     <article>
       <h1>Z0214</h1>
       <p class="lede">zan watch could not add a file watch and uses polling.</p>
-<p><code>zan watch</code> could not add a file watch and uses polling.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p><code>zan watch</code> can't get a message from the system when a file changes, so it looks at all files once a second. It still works, but it notices a change a bit later and uses more CPU.</p>
+<p>On Linux, the usual cause is a limit on the number of watched files. Network disks, and the Windows disks inside WSL, don't send these messages.</p>
+<h2>How to fix it</h2>
+<p>On Linux, raise the limit:</p>
+<div class="code" data-lang="sh"><pre><code>sudo sysctl -w fs.inotify.max_user_watches=524288</code></pre></div>
+<p>This lasts until the next restart. To keep it, put the line <code>fs.inotify.max_user_watches=524288</code> in the file <code>/etc/sysctl.d/60-watches.conf</code>.</p>
+<p>In WSL, keep the project on the Linux disk, for example under <code>~/</code>, and not under <code>/mnt/c</code>. On a network disk you can ignore the warning.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

@@ -42,13 +42,12 @@
     <article>
       <h1>Z0407</h1>
       <p class="lede">A newer version exists but needs a different toolchain.</p>
-<p>A newer version exists, but it needs a different toolchain.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>The library has no version for your Lean, so zan took one that was made for an older Lean. The message names both. This is a warning: zan added the library, but it may not build.</p>
+<h2>How to fix it</h2>
+<p>Build it and see:</p>
+<div class="code" data-lang="sh"><pre><code>lake build</code></pre></div>
+<p>If it fails, move the project to the version of Lean that the library needs, with <code>zan toolchain pin</code>. Or wait until the library has a version for your Lean, and look for it with <code>zan outdated</code>.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

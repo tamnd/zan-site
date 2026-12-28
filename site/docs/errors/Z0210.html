@@ -42,13 +42,15 @@
     <article>
       <h1>Z0210</h1>
       <p class="lede">C compilation or linking failed.</p>
-
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>zan reads a <code>lakefile.lean</code> with a small helper program, which it builds once for each version of Lean. That build failed. The lines below the error come from the C compiler or the linker. Your project is not the problem.</p>
+<h2>How to fix it</h2>
+<p>Check that the disk has free space, and check your setup:</p>
+<div class="code" data-lang="sh"><pre><code>zan doctor</code></pre></div>
+<p>If a file of Lean is missing, remove that version and install it again, here for v4.37.1:</p>
+<div class="code" data-lang="sh"><pre><code>zan toolchain uninstall v4.37.1
+zan toolchain install v4.37.1</code></pre></div>
+<p>Lake doesn't need the helper, so <code>lake build</code> and <code>lake update</code> still work.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

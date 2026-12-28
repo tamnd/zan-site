@@ -42,13 +42,14 @@
     <article>
       <h1>Z0401</h1>
       <p class="lede">No set of versions satisfies the requirements.</p>
-
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>Your libraries don't fit together. For example, one needs Batteries at one commit, and another needs it at a different commit. A project can have only one version of each library. The lines below the message show who needs what.</p>
+<p>You see this code with <code>--resolver pubgrub</code>, which looks for versions that fit everywhere.</p>
+<h2>How to fix it</h2>
+<p>Find the library that the message names, and choose versions of the others that need the same one. For libraries that use Mathlib, take the versions for the same Lean. For most of them, that is the tag with the name of the Lean version, such as <code>v4.37.0</code>.</p>
+<p>To see what each library asks for, run:</p>
+<div class="code" data-lang="sh"><pre><code>zan tree</code></pre></div>
+<p>You can also decide it yourself with a <code>require</code> for that library in your own lakefile. Your lakefile comes first. See <a href="/docs/guides/dependencies#a-library-that-another-library-chooses">A library that another library chooses</a>.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

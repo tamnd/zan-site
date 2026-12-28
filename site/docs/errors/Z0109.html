@@ -42,13 +42,14 @@
     <article>
       <h1>Z0109</h1>
       <p class="lede">The Git remote or revision does not exist.</p>
-<p>A Git remote or revision does not exist.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>Git can't find a repository, a branch, a tag or a commit. A name in the lakefile may have a typo, or the repository moved, became private or was deleted. GitHub gives the same answer for a private repository that you may not read.</p>
+<p><code>zan publish</code> also uses this code when the project is not in a Git repository, has no commit, or has no remote.</p>
+<h2>How to fix it</h2>
+<p>Ask Git the same question, with the address from the message:</p>
+<div class="code" data-lang="sh"><pre><code>git ls-remote https://github.com/OWNER/REPO</code></pre></div>
+<p>If Git answers, compare the list of branches and tags with the <code>rev</code> in your lakefile, and correct it. If Git can't find the repository either, check the address in a browser. For a private repository, set up Git so that <code>git ls-remote</code> works without a question, and zan then works too.</p>
+<p>For <code>zan publish</code>, the <code>hint:</code> line says which step is missing. See <a href="/docs/guides/publish">Publish a library</a>.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

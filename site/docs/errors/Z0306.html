@@ -42,13 +42,15 @@
     <article>
       <h1>Z0306</h1>
       <p class="lede">Evaluation of lakefile.lean failed.</p>
-<p>Evaluation of <code>lakefile.lean</code> failed.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>zan could not read a <code>lakefile.lean</code>. That file is a Lean program, and Lean stopped with an error in it. The lines below the message come from Lean.</p>
+<p>You also see this code when the version of Lean that the project needs is not installed, or when the program in the lakefile doesn't come to an end.</p>
+<h2>How to fix it</h2>
+<p>If there is a <code>hint:</code> line, do that first. For a version of Lean that is not installed, it is:</p>
+<div class="code" data-lang="sh"><pre><code>zan toolchain install</code></pre></div>
+<p>Otherwise, let Lake read the file. It gives the same error, with nothing else around it:</p>
+<div class="code" data-lang="sh"><pre><code>lake env</code></pre></div>
+<p>Correct the line that it names. After a move to a newer Lean, a lakefile often uses a name that changed. If the lakefile belongs to a library, update that library.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

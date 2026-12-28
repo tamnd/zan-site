@@ -42,13 +42,13 @@
     <article>
       <h1>Z0202</h1>
       <p class="lede">Lean reported errors and the build failed.</p>
-<p>Lean reported errors in project modules.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p><code>zanx</code> got a tool from GitHub, but the tool doesn't build. Its code has an error, or it needs another version of Lean than the one zan used. The lines above the error show what failed.</p>
+<h2>How to fix it</h2>
+<p>If there is a <code>hint:</code> line, run its command. It builds the tool with the version of Lean that the tool itself asks for.</p>
+<p>Otherwise try a release of the tool in place of its newest commit:</p>
+<div class="code" data-lang="sh"><pre><code>zanx OWNER/REPO@v1.2.0</code></pre></div>
+<p>If no version builds, tell the author of the tool.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

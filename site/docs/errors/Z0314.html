@@ -42,13 +42,11 @@
     <article>
       <h1>Z0314</h1>
       <p class="lede">lakefile.toml has a key that zan does not know.</p>
-<p><code>lakefile.toml</code> has a key that zan does not know.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p><code>lakefile.toml</code> has a key that Lake doesn't know, so Lake ignores it and says nothing. Most often the key has a typo, or it stands in the wrong table. It can also be a key of a newer Lake.</p>
+<h2>How to fix it</h2>
+<p>Go to the line that the message names. If there is a <code>hint:</code> line, it has the nearest key that Lake knows.</p>
+<p>If the key is right, look at the table above it. In TOML, a line belongs to the last <code>[[...]]</code> before it, so the keys of the package must come first. If the message says that a later Lake reads the key, move the project to that version of Lean or remove the key.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

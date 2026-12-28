@@ -42,13 +42,13 @@
     <article>
       <h1>Z0205</h1>
       <p class="lede">A Lean process was killed.</p>
-<p>A <code>lean</code> process was killed.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>Your system stopped a <code>lean</code> process in the middle of a build with zan's own build engine. This happens when the memory of the computer, or the memory limit of a container, is used up. The message names the module, and how much memory the process used when zan knows it.</p>
+<h2>How to fix it</h2>
+<p>Close other programs and build again. The modules that are done stay done.</p>
+<p>Let zan run fewer processes at the same time:</p>
+<div class="code" data-lang="sh"><pre><code>zan build --engine native --jobs 2</code></pre></div>
+<p>If one module alone needs too much memory, split it into smaller files, or build on a computer with more memory. In a container or in CI, raise the memory limit.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

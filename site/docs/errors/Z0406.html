@@ -42,13 +42,12 @@
     <article>
       <h1>Z0406</h1>
       <p class="lede">Mathlib has no tag for the toolchain.</p>
-
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>Mathlib has a version for each release of Lean, and it has none for the Lean of your project. This happens with a nightly, or on the first days of a new Lean, before Mathlib has moved to it.</p>
+<h2>How to fix it</h2>
+<p>The message lists the nearest versions that Mathlib has. Move the project to one of them, then add Mathlib again:</p>
+<div class="code" data-lang="sh"><pre><code>zan toolchain pin v4.37.0
+zan add mathlib</code></pre></div>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

@@ -42,13 +42,11 @@
     <article>
       <h1>Z0209</h1>
       <p class="lede">The target does not exist.</p>
-<p>The named executable, test driver or target does not exist.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>The name you gave doesn't exist: a module, a program, a library, a test driver or a tool. Most often it is a typo. A test driver can also have the wrong name in <code>lakefile.toml</code> or <code>zan.toml</code>.</p>
+<h2>How to fix it</h2>
+<p>If there is a <code>hint:</code> line, it has the nearest name that exists. Otherwise:</p>
+<ul><li>For a module, write it as in an <code>import</code> line: <code>Demo.Basic</code>, not <code>Demo/Basic.lean</code>.</li><li>For <code>zan run</code>, use the <code>name</code> of a <code>[[lean_exe]]</code> in <code>lakefile.toml</code>.</li><li>For <code>zan test</code>, see <a href="/docs/guides/build-and-test#more-than-one-test-driver">More than one test driver</a>.</li><li>For <code>zanx</code>, give the repository too, as <code>zanx OWNER/REPO</code>. If the repository has more than one program, choose one with <code>--exe</code>.</li></ul>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

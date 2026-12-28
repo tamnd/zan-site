@@ -42,13 +42,12 @@
     <article>
       <h1>Z0410</h1>
       <p class="lede">A package path leaves its directory.</p>
-<p>A package name or a path from a manifest, a lakefile or Reservoir leaves the directory that must hold it.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>The name or folder of a library would put its files outside the folder for libraries, or uses characters that don't work on each system. An example is a <code>subDir</code> with <code>..</code> in it. zan stops, so that a library can't write to other places on your computer.</p>
+<p><code>zan upgrade</code> also uses this code when a file it must put back is a link to a place outside the project. It then changes nothing.</p>
+<h2>How to fix it</h2>
+<p>Look at the name or path in the message, and correct it in the lakefile that it comes from. If it comes from a library that you don't know, don't work around the error. Look at the library first.</p>
+<p>For <code>zan upgrade</code>, follow the <code>hint:</code> lines. They name the file and the copy of its old content.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

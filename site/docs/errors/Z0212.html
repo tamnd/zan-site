@@ -42,13 +42,13 @@
     <article>
       <h1>Z0212</h1>
       <p class="lede">The plan needs Lake, and --no-delegate is set.</p>
-<p><code>--no-delegate</code> is set, but the plan needs Lake.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p><code>zan lock</code> works out the same versions as <code>lake update</code>, without running it. The project uses a version of Lean whose <code>lake update</code> zan doesn't know, most often one that is newer than your zan or a nightly.</p>
+<h2>How to fix it</h2>
+<p>Update zan, and try again:</p>
+<div class="code" data-lang="sh"><pre><code>zan self update
+zan lock</code></pre></div>
+<p>If zan still doesn't know this version, run the command from the <code>hint:</code> line. It uses the real <code>lake update</code>, which also checks out the libraries.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       

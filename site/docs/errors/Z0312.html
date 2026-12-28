@@ -42,13 +42,14 @@
     <article>
       <h1>Z0312</h1>
       <p class="lede">git is not installed.</p>
-<p><code>git</code> is not installed.</p>
-<h2>What to do</h2>
-<ol>
-<li>Read the lines below the message. A line that starts with <code>hint:</code> tells you what to try.</li>
-<li>Run <code>zan doctor</code> to check your setup.</li>
-<li>If that doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</li>
-</ol>
+<p>zan could not start <code>git</code>, or your <code>git</code> is older than 2.20. zan needs it to get libraries, because Lean libraries are Git repositories.</p>
+<h2>How to fix it</h2>
+<p>Install Git, or a newer version of it:</p>
+<div class="code" data-lang="sh"><pre><code>sudo apt install git      # Debian, Ubuntu
+brew install git          # macOS with Homebrew
+winget install Git.Git    # Windows</code></pre></div>
+<p>Open a new terminal, check it with <code>git --version</code>, and run your command again.</p>
+<p>If this doesn't help, <a href="https://github.com/tamnd/zan/issues">open an issue</a> with the full message and the output of <code>zan doctor --report</code>.</p>
 <p><a href="/docs/errors/">All error codes</a></p>
       
       
