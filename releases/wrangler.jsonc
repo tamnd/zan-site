@@ -1,0 +1,12 @@
+{
+  // Copies the zan releases to the bucket behind releases.zan.tamnd.com. See
+  // worker.mjs. The domain belongs to the bucket:
+  //   wrangler r2 bucket domain add zan-releases --domain releases.zan.tamnd.com
+  "name": "zan-releases",
+  "main": "worker.mjs",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": false,
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "zan-releases" }],
+  "triggers": { "crons": ["7,37 * * * *"] },
+  "observability": { "enabled": true }
+}
