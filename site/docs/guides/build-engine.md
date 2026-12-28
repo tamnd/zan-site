@@ -20,7 +20,9 @@ By default, a build can use 80% of the memory that is free. `--mem` sets another
 zan build --engine native --mem 8GiB
 ```
 
-`--mem 50%` works too, and so does the variable `ZAN_MEM`. If the system still stops a Lean process because there is no memory left, zan runs that module once more, alone.
+`--mem 50%` works too, and so does the variable `ZAN_MEM`.
+
+A single module can need more than the limit. zan then lets it run alone. It never stops a module that is running, because its work would be lost. If the system still stops a Lean process because there is no memory left, zan runs that module once more, alone.
 
 Don't expect a shorter build. Almost all the time goes into Lean's own work, and that stays the same.
 
