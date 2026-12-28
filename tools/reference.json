@@ -1,0 +1,2679 @@
+{
+  "version": "0.5.0",
+  "global": [
+    {
+      "names": [
+        "-q",
+        "--quiet"
+      ],
+      "values": [],
+      "value_optional": false,
+      "required": false,
+      "choices": [],
+      "default": null,
+      "env": null,
+      "help": "Write less output. Use `-qq` to write errors only"
+    },
+    {
+      "names": [
+        "-v",
+        "--verbose"
+      ],
+      "values": [],
+      "value_optional": false,
+      "required": false,
+      "choices": [],
+      "default": null,
+      "env": null,
+      "help": "Write more output. Use `-vv` and `-vvv` for more detail"
+    },
+    {
+      "names": [
+        "--color"
+      ],
+      "values": [
+        "WHEN"
+      ],
+      "value_optional": false,
+      "required": false,
+      "choices": [
+        {
+          "name": "auto",
+          "help": "Use colour when the output is a terminal"
+        },
+        {
+          "name": "always",
+          "help": "Always use colour"
+        },
+        {
+          "name": "never",
+          "help": "Never use colour"
+        }
+      ],
+      "default": null,
+      "env": "ZAN_COLOR",
+      "help": "Control the use of colour"
+    },
+    {
+      "names": [
+        "--no-progress"
+      ],
+      "values": [],
+      "value_optional": false,
+      "required": false,
+      "choices": [],
+      "default": null,
+      "env": "ZAN_NO_PROGRESS",
+      "help": "Do not show progress bars"
+    },
+    {
+      "names": [
+        "--json"
+      ],
+      "values": [],
+      "value_optional": false,
+      "required": false,
+      "choices": [],
+      "default": null,
+      "env": "ZAN_JSON",
+      "help": "Write one JSON event on each line of stdout"
+    },
+    {
+      "names": [
+        "--offline"
+      ],
+      "values": [],
+      "value_optional": false,
+      "required": false,
+      "choices": [],
+      "default": null,
+      "env": "ZAN_OFFLINE",
+      "help": "Do not use the network. Fail if the operation needs data that is not in the store.\n\nzan and its git make no connection. zan cannot stop the network use of a program that you run through a proxy, for example `lake build`."
+    },
+    {
+      "names": [
+        "--locked"
+      ],
+      "values": [],
+      "value_optional": false,
+      "required": false,
+      "choices": [],
+      "default": null,
+      "env": "ZAN_LOCKED",
+      "help": "Fail if the command must change the manifest or `lean-toolchain`"
+    },
+    {
+      "names": [
+        "--frozen"
+      ],
+      "values": [],
+      "value_optional": false,
+      "required": false,
+      "choices": [],
+      "default": null,
+      "env": "ZAN_FROZEN",
+      "help": "Use the manifest as it is. Do not check if it is current, and never write it"
+    },
+    {
+      "names": [
+        "-C",
+        "--directory"
+      ],
+      "values": [
+        "DIR"
+      ],
+      "value_optional": false,
+      "required": false,
+      "choices": [],
+      "default": null,
+      "env": null,
+      "help": "Run as if zan started in this directory"
+    },
+    {
+      "names": [
+        "--project"
+      ],
+      "values": [
+        "DIR"
+      ],
+      "value_optional": false,
+      "required": false,
+      "choices": [],
+      "default": null,
+      "env": "ZAN_PROJECT",
+      "help": "Use the project in this directory"
+    },
+    {
+      "names": [
+        "--toolchain"
+      ],
+      "values": [
+        "TOOLCHAIN"
+      ],
+      "value_optional": false,
+      "required": false,
+      "choices": [],
+      "default": null,
+      "env": null,
+      "help": "Use this toolchain for this command. `+<toolchain>` before the command does the same.\n\n`ZAN_TOOLCHAIN` and `ELAN_TOOLCHAIN` also select a toolchain, after this option and before the files of the project."
+    },
+    {
+      "names": [
+        "--cache-dir"
+      ],
+      "values": [
+        "DIR"
+      ],
+      "value_optional": false,
+      "required": false,
+      "choices": [],
+      "default": null,
+      "env": "ZAN_CACHE_DIR",
+      "help": "The location of the store"
+    },
+    {
+      "names": [
+        "--link-mode"
+      ],
+      "values": [
+        "MODE"
+      ],
+      "value_optional": false,
+      "required": false,
+      "choices": [
+        {
+          "name": "clone",
+          "help": "Copy-on-write clones of a tree in the store, for the build files of Mathlib on Linux and macOS"
+        },
+        {
+          "name": "hardlink",
+          "help": "Hard links to one copy in the store, for the build files of Mathlib on Linux"
+        },
+        {
+          "name": "copy",
+          "help": "zan unpacks the files into the project, and copies the files that a tree linked"
+        },
+        {
+          "name": "symlink",
+          "help": "No effect in this version: zan unpacks the files into the project"
+        }
+      ],
+      "default": null,
+      "env": "ZAN_LINK_MODE",
+      "help": "How `zan cache get` puts the Mathlib build files into a project.\n\nWith no mode, zan clones the files from a tree in the store if the store and the project are on XFS or btrfs, and unpacks them in all other cases. `clone` clones them on each file system that can, for example APFS. `hardlink` links them from the store, only on Linux. `copy` unpacks the files into the project and does not clone. It also replaces each linked build file of the project by its own copy, also with `--needed` or a list of modules. On Windows zan does not clone or link, and a note says so."
+    },
+    {
+      "names": [
+        "-j",
+        "--jobs"
+      ],
+      "values": [
+        "N"
+      ],
+      "value_optional": false,
+      "required": false,
+      "choices": [],
+      "default": null,
+      "env": "ZAN_JOBS",
+      "help": "The number of threads of `zan cache verify`, and for `zan build` about the number of Lean processes at the same time.\n\nFor `zan cache verify` the default is the number of CPUs. `zan build` gives N to Lake as `LEAN_NUM_THREADS`, and the programs that Lake starts get it too. Without this option, Lake and the engine of zan use `LEAN_NUM_THREADS` if it is set, else the number of CPUs. The other commands do not use this option."
+    },
+    {
+      "names": [
+        "--mem"
+      ],
+      "values": [
+        "SIZE"
+      ],
+      "value_optional": false,
+      "required": false,
+      "choices": [],
+      "default": null,
+      "env": "ZAN_MEM",
+      "help": "The memory that the Lean processes can use, for example `16GiB` or `80%`.\n\nThe build engine of zan (`--engine native`) starts another process only when there is memory for it. `zan pool` shares the memory between its workers. A percentage is of the memory that is free. The default is `80%`. Lake has no such limit: use `--jobs`."
+    },
+    {
+      "names": [
+        "--mirror"
+      ],
+      "values": [
+        "NAME=URL"
+      ],
+      "value_optional": false,
+      "required": false,
+      "choices": [],
+      "default": null,
+      "env": "ZAN_MIRROR",
+      "help": "Get data from a mirror in place of its server, for example `toolchains=https://mirror.example/lean`.\n\nThe name is `toolchains`, `reservoir`, `mathlib-cache`, `leantar`, or the start of an upstream URL, for example `https://github.com=https://git.example`. This does not cover ssh remotes such as `git@github.com:a/b`: for them, give `ssh://github.com=URL` too. zan then asks only the mirror. Put `;` between two mirrors, or give the option again."
+    },
+    {
+      "names": [
+        "--native-tls"
+      ],
+      "values": [],
+      "value_optional": false,
+      "required": false,
+      "choices": [],
+      "default": null,
+      "env": "ZAN_NATIVE_TLS",
+      "help": "Use the TLS stack and the certificates of the operating system"
+    },
+    {
+      "names": [
+        "--cert"
+      ],
+      "values": [
+        "FILE"
+      ],
+      "value_optional": false,
+      "required": false,
+      "choices": [],
+      "default": null,
+      "env": "ZAN_CA_BUNDLE",
+      "help": "A file with more CA certificates, for example for a company proxy"
+    }
+  ],
+  "commands": [
+    {
+      "name": "new",
+      "aliases": [],
+      "usage": "zan new [OPTIONS] <PATH>",
+      "about": "Create a new project",
+      "help": "Create a new project",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "PATH"
+          ],
+          "value_optional": false,
+          "required": true,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The directory of the new project"
+        }
+      ],
+      "options": [
+        {
+          "names": [
+            "--template"
+          ],
+          "values": [
+            "TEMPLATE"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [
+            {
+              "name": "std",
+              "help": "A package with a library and an executable"
+            },
+            {
+              "name": "lib",
+              "help": "A library"
+            },
+            {
+              "name": "exe",
+              "help": "An executable"
+            },
+            {
+              "name": "math",
+              "help": "A library that depends on Mathlib, with the Mathlib linters"
+            },
+            {
+              "name": "math-lax",
+              "help": "A library that depends on Mathlib, with fewer linters"
+            }
+          ],
+          "default": null,
+          "env": null,
+          "help": "The project template"
+        },
+        {
+          "names": [
+            "--mathlib"
+          ],
+          "values": [
+            "REV"
+          ],
+          "value_optional": true,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Add Mathlib as a dependency, at this revision if one is given: a tag, a branch or the full hash of a commit. The project then uses the Lean version of that Mathlib, unless you give a toolchain"
+        },
+        {
+          "names": [
+            "--lean"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Write `lakefile.lean` and not `lakefile.toml`"
+        },
+        {
+          "names": [
+            "--no-artifacts"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Do not get the build files of Mathlib. Get them before `lake build`, or Lake builds Mathlib from source, and that takes hours. For only the modules that you use, add the imports to your files and run `zan cache get --needed`. For all of Mathlib, run `zan cache get`"
+        }
+      ]
+    },
+    {
+      "name": "init",
+      "aliases": [],
+      "usage": "zan init [OPTIONS] [PATH]",
+      "about": "Make a directory a project",
+      "help": "Make a directory a project",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "PATH"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The directory. The default is the current directory"
+        }
+      ],
+      "options": [
+        {
+          "names": [
+            "--template"
+          ],
+          "values": [
+            "TEMPLATE"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [
+            {
+              "name": "std",
+              "help": "A package with a library and an executable"
+            },
+            {
+              "name": "lib",
+              "help": "A library"
+            },
+            {
+              "name": "exe",
+              "help": "An executable"
+            },
+            {
+              "name": "math",
+              "help": "A library that depends on Mathlib, with the Mathlib linters"
+            },
+            {
+              "name": "math-lax",
+              "help": "A library that depends on Mathlib, with fewer linters"
+            }
+          ],
+          "default": null,
+          "env": null,
+          "help": "The project template"
+        },
+        {
+          "names": [
+            "--mathlib"
+          ],
+          "values": [
+            "REV"
+          ],
+          "value_optional": true,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Add Mathlib as a dependency, at this revision if one is given: a tag, a branch or the full hash of a commit. The project then uses the Lean version of that Mathlib, unless you give a toolchain"
+        },
+        {
+          "names": [
+            "--lean"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Write `lakefile.lean` and not `lakefile.toml`"
+        },
+        {
+          "names": [
+            "--no-artifacts"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Do not get the build files of Mathlib. Get them before `lake build`, or Lake builds Mathlib from source, and that takes hours. For only the modules that you use, add the imports to your files and run `zan cache get --needed`. For all of Mathlib, run `zan cache get`"
+        }
+      ]
+    },
+    {
+      "name": "add",
+      "aliases": [],
+      "usage": "zan add [OPTIONS] <PACKAGES>...",
+      "about": "Add dependencies to the lakefile and the manifest",
+      "help": "Add dependencies to the lakefile and the manifest",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "PACKAGES"
+          ],
+          "value_optional": false,
+          "required": true,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The packages, with an optional requirement: `<pkg>@<req>`"
+        }
+      ],
+      "options": [
+        {
+          "names": [
+            "--git"
+          ],
+          "values": [
+            "URL"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Get the package from this Git URL"
+        },
+        {
+          "names": [
+            "--rev"
+          ],
+          "values": [
+            "REV"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The Git revision"
+        },
+        {
+          "names": [
+            "--path"
+          ],
+          "values": [
+            "DIR"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Use the package in this local directory"
+        },
+        {
+          "names": [
+            "--scope"
+          ],
+          "values": [
+            "SCOPE"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The Reservoir scope of the package"
+        }
+      ]
+    },
+    {
+      "name": "remove",
+      "aliases": [],
+      "usage": "zan remove [OPTIONS] <PACKAGES>...",
+      "about": "Remove dependencies",
+      "help": "Remove dependencies",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "PACKAGES"
+          ],
+          "value_optional": false,
+          "required": true,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The package names"
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "update",
+      "aliases": [],
+      "usage": "zan update [OPTIONS] [PACKAGES]...",
+      "about": "Update dependency pins within their requirements",
+      "help": "Update dependency pins within their requirements",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "PACKAGES"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The packages to update. The default is all the packages. A package that a dependency pins follows that pin, as in `lake update`"
+        }
+      ],
+      "options": [
+        {
+          "names": [
+            "--toolchain-update"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Also update the toolchain"
+        },
+        {
+          "names": [
+            "--no-toolchain-update"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Do not update the toolchain"
+        },
+        {
+          "names": [
+            "--dry-run"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Show the changes, and do not write them"
+        },
+        {
+          "names": [
+            "--lake-compat"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Give the same result and the same messages as `lake update`, with none of the checks and the change table of zan"
+        },
+        {
+          "names": [
+            "--no-hooks"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Do not run the `post_update` hooks of the packages"
+        },
+        {
+          "names": [
+            "--promote"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Add each named package that a dependency pins to the lakefile, with the `inputRev` of that pin (or its commit if it has none). Then update the package to the newest commit of that revision"
+        },
+        {
+          "names": [
+            "--resolver"
+          ],
+          "values": [
+            "NAME"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [
+            {
+              "name": "lake",
+              "help": "Take the revisions that `lake update` takes"
+            },
+            {
+              "name": "pubgrub",
+              "help": "Search for revisions that fit all the direct dependencies, and explain a conflict. This is a preview and can change"
+            }
+          ],
+          "default": "lake",
+          "env": null,
+          "help": "How zan chooses the revisions"
+        }
+      ]
+    },
+    {
+      "name": "upgrade",
+      "aliases": [],
+      "usage": "zan upgrade [OPTIONS] [PACKAGE]",
+      "about": "Move to a newer Mathlib and toolchain together, and show a report",
+      "help": "Move to a newer Mathlib and toolchain together, and show a report",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "PACKAGE"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The package to upgrade. The default is Mathlib"
+        }
+      ],
+      "options": [
+        {
+          "names": [
+            "--to"
+          ],
+          "values": [
+            "REV"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Upgrade to this tag or revision"
+        },
+        {
+          "names": [
+            "--dry-run"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Show the changes, and do not write them"
+        },
+        {
+          "names": [
+            "--no-build"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Do not build after the upgrade"
+        }
+      ]
+    },
+    {
+      "name": "sync",
+      "aliases": [],
+      "usage": "zan sync [OPTIONS]",
+      "about": "Make `.lake` agree with the manifest: sources, artifacts and toolchain",
+      "help": "Make `.lake` agree with the manifest: sources, artifacts and toolchain",
+      "arguments": [],
+      "options": [
+        {
+          "names": [
+            "--no-artifacts"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Do not download build artifacts"
+        },
+        {
+          "names": [
+            "--no-toolchain"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Do not install the toolchain"
+        },
+        {
+          "names": [
+            "--check"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Change nothing and use no network. Exit with 1 if this machine does not have all that `zan sync --offline` needs"
+        },
+        {
+          "names": [
+            "--hashes"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "With `--check`, also hash each file of the clones and compare it with the pin, and each build file from the Mathlib cache with its trace"
+        }
+      ]
+    },
+    {
+      "name": "lock",
+      "aliases": [],
+      "usage": "zan lock [OPTIONS]",
+      "about": "Resolve the manifest again, and do not change `.lake`",
+      "help": "Resolve the manifest again, and do not change `.lake`",
+      "arguments": [],
+      "options": [
+        {
+          "names": [
+            "--check"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Change nothing. Exit with 1 if the manifest does not match the lakefile"
+        },
+        {
+          "names": [
+            "--normalize"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Write the manifest again in the format of Lake, and do not resolve"
+        }
+      ]
+    },
+    {
+      "name": "tree",
+      "aliases": [],
+      "usage": "zan tree [OPTIONS]",
+      "about": "Show the dependency tree",
+      "help": "Show the dependency tree",
+      "arguments": [],
+      "options": [
+        {
+          "names": [
+            "--depth"
+          ],
+          "values": [
+            "N"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The maximum depth"
+        },
+        {
+          "names": [
+            "--invert"
+          ],
+          "values": [
+            "PKG"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Show the packages that depend on this package"
+        },
+        {
+          "names": [
+            "--toolchains"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Show the toolchain of each package"
+        }
+      ]
+    },
+    {
+      "name": "why",
+      "aliases": [],
+      "usage": "zan why [OPTIONS] <NAME>",
+      "about": "Tell why a package or a module is in the graph",
+      "help": "Tell why a package or a module is in the graph",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "NAME"
+          ],
+          "value_optional": false,
+          "required": true,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "A package or a module name"
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "outdated",
+      "aliases": [],
+      "usage": "zan outdated [OPTIONS]",
+      "about": "List dependencies that have newer versions",
+      "help": "List dependencies that have newer versions",
+      "arguments": [],
+      "options": []
+    },
+    {
+      "name": "vendor",
+      "aliases": [],
+      "usage": "zan vendor [OPTIONS] [DIR]",
+      "about": "Copy the sources of the Git packages into the project, and build from the copies",
+      "help": "Copy the sources of the Git packages into the project, and build from the copies.\n\nThe copies are plain files that you can commit. After that, a build needs no network and no Git for the packages, with zan and also with Lake. `lake-manifest.json` does not change.\n\nRun the command again after each update: it copies only the packages with a new commit, and removes the ones that the project does not need now. It never replaces a copy that you edited.\n\nLake reads the places of the copies from `.lake/package-overrides.json`. Git ignores `.lake`, so run `zan vendor` once in each new clone of the project. To go back to the Git packages, remove this file and the directory.\n\nThe Lean toolchain and the build files of Mathlib are not in the copies. For these, use `zan pack`.",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "DIR"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The directory for the copies, inside the project. The default is the one in use, or `vendor`"
+        }
+      ],
+      "options": [
+        {
+          "names": [
+            "--check"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Compare the copies with the manifest, and change nothing. This uses no network"
+        }
+      ]
+    },
+    {
+      "name": "pack",
+      "aliases": [],
+      "usage": "zan pack [OPTIONS] <FILE>\n       zan pack <COMMAND>",
+      "about": "Write one file with all that a computer with no network needs to open the project, or load it there",
+      "help": "Write one file with all that a computer with no network needs to open the project, or load it there.\n\nThe bundle has the Git packages at their pins, the Lean toolchain for each platform, zan, and the build files of Mathlib. It has no file of the project itself: copy the project in the usual way. On the other computer, run `zan pack import FILE`, then `zan sync --offline` in the project.\n\nThe bundle is a tar file. On a computer with no zan, take zan out of it first, with the `tar` that Linux, macOS and Windows have: `tar -xf FILE zan/linux-x86_64/zan`. The other names are `zan/macos-aarch64/zan` and `zan/windows-x86_64/zan.exe`.\n\nThis zan and the build files are only as trustworthy as the person who made the bundle. zan prints a bundle id on both sides. Compare the two, and send the id in another way than the bundle.\n\nThe URL of each Git package is in the bundle, so the receiver can see the name of a private server.",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "FILE"
+          ],
+          "value_optional": false,
+          "required": true,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The bundle file to write, for example `course.zanpack`"
+        }
+      ],
+      "options": [
+        {
+          "names": [
+            "--platform"
+          ],
+          "values": [
+            "LIST"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [
+            {
+              "name": "linux-x86_64",
+              "help": "Linux on x86-64"
+            },
+            {
+              "name": "linux-aarch64",
+              "help": "Linux on ARM64"
+            },
+            {
+              "name": "macos-x86_64",
+              "help": "macOS on Intel"
+            },
+            {
+              "name": "macos-aarch64",
+              "help": "macOS on Apple silicon"
+            },
+            {
+              "name": "windows-x86_64",
+              "help": "Windows on x86-64"
+            }
+          ],
+          "default": null,
+          "env": null,
+          "help": "The computers that the bundle is for. The default is this computer"
+        }
+      ]
+    },
+    {
+      "name": "pack import",
+      "aliases": [],
+      "usage": "zan pack import [OPTIONS] <FILE>",
+      "about": "Load a bundle into the store. This uses no network",
+      "help": "Load a bundle into the store. This uses no network.\n\nzan checks the toolchain against its own catalogue, and Git checks each package against its commit. Nothing can prove that the build files of Mathlib come from its sources: they are only as trustworthy as the person who made the bundle. zan prints the bundle id first. Ask that person for the id, in another way than you got the bundle, and compare the two.\n\nzan never runs a program from the bundle.",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "FILE"
+          ],
+          "value_optional": false,
+          "required": true,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The bundle file"
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "export nix",
+      "aliases": [],
+      "usage": "zan export nix [OPTIONS]",
+      "about": "Write `zan.nix`, a file that builds the project with Nix",
+      "help": "Write `zan.nix`, a file that builds the project with Nix.\n\nThe file has the SHA-256 of the Lean toolchain, of zan, and of the packages with the build files of Mathlib, so a build with Nix gets the same files each time. Run `nix-build zan.nix`, or import the file from a flake. Write it again after each change of Lean or of a package.",
+      "arguments": [],
+      "options": [
+        {
+          "names": [
+            "--out"
+          ],
+          "values": [
+            "FILE"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": "zan.nix",
+          "env": null,
+          "help": "The file to write"
+        },
+        {
+          "names": [
+            "--check"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Check that the file is current, and do not write it"
+        }
+      ]
+    },
+    {
+      "name": "publish",
+      "aliases": [],
+      "usage": "zan publish [OPTIONS]",
+      "about": "Check the project, build it, run its tests, and push the tag of its version",
+      "help": "Check the project, build it, run its tests, and push the tag of its version.\n\nThe version of a Lean package is a Git tag: version 1.2.0 of the lakefile gets the tag `v1.2.0`. Reservoir finds the tags of public repositories on GitHub by itself, so there is nothing to upload. zan asks you before it pushes the tag.",
+      "arguments": [],
+      "options": [
+        {
+          "names": [
+            "--dry-run"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Do all the checks, the build and the tests, but push nothing"
+        },
+        {
+          "names": [
+            "--no-verify"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Do not build the project and do not run its tests"
+        },
+        {
+          "names": [
+            "--remote"
+          ],
+          "values": [
+            "NAME"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The Git remote that gets the tag. The default is the remote of the current branch, else `origin`"
+        },
+        {
+          "names": [
+            "-y",
+            "--yes"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Push the tag and do not ask"
+        }
+      ]
+    },
+    {
+      "name": "build",
+      "aliases": [],
+      "usage": "zan build [OPTIONS] [TARGETS]...",
+      "about": "Plan the build, check that no cached dependency compiles, then run `lake build`",
+      "help": "Plan the build, check that no cached dependency compiles, then run `lake build`.\n\nWith `--offline`, zan and the git of Lake use no network, but a script in a lakefile can still use it.",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "TARGETS"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The targets. The default is the default targets of the workspace"
+        }
+      ],
+      "options": [
+        {
+          "names": [
+            "--allow-build"
+          ],
+          "values": [
+            "PKG"
+          ],
+          "value_optional": true,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Let Lake compile these dependencies that should come from the cache. With no value, all of them. `ZAN_ALLOW_BUILD=all|PKG,...` does the same. For each build, add `allow-build = [\"PKG\"]` to the zan.toml next to the lakefile. `ZAN_BUILD_GATE=0` turns this check off, but Lake can then compile Mathlib for hours"
+        },
+        {
+          "names": [
+            "--keep-going"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Build all that does not need a module that failed. This is the default"
+        },
+        {
+          "names": [
+            "--fail-fast"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Start no new module after the first one that fails. This needs Lean v4.35.0 or later"
+        },
+        {
+          "names": [
+            "--timings"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Write a report of the time that each module took to `.lake/zan/timings.html`, and the data to `timings.json` next to it"
+        },
+        {
+          "names": [
+            "--engine"
+          ],
+          "values": [
+            "ENGINE"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [
+            {
+              "name": "lake",
+              "help": "Lake builds the modules"
+            },
+            {
+              "name": "native",
+              "help": "zan builds the modules itself. This is a preview for Linux and macOS"
+            }
+          ],
+          "default": null,
+          "env": null,
+          "help": "What builds the modules. The default is `lake`. `native` is a preview: it writes the same files as Lake, and Lake still does the builds that it does not know. `ZAN_BUILD_ENGINE` does the same"
+        },
+        {
+          "names": [
+            "--verify-with-lake"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "After a build with `--engine native`, ask Lake if it would build something again, and fail if it would"
+        }
+      ]
+    },
+    {
+      "name": "plan",
+      "aliases": [],
+      "usage": "zan plan [OPTIONS] [TARGETS]...",
+      "about": "Show what a build would do, and do not do it",
+      "help": "Show what a build would do, and do not do it.\n\nzan keeps a trace index in `.lake/zan-trace-index` of the root package, and its kept answers beside it. You may delete these files, or all of `.lake`, at any time. On network file systems, zan uses no index. `--no-index` or `ZAN_TRACE_INDEX=0` turns it off.",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "TARGETS"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The targets"
+        }
+      ],
+      "options": [
+        {
+          "names": [
+            "--no-index"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Do not use the trace index in `.lake/zan-trace-index`. Compute the trace of each module from its files.\n\n`ZAN_TRACE_INDEX=0` does the same."
+        }
+      ]
+    },
+    {
+      "name": "why-rebuild",
+      "aliases": [],
+      "usage": "zan why-rebuild [OPTIONS] <MODULE>",
+      "about": "Tell which input of a module is different from the last build",
+      "help": "Tell which input of a module is different from the last build",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "MODULE"
+          ],
+          "value_optional": false,
+          "required": true,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The module name"
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "watch",
+      "aliases": [],
+      "usage": "zan watch [OPTIONS] [TARGETS]...",
+      "about": "Build the targets again each time a source file changes (preview)",
+      "help": "Build the targets again each time a source file changes (preview).\n\nEach round plans the build, checks it with the build gate, and runs `lake build TARGETS`, as `zan build` does. A change while Lake runs stops Lake and its `lean` processes. Press Ctrl-C to stop.\n\nzan watches the files under the project root. It does not watch a package by path outside the root, or a directory behind a link.",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "TARGETS"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The targets"
+        }
+      ],
+      "options": [
+        {
+          "names": [
+            "--debounce"
+          ],
+          "values": [
+            "MS"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The time to wait after the last change before a new round, in milliseconds. The default is 50"
+        }
+      ]
+    },
+    {
+      "name": "run",
+      "aliases": [
+        "exe"
+      ],
+      "usage": "zan run [OPTIONS] [NAME] [ARGS]...\n       zan run [OPTIONS] -- [ARGS]...",
+      "about": "Build an executable of the project and run it",
+      "help": "Build an executable of the project and run it.\n\nThe program runs in the current directory, with the environment of the project. All after its name goes to the program, so the options of zan come before the name.",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "NAME"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The executable, then its arguments. With no name, zan runs the only executable of the project. `PACKAGE/NAME` is one of a dependency"
+        }
+      ],
+      "options": [
+        {
+          "names": [
+            "--allow-build"
+          ],
+          "values": [
+            "PKG"
+          ],
+          "value_optional": true,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Let Lake compile these dependencies that should come from the cache. With no value, all of them. This is the same as for `zan build`"
+        },
+        {
+          "names": [
+            "--engine"
+          ],
+          "values": [
+            "ENGINE"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [
+            {
+              "name": "lake",
+              "help": "Lake builds the modules"
+            },
+            {
+              "name": "native",
+              "help": "zan builds the modules itself. This is a preview for Linux and macOS"
+            }
+          ],
+          "default": null,
+          "env": null,
+          "help": "What builds the modules. The default is `lake`. `native` is a preview: it writes the same files as Lake, and Lake still does the builds that it does not know. `ZAN_BUILD_ENGINE` does the same"
+        },
+        {
+          "names": [
+            "--verify-with-lake"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "After a build with `--engine native`, ask Lake if it would build something again, and fail if it would"
+        }
+      ]
+    },
+    {
+      "name": "test",
+      "aliases": [],
+      "usage": "zan test [OPTIONS] [DRIVER]... [-- <ARGS>...]",
+      "about": "Check the build of the test driver, then run `lake test`",
+      "help": "Check the build of the test driver, then run `lake test`.\n\nThe exit code is the one of Lake. If the driver is an executable or a library, zan plans its build and checks it as `zan build` does. zan does not know what a script driver builds, so it does not check that.\n\nLake has one test driver. To add more, put `drivers = [\"NAME\", \"PKG/NAME\"]` in the table `[test]` of the zan.toml next to the lakefile. Each one is a script, an executable or a library. zan runs the driver of Lake first, then these. If one fails, the others still run, and the exit code is that of the first one that failed. `lake test` does not read this setting.",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "DRIVER"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Run only these test drivers of the project. The default is all"
+        },
+        {
+          "names": [],
+          "values": [
+            "ARGS"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The arguments for each driver. A library takes none"
+        }
+      ],
+      "options": [
+        {
+          "names": [
+            "--allow-build"
+          ],
+          "values": [
+            "PKG"
+          ],
+          "value_optional": true,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Let Lake compile these dependencies that should come from the cache. With no value, all of them. This is the same as for `zan build`"
+        }
+      ]
+    },
+    {
+      "name": "check",
+      "aliases": [],
+      "usage": "zan check [OPTIONS] [ARGS]...",
+      "about": "Check the build of the default targets, then run `lake check`",
+      "help": "Check the build of the default targets, then run `lake check`.\n\n`lake check` builds the project in a sandbox and checks its proofs with the checkers of the toolchain. The exit code is the one of Lake. A Lean with no `lake check` gives an error.\n\nLake needs a lake-manifest.json here. If the project has none, run `lake build` there first.\n\nOptions of zan come first. zan gives all from the first other argument on to Lake, for example `--paranoid`. `lake check --help` shows the options of Lake. With `--json`, stdout has only the report of Lake.\n\nzan does not run a lakefile here, because only the sandbox of Lake can do that safely. It uses what an earlier command, such as `zan build`, saved. With nothing saved, it does not check the build.",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "ARGS"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The arguments for Lake"
+        }
+      ],
+      "options": [
+        {
+          "names": [
+            "--allow-build"
+          ],
+          "values": [
+            "PKG"
+          ],
+          "value_optional": true,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Let Lake compile these dependencies that should come from the cache. With no value, all of them. This is the same as for `zan build`"
+        }
+      ]
+    },
+    {
+      "name": "lint",
+      "aliases": [],
+      "usage": "zan lint [OPTIONS] [ARGS]...",
+      "about": "Check the build of the linters, then run `lake lint`",
+      "help": "Check the build of the linters, then run `lake lint`.\n\nThe exit code is the one of Lake. zan checks the build of the lint driver, and that of the modules for the linters of Lake. zan does not know what a script driver builds, so it does not check that.\n\nOptions of zan come first. zan gives all from the first other argument on to Lake, for example `--builtin-lint` or `-- ARGS`. `lake lint --help` shows the options of Lake.",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "ARGS"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The arguments for Lake"
+        }
+      ],
+      "options": [
+        {
+          "names": [
+            "--allow-build"
+          ],
+          "values": [
+            "PKG"
+          ],
+          "value_optional": true,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Let Lake compile these dependencies that should come from the cache. With no value, all of them. This is the same as for `zan build`"
+        }
+      ]
+    },
+    {
+      "name": "toolchain install",
+      "aliases": [],
+      "usage": "zan toolchain install [OPTIONS] <TOOLCHAINS>...",
+      "about": "Install toolchains",
+      "help": "Install toolchains",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "TOOLCHAINS"
+          ],
+          "value_optional": false,
+          "required": true,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The toolchain names, for example `stable` or `v4.21.0`"
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "toolchain list",
+      "aliases": [],
+      "usage": "zan toolchain list [OPTIONS]",
+      "about": "List the installed and the available toolchains",
+      "help": "List the installed and the available toolchains",
+      "arguments": [],
+      "options": []
+    },
+    {
+      "name": "toolchain uninstall",
+      "aliases": [],
+      "usage": "zan toolchain uninstall [OPTIONS] <TOOLCHAINS>...",
+      "about": "Remove toolchains",
+      "help": "Remove toolchains",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "TOOLCHAINS"
+          ],
+          "value_optional": false,
+          "required": true,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The toolchain names"
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "toolchain pin",
+      "aliases": [],
+      "usage": "zan toolchain pin [OPTIONS] [TOOLCHAIN]",
+      "about": "Write `lean-toolchain` for this project",
+      "help": "Write `lean-toolchain` for this project",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "TOOLCHAIN"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The toolchain name. A channel such as `stable` is written as the release it names today, unless `--channel` is given"
+        }
+      ],
+      "options": [
+        {
+          "names": [
+            "--override"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Set a directory override, as `elan override set` does, and do not write `lean-toolchain`"
+        },
+        {
+          "names": [
+            "--path"
+          ],
+          "values": [
+            "PATH"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The directory of the override. The default is the current directory"
+        },
+        {
+          "names": [
+            "--unset"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Remove the override, as `elan override unset` does"
+        },
+        {
+          "names": [
+            "--channel"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Write a channel such as `stable` as it is. The project then uses a new release when the channel moves"
+        }
+      ]
+    },
+    {
+      "name": "toolchain default",
+      "aliases": [],
+      "usage": "zan toolchain default [OPTIONS] <TOOLCHAIN>",
+      "about": "Set the default toolchain",
+      "help": "Set the default toolchain",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "TOOLCHAIN"
+          ],
+          "value_optional": false,
+          "required": true,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The toolchain name, or `none` to remove the default"
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "toolchain which",
+      "aliases": [],
+      "usage": "zan toolchain which [OPTIONS] <TOOL>",
+      "about": "Write the path of a program in the active toolchain",
+      "help": "Write the path of a program in the active toolchain",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "TOOL"
+          ],
+          "value_optional": false,
+          "required": true,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The program name, for example `lean`"
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "toolchain show",
+      "aliases": [],
+      "usage": "zan toolchain show [OPTIONS]",
+      "about": "Show the active toolchain and the reason for it",
+      "help": "Show the active toolchain and the reason for it",
+      "arguments": [],
+      "options": []
+    },
+    {
+      "name": "cache get",
+      "aliases": [],
+      "usage": "zan cache get [OPTIONS] [ITEMS]...",
+      "about": "Download build artifacts for the workspace",
+      "help": "Download build artifacts for the workspace",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "ITEMS"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Packages, files or modules. The default is the full workspace"
+        }
+      ],
+      "options": [
+        {
+          "names": [
+            "--service"
+          ],
+          "values": [
+            "NAME"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The name of the cache service"
+        },
+        {
+          "names": [
+            "--rev"
+          ],
+          "values": [
+            "REV"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Get the artifacts for this revision"
+        },
+        {
+          "names": [
+            "--mathlib"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Use the Mathlib cache protocol"
+        },
+        {
+          "names": [
+            "--lake"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Use the Lake cache protocol"
+        },
+        {
+          "names": [
+            "--force"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Download again, also when the artifacts are in the store"
+        },
+        {
+          "names": [
+            "--needed"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Get only the Mathlib modules that the files of the project import, with their imports. This is for CI: after it, an import of a module that zan did not get makes `lake build` build that part of Mathlib from source. Run `zan cache get` to get all"
+        }
+      ]
+    },
+    {
+      "name": "cache put",
+      "aliases": [],
+      "usage": "zan cache put [OPTIONS] <MAPPINGS>",
+      "about": "Upload the artifacts of a mappings file from the Lake cache to an S3 cache service, as `lake cache put` does",
+      "help": "Upload the artifacts of a mappings file from the Lake cache to an S3 cache service, as `lake cache put` does.\n\nThe key is in `LAKE_CACHE_KEY` as `ID:SECRET`, and a session token can be in `LAKE_CACHE_SESSION_TOKEN`. The global `--toolchain` sets the toolchain of the upload.",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "MAPPINGS"
+          ],
+          "value_optional": false,
+          "required": true,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The mappings file, for example from `lake build -o`"
+        }
+      ],
+      "options": [
+        {
+          "names": [
+            "--package"
+          ],
+          "values": [
+            "NAME"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The package of the outputs. The default is the root package"
+        },
+        {
+          "names": [
+            "--service"
+          ],
+          "values": [
+            "NAME"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The cache service. zan looks for it only in the Lake system configuration, as Lake does for uploads"
+        },
+        {
+          "names": [
+            "--scope"
+          ],
+          "values": [
+            "SCOPE"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Upload under this scope, as it is"
+        },
+        {
+          "names": [
+            "--repo"
+          ],
+          "values": [
+            "REPO"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Upload under this GitHub repository, as `owner/name`, with the platform and the toolchain"
+        },
+        {
+          "names": [
+            "--platform"
+          ],
+          "values": [
+            "TARGET"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The platform of the upload, for example `x86_64-unknown-linux-gnu`"
+        },
+        {
+          "names": [
+            "--force-overwrite"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Replace the artifacts and the mappings file that are on the service"
+        },
+        {
+          "names": [
+            "--max-transfers"
+          ],
+          "values": [
+            "N"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": "16",
+          "env": null,
+          "help": "The most uploads at the same time"
+        }
+      ]
+    },
+    {
+      "name": "cache stage",
+      "aliases": [],
+      "usage": "zan cache stage [OPTIONS] <MAPPINGS> <DIR>",
+      "about": "Copy the artifacts of a mappings file to a staging directory, as `lake cache stage` does",
+      "help": "Copy the artifacts of a mappings file to a staging directory, as `lake cache stage` does",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "MAPPINGS"
+          ],
+          "value_optional": false,
+          "required": true,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The mappings file, for example from `lake build -o`"
+        },
+        {
+          "names": [],
+          "values": [
+            "DIR"
+          ],
+          "value_optional": false,
+          "required": true,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The staging directory. zan makes it if it does not exist"
+        }
+      ],
+      "options": [
+        {
+          "names": [
+            "--force-overwrite"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Copy each artifact again, also if it is in the staging directory"
+        }
+      ]
+    },
+    {
+      "name": "cache unstage",
+      "aliases": [],
+      "usage": "zan cache unstage [OPTIONS] <DIR> [PACKAGE]",
+      "about": "Copy the artifacts of a staging directory into the Lake cache and write their outputs files, as `lake cache unstage` does",
+      "help": "Copy the artifacts of a staging directory into the Lake cache and write their outputs files, as `lake cache unstage` does",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "DIR"
+          ],
+          "value_optional": false,
+          "required": true,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The staging directory"
+        },
+        {
+          "names": [],
+          "values": [
+            "PACKAGE"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The package of the outputs. The default is the root package"
+        }
+      ],
+      "options": [
+        {
+          "names": [
+            "--service"
+          ],
+          "values": [
+            "NAME"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The cache service that the outputs come from"
+        },
+        {
+          "names": [
+            "--scope"
+          ],
+          "values": [
+            "SCOPE"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The scope of the outputs on the service. It needs `--service`"
+        },
+        {
+          "names": [
+            "--repo"
+          ],
+          "values": [
+            "REPO"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The GitHub repository of the outputs on the service, as `owner/name`. It needs `--service`"
+        },
+        {
+          "names": [
+            "--force-overwrite"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Replace the artifacts and the outputs files that are in the Lake cache"
+        }
+      ]
+    },
+    {
+      "name": "cache put-staged",
+      "aliases": [],
+      "usage": "zan cache put-staged [OPTIONS] <DIR>",
+      "about": "Upload the artifacts of a staging directory to an S3 cache service, as `lake cache put-staged` does",
+      "help": "Upload the artifacts of a staging directory to an S3 cache service, as `lake cache put-staged` does.\n\nThe global `--toolchain` sets the toolchain of the upload. There is none by default.",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "DIR"
+          ],
+          "value_optional": false,
+          "required": true,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The staging directory"
+        }
+      ],
+      "options": [
+        {
+          "names": [
+            "--rev"
+          ],
+          "values": [
+            "REV"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The Git revision of the outputs"
+        },
+        {
+          "names": [
+            "--service"
+          ],
+          "values": [
+            "NAME"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The cache service. zan looks for it only in the Lake system configuration, as Lake does for uploads"
+        },
+        {
+          "names": [
+            "--scope"
+          ],
+          "values": [
+            "SCOPE"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Upload under this scope, as it is"
+        },
+        {
+          "names": [
+            "--repo"
+          ],
+          "values": [
+            "REPO"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Upload under this GitHub repository, as `owner/name`, with the platform and the toolchain"
+        },
+        {
+          "names": [
+            "--platform"
+          ],
+          "values": [
+            "TARGET"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The platform of the upload, for example `x86_64-unknown-linux-gnu`"
+        },
+        {
+          "names": [
+            "--force-overwrite"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Replace the artifacts and the mappings file that are on the service"
+        },
+        {
+          "names": [
+            "--max-transfers"
+          ],
+          "values": [
+            "N"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": "16",
+          "env": null,
+          "help": "The most uploads at the same time"
+        }
+      ]
+    },
+    {
+      "name": "cache clean",
+      "aliases": [],
+      "usage": "zan cache clean [OPTIONS]",
+      "about": "Remove all cached data from the store",
+      "help": "Remove all cached data from the store",
+      "arguments": [],
+      "options": []
+    },
+    {
+      "name": "cache prune",
+      "aliases": [],
+      "usage": "zan cache prune [OPTIONS]",
+      "about": "Remove the data that no installed toolchain uses",
+      "help": "Remove the data that no installed toolchain uses",
+      "arguments": [],
+      "options": [
+        {
+          "names": [
+            "--ci"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Also remove the toolchains and the data that zan can download again"
+        },
+        {
+          "names": [
+            "--dry-run"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Show what zan would remove, and do not remove it"
+        }
+      ]
+    },
+    {
+      "name": "cache dir",
+      "aliases": [],
+      "usage": "zan cache dir [OPTIONS]",
+      "about": "Write the path of the store",
+      "help": "Write the path of the store",
+      "arguments": [],
+      "options": []
+    },
+    {
+      "name": "cache size",
+      "aliases": [],
+      "usage": "zan cache size [OPTIONS]",
+      "about": "Show the disk use of the store and of each bucket",
+      "help": "Show the disk use of the store and of each bucket",
+      "arguments": [],
+      "options": []
+    },
+    {
+      "name": "cache verify",
+      "aliases": [],
+      "usage": "zan cache verify [OPTIONS]",
+      "about": "Hash the Mathlib build trees in the store again, and mark a damaged tree to build again",
+      "help": "Hash the Mathlib build trees in the store again, and mark a damaged tree to build again",
+      "arguments": [],
+      "options": []
+    },
+    {
+      "name": "gc",
+      "aliases": [],
+      "usage": "zan gc [OPTIONS]",
+      "about": "Remove toolchains, Mathlib archives and other store data that no project uses",
+      "help": "Remove toolchains, Mathlib archives and other store data that no project uses",
+      "arguments": [],
+      "options": [
+        {
+          "names": [
+            "--dry-run"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Show what zan would remove, and do not remove it"
+        },
+        {
+          "names": [
+            "--keep-days"
+          ],
+          "values": [
+            "N"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Keep a toolchain that zan used in the last N days, and the projects in the record of zan that somebody used in this time. The default is 30"
+        }
+      ]
+    },
+    {
+      "name": "tool run",
+      "aliases": [],
+      "usage": "zan tool run [OPTIONS] <TOOL> [-- <ARGS>...]",
+      "about": "Run a tool for the active toolchain. `zanx TOOL ARGS` does the same",
+      "help": "Run a tool for the active toolchain. `zanx TOOL ARGS` does the same.\n\nzan builds the tool from source the first time, one time for each toolchain, and keeps it in the cache. The first run needs the network and can take some minutes. The tool then gets stdin, stdout and stderr with no change, and its exit code is the exit code of zan.\n\nIn a project, the tool gets the toolchain of the project and the environment of `lake env`, so it can import the modules that are built. zan does not build the project. Outside a project, the tool gets the default toolchain and can import only Lean itself.\n\nThe tool can also be a repository on GitHub, for example `leanprover/lean4export`. Its build runs its lakefile, so zan asks you before the first build of each commit. zan keeps only the program, so a tool that needs other files of its build can fail.",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "TOOL"
+          ],
+          "value_optional": false,
+          "required": true,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The tool: `repl` (the REPL of leanprover-community), or OWNER/REPO on GitHub. zan takes the version of the tool with the name of the toolchain. Use `repl@v4.36.0` for another version: a tag, or a full commit"
+        },
+        {
+          "names": [],
+          "values": [
+            "ARGS"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The arguments for the tool"
+        }
+      ],
+      "options": [
+        {
+          "names": [
+            "--exe"
+          ],
+          "values": [
+            "NAME"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The executable of the repository. The default is the only one, or the one with the name of the repository"
+        },
+        {
+          "names": [
+            "-y",
+            "--yes"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Answer yes to the question before the first build. zan keeps the answer for this commit of this repository, until `zan cache clean`"
+        }
+      ]
+    },
+    {
+      "name": "pool",
+      "aliases": [],
+      "usage": "zan pool [OPTIONS]",
+      "about": "Run many Lean commands on workers that have their imports loaded",
+      "help": "Run many Lean commands on workers that have their imports loaded.\n\nEach worker is a process of the REPL of leanprover-community. zan builds the REPL for the toolchain of the project at the first use. The pool reads the messages of the REPL from stdin, and writes the answers to stdout. A worker that needs too long or too much memory starts again, and the others go on.\n\nGive each request an `id` to get the answers as soon as they are ready. `timeout` in a request is its time in seconds.",
+      "arguments": [],
+      "options": [
+        {
+          "names": [
+            "--import"
+          ],
+          "values": [
+            "MODULE"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "A module that each worker loads before its first command. You can give this more than once. A command with the same imports then starts at once"
+        },
+        {
+          "names": [
+            "-w",
+            "--workers"
+          ],
+          "values": [
+            "N"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The number of workers. The default is as many as the CPUs and the memory allow"
+        },
+        {
+          "names": [
+            "--threads-per-worker"
+          ],
+          "values": [
+            "N"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The threads of each worker. The default shares the CPUs between the workers"
+        },
+        {
+          "names": [
+            "--timeout"
+          ],
+          "values": [
+            "SECONDS"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": "60",
+          "env": null,
+          "help": "The time for one command in seconds. 0 is no limit"
+        },
+        {
+          "names": [
+            "--worker-mem"
+          ],
+          "values": [
+            "SIZE"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "The memory for one worker, for example `4GiB`. The memory of the `.olean` files does not count, because the workers share it. The default is an equal part of `--mem`"
+        },
+        {
+          "names": [
+            "--max-requests"
+          ],
+          "values": [
+            "N"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Start a worker again after this number of commands. The default is to do it only when the worker has grown"
+        },
+        {
+          "names": [
+            "--listen"
+          ],
+          "values": [
+            "ADDRESS"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Take requests from a socket instead of stdin: `unix:PATH` or `tcp:127.0.0.1:PORT`. Each connection has its own environments"
+        }
+      ]
+    },
+    {
+      "name": "self update",
+      "aliases": [],
+      "usage": "zan self update [OPTIONS]",
+      "about": "Update zan",
+      "help": "Update zan",
+      "arguments": [],
+      "options": [
+        {
+          "names": [
+            "--version"
+          ],
+          "values": [
+            "VERSION"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Install this version"
+        },
+        {
+          "names": [
+            "--dry-run"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Show what zan would do, and do not do it"
+        }
+      ]
+    },
+    {
+      "name": "self install",
+      "aliases": [],
+      "usage": "zan self install [OPTIONS]",
+      "about": "Make the proxies next to zan, or take over the names of elan",
+      "help": "Make the proxies next to zan, or take over the names of elan",
+      "arguments": [],
+      "options": [
+        {
+          "names": [
+            "--as-elan"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Also put zan at the names in the `bin` directory of elan, so that VS Code runs zan. `zan elan restore` undoes it"
+        }
+      ]
+    },
+    {
+      "name": "self uninstall",
+      "aliases": [],
+      "usage": "zan self uninstall [OPTIONS]",
+      "about": "Remove zan, its proxies and the lines that the installer added to shell profiles. If a package manager installed zan, zan keeps the binary and names the command that removes it",
+      "help": "Remove zan, its proxies and the lines that the installer added to shell profiles. If a package manager installed zan, zan keeps the binary and names the command that removes it",
+      "arguments": [],
+      "options": [
+        {
+          "names": [
+            "--purge"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Also remove the store, the settings and the data directory of zan"
+        },
+        {
+          "names": [
+            "-y",
+            "--yes"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Do not ask before `--purge` removes files"
+        }
+      ]
+    },
+    {
+      "name": "elan restore",
+      "aliases": [],
+      "usage": "zan elan restore [OPTIONS]",
+      "about": "Undo `zan self install --as-elan`: put each file of elan back",
+      "help": "Undo `zan self install --as-elan`: put each file of elan back",
+      "arguments": [],
+      "options": []
+    },
+    {
+      "name": "doctor",
+      "aliases": [],
+      "usage": "zan doctor [OPTIONS]",
+      "about": "Find problems in the environment and show how to fix them",
+      "help": "Find problems in the environment and show how to fix them",
+      "arguments": [],
+      "options": [
+        {
+          "names": [
+            "--deep"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Do the slow checks too"
+        },
+        {
+          "names": [
+            "--network"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Check that the network hosts are reachable"
+        },
+        {
+          "names": [
+            "--report"
+          ],
+          "values": [],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "Write a block with no private data for a bug report"
+        }
+      ]
+    },
+    {
+      "name": "generate-shell-completion",
+      "aliases": [],
+      "usage": "zan generate-shell-completion [OPTIONS] <SHELL>",
+      "about": "Write a shell completion script to stdout",
+      "help": "Write a shell completion script to stdout",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "SHELL"
+          ],
+          "value_optional": false,
+          "required": true,
+          "choices": [
+            {
+              "name": "bash",
+              "help": "Bash"
+            },
+            {
+              "name": "elvish",
+              "help": "Elvish"
+            },
+            {
+              "name": "fish",
+              "help": "Fish"
+            },
+            {
+              "name": "nushell",
+              "help": "Nushell"
+            },
+            {
+              "name": "powershell",
+              "help": "PowerShell"
+            },
+            {
+              "name": "zsh",
+              "help": "Zsh"
+            }
+          ],
+          "default": null,
+          "env": null,
+          "help": "The shell"
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "help",
+      "aliases": [],
+      "usage": "zan help [OPTIONS] [TOPIC]...",
+      "about": "Show help for a command, an error code or a topic",
+      "help": "Show help for a command, an error code or a topic",
+      "arguments": [
+        {
+          "names": [],
+          "values": [
+            "TOPIC"
+          ],
+          "value_optional": false,
+          "required": false,
+          "choices": [],
+          "default": null,
+          "env": null,
+          "help": "A command (for example `cache get`), an error code (for example `Z0201`) or a topic"
+        }
+      ],
+      "options": []
+    }
+  ]
+}

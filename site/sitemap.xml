@@ -15,16 +15,24 @@
   <url><loc>https://zan.tamnd.com/docs/guides/vscode</loc></url>
   <url><loc>https://zan.tamnd.com/docs/guides/build-and-test</loc></url>
   <url><loc>https://zan.tamnd.com/docs/guides/build-engine</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/guides/pool</loc></url>
   <url><loc>https://zan.tamnd.com/docs/guides/rebuilds</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/guides/publish</loc></url>
   <url><loc>https://zan.tamnd.com/docs/guides/github-actions</loc></url>
   <url><loc>https://zan.tamnd.com/docs/guides/mirror</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/guides/run-a-mirror</loc></url>
   <url><loc>https://zan.tamnd.com/docs/guides/offline</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/guides/vendor</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/guides/containers</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/guides/classroom</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/guides/nix</loc></url>
   <url><loc>https://zan.tamnd.com/docs/guides/disk-space</loc></url>
   <url><loc>https://zan.tamnd.com/docs/guides/update-and-uninstall</loc></url>
   <url><loc>https://zan.tamnd.com/docs/guides/elan</loc></url>
   <url><loc>https://zan.tamnd.com/docs/guides/troubleshooting</loc></url>
   <url><loc>https://zan.tamnd.com/docs/faq</loc></url>
   <url><loc>https://zan.tamnd.com/docs/reference/commands</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/reference/options</loc></url>
   <url><loc>https://zan.tamnd.com/docs/reference/lake</loc></url>
   <url><loc>https://zan.tamnd.com/docs/reference/settings</loc></url>
   <url><loc>https://zan.tamnd.com/docs/errors/</loc></url>
@@ -72,6 +80,7 @@
   <url><loc>https://zan.tamnd.com/docs/errors/Z0319</loc></url>
   <url><loc>https://zan.tamnd.com/docs/errors/Z0320</loc></url>
   <url><loc>https://zan.tamnd.com/docs/errors/Z0321</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/errors/Z0322</loc></url>
   <url><loc>https://zan.tamnd.com/docs/errors/Z0401</loc></url>
   <url><loc>https://zan.tamnd.com/docs/errors/Z0402</loc></url>
   <url><loc>https://zan.tamnd.com/docs/errors/Z0403</loc></url>
@@ -107,6 +116,7 @@
   <url><loc>https://zan.tamnd.com/docs/errors/Z0604</loc></url>
   <url><loc>https://zan.tamnd.com/docs/errors/Z0605</loc></url>
   <url><loc>https://zan.tamnd.com/docs/errors/Z0606</loc></url>
+  <url><loc>https://zan.tamnd.com/docs/errors/Z0607</loc></url>
   <url><loc>https://zan.tamnd.com/docs/errors/Z0901</loc></url>
   <url><loc>https://zan.tamnd.com/docs/errors/Z0902</loc></url>
   <url><loc>https://zan.tamnd.com/docs/errors/Z0903</loc></url>
