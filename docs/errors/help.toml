@@ -103,6 +103,24 @@ fix = """
 Check that you are online, for example by opening a web page. On a network that needs a proxy, set `HTTPS_PROXY` to its address. `zan doctor` shows the proxy variables that zan sees, and `zan doctor --network` checks each server that zan downloads from. Then run the command again.
 """
 
+[Z0109]
+what = """
+Git can't find a repository, a branch, a tag or a commit. A name in the lakefile may have a typo, or the repository moved, became private or was deleted. GitHub gives the same answer for a private repository that you may not read.
+
+`zan publish` also uses this code when the project is not in a Git repository, has no commit, or has no remote.
+"""
+fix = """
+Ask Git the same question, with the address from the message:
+
+```sh
+git ls-remote https://github.com/OWNER/REPO
+```
+
+If Git answers, compare the list of branches and tags with the `rev` in your lakefile, and correct it. If Git can't find the repository either, check the address in a browser. For a private repository, set up Git so that `git ls-remote` works without a question, and zan then works too.
+
+For `zan publish`, the `hint:` line says which step is missing. See [Publish a library](/docs/guides/publish).
+"""
+
 [Z0201]
 what = """
 `zan build` stopped before Lake started, because Lake would compile a file of Mathlib, or of a library that Mathlib uses, that should come from the Mathlib download. The `cause:` line names the first file and why it doesn't match the download.
@@ -116,6 +134,22 @@ zan build
 ```
 
 If you changed a file under `.lake/packages`, put it back. To let Lake compile it anyway, run `zan build --allow-build=mathlib`, with the library name from the message. See [Build with `zan build`](/docs/guides/mathlib#build-with-zan-build).
+"""
+
+[Z0202]
+what = """
+`zanx` got a tool from GitHub, but the tool doesn't build. Its code has an error, or it needs another version of Lean than the one zan used. The lines above the error show what failed.
+"""
+fix = """
+If there is a `hint:` line, run its command. It builds the tool with the version of Lean that the tool itself asks for.
+
+Otherwise try a release of the tool in place of its newest commit:
+
+```sh
+zanx OWNER/REPO@v1.2.0
+```
+
+If no version builds, tell the author of the tool.
 """
 
 [Z0203]
@@ -132,6 +166,22 @@ Two or more files import each other, for example `A` imports `B` and `B` imports
 """
 fix = """
 Remove one of the imports in the circle. If both files need the same definitions, move them into a new file and import that file in both.
+"""
+
+[Z0205]
+what = """
+Your system stopped a `lean` process in the middle of a build with zan's own build engine. This happens when the memory of the computer, or the memory limit of a container, is used up. The message names the module, and how much memory the process used when zan knows it.
+"""
+fix = """
+Close other programs and build again. The modules that are done stay done.
+
+Let zan run fewer processes at the same time:
+
+```sh
+zan build --engine native --jobs 2
+```
+
+If one module alone needs too much memory, split it into smaller files, or build on a computer with more memory. In a container or in CI, raise the memory limit.
 """
 
 [Z0206]
@@ -157,12 +207,93 @@ For a server or mirror, check `MATHLIB_CACHE_GET_URL`, `MATHLIB_CACHE_BASE_URL`,
 When Mathlib's download fails, the lines it printed above the error say why. Fix that, then run `zan cache get` again.
 """
 
+[Z0208]
+what = """
+You built with zan's own build engine and `--verify-with-lake`. After the build, zan asked Lake if everything is up to date, and Lake said no. This is a mistake in zan, not in your project.
+"""
+fix = """
+Build with Lake. It builds what it still wants to build, and your project is fine after that:
+
+```sh
+zan build --engine lake
+```
+
+Please [open an issue](https://github.com/tamnd/zan/issues) with the lines below the error. They say which module Lake wants to build again.
+"""
+
+[Z0209]
+what = """
+The name you gave doesn't exist: a module, a program, a library, a test driver or a tool. Most often it is a typo. A test driver can also have the wrong name in `lakefile.toml` or `zan.toml`.
+"""
+fix = """
+If there is a `hint:` line, it has the nearest name that exists. Otherwise:
+
+- For a module, write it as in an `import` line: `Demo.Basic`, not `Demo/Basic.lean`.
+- For `zan run`, use the `name` of a `[[lean_exe]]` in `lakefile.toml`.
+- For `zan test`, see [More than one test driver](/docs/guides/build-and-test#more-than-one-test-driver).
+- For `zanx`, give the repository too, as `zanx OWNER/REPO`. If the repository has more than one program, choose one with `--exe`.
+"""
+
+[Z0210]
+what = """
+zan reads a `lakefile.lean` with a small helper program, which it builds once for each version of Lean. That build failed. The lines below the error come from the C compiler or the linker. Your project is not the problem.
+"""
+fix = """
+Check that the disk has free space, and check your setup:
+
+```sh
+zan doctor
+```
+
+If a file of Lean is missing, remove that version and install it again, here for v4.37.1:
+
+```sh
+zan toolchain uninstall v4.37.1
+zan toolchain install v4.37.1
+```
+
+Lake doesn't need the helper, so `lake build` and `lake update` still work.
+"""
+
 [Z0211]
 what = """
 A warning, not an error. You let Lake compile a library that should come from the Mathlib download, with `zan build --allow-build`, the `ZAN_ALLOW_BUILD` variable or `allow-build` in `zan.toml`. zan says so once for each library, and the build goes on.
 """
 fix = """
 Nothing, if you meant it. If not, remove the flag, the variable or the line in `zan.toml`, and run `zan cache get` before the next build. See [allow-build](/docs/reference/settings#allow-build).
+"""
+
+[Z0212]
+what = """
+`zan lock` works out the same versions as `lake update`, without running it. The project uses a version of Lean whose `lake update` zan doesn't know, most often one that is newer than your zan or a nightly.
+"""
+fix = """
+Update zan, and try again:
+
+```sh
+zan self update
+zan lock
+```
+
+If zan still doesn't know this version, run the command from the `hint:` line. It uses the real `lake update`, which also checks out the libraries.
+"""
+
+[Z0214]
+what = """
+`zan watch` can't get a message from the system when a file changes, so it looks at all files once a second. It still works, but it notices a change a bit later and uses more CPU.
+
+On Linux, the usual cause is a limit on the number of watched files. Network disks, and the Windows disks inside WSL, don't send these messages.
+"""
+fix = """
+On Linux, raise the limit:
+
+```sh
+sudo sysctl -w fs.inotify.max_user_watches=524288
+```
+
+This lasts until the next restart. To keep it, put the line `fs.inotify.max_user_watches=524288` in the file `/etc/sysctl.d/60-watches.conf`.
+
+In WSL, keep the project on the Linux disk, for example under `~/`, and not under `/mnt/c`. On a network disk you can ignore the warning.
 """
 
 [Z0301]
@@ -221,6 +352,42 @@ zan toolchain pin --override v4.37.1
 ```
 
 If the message says `cannot read lake-manifest.json`, run `lake update` first.
+"""
+
+[Z0305]
+what = """
+zan can't use a `lakefile.toml`. Either the file is not valid TOML, for example because of a missing quote, or a key has a value that Lake doesn't accept. The message gives the file, the line and the column. It can also be the lakefile of a library.
+"""
+fix = """
+Go to the line in the message and correct it. Three common mistakes:
+
+- a text without quotes: `rev = v4.37.0` must be `rev = "v4.37.0"`
+- `[require]` in place of `[[require]]`
+- a line that belongs to the package, such as `defaultTargets`, below the first `[[...]]`
+
+To see what Lake says about the file, run `lake env`. If the lakefile belongs to a library, choose another version of that library.
+"""
+
+[Z0306]
+what = """
+zan could not read a `lakefile.lean`. That file is a Lean program, and Lean stopped with an error in it. The lines below the message come from Lean.
+
+You also see this code when the version of Lean that the project needs is not installed, or when the program in the lakefile doesn't come to an end.
+"""
+fix = """
+If there is a `hint:` line, do that first. For a version of Lean that is not installed, it is:
+
+```sh
+zan toolchain install
+```
+
+Otherwise, let Lake read the file. It gives the same error, with nothing else around it:
+
+```sh
+lake env
+```
+
+Correct the line that it names. After a move to a newer Lean, a lakefile often uses a name that changed. If the lakefile belongs to a library, update that library.
 """
 
 [Z0307]
@@ -291,6 +458,32 @@ fix = """
 If you need the changes, copy them somewhere else. `zan sync` leaves such a folder where it is, and `zan update --lake-compat` moves it to `.lake/zan/kept`. When you don't need the changes, delete the folder, and run `zan sync` to get the library again.
 """
 
+[Z0312]
+what = """
+zan could not start `git`, or your `git` is older than 2.20. zan needs it to get libraries, because Lean libraries are Git repositories.
+"""
+fix = """
+Install Git, or a newer version of it:
+
+```sh
+sudo apt install git      # Debian, Ubuntu
+brew install git          # macOS with Homebrew
+winget install Git.Git    # Windows
+```
+
+Open a new terminal, check it with `git --version`, and run your command again.
+"""
+
+[Z0314]
+what = """
+`lakefile.toml` has a key that Lake doesn't know, so Lake ignores it and says nothing. Most often the key has a typo, or it stands in the wrong table. It can also be a key of a newer Lake.
+"""
+fix = """
+Go to the line that the message names. If there is a `hint:` line, it has the nearest key that Lake knows.
+
+If the key is right, look at the table above it. In TOML, a line belongs to the last `[[...]]` before it, so the keys of the package must come first. If the message says that a later Lake reads the key, move the project to that version of Lean or remove the key.
+"""
+
 [Z0315]
 what = """
 The name of the new project can't be used as a Lean package name. Lake keeps the names `init`, `lean`, `lake` and `main` for itself. A part of the name can't be a number, so `foo.1` doesn't work either.
@@ -315,6 +508,22 @@ git init
 ```
 
 Lake also needs git to download packages such as Mathlib.
+"""
+
+[Z0317]
+what = """
+zan can't make this change to `lakefile.toml` for you. There are three usual reasons: the file has two entries for the same package, the entry is written in a way that zan doesn't edit, or the Lake of your project is too old for what you asked. The file stays as it was.
+"""
+fix = """
+The message names the package and the reason.
+
+If the package has two `[[require]]` entries, remove the one you don't need and try again. If zan can't edit the entry, open `lakefile.toml` and make the change there. Then update the manifest:
+
+```sh
+zan update
+```
+
+If your Lake is too old, move the project to a newer version of Lean first, or take the package from another source.
 """
 
 [Z0318]
@@ -392,6 +601,24 @@ zan publish --dry-run
 See [Publish a library](/docs/guides/publish).
 """
 
+[Z0401]
+what = """
+Your libraries don't fit together. For example, one needs Batteries at one commit, and another needs it at a different commit. A project can have only one version of each library. The lines below the message show who needs what.
+
+You see this code with `--resolver pubgrub`, which looks for versions that fit everywhere.
+"""
+fix = """
+Find the library that the message names, and choose versions of the others that need the same one. For libraries that use Mathlib, take the versions for the same Lean. For most of them, that is the tag with the name of the Lean version, such as `v4.37.0`.
+
+To see what each library asks for, run:
+
+```sh
+zan tree
+```
+
+You can also decide it yourself with a `require` for that library in your own lakefile. Your lakefile comes first. See [A library that another library chooses](/docs/guides/dependencies#a-library-that-another-library-chooses).
+"""
+
 [Z0402]
 what = """
 `zan upgrade` moved the project to a newer version, but a step after that failed, most often `lake build`. zan put the old `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` and libraries back, so the project is as it was before. The lines above the error show what failed.
@@ -466,6 +693,33 @@ lake exe cache get
 ```
 """
 
+[Z0406]
+what = """
+Mathlib has a version for each release of Lean, and it has none for the Lean of your project. This happens with a nightly, or on the first days of a new Lean, before Mathlib has moved to it.
+"""
+fix = """
+The message lists the nearest versions that Mathlib has. Move the project to one of them, then add Mathlib again:
+
+```sh
+zan toolchain pin v4.37.0
+zan add mathlib
+```
+"""
+
+[Z0407]
+what = """
+The library has no version for your Lean, so zan took one that was made for an older Lean. The message names both. This is a warning: zan added the library, but it may not build.
+"""
+fix = """
+Build it and see:
+
+```sh
+lake build
+```
+
+If it fails, move the project to the version of Lean that the library needs, with `zan toolchain pin`. Or wait until the library has a version for your Lean, and look for it with `zan outdated`.
+"""
+
 [Z0408]
 what = """
 This is a warning. You asked to update a library, but another library chooses its version, so the update changes nothing. Lake keeps the version that it meets first, and that one comes from a library that your project uses, not from your lakefile.
@@ -494,6 +748,32 @@ zan new --mathlib my-project
 ```
 
 If `ZAN_TOOLCHAIN` or `ELAN_TOOLCHAIN` is set, remove it first.
+"""
+
+[Z0410]
+what = """
+The name or folder of a library would put its files outside the folder for libraries, or uses characters that don't work on each system. An example is a `subDir` with `..` in it. zan stops, so that a library can't write to other places on your computer.
+
+`zan upgrade` also uses this code when a file it must put back is a link to a place outside the project. It then changes nothing.
+"""
+fix = """
+Look at the name or path in the message, and correct it in the lakefile that it comes from. If it comes from a library that you don't know, don't work around the error. Look at the library first.
+
+For `zan upgrade`, follow the `hint:` lines. They name the file and the copy of its old content.
+"""
+
+[Z0411]
+what = """
+You used `--resolver pubgrub`, and zan couldn't see what one of the libraries needs. It chose versions anyway. This is a warning, and the message names the library and the reason.
+"""
+fix = """
+Check that the libraries build together:
+
+```sh
+lake build
+```
+
+If they do, you can ignore the warning. If they don't, run `zan update` without `--resolver`. It takes the same versions as `lake update`.
 """
 
 [Z0501]
@@ -623,6 +903,14 @@ what = """
 """
 fix = """
 Move the `export PATH` line of zan to the end of your `~/.bashrc` or `~/.zshrc`, and open a new terminal. Or remove elan with `elan self uninstall`. See [Which one runs?](/docs/guides/elan#which-one-runs)
+"""
+
+[Z0513]
+what = """
+zan changed the libraries of your project, but could not remove the old copy, because another program still has a file of it open. This is a warning. Your project has the new libraries. It mostly happens on Windows, when an editor or a build is running.
+"""
+fix = """
+You don't need to do anything. zan removes the old copy the next time it changes the libraries. To help it, close the editor or wait for the build to end.
 """
 
 [Z0514]
