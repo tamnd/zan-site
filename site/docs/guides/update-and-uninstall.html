@@ -46,6 +46,13 @@
 <p>If you installed zan with Homebrew, run <code>brew upgrade zan</code> instead. With Scoop, run <code>scoop update zan</code>. With Cargo, run <code>cargo install zan --locked</code>, then <code>zan self install</code>. With Docker, run <code>docker pull ghcr.io/tamnd/zan</code>.</p>
 <p>If you had zan 0.0.10 or older, run <code>zan self install</code> once after the update. On a computer without elan, it makes the <code>elan</code> command that VS Code uses. See <a href="/docs/guides/vscode">Set up VS Code</a>.</p>
 <p>A new zan also knows the newest releases of Lean. If <code>zan toolchain list</code> doesn't show a release that came out this week, update zan.</p>
+<h2 id="check-a-download">Check a download<a class="anchor" href="#check-a-download" aria-label="Link to this section">#</a></h2>
+<p><code>zan self update</code> checks that a new zan really comes from us before it installs it. You don't have to do anything for this.</p>
+<p>If you download zan by hand, you can do the same check with <a href="https://jedisct1.github.io/minisign/">minisign</a>. Get three files from the <a href="https://github.com/tamnd/zan/releases">release page</a>: the archive for your computer, <code>sha256.sum</code> and <code>sha256.sum.minisig</code>. Then run:</p>
+<div class="code" data-lang="sh"><pre><code>minisign -V -P RWSOXvF4G6rVE32ZHKutsyVvm/OaZEtER5KvDF0B8MPx4ka2zRsGXgFT -m sha256.sum
+sha256sum --check --ignore-missing sha256.sum</code></pre></div>
+<p>The first command checks the list of files and shows its version, such as <code>zan 0.6.0</code>. The second one checks your archive against that list. On macOS, use <code>shasum -a 256</code> in place of <code>sha256sum</code>.</p>
+<p>Releases up to 0.5.0 have no signature.</p>
 <h2 id="remove">Remove<a class="anchor" href="#remove" aria-label="Link to this section">#</a></h2>
 <p>This removes zan, the versions of Lean it installed, and its settings:</p>
 <div class="code" data-lang="sh"><pre><code>zan self uninstall --purge</code></pre></div>
@@ -56,7 +63,7 @@
       <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/guides/update-and-uninstall.md">Edit this page on GitHub</a></p>
     </article>
   </main>
-  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#update">Update</a></li><li class="l2"><a href="#remove">Remove</a></li></ul></aside>
+  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#update">Update</a></li><li class="l2"><a href="#check-a-download">Check a download</a></li><li class="l2"><a href="#remove">Remove</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="bar">
