@@ -378,6 +378,20 @@ zanx --yes OWNER/REPO@COMMIT
 Keep the full commit in the script. `--yes` with a branch or a tag also allows what the authors put there later.
 """
 
+[Z0322]
+what = """
+`zan publish` found something that must change before it can publish this version. The lines above the hint name each problem, for example a file that isn't committed, a commit that isn't on the server yet, or a version that has a tag already. zan pushed nothing.
+"""
+fix = """
+Fix the problems that the error lists. Then check again without publishing:
+
+```sh
+zan publish --dry-run
+```
+
+See [Publish a library](/docs/guides/publish).
+"""
+
 [Z0402]
 what = """
 `zan upgrade` moved the project to a newer version, but a step after that failed, most often `lake build`. zan put the old `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` and libraries back, so the project is as it was before. The lines above the error show what failed.

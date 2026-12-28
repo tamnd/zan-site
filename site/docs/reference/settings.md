@@ -13,6 +13,7 @@ zan works without any settings. If you need to change something, set one of thes
 | `ZAN_FROZEN` | Set to `1` to act as `--frozen` in every zan command |
 | `ZAN_LINK_MODE` | How projects share the Mathlib build files: `clone`, `hardlink`, or `copy` for no sharing. See [Free disk space](/docs/guides/disk-space#share-mathlib-between-projects) |
 | `ZAN_MIRROR` | Download from a mirror in place of a server on the internet. See [Use a mirror](/docs/guides/mirror) |
+| `ZAN_SHARED_PACKAGES` | Take Mathlib and the other libraries from this project, when it has the same version of Lean and the same commits. See [Containers and shared computers](/docs/guides/containers) |
 | `ZAN_CA_BUNDLE` | A certificate file, for networks with their own certificates |
 | `ZAN_HTTP_TIMEOUT` | Seconds to wait for a server that doesn't answer. The default is 30 |
 | `ZAN_LOCK_TIMEOUT` | How long to wait when another zan command uses the same files. Give seconds, or a number with `s`, `m` or `h`, for example `90s` or `30m`. `0` means don't wait. The default is 10 minutes |

@@ -50,6 +50,13 @@ Add `--help` to any command to see all its options. zan also lists commands that
 | `zan tree --toolchains` | Also show the Lean version that each one asks for |
 | `zan why <name>` | Show why a library is in the project |
 
+To give your own library a new version:
+
+| Command | What it does |
+| --- | --- |
+| `zan publish` | Check, build and test the library, then push the tag of its version. See [Publish a library](/docs/guides/publish) |
+| `zan publish --dry-run` | Do all the checks and push nothing |
+
 With a `lakefile.lean`, `zan add` and `zan remove` show the line to change and change nothing. See [Add a library](/docs/guides/dependencies).
 
 ## Sync
@@ -73,6 +80,10 @@ See [Sync a project](/docs/guides/sync).
 | `zan pack <file> --platform <list>` | The same, for other systems, such as `linux-x86_64,windows-x86_64` |
 | `zan pack import <file>` | Load such a file on the computer with no network |
 | `zan sync --offline` | Then make the project match `lake-manifest.json`, without the network |
+| `zan vendor [folder]` | Copy the source of the libraries into the project and build from there. See [Keep the libraries in your repository](/docs/guides/vendor) |
+| `zan vendor --check` | Check that the copies match `lake-manifest.json` and that nobody edited them |
+| `zan export nix` | Write a Nix file that builds the project with no network. See [Build with Nix](/docs/guides/nix) |
+| `zan export nix --check` | Check that the Nix file still matches the project |
 
 ## Tools
 
