@@ -29,6 +29,16 @@ The first command checks the list of files and shows its version, such as `zan 0
 
 Releases up to 0.5.0 have no signature.
 
+## If GitHub doesn't answer
+
+The installer and `zan self update` then get zan from our own server, `releases.zan.tamnd.com`. They do the same checks as before. The server has only the newest release.
+
+## See what is in zan
+
+zan contains code from other projects. Each release has a list of it, `zan.cdx.json`, with the version and the license of each part. The program has the list in it too, so a security scanner can read either one.
+
+You can also build the Linux programs yourself and compare them with ours. They come out the same, byte for byte. [SECURITY.md](https://github.com/tamnd/zan/blob/main/SECURITY.md) has the commands.
+
 ## Remove
 
 This removes zan, the versions of Lean it installed, and its settings:

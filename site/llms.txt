@@ -50,9 +50,9 @@
 ## Reference
 
 - [Commands](https://zan.tamnd.com/docs/reference/commands.md): The zan commands on one page.
-- [All options](https://zan.tamnd.com/docs/reference/options.md): Every zan command with its options, as the help of zan 0.5.0 shows them.
+- [All options](https://zan.tamnd.com/docs/reference/options.md): Every zan command with its options, as the help of zan 0.6.0 shows them.
 - [Lake and zan](https://zan.tamnd.com/docs/reference/lake.md): Each Lake command, and the zan command to use for it.
-- [Settings](https://zan.tamnd.com/docs/reference/settings.md): The environment variables that change how zan works.
+- [Settings](https://zan.tamnd.com/docs/reference/settings.md): The environment variables and the zan.toml file that change how zan works.
 - [What stays the same](https://zan.tamnd.com/docs/reference/stability.md): What a new version of zan can change, and what it can't.
 - [Error codes](https://zan.tamnd.com/docs/errors/): The error and warning codes that zan shows, and how to fix each one.
 

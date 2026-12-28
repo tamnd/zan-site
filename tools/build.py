@@ -37,7 +37,7 @@ BASE = "https://zan.tamnd.com"
 REPO = "https://github.com/tamnd/zan-site"
 # The release of zan that the docs describe. Docs and pages write {{version}}
 # for it, so a new release changes only this line.
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 
 
 def with_version(text):
@@ -600,11 +600,63 @@ def option_rows(options):
     return rows + [""]
 
 
-def options_page():
-    """The Markdown for `{{options}}`, from tools/reference.json."""
+def reference():
+    """tools/reference.json, which must be from the release in the docs."""
     data = json.loads((TOOLS / "reference.json").read_text())
     if data["version"] != VERSION:
         sys.exit(f"tools/reference.json is from zan {data['version']}, and the docs are for {VERSION}")
+    return data
+
+
+# The guide that tells more about a variable.
+VARIABLE_GUIDES = {
+    "ZAN_ALLOW_BUILD": ("below", "#allow-build"),
+    "ZAN_BUILD_ENGINE": ("The build engine", "/docs/guides/build-engine"),
+    "ZAN_BUILD_GATE": ("below", "#allow-build"),
+    "ZAN_FROZEN": ("Sync a project", "/docs/guides/sync#in-ci"),
+    "ZAN_LINK_MODE": ("Free disk space", "/docs/guides/disk-space#share-mathlib-between-projects"),
+    "ZAN_LOCKED": ("Sync a project", "/docs/guides/sync#in-ci"),
+    "ZAN_MEM": ("The build engine", "/docs/guides/build-engine"),
+    "ZAN_MIRROR": ("Use a mirror", "/docs/guides/mirror"),
+    "ZAN_NO_SYNC": ("below", "#zan-no-sync"),
+    "ZAN_OFFLINE": ("A computer with no network", "/docs/guides/offline"),
+    "ZAN_SHARED_PACKAGES": ("Containers and shared computers", "/docs/guides/containers"),
+}
+
+
+def sentence(text):
+    return text + ("" if text.endswith((".", ":", "?")) else ".")
+
+
+def variables_table():
+    """The Markdown for `{{variables}}`, from tools/reference.json."""
+    variables = reference()["variables"]
+    if unknown := set(VARIABLE_GUIDES) - {v["name"] for v in variables}:
+        sys.exit(f"VARIABLE_GUIDES has variables that zan does not have: {', '.join(sorted(unknown))}")
+    rows = ["| Variable | What it does |", "| --- | --- |"]
+    for v in variables:
+        text = sentence(cell(v["help"]))
+        if v["option"]:
+            text += f" The option `{v['option']}` does the same for one command."
+        if guide := VARIABLE_GUIDES.get(v["name"]):
+            text += f" See [{guide[0]}]({guide[1]})."
+        value = v["value"] if v["value"].isdigit() or v["value"].islower() else f"<{v['value']}>"
+        rows.append(f"| `{v['name']}={cell(value)}` | {text} |")
+    return "\n".join(rows)
+
+
+def settings_table():
+    """The Markdown for `{{settings}}`, from tools/reference.json."""
+    rows = ["| Key | Where | What it does |", "| --- | --- | --- |"]
+    for s in reference()["settings"]:
+        where = {(True, True): "Both", (True, False): "Project", (False, True): "Your own"}[s["project"], s["user"]]
+        rows.append(f"| `{s['name']}` | {where} | {sentence(cell(s['help']))} |")
+    return "\n".join(rows)
+
+
+def options_page():
+    """The Markdown for `{{options}}`, from tools/reference.json."""
+    data = reference()
     out = ["## Options of all commands", *option_rows(data["global"])]
     for c in data["commands"]:
         out += [f"## zan {c['name']}", "", *(c["help"] or "").splitlines(), "", "```console", *c["usage"].splitlines(), "```"]
@@ -626,8 +678,9 @@ def load_docs():
             rel = pathlib.Path(name + ".md")
             text = with_version((DOCS / rel).read_text())
             meta, body = front_matter(text)
-            if "{{options}}" in body:
-                body = body.replace("{{options}}", options_page())
+            for name, make in (("options", options_page), ("variables", variables_table), ("settings", settings_table)):
+                if "{{" + name + "}}" in body:
+                    body = body.replace("{{" + name + "}}", make())
             url = url_for(rel)
             p = Page(f"docs/{rel.as_posix()}", url, out_for(url), meta, body)
             p.section = sec["title"] if name != "index" else ""

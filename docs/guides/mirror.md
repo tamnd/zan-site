@@ -68,20 +68,11 @@ Ask the people who run the mirror to add the file.
 
 Lake doesn't know the mirror. When `lake` downloads something itself, for example in `lake update`, it asks the servers on the internet. The zan commands use the mirror, so run `zan update` in place of `lake update`, and `zan cache get` to download Mathlib.
 
-`zan self update` stops with [Z0309](/docs/errors/Z0309) when there is a mirror for `https://github.com`. zan would get the checksum of the new zan from the same mirror, so it could not check the download:
+## Update zan through the mirror
 
-```console
-$ zan self update
-error[Z0309]: `zan self update` cannot use the mirror of https://github.com
-  cause: the SHA-256 of a release would also come from the mirror, so zan cannot check the release
-hint: Set `ZAN_INSTALLER_DOWNLOAD_URL` to the URL of the releases on a server that you trust
-```
+With a mirror for `https://github.com`, `zan self update` gets the new zan from the mirror too. zan checks the signature of the release, so the mirror can't give you a changed program.
 
-`zan doctor` gives a warning for the same reason. Run the update once without the mirror:
-
-```sh
-env -u ZAN_MIRROR zan self update
-```
+If the mirror doesn't tell zan which version is the newest, `zan self update` stops and says so. Give it the version then, for example `zan self update --version {{version}}`. Releases up to 0.5.0 have no signature, so zan doesn't take them from a mirror.
 
 ## What zan checks
 

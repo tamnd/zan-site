@@ -1,5 +1,5 @@
 {
-  "version": "0.5.0",
+  "version": "0.6.0",
   "global": [
     {
       "names": [
@@ -2674,6 +2674,241 @@
         }
       ],
       "options": []
+    }
+  ],
+  "variables": [
+    {
+      "name": "ZAN_ALLOW_BUILD",
+      "value": "LIST",
+      "option": "--allow-build",
+      "help": "Let a build compile these libraries when their build files are not in the Mathlib download, for example `mathlib,aesop`. `all` means every library"
+    },
+    {
+      "name": "ZAN_BUILD_ENGINE",
+      "value": "ENGINE",
+      "option": "--engine",
+      "help": "What builds the modules: `lake`, or the preview `native`"
+    },
+    {
+      "name": "ZAN_BUILD_GATE",
+      "value": "0",
+      "option": null,
+      "help": "Do not check a build before it starts, so that Lake compiles whatever it must"
+    },
+    {
+      "name": "ZAN_CACHE_DIR",
+      "value": "DIR",
+      "option": "--cache-dir",
+      "help": "The location of the store"
+    },
+    {
+      "name": "ZAN_CA_BUNDLE",
+      "value": "FILE",
+      "option": "--cert",
+      "help": "A file with more CA certificates, for example for a company proxy"
+    },
+    {
+      "name": "ZAN_COLOR",
+      "value": "WHEN",
+      "option": "--color",
+      "help": "Control the use of colour"
+    },
+    {
+      "name": "ZAN_CONFIG_DIR",
+      "value": "DIR",
+      "option": null,
+      "help": "The folder with your settings"
+    },
+    {
+      "name": "ZAN_FROZEN",
+      "value": "1",
+      "option": "--frozen",
+      "help": "Use the manifest as it is. Do not check if it is current, and never write it"
+    },
+    {
+      "name": "ZAN_GITHUB_TOKEN",
+      "value": "TOKEN",
+      "option": null,
+      "help": "The token for requests to GitHub, which allows more of them. Without it, zan uses `GITHUB_TOKEN`"
+    },
+    {
+      "name": "ZAN_HOME",
+      "value": "DIR",
+      "option": null,
+      "help": "The folder with the data of zan, such as its list of projects"
+    },
+    {
+      "name": "ZAN_HTTP_TIMEOUT",
+      "value": "SECONDS",
+      "option": null,
+      "help": "How long to wait for a server that does not answer. The default is 30"
+    },
+    {
+      "name": "ZAN_INSTALLER_DOWNLOAD_URL",
+      "value": "URL",
+      "option": null,
+      "help": "Where `zan self update` gets a new zan, in place of GitHub"
+    },
+    {
+      "name": "ZAN_JOBS",
+      "value": "N",
+      "option": "--jobs",
+      "help": "The number of threads of `zan cache verify`, and for `zan build` about the number of Lean processes at the same time"
+    },
+    {
+      "name": "ZAN_JSON",
+      "value": "1",
+      "option": "--json",
+      "help": "Write one JSON event on each line of stdout"
+    },
+    {
+      "name": "ZAN_LEANTAR",
+      "value": "toolchain",
+      "option": null,
+      "help": "Unpack the Mathlib download with the `leantar` program that comes with Lean, not with the faster one of zan"
+    },
+    {
+      "name": "ZAN_LEANTAR_URL",
+      "value": "URL",
+      "option": null,
+      "help": "Where zan gets its own `leantar`, in place of GitHub"
+    },
+    {
+      "name": "ZAN_LINK_MODE",
+      "value": "MODE",
+      "option": "--link-mode",
+      "help": "How `zan cache get` puts the Mathlib build files into a project"
+    },
+    {
+      "name": "ZAN_LOCKED",
+      "value": "1",
+      "option": "--locked",
+      "help": "Fail if the command must change the manifest or `lean-toolchain`"
+    },
+    {
+      "name": "ZAN_LOCK_TIMEOUT",
+      "value": "TIME",
+      "option": null,
+      "help": "How long to wait when another zan uses the same files, for example `90s` or `30m`. A number alone is in seconds, and `0` means do not wait. The default is `10m`"
+    },
+    {
+      "name": "ZAN_MEM",
+      "value": "SIZE",
+      "option": "--mem",
+      "help": "The memory that the Lean processes can use, for example `16GiB` or `80%`"
+    },
+    {
+      "name": "ZAN_MIRROR",
+      "value": "NAME=URL",
+      "option": "--mirror",
+      "help": "Get data from a mirror in place of its server, for example `toolchains=https://mirror.example/lean`"
+    },
+    {
+      "name": "ZAN_NATIVE_TLS",
+      "value": "1",
+      "option": "--native-tls",
+      "help": "Use the TLS stack and the certificates of the operating system"
+    },
+    {
+      "name": "ZAN_NO_OVERRIDE_NOTICE",
+      "value": "1",
+      "option": null,
+      "help": "Do not say that the version of Lean comes from an override of this folder"
+    },
+    {
+      "name": "ZAN_NO_PROGRESS",
+      "value": "1",
+      "option": "--no-progress",
+      "help": "Do not show progress bars"
+    },
+    {
+      "name": "ZAN_NO_SYNC",
+      "value": "1",
+      "option": null,
+      "help": "Do not wait until the disk has written an installed Lean. Only for a computer that you throw away after the job"
+    },
+    {
+      "name": "ZAN_OBJECT_CACHE",
+      "value": "0",
+      "option": null,
+      "help": "Compile the C files of libraries again in each project"
+    },
+    {
+      "name": "ZAN_OFFLINE",
+      "value": "1",
+      "option": "--offline",
+      "help": "Do not use the network. Fail if the operation needs data that is not in the store"
+    },
+    {
+      "name": "ZAN_PROJECT",
+      "value": "DIR",
+      "option": "--project",
+      "help": "Use the project in this directory"
+    },
+    {
+      "name": "ZAN_QUIET",
+      "value": "NUMBER",
+      "option": "--quiet",
+      "help": "Write less output. `1` is `-q`, and `2` is `-qq`"
+    },
+    {
+      "name": "ZAN_RELEASES_URL",
+      "value": "URL",
+      "option": null,
+      "help": "Where `zan self update` finds the list of releases, in place of GitHub"
+    },
+    {
+      "name": "ZAN_RELEASE_KEY",
+      "value": "KEY",
+      "option": null,
+      "help": "The public key of the releases at `ZAN_INSTALLER_DOWNLOAD_URL`, if you build and sign zan yourself"
+    },
+    {
+      "name": "ZAN_SHARED_PACKAGES",
+      "value": "DIR",
+      "option": null,
+      "help": "Use Mathlib and the other libraries of this project when it has the same version of Lean and the same commits"
+    },
+    {
+      "name": "ZAN_TOOLCHAIN",
+      "value": "TOOLCHAIN",
+      "option": "--toolchain",
+      "help": "Use this version of Lean, whatever the project says"
+    },
+    {
+      "name": "ZAN_TRACE_INDEX",
+      "value": "0",
+      "option": "--no-index",
+      "help": "Do not keep what zan read in the `.lake` folder of the project. The next build then starts more slowly"
+    },
+    {
+      "name": "ZAN_VERBOSE",
+      "value": "NUMBER",
+      "option": "--verbose",
+      "help": "Write more output. `1` is `-v`, and `3` is `-vvv`"
+    }
+  ],
+  "settings": [
+    {
+      "name": "allow-build",
+      "example": "allow-build = [\"mathlib\"]",
+      "project": true,
+      "user": true,
+      "help": "The libraries that a build can compile when their build files are not in the Mathlib download. `[\"all\"]` means every library. The key in a project replaces the one in your settings folder."
+    },
+    {
+      "name": "test.drivers",
+      "example": "[test]\ndrivers = [\"MoreTests\"]",
+      "project": true,
+      "user": false,
+      "help": "The test drivers that `zan test` runs after the one in the lakefile. Write `PKG/NAME` for a driver of another package."
+    },
+    {
+      "name": "toolchain.default",
+      "example": "[toolchain]\ndefault = \"leanprover/lean4:stable\"",
+      "project": false,
+      "user": true,
+      "help": "The version of Lean for folders that do not name one. `zan toolchain default` writes this key."
     }
   ]
 }

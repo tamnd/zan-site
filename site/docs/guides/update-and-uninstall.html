@@ -53,6 +53,11 @@
 sha256sum --check --ignore-missing sha256.sum</code></pre></div>
 <p>The first command checks the list of files and shows its version, such as <code>zan 0.6.0</code>. The second one checks your archive against that list. On macOS, use <code>shasum -a 256</code> in place of <code>sha256sum</code>.</p>
 <p>Releases up to 0.5.0 have no signature.</p>
+<h2 id="if-github-doesn-t-answer">If GitHub doesn't answer<a class="anchor" href="#if-github-doesn-t-answer" aria-label="Link to this section">#</a></h2>
+<p>The installer and <code>zan self update</code> then get zan from our own server, <code>releases.zan.tamnd.com</code>. They do the same checks as before. The server has only the newest release.</p>
+<h2 id="see-what-is-in-zan">See what is in zan<a class="anchor" href="#see-what-is-in-zan" aria-label="Link to this section">#</a></h2>
+<p>zan contains code from other projects. Each release has a list of it, <code>zan.cdx.json</code>, with the version and the license of each part. The program has the list in it too, so a security scanner can read either one.</p>
+<p>You can also build the Linux programs yourself and compare them with ours. They come out the same, byte for byte. <a href="https://github.com/tamnd/zan/blob/main/SECURITY.md">SECURITY.md</a> has the commands.</p>
 <h2 id="remove">Remove<a class="anchor" href="#remove" aria-label="Link to this section">#</a></h2>
 <p>This removes zan, the versions of Lean it installed, and its settings:</p>
 <div class="code" data-lang="sh"><pre><code>zan self uninstall --purge</code></pre></div>
@@ -63,12 +68,12 @@ sha256sum --check --ignore-missing sha256.sum</code></pre></div>
       <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/guides/update-and-uninstall.md">Edit this page on GitHub</a></p>
     </article>
   </main>
-  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#update">Update</a></li><li class="l2"><a href="#check-a-download">Check a download</a></li><li class="l2"><a href="#remove">Remove</a></li></ul></aside>
+  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#update">Update</a></li><li class="l2"><a href="#check-a-download">Check a download</a></li><li class="l2"><a href="#if-github-doesn-t-answer">If GitHub doesn&#x27;t answer</a></li><li class="l2"><a href="#see-what-is-in-zan">See what is in zan</a></li><li class="l2"><a href="#remove">Remove</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="bar">
     <p>zan is free and open source. It is not an official Lean project.</p>
-    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases/tag/v0.5.0">Release 0.5.0</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases/tag/v0.6.0">Release 0.6.0</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
   </div>
 </footer>
 </body>

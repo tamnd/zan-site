@@ -65,7 +65,7 @@ export ZAN_MIRROR=&quot;toolchains=$mirror/toolchains;reservoir=$mirror/reservoi
 <div class="code" data-lang="sh"><pre><code>zan new first --mathlib</code></pre></div>
 <p>Do it once on each system that your students have, because Windows, macOS and Linux need different files of Lean.</p>
 <h2 id="good-to-know">Good to know<a class="anchor" href="#good-to-know" aria-label="Link to this section">#</a></h2>
-<ul><li>The mirror keeps files of Lean and Mathlib for a year after somebody last used them. The names of these files never get new content, so an old file is never a wrong one.</li><li>Git asks GitHub each time through the mirror, so new commits show up at once. Without the internet, the mirror can't answer these questions.</li><li>For computers with no network at all, take a <a href="/docs/guides/offline">bundle</a> instead.</li></ul>
+<ul><li>With this mirror, <code>zan self update</code> works too. If you set up the mirror before zan 0.6.0 came out, download the settings again: the old ones didn't tell zan about its new versions.</li><li>The mirror keeps files of Lean and Mathlib for a year after somebody last used them. The names of these files never get new content, so an old file is never a wrong one.</li><li>Git asks GitHub each time through the mirror, so new commits show up at once. Without the internet, the mirror can't answer these questions.</li><li>For computers with no network at all, take a <a href="/docs/guides/offline">bundle</a> instead.</li></ul>
       <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/guides/mirror"><span>Previous</span>Use a mirror</a><a class="next" href="/docs/guides/offline"><span>Next</span>A computer with no network</a></nav>
       <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/guides/run-a-mirror.md">Edit this page on GitHub</a></p>
     </article>
@@ -75,7 +75,7 @@ export ZAN_MIRROR=&quot;toolchains=$mirror/toolchains;reservoir=$mirror/reservoi
 <footer class="site-footer">
   <div class="bar">
     <p>zan is free and open source. It is not an official Lean project.</p>
-    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases/tag/v0.5.0">Release 0.5.0</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases/tag/v0.6.0">Release 0.6.0</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
   </div>
 </footer>
 </body>

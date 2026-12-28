@@ -58,6 +58,7 @@ Do it once on each system that your students have, because Windows, macOS and Li
 
 ## Good to know
 
+- With this mirror, `zan self update` works too. If you set up the mirror before zan 0.6.0 came out, download the settings again: the old ones didn't tell zan about its new versions.
 - The mirror keeps files of Lean and Mathlib for a year after somebody last used them. The names of these files never get new content, so an old file is never a wrong one.
 - Git asks GitHub each time through the mirror, so new commits show up at once. Without the internet, the mirror can't answer these questions.
 - For computers with no network at all, take a [bundle](/docs/guides/offline) instead.
