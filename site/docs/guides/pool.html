@@ -42,7 +42,7 @@
     <article>
       <h1>Check many proofs</h1>
       <p>A program that checks many small proofs, such as a grader or a proof search, spends most of its time on <code>import Mathlib</code>. <code>zan pool</code> loads the imports once and keeps several copies of Lean ready. Each command then starts at once, and commands run at the same time.</p>
-<p>It works on Linux and macOS.</p>
+<p>It works on Linux, macOS and Windows. On Windows, zan does not limit the memory that a command uses.</p>
 <h2 id="start-a-pool">Start a pool<a class="anchor" href="#start-a-pool" aria-label="Link to this section">#</a></h2>
 <p>Run this in a Lean project that has Mathlib:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>echo &#x27;{&quot;cmd&quot;: &quot;import Mathlib\n#eval 1 + 1&quot;}&#x27; | zan pool --import Mathlib</span>

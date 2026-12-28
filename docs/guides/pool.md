@@ -4,7 +4,7 @@ description: Send Lean commands from a program and get the answers back, without
 ---
 A program that checks many small proofs, such as a grader or a proof search, spends most of its time on `import Mathlib`. `zan pool` loads the imports once and keeps several copies of Lean ready. Each command then starts at once, and commands run at the same time.
 
-It works on Linux and macOS.
+It works on Linux, macOS and Windows. On Windows, zan does not limit the memory that a command uses.
 
 ## Start a pool
 
