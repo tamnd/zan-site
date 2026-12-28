@@ -38,7 +38,7 @@
 <div class="wrap narrow">
   <header class="page-head">
     <h1>Roadmap</h1>
-    <p class="lede">We release zan in six steps. Each one is useful by itself, and none ships before its tests pass.</p>
+    <p class="lede">We release zan in steps. Each one is useful by itself, and none ships before its tests pass.</p>
   </header>
 
   <section id="v0.1">
@@ -71,6 +71,11 @@
     <p>A program that checks many proofs can keep Mathlib loaded with <a href="/docs/guides/pool"><code>zan pool</code></a>. Many projects can <a href="/docs/guides/containers">share one built Mathlib</a>, on one server or in containers. There are guides to <a href="/docs/guides/classroom">teach a class</a> and to work <a href="/docs/guides/offline">with no network</a>. You can <a href="/docs/guides/vendor">keep the libraries in your repository</a>, <a href="/docs/guides/publish">publish your own</a>, and <a href="/docs/guides/nix">build with Nix</a>.</p>
   </section>
 
+  <section id="v0.6">
+    <h2>0.6 Safe downloads</h2>
+    <p class="when">Released on 29 December 2026</p>
+    <p>Each release has a signature, and <code>zan self update</code> <a href="/docs/guides/update-and-uninstall#check-a-download">checks it</a> before it installs anything. If GitHub doesn't answer, zan comes from our own server. A <a href="/docs/guides/scripts">script</a> can read the result of every command as JSON. The preview <a href="/docs/guides/build-engine">build engine</a> also works on Windows, and with more versions of Lean.</p>
+  </section>
   <section id="v1.0">
     <h2>1.0 Stable</h2>
     <p class="when">In progress</p>
@@ -82,7 +87,7 @@
 <footer class="site-footer">
   <div class="bar">
     <p>zan is free and open source. It is not an official Lean project.</p>
-    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases/tag/v0.5.0">Release 0.5.0</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases/tag/v0.6.0">Release 0.6.0</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
   </div>
 </footer>
 </body>

@@ -30,14 +30,14 @@ Don't expect a shorter build. Almost all the time goes into Lean's own work, and
 
 ## Where it works
 
-The engine runs on Linux and macOS, with Lean v4.36.0 and v4.37.1. It builds libraries and programs.
+The engine runs on Linux, macOS and Windows, with Lean v4.35.0, v4.36.0, v4.37.0, v4.37.1 and v4.38.0-rc2. It builds libraries and programs.
 
 If it can't do a build, it says why and gives the build to Lake. These always go to Lake for now:
 
-- Windows, and other versions of Lean
+- other versions of Lean
 - static and shared libraries, and a project with `precompileModules`
 - a project with its own build steps in `lakefile.lean`, such as `extern_lib` or a custom `target`
-- a program whose main module is also part of a library
+- a module that belongs to two libraries or programs with different settings
 
 ## Check a build with Lake
 
@@ -57,6 +57,6 @@ If Lake would build something again, zan stops with [Z0208](/docs/errors/Z0208).
 
 We build the same project twice, once with Lake and once with zan, and compare every file in `.lake/build`. They must have the same bytes. The tests do this for clean builds of Batteries and Aesop, and for a project that uses Mathlib. After that they change a random file, build again with both, and compare again.
 
-When we change how the engine builds, we do the same with all of Mathlib before the release, for each version of Lean that the engine supports. For zan 0.4.0 that was 279,984 files, and [all of them were the same](https://github.com/tamnd/zan/issues/4#issuecomment-8137322861).
+When we change how the engine builds, we do the same with all of Mathlib on Linux before the release. For zan 0.6.0 that was 419,408 files with three versions of Lean, and [all of them were the same](https://github.com/tamnd/zan/issues/6#issuecomment-8165133021).
 
 We also stop builds in the middle. The test changes a small project, starts the engine and kills it, again and again. The next build must give the same files as a build that nobody stopped.

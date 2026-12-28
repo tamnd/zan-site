@@ -20,6 +20,7 @@ pages = [
   "guides/rebuilds",
   "guides/publish",
   "guides/github-actions",
+  "guides/scripts",
   "guides/mirror",
   "guides/run-a-mirror",
   "guides/offline",
