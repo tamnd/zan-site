@@ -30,6 +30,7 @@
 - [Why did Lean rebuild that?](https://zan.tamnd.com/docs/guides/rebuilds.md): What makes Lake build a file again, and how zan tells you the reason.
 - [Publish a library](https://zan.tamnd.com/docs/guides/publish.md): Check a new version of your library, tag it and make it show up on Reservoir.
 - [Check your project on GitHub](https://zan.tamnd.com/docs/guides/github-actions.md): Build a Lean project with GitHub Actions each time you push.
+- [Use zan in scripts](https://zan.tamnd.com/docs/guides/scripts.md): Read the result of a zan command from a script or another program.
 - [Use a mirror](https://zan.tamnd.com/docs/guides/mirror.md): Download Lean and libraries from a mirror on the network of your company or university.
 - [Run a mirror](https://zan.tamnd.com/docs/guides/run-a-mirror.md): Keep a copy of the Lean downloads on your own server, for a class, a lab or a closed network.
 - [A computer with no network](https://zan.tamnd.com/docs/guides/offline.md): Move a project with Mathlib to a computer that can't reach the internet.

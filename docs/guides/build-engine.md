@@ -30,14 +30,14 @@ Don't expect a shorter build. Almost all the time goes into Lean's own work, and
 
 ## Where it works
 
-The engine runs on Linux and macOS, with Lean v4.36.0 and v4.37.1. It builds libraries and programs.
+The engine runs on Linux, macOS and Windows, with Lean v4.35.0, v4.36.0, v4.37.0, v4.37.1 and v4.38.0-rc2. It builds libraries and programs.
 
 If it can't do a build, it says why and gives the build to Lake. These always go to Lake for now:
 
-- Windows, and other versions of Lean
+- other versions of Lean
 - static and shared libraries, and a project with `precompileModules`
 - a project with its own build steps in `lakefile.lean`, such as `extern_lib` or a custom `target`
-- a program whose main module is also part of a library
+- a module that belongs to two libraries or programs with different settings
 
 ## Check a build with Lake
 
