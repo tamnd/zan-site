@@ -51,7 +51,11 @@ You don't need containers for this. Prepare one project in a folder that everybo
 ```sh
 cd /srv/lean
 zan new shared --mathlib
+cd shared
+lake build Mathlib
 ```
+
+The last command compiles nothing. Lake writes a few small files next to the Mathlib files the first time, and the other users can't do that for you.
 
 Then give each user its address, for example in `/etc/profile.d/zan.sh`:
 

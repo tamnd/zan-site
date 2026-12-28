@@ -7,6 +7,8 @@ Usage:
 Inputs:
     docs/*.md, docs/nav.toml    the documentation, in Markdown
     pages/*.html                the home, why, roadmap and 404 pages
+    tools/reference.json        the commands and options of zan. Write it with
+                                `zan-dev reference --out FILE` of zan
     tools/errors.json           the error codes. --codes refreshes it from
                                 crates/zan-errors/src/code.rs of zan
     tools/math-cache.json       LaTeX to MathML. New formulas go through
@@ -102,7 +104,7 @@ def inline(text):
     text = re.sub(r"(`+)(.+?)\1", lambda m: keep(f"<code>{html.escape(m.group(2).strip())}</code>"), text)
     text = INLINE_MATH.sub(lambda m: keep(render_math(m.group(1), False)), text)
     text = re.sub(r"<(https?://[^>\s]+)>", lambda m: keep(f'<a href="{html.escape(m.group(1))}">{html.escape(m.group(1))}</a>'), text)
-    text = html.escape(text, quote=False)
+    text = html.escape(text, quote=False).replace("&lt;br&gt;", "<br>")
     text = re.sub(
         r"\[([^\]]+)\]\(([^)\s]+)\)",
         lambda m: f'<a href="{html.escape(m.group(2))}">{m.group(1)}</a>',
@@ -569,6 +571,51 @@ def docs_page(page, sections, prev, nxt, content, headings, edit=True):
     )
 
 
+def cell(text):
+    """Text for a cell of a Markdown table."""
+    return re.sub(r"\s+", " ", text or "").strip().replace("|", "\\|")
+
+
+def option_rows(options):
+    rows = ["", "| Option | What it does |", "| --- | --- |"]
+    for o in options:
+        values = " ".join(f"<{v}>" for v in o["values"])
+        if values and o["value_optional"]:
+            values = f"[{values}]"
+        name = ", ".join(o["names"]) + (f" {values}" if values else "") if o["names"] else values
+        text = cell(o["help"])
+        text += "" if text.endswith((".", ":", "?")) else "."
+        if any(c["help"] for c in o["choices"]):
+            text += "".join(f"<br>`{c['name']}`: {cell(c['help']).rstrip('.')}." for c in o["choices"])
+        elif o["choices"]:
+            text += " Choices: " + ", ".join(f"`{c['name']}`" for c in o["choices"]) + "."
+        more = []
+        if o["default"]:
+            more.append(f"Default: `{cell(o['default'])}`.")
+        if o["env"]:
+            more.append(f"You can also set `{o['env']}`.")
+        if more:
+            text += ("<br>" if "<br>" in text else " ") + " ".join(more)
+        rows.append(f"| `{cell(name)}` | {text} |")
+    return rows + [""]
+
+
+def options_page():
+    """The Markdown for `{{options}}`, from tools/reference.json."""
+    data = json.loads((TOOLS / "reference.json").read_text())
+    if data["version"] != VERSION:
+        sys.exit(f"tools/reference.json is from zan {data['version']}, and the docs are for {VERSION}")
+    out = ["## Options of all commands", *option_rows(data["global"])]
+    for c in data["commands"]:
+        out += [f"## zan {c['name']}", "", *(c["help"] or "").splitlines(), "", "```console", *c["usage"].splitlines(), "```"]
+        if c["aliases"]:
+            out += ["", "Other names: " + ", ".join(f"`{a}`" for a in c["aliases"]) + "."]
+        if own := c["arguments"] + c["options"]:
+            out += option_rows(own)
+        out.append("")
+    return "\n".join(out)
+
+
 def load_docs():
     nav = tomllib.loads((DOCS / "nav.toml").read_text())
     sections = []
@@ -579,6 +626,8 @@ def load_docs():
             rel = pathlib.Path(name + ".md")
             text = with_version((DOCS / rel).read_text())
             meta, body = front_matter(text)
+            if "{{options}}" in body:
+                body = body.replace("{{options}}", options_page())
             url = url_for(rel)
             p = Page(f"docs/{rel.as_posix()}", url, out_for(url), meta, body)
             p.section = sec["title"] if name != "index" else ""

@@ -60,6 +60,8 @@ A command can use 60 seconds. `--timeout 10` changes that for all commands, and 
 
 zan starts as many workers as your processors and memory allow. To choose yourself, use `--workers 4`. `--mem 32GiB` sets the memory for all of them together.
 
+Many workers need less memory than you may expect, because they share the files of Mathlib. In our test with small proofs, one worker needed 6.2 GiB and 16 workers needed 8.0 GiB.
+
 ## Use it from several programs
 
 With `--listen`, the pool stays open and takes connections:
