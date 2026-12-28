@@ -17,7 +17,7 @@ The extension runs the `lean`, `lake` and `elan` commands. zan answers all three
 
 ```console
 $ elan --version
-elan 4.5.0 (zan 0.3.0)
+elan 4.5.0 (zan 0.4.0)
 ```
 
 ## If you also have elan
