@@ -80,6 +80,7 @@ See [Sync a project](/docs/guides/sync).
 | --- | --- |
 | `zan tool run repl` | Run the [REPL](https://github.com/leanprover-community/repl) of leanprover-community for the version of Lean of the project. The first run builds it, which needs the network and can take some minutes |
 | `zan tool run repl@<version>` | Run another version of it, such as `repl@v4.37.0` |
+| `zan pool` | Answer Lean commands from a program, with several copies of Lean that have their imports loaded. See [Check many proofs](/docs/guides/pool) |
 | `zanx <owner>/<repo>` | Build a Lean tool from GitHub and run it. `zanx` is short for `zan tool run` |
 | `zanx <owner>/<repo>@<version>` | The same, for a tag or a commit |
 | `zanx --exe <name> <owner>/<repo>` | Choose the program, if the repository has more than one |

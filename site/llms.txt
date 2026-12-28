@@ -26,6 +26,7 @@
 - [Set up VS Code](https://zan.tamnd.com/docs/guides/vscode.md): Use zan with VS Code and the Lean 4 extension.
 - [Build, run and test](https://zan.tamnd.com/docs/guides/build-and-test.md): Build a project, run its programs, tests and linters, and build again each time you save.
 - [The build engine](https://zan.tamnd.com/docs/guides/build-engine.md): Let zan build your project by itself, without Lake.
+- [Check many proofs](https://zan.tamnd.com/docs/guides/pool.md): Send Lean commands from a program and get the answers back, without loading Mathlib each time.
 - [Why did Lean rebuild that?](https://zan.tamnd.com/docs/guides/rebuilds.md): What makes Lake build a file again, and how zan tells you the reason.
 - [Check your project on GitHub](https://zan.tamnd.com/docs/guides/github-actions.md): Build a Lean project with GitHub Actions each time you push.
 - [Use a mirror](https://zan.tamnd.com/docs/guides/mirror.md): Download Lean and libraries from a mirror on the network of your company or university.

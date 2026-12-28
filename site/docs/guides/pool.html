@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check many proofs · zan</title>
+<meta name="description" content="Send Lean commands from a program and get the answers back, without loading Mathlib each time.">
+<link rel="canonical" href="https://zan.tamnd.com/docs/guides/pool">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zan">
+<meta property="og:title" content="Check many proofs · zan">
+<meta property="og:description" content="Send Lean commands from a program and get the answers back, without loading Mathlib each time.">
+<meta property="og:url" content="https://zan.tamnd.com/docs/guides/pool">
+<meta property="og:image" content="https://zan.tamnd.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/source-sans-3-roman.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="zan home"><svg class="wordmark" viewBox="0 0 70 24" aria-hidden="true"><path d="M2 3.2H17L3 20.8H18M24 3L34 20.5L44 3M28 10H40M51 21.5V4L67 20V2.5"/></svg></a>
+    <div class="search" role="search"><input id="search" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><div id="search-results" class="search-results" hidden></div></div>
+    <nav class="top" aria-label="Site">
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a href="/why">Why</a>
+      <a href="/roadmap">Roadmap</a>
+      <a class="gh" href="https://github.com/tamnd/zan" aria-label="zan on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </nav>
+  </div>
+</header>
+<div class="docs">
+  <nav class="sidebar" aria-label="Docs"><p class="nav-title">Start here</p><ul><li><a href="/docs/">What is zan?</a></li><li><a href="/docs/installation">Install zan</a></li><li><a href="/docs/first-steps">Your first project</a></li><li><a href="/docs/guides/mathlib">Use Mathlib</a></li></ul><p class="nav-title">Everyday use</p><ul><li><a href="/docs/guides/toolchains">Choose a Lean version</a></li><li><a href="/docs/guides/existing-project">Work on an existing project</a></li><li><a href="/docs/guides/dependencies">Add a library</a></li><li><a href="/docs/guides/sync">Sync a project</a></li><li><a href="/docs/guides/upgrade">Move to a newer Mathlib</a></li><li><a href="/docs/guides/vscode">Set up VS Code</a></li><li><a href="/docs/guides/build-and-test">Build, run and test</a></li><li><a href="/docs/guides/build-engine">The build engine</a></li><li><a href="/docs/guides/pool" aria-current="page">Check many proofs</a></li><li><a href="/docs/guides/rebuilds">Why did Lean rebuild that?</a></li><li><a href="/docs/guides/github-actions">Check your project on GitHub</a></li><li><a href="/docs/guides/mirror">Use a mirror</a></li><li><a href="/docs/guides/offline">A computer with no network</a></li><li><a href="/docs/guides/disk-space">Free disk space</a></li><li><a href="/docs/guides/update-and-uninstall">Update or remove zan</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/guides/elan">Coming from elan and Lake</a></li><li><a href="/docs/guides/troubleshooting">Fix a problem</a></li><li><a href="/docs/faq">Questions</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/lake">Lake and zan</a></li><li><a href="/docs/reference/settings">Settings</a></li><li><a href="/docs/errors/">Error codes</a></li></ul></nav>
+  <details class="docs-menu"><summary>Menu</summary><nav aria-label="Docs"><p class="nav-title">Start here</p><ul><li><a href="/docs/">What is zan?</a></li><li><a href="/docs/installation">Install zan</a></li><li><a href="/docs/first-steps">Your first project</a></li><li><a href="/docs/guides/mathlib">Use Mathlib</a></li></ul><p class="nav-title">Everyday use</p><ul><li><a href="/docs/guides/toolchains">Choose a Lean version</a></li><li><a href="/docs/guides/existing-project">Work on an existing project</a></li><li><a href="/docs/guides/dependencies">Add a library</a></li><li><a href="/docs/guides/sync">Sync a project</a></li><li><a href="/docs/guides/upgrade">Move to a newer Mathlib</a></li><li><a href="/docs/guides/vscode">Set up VS Code</a></li><li><a href="/docs/guides/build-and-test">Build, run and test</a></li><li><a href="/docs/guides/build-engine">The build engine</a></li><li><a href="/docs/guides/pool" aria-current="page">Check many proofs</a></li><li><a href="/docs/guides/rebuilds">Why did Lean rebuild that?</a></li><li><a href="/docs/guides/github-actions">Check your project on GitHub</a></li><li><a href="/docs/guides/mirror">Use a mirror</a></li><li><a href="/docs/guides/offline">A computer with no network</a></li><li><a href="/docs/guides/disk-space">Free disk space</a></li><li><a href="/docs/guides/update-and-uninstall">Update or remove zan</a></li></ul><p class="nav-title">Help</p><ul><li><a href="/docs/guides/elan">Coming from elan and Lake</a></li><li><a href="/docs/guides/troubleshooting">Fix a problem</a></li><li><a href="/docs/faq">Questions</a></li></ul><p class="nav-title">Reference</p><ul><li><a href="/docs/reference/commands">Commands</a></li><li><a href="/docs/reference/lake">Lake and zan</a></li><li><a href="/docs/reference/settings">Settings</a></li><li><a href="/docs/errors/">Error codes</a></li></ul></nav></details>
+  <main id="main" class="doc">
+    <article>
+      <h1>Check many proofs</h1>
+      <p>A program that checks many small proofs, such as a grader or a proof search, spends most of its time on <code>import Mathlib</code>. <code>zan pool</code> loads the imports once and keeps several copies of Lean ready. Each command then starts at once, and commands run at the same time.</p>
+<p>It works on Linux and macOS.</p>
+<h2 id="start-a-pool">Start a pool<a class="anchor" href="#start-a-pool" aria-label="Link to this section">#</a></h2>
+<p>Run this in a Lean project that has Mathlib:</p>
+<div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>echo &#x27;{&quot;cmd&quot;: &quot;import Mathlib\n#eval 1 + 1&quot;}&#x27; | zan pool --import Mathlib</span>
+<span class="line out">{&quot;messages&quot;:</span>
+<span class="line out"> [{&quot;severity&quot;: &quot;info&quot;,</span>
+<span class="line out">   &quot;pos&quot;: {&quot;line&quot;: 2, &quot;column&quot;: 0},</span>
+<span class="line out">   &quot;endPos&quot;: {&quot;line&quot;: 2, &quot;column&quot;: 5},</span>
+<span class="line out">   &quot;data&quot;: &quot;2&quot;}],</span>
+<span class="line out"> &quot;env&quot;: 0}</span></code></pre></div>
+<p>The pool reads requests from its input and writes the answers to its output. What it says about itself goes to stderr.</p>
+<p>The messages are those of the <a href="https://github.com/leanprover-community/repl">REPL</a> of leanprover-community, which the pool runs for you. A program that already uses that REPL can start <code>zan pool</code> instead. The first start builds the REPL for your version of Lean. This needs the network and can take some minutes.</p>
+<h2 id="send-many-commands">Send many commands<a class="anchor" href="#send-many-commands" aria-label="Link to this section">#</a></h2>
+<p>Write one request on each line and give each an <code>id</code>. The answer has the same <code>id</code> and comes as soon as it is ready, so a slow proof doesn't hold up the others. This Python program checks two proofs:</p>
+<div class="code" data-lang="python"><pre><code>import json, subprocess
+
+proofs = [
+    &quot;import Mathlib\nexample : 2 + 2 = 4 := by norm_num&quot;,
+    &quot;import Mathlib\nexample : 2 + 2 = 5 := by norm_num&quot;,
+]
+requests = &quot;&quot;.join(json.dumps({&quot;id&quot;: n, &quot;cmd&quot;: proof}) + &quot;\n&quot; for n, proof in enumerate(proofs))
+pool = subprocess.run([&quot;zan&quot;, &quot;pool&quot;, &quot;--import&quot;, &quot;Mathlib&quot;], input=requests, stdout=subprocess.PIPE, text=True)
+
+for line in pool.stdout.splitlines():
+    answer = json.loads(line)
+    errors = [m for m in answer.get(&quot;messages&quot;, []) if m[&quot;severity&quot;] == &quot;error&quot;]
+    print(answer[&quot;id&quot;], &quot;wrong&quot; if errors or &quot;status&quot; in answer else &quot;correct&quot;)</code></pre></div>
+<p>A proof with <code>sorry</code> gives a warning and not an error, so look for <code>sorries</code> in the answer too.</p>
+<p>Commands that start with the same imports share them. Write the full text in each request, and zan takes care of the rest.</p>
+<h2 id="limits">Limits<a class="anchor" href="#limits" aria-label="Link to this section">#</a></h2>
+<p>A command can use 60 seconds. <code>--timeout 10</code> changes that for all commands, and <code>&quot;timeout&quot;: 10</code> in a request for one. If a command takes too long, uses too much memory or crashes Lean, only that command is lost. Its answer has a <code>status</code>, and zan starts a new worker for the next ones:</p>
+<div class="table-wrap"><table><thead><tr><th><code>status</code></th><th>What happened</th></tr></thead><tbody><tr><td><code>timeout</code></td><td>The command took too long</td></tr><tr><td><code>memory</code></td><td>It used too much memory</td></tr><tr><td><code>crashed</code></td><td>Lean stopped by itself</td></tr><tr><td><code>invalid</code></td><td>The request is not one that the REPL knows</td></tr><tr><td><code>stopped</code></td><td>The pool ended before the command was done</td></tr></tbody></table></div>
+<p>zan starts as many workers as your processors and memory allow. To choose yourself, use <code>--workers 4</code>. <code>--mem 32GiB</code> sets the memory for all of them together.</p>
+<h2 id="use-it-from-several-programs">Use it from several programs<a class="anchor" href="#use-it-from-several-programs" aria-label="Link to this section">#</a></h2>
+<p>With <code>--listen</code>, the pool stays open and takes connections:</p>
+<div class="code" data-lang="sh"><pre><code>zan pool --import Mathlib --listen unix:/tmp/lean.sock</code></pre></div>
+<p>Each connection sends and gets the same messages as above. <code>--listen tcp:127.0.0.1:4000</code> uses a port of your computer instead of a file. Press Ctrl-C to stop the pool.</p>
+<h2 id="proofs-from-people-you-don-t-know">Proofs from people you don't know<a class="anchor" href="#proofs-from-people-you-don-t-know" aria-label="Link to this section">#</a></h2>
+<p>Lean commands can read and write files and start programs, and the pool doesn't prevent that. If you check proofs from people you don't know, run the pool in a container or a virtual machine.</p>
+      <nav class="pager" aria-label="Previous and next"><a class="prev" href="/docs/guides/build-engine"><span>Previous</span>The build engine</a><a class="next" href="/docs/guides/rebuilds"><span>Next</span>Why did Lean rebuild that?</a></nav>
+      <p class="edit"><a href="https://github.com/tamnd/zan-site/blob/main/docs/guides/pool.md">Edit this page on GitHub</a></p>
+    </article>
+  </main>
+  <aside class="toc" aria-label="On this page"><p class="nav-title">On this page</p><ul><li class="l2"><a href="#start-a-pool">Start a pool</a></li><li class="l2"><a href="#send-many-commands">Send many commands</a></li><li class="l2"><a href="#limits">Limits</a></li><li class="l2"><a href="#use-it-from-several-programs">Use it from several programs</a></li><li class="l2"><a href="#proofs-from-people-you-don-t-know">Proofs from people you don&#x27;t know</a></li></ul></aside>
+</div>
+<footer class="site-footer">
+  <div class="bar">
+    <p>zan is free and open source. It is not an official Lean project.</p>
+    <p><a href="https://github.com/tamnd/zan">Source</a> · <a href="https://github.com/tamnd/zan/releases/tag/v0.4.0">Release 0.4.0</a> · <a href="https://github.com/tamnd/zan/issues">Report a problem</a></p>
+  </div>
+</footer>
+</body>
+</html>
