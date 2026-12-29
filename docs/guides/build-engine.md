@@ -5,12 +5,12 @@ description: Let zan build your project by itself, without Lake.
 Normally `zan build` checks a few things and then starts Lake, which builds the project. zan can also do the build by itself. This is a preview, so you have to ask for it:
 
 ```sh
-zan build --engine native
+zan build --engine auto
 ```
 
-To use it for every build in a terminal, set `ZAN_BUILD_ENGINE=native`.
+With `auto`, zan does the build when it can. When it can't, Lake does it, and you don't have to do anything. To use it for every build in a terminal, set `ZAN_BUILD_ENGINE=auto`.
 
-You can switch back at any time. zan writes the same files as Lake, in the same places, so Lake continues where zan stopped, and the other way around.
+You can switch back at any time. zan writes the same files as Lake, in the same places. So Lake continues where zan stopped, and the other way around.
 
 ## Why use it
 
@@ -19,7 +19,7 @@ The engine watches how much memory Lean uses. Lake starts one Lean process for e
 By default, a build can use 80% of the memory that is free. `--mem` sets another limit:
 
 ```sh
-zan build --engine native --mem 8GiB
+zan build --engine auto --mem 8GiB
 ```
 
 `--mem 50%` works too, and so does the variable `ZAN_MEM`.
@@ -32,7 +32,7 @@ Don't expect a shorter build. Almost all the time goes into Lean's own work, and
 
 The engine runs on Linux, macOS and Windows, with Lean v4.35.0, v4.36.0, v4.37.0, v4.37.1 and v4.38.0-rc2. It builds libraries and programs.
 
-If it can't do a build, it says why and gives the build to Lake. These always go to Lake for now:
+If zan can't do a build, `-v` shows why. These always go to Lake for now:
 
 - other versions of Lean
 - static and shared libraries, and a project with `precompileModules`
@@ -44,7 +44,7 @@ If it can't do a build, it says why and gives the build to Lake. These always go
 With `--verify-with-lake`, zan asks Lake after the build if there is anything left to do:
 
 ```console
-$ zan build --engine native --verify-with-lake
+$ zan build --engine auto --verify-with-lake
 ✔ Built Demo.Basic
 ✔ Built Demo
 Build completed successfully: zan built 2 modules and 0 were up to date.
@@ -52,6 +52,10 @@ Lake agrees that all is up to date
 ```
 
 If Lake would build something again, zan stops with [Z0208](/docs/errors/Z0208). Please [tell us](https://github.com/tamnd/zan/issues) when that happens.
+
+## `auto` or `native`
+
+There is also `--engine native`, which we use for tests. It builds in the same way as `auto`, with two differences: it always tells you when Lake takes over, and it looks at every module again when nothing changed. For your own work, use `auto`.
 
 ## How we test it
 
