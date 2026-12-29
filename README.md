@@ -11,6 +11,7 @@ Every push to `main` deploys `site/` to Cloudflare as a Worker with static asset
 - `site/`: the published files. Most HTML here is generated. `style.css`, `math.css`, `docs.js`, `_headers`, `_redirects` and the fonts are sources.
 - `site/docs/errors/`: one page per zan error code. The zan binary links to these pages, so keep the URLs.
 - `tools/build.py`: builds `site/` from `docs/`, `pages/` and `tools/errors.json`. It uses the Python standard library only.
+- `tests/examples.py`: runs the `console` blocks of `docs/` with the published zan and compares the output. `tests/scenes.py` makes the projects for them. A new block needs a scene, or a reason in `NOT_RUN`.
 - `tools/tex2mathml.mjs`: converts LaTeX to MathML with [Temml](https://temml.org). `build.py` calls it for new formulas only.
 - `tools/math-cache.json`: the MathML for each formula. With it, a build does not need Node.
 - `tools/serve.py`: a local preview server.

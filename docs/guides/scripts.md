@@ -37,7 +37,7 @@ An error has its own line before the result:
 
 ```console
 $ zan add --json
-{"zan":1,"type":"error","t":0,"message":"the following required arguments were not provided: …","exit_code":2}
+{"zan":1,"type":"error","t":0,"message":"the following required arguments were not provided:…","exit_code":2}
 {"zan":1,"type":"result","t":0,"ok":false,"exit_code":2,"elapsed_ms":0,"data":null}
 ```
 

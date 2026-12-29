@@ -46,13 +46,8 @@
 <h2 id="start-a-pool">Start a pool<a class="anchor" href="#start-a-pool" aria-label="Link to this section">#</a></h2>
 <p>Run this in a Lean project that has Mathlib:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>echo &#x27;{&quot;cmd&quot;: &quot;import Mathlib\n#eval 1 + 1&quot;}&#x27; | zan pool --import Mathlib</span>
-<span class="line out">{&quot;messages&quot;:</span>
-<span class="line out"> [{&quot;severity&quot;: &quot;info&quot;,</span>
-<span class="line out">   &quot;pos&quot;: {&quot;line&quot;: 2, &quot;column&quot;: 0},</span>
-<span class="line out">   &quot;endPos&quot;: {&quot;line&quot;: 2, &quot;column&quot;: 5},</span>
-<span class="line out">   &quot;data&quot;: &quot;2&quot;}],</span>
-<span class="line out"> &quot;env&quot;: 0}</span></code></pre></div>
-<p>The pool reads requests from its input and writes the answers to its output. What it says about itself goes to stderr.</p>
+<span class="line out">{&quot;env&quot;:0,&quot;messages&quot;:[{&quot;severity&quot;: &quot;info&quot;, &quot;pos&quot;: {&quot;line&quot;: 2, &quot;column&quot;: 0}, &quot;endPos&quot;: {&quot;line&quot;: 2, &quot;column&quot;: 5}, &quot;data&quot;: &quot;2&quot;}]}</span></code></pre></div>
+<p>The pool reads requests from its input and writes the answers to its output, one on each line. What it says about itself goes to stderr.</p>
 <p>The messages are those of the <a href="https://github.com/leanprover-community/repl">REPL</a> of leanprover-community, which the pool runs for you. A program that already uses that REPL can start <code>zan pool</code> instead. The first start builds the REPL for your version of Lean. This needs the network and can take some minutes.</p>
 <h2 id="send-many-commands">Send many commands<a class="anchor" href="#send-many-commands" aria-label="Link to this section">#</a></h2>
 <p>Write one request on each line and give each an <code>id</code>. The answer has the same <code>id</code> and comes as soon as it is ready, so a slow proof doesn't hold up the others. This Python program checks two proofs:</p>

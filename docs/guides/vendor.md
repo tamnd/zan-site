@@ -10,8 +10,8 @@ Run this in the project, and commit the folder:
 
 ```console
 $ zan vendor
-note: Git ignores `.lake`, so run `zan vendor` once in each new clone of the project
 The build uses 9 packages in vendor: copied 9
+note: Git ignores `.lake`, so run `zan vendor` once in each new clone of the project
 $ git add vendor
 $ git commit -m "Copy the libraries into vendor"
 ```

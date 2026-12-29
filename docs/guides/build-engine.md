@@ -35,6 +35,7 @@ The engine runs on Linux, macOS and Windows, with Lean v4.35.0, v4.36.0, v4.37.0
 If zan can't do a build, `-v` shows why. These always go to Lake for now:
 
 - other versions of Lean
+- the first build of a project that has no `lake-manifest.json` yet, because Lake writes this file
 - static and shared libraries, and a project with `precompileModules`
 - a project with its own build steps in `lakefile.lean`, such as `extern_lib` or a custom `target`
 - a module that belongs to two libraries or programs with different settings

@@ -47,10 +47,12 @@ Building a tool runs code from its repository on your computer. So zan first sho
 ```console
 $ zan build --timings
 ...
-The slowest modules:
-    1.2s  Demo.M5
-    1.1s  Demo.M1
-   633ms  Demo.Top
+The slowest jobs:
+   148ms  demo:exe
+   140ms  Demo.Basic
+   133ms  Main
+   130ms  Demo
+    61ms  Demo.Basic:c.o
 Wrote the report to /home/ada/demo/.lake/zan/timings.html
 ```
 
