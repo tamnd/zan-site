@@ -131,6 +131,7 @@ def rebuilds(s):
     s.doc(page, "zan why-rebuild Tour.Extra")
     s.doc("guides/troubleshooting", "zan why-rebuild Tour.Extra")
     s.write("lakefile.toml", lakefile)
+    s.run("zan toolchain install v4.37.0 v4.38.0-rc1")
     s.write("lean-toolchain", "leanprover/lean4:v4.37.0\n")
     s.doc(page, "zan why-rebuild Tour.Basic", 2)
     s.write("lean-toolchain", "leanprover/lean4:v4.38.0-rc1\n")
@@ -148,7 +149,7 @@ def sync(s):
     s.append("lakefile.toml", BATTERIES)
     s.run("zan lock && rm -rf .lake/packages")
     s.doc(page, "zan sync")
-    s.run("zan sync | grep 'it was in place already'")
+    s.run("zan sync 2>&1 | grep 'it was in place already'")
     s.doc(page, "zan sync --check")
     s.doc(page, "zan sync --check --hashes")
     s.replace("lakefile.toml", "v4.37.0", "v4.36.0")
@@ -173,7 +174,8 @@ def disk_space(s):
     s.doc(page, "zan toolchain list")
     s.doc(page, "zan cache size")
     s.doc(page, "zan gc --dry-run")
-    s.doc(page, "zan gc --keep-days 0")
+    # zan keeps the files of the last hour, so it removes less here.
+    s.doc(page, "zan gc --keep-days 0", also=[(r"(Removed 1 toolchain), .*", r"\1")])
 
 
 def mathlib(s):

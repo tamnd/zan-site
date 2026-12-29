@@ -184,8 +184,8 @@ class Scene:
         print(f"FAULT {text}", flush=True)
 
     def text(self, page, part):
-        """The first code block of a page that has `part` in it."""
-        found = [text for _, _, text in blocks(page) if part in text]
+        """The first block of code of a page that has `part` in it."""
+        found = [text for _, language, text in blocks(page) if part in text and language != "console"]
         if not found:
             raise Failed(f"docs/{page}.md has no code block with {part!r}")
         return found[0]
@@ -302,6 +302,10 @@ def main():
     if args.command == "list":
         sys.exit(0 if check_list(SCENES, NOT_RUN) else 1)
     home = args.home and args.home.resolve()
+    first = Scene("version", home, (home or pathlib.Path.home()) / "examples")
+    wanted = re.search(r'^VERSION = "(.+)"', (ROOT / "tools" / "build.py").read_text(encoding="utf-8"), re.M)[1]
+    if (found := first.run("zan --version")[0].split()[1]) != wanted:
+        sys.exit(f"The docs are for zan {wanted}, and this is zan {found}")
     work = (args.work or (home or pathlib.Path.home()) / "examples").resolve()
     faults = []
     for name in args.scenes:
