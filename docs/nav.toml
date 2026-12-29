@@ -34,7 +34,7 @@ pages = [
 
 [[section]]
 title = "Help"
-pages = ["guides/elan", "guides/troubleshooting", "faq"]
+pages = ["guides/elan", "guides/troubleshooting", "guides/security", "faq"]
 
 [[section]]
 title = "Reference"

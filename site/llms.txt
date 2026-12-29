@@ -45,6 +45,7 @@
 
 - [Coming from elan and Lake](https://zan.tamnd.com/docs/guides/elan.md): Move from elan and Lake to zan. Your projects need no change.
 - [Fix a problem](https://zan.tamnd.com/docs/guides/troubleshooting.md): Let zan check your setup, and find answers to common problems.
+- [What zan checks](https://zan.tamnd.com/docs/guides/security.md): What zan checks in the files it downloads, what it can't check, and how to be sure of a proof.
 - [Questions](https://zan.tamnd.com/docs/faq.md): Short answers to common questions about zan.
 
 ## Reference
