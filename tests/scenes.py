@@ -14,7 +14,7 @@ rev = "v4.37.0"
 
 
 def new(s, name, *options):
-    s.run(" ".join(["zan new", name, "--lean", LEAN, *options]))
+    s.run(" ".join([f"zan +{LEAN} new", name, *options]))
     s.call(f"cd {name}")
 
 
@@ -169,7 +169,7 @@ def disk_space(s):
     page = "guides/disk-space"
     s.run(f"zan toolchain install v4.37.0 && zan toolchain install {LEAN} && zan toolchain install v4.36.0")
     for name in ("hello", "leanfile", "proofs"):
-        s.run(f"zan new {name} --lean v4.37.0")
+        s.run(f"zan +v4.37.0 new {name}")
     s.doc(page, "zan toolchain list")
     s.doc(page, "zan cache size")
     s.doc(page, "zan gc --dry-run")
@@ -179,7 +179,7 @@ def disk_space(s):
 def mathlib(s):
     page = "guides/mathlib"
     changed = ".lake/packages/mathlib/Mathlib/Order/Defs/Prop.lean"
-    new(s, "math", "--mathlib")
+    new(s, "math", f"--mathlib={LEAN}")
     s.write("Math.lean", "import Mathlib.Logic.Relation\n")
     s.run("zan build")
     s.append(changed, "-- A comment\n")
@@ -193,7 +193,7 @@ def mathlib(s):
 
 def upgrade(s):
     page = "guides/upgrade"
-    s.run("zan new math --mathlib --lean v4.36.0")
+    s.run("zan new math --mathlib=v4.36.0")
     s.call("cd math")
     s.doc(page, "zan upgrade --dry-run")
     s.doc(page, "zan upgrade")
@@ -202,7 +202,7 @@ def upgrade(s):
 
 def offline(s):
     page = "guides/offline"
-    new(s, "course", "--mathlib")
+    new(s, "course", f"--mathlib={LEAN}")
     s.run("git init -q . && git add . && git commit -qm course")
     s.doc(page, "zan pack course.zanpack --platform linux-x86_64,windows-x86_64")
     s.run("mv course.zanpack .. && cd .. && git clone -q course copy && rm -rf course")
@@ -220,7 +220,7 @@ def offline(s):
 
 
 def vendor(s):
-    new(s, "mathdemo", "--mathlib", "--template lib")
+    new(s, "mathdemo", f"--mathlib={LEAN}")
     s.run("zan sync && git init -q . && git add . && git commit -qm first")
     s.run("git clone -q . ../clone")
     s.doc("guides/vendor", "zan vendor")
