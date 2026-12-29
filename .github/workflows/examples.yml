@@ -1,0 +1,84 @@
+# Runs the examples of the docs with the published zan, as a new user does.
+name: Examples
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The version of zan, for example 0.7.0. Empty is the newest one
+        default: ""
+  schedule:
+    - cron: "17 5 * * 2"
+  pull_request:
+    paths:
+      - docs/**
+      - tests/**
+      - tools/reference.json
+      - .github/workflows/examples.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: examples-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  list:
+    name: Commands and options
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 tests/examples.py list
+
+  run:
+    name: ${{ matrix.scenes }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        os: [ubuntu-latest]
+        scenes:
+          - first-steps build-and-test build-engine scripts
+          - dependencies rebuilds sync
+          - toolchains
+          - disk-space
+          - mathlib
+          - upgrade
+          - offline
+          - vendor
+        include:
+          - os: macos-latest
+            scenes: first-steps
+          - os: windows-latest
+            scenes: first-steps
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The commands of the page "Install zan".
+      - name: Install zan
+        if: runner.os != 'Windows'
+        env:
+          VERSION: ${{ inputs.version }}
+        run: curl -LsSf "https://zan.tamnd.com/${VERSION:+$VERSION/}install.sh" | sh
+      - name: Install zan (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          $folder = if ($env:VERSION) { "$env:VERSION/" } else { "" }
+          powershell -ExecutionPolicy ByPass -c "irm https://zan.tamnd.com/${folder}install.ps1 | iex"
+      - name: Run the examples
+        shell: bash
+        env:
+          SCENES: ${{ matrix.scenes }}
+        run: |
+          read -ra scenes <<< "$SCENES"
+          python3 -X utf8 tests/examples.py run "${scenes[@]}"
