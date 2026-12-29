@@ -13,7 +13,7 @@ export ZAN_CACHE_DIR=/data/zan
 | Variable | What it does |
 | --- | --- |
 | `ZAN_ALLOW_BUILD=<LIST>` | Let a build compile these libraries when their build files are not in the Mathlib download, for example `mathlib,aesop`. `all` means every library. The option `--allow-build` does the same for one command. See [below](#allow-build). |
-| `ZAN_BUILD_ENGINE=<ENGINE>` | What builds the modules: `lake`, or the preview `native`. The option `--engine` does the same for one command. See [The build engine](/docs/guides/build-engine). |
+| `ZAN_BUILD_ENGINE=<ENGINE>` | What builds the modules: `lake`, or the previews `auto` and `native`. The option `--engine` does the same for one command. See [The build engine](/docs/guides/build-engine). |
 | `ZAN_BUILD_GATE=0` | Do not check a build before it starts, so that Lake compiles whatever it must. See [below](#allow-build). |
 | `ZAN_CACHE_DIR=<DIR>` | The location of the store. The option `--cache-dir` does the same for one command. |
 | `ZAN_CA_BUNDLE=<FILE>` | A file with more CA certificates, for example for a company proxy. The option `--cert` does the same for one command. |
