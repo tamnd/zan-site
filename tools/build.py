@@ -705,6 +705,96 @@ def json_page():
     return "\n".join(out)
 
 
+# The JSON Schema of the output of `--json`. The number is that of the field
+# `zan` in each line.
+SCHEMA = "schemas/json-events-v1.json"
+SCHEMA_TYPES = {"true or false": "boolean", "number": "number", "text": "string", "object": "object"}
+
+
+def schema_of(kind):
+    """The schema of a type in tools/reference.json. New fields and new
+    values can come in each version, so the schema permits them."""
+    name = kind["type"]
+    if name.startswith("list of "):
+        one = name.removeprefix("list of ")
+        one = one if one.startswith("list of ") else one.removesuffix("s")
+        return {"type": "array", "items": schema_of(kind | {"type": one})}
+    found = {"type": SCHEMA_TYPES[name]}
+    if kind["choices"]:
+        found["examples"] = kind["choices"]
+    if name == "object":
+        found |= schema_fields(kind["fields"])
+    return found
+
+
+def schema_fields(fields):
+    properties = {}
+    for f in fields:
+        one = schema_of(f)
+        if f["null"]:
+            one["type"] = [one["type"], "null"]
+        about = sentence(f["help"])
+        if f["when"]:
+            about += f" Only there with {f['when']}." if f["when"].startswith("`--") else f" Only there if {f['when']}."
+        properties[f["name"]] = {"description": about} | one
+    return {"properties": properties, "required": [f["name"] for f in fields if not f["when"]]}
+
+
+def json_schema():
+    text, texts, number = {"type": "string"}, {"type": "array", "items": {"type": "string"}}, {"type": "integer", "minimum": 0}
+
+    def line(kind, about, properties, required):
+        return {
+            "description": about,
+            "type": "object",
+            "properties": {"zan": {"const": 1}, "type": {"const": kind}, "t": number} | properties,
+            "required": ["zan", "type", "t", *required],
+        }
+
+    problem = {"message": text, "code": text, "details": texts, "causes": texts, "hints": texts, "url": text}
+    result = {"ok": {"type": "boolean"}, "exit_code": number, "elapsed_ms": number, "data": {}}
+    defs = {
+        "result": line("result", "The last line of a command.", result, list(result)),
+        "error": line("error", "An error.", problem | {"exit_code": number}, ["message", "exit_code"]),
+        "warning": line("warning", "A warning.", problem, ["message"]),
+    }
+    for c in reference()["commands"]:
+        # `null` stands for a command with no result line.
+        if c["answers"] is None:
+            continue
+        forms = [{"properties": {"ok": {"const": False}, "data": {"type": "null"}}}]
+        if not c["answers"]:
+            forms = [{"properties": {"data": {"type": "null"}}}]
+        for a in c["answers"]:
+            beside = schema_fields(a["beside"])
+            form = {"properties": {"data": schema_of(a["data"])} | beside["properties"], "required": beside["required"]}
+            if a["with"]:
+                form = {"description": f"With {a['with']}" if a["with"].startswith("`") else f"For {a['with']}"} | form
+            forms.append(form)
+            if a["null"]:
+                forms.append({"description": f"If {a['null']}", "properties": {"data": {"type": "null"}}})
+        defs[c["name"].replace(" ", "-")] = {
+            "description": f"The result line of `zan {c['name']}`.",
+            "$ref": "#/$defs/result",
+            "anyOf": forms,
+        }
+    return {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": f"{BASE}/{SCHEMA}",
+        "title": "A line of the output of zan with --json",
+        "description": "New versions of zan can add lines, fields and values. The definition with the name of a command, "
+        "for example `#/$defs/toolchain-list`, is the result line of that command.",
+        "type": "object",
+        "properties": {"zan": {"const": 1}, "type": text, "t": number},
+        "required": ["zan", "type", "t"],
+        "allOf": [
+            {"if": {"properties": {"type": {"const": kind}}}, "then": {"$ref": f"#/$defs/{kind}"}}
+            for kind in ("result", "error", "warning")
+        ],
+        "$defs": defs,
+    }
+
+
 def load_docs():
     nav = tomllib.loads((DOCS / "nav.toml").read_text())
     sections = []
@@ -1078,6 +1168,9 @@ def main():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text)
 
+    schema = SITE / SCHEMA
+    schema.parent.mkdir(exist_ok=True)
+    schema.write_text(json.dumps(json_schema(), indent=1, ensure_ascii=False) + "\n")
     (SITE / "search.json").write_text(json.dumps(search, ensure_ascii=False, separators=(",", ":")) + "\n")
 
     urls = [m["path"] for m in plain_pages] + [p.url for p in order] + [f"/docs/errors/{c['code']}" for c in codes]

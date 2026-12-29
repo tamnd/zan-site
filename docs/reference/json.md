@@ -10,4 +10,6 @@ New versions of zan can add fields, and new values of a field. So skip what your
 
 If a command fails, `data` can be `null`.
 
+There is also a [JSON Schema](https://zan.tamnd.com/schemas/json-events-v1.json) of these lines, for programs that check their input or make types from it. The definition for `zan toolchain list` is `#/$defs/toolchain-list`, and the other commands follow the same rule.
+
 {{json}}
