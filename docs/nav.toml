@@ -38,4 +38,4 @@ pages = ["guides/elan", "guides/troubleshooting", "faq"]
 
 [[section]]
 title = "Reference"
-pages = ["reference/commands", "reference/options", "reference/lake", "reference/settings", "reference/stability", "errors/index"]
+pages = ["reference/commands", "reference/options", "reference/lake", "reference/settings", "reference/json", "reference/stability", "errors/index"]

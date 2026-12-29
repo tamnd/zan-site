@@ -668,6 +668,43 @@ def options_page():
     return "\n".join(out)
 
 
+def field_rows(fields, at=""):
+    """The rows of the fields of `data`, with those of the objects in it."""
+    rows = []
+    for f in fields:
+        name = at + f["name"]
+        text = sentence(cell(f["help"]))
+        if f["choices"]:
+            text += " Values: " + ", ".join(f"`{c}`" for c in f["choices"]) + "."
+        if f["when"]:
+            text += f" Only there if {cell(f['when'])}." if not f["when"].startswith("`--") else f" Only there with {f['when']}."
+        rows.append(f"| `{name}` | {f['type']} | {text} |")
+        rows += field_rows(f["fields"], name + ("[]." if f["type"].startswith("list") else "."))
+    return rows
+
+
+def json_page():
+    """The Markdown for `{{json}}`, from tools/reference.json."""
+    head = ["", "| Field | Type | What it says |", "| --- | --- | --- |"]
+    out = []
+    for c in reference()["commands"]:
+        if not c["answers"]:
+            continue
+        out.append(f"## zan {c['name']}")
+        for a in c["answers"]:
+            if a["with"]:
+                out += ["", f"With {a['with']}:" if a["with"].startswith("`") else f"For {a['with']}:"]
+            if a["data"]["type"].startswith("list"):
+                out += ["", "`data` is a list. Each entry has these fields:"]
+            out += head + field_rows(a["data"]["fields"])
+            if a["beside"]:
+                out += ["", "Next to `data`, the line has:", *head, *field_rows(a["beside"])]
+            if a["null"]:
+                out += ["", f"`data` is `null` if {a['null']}."]
+        out.append("")
+    return "\n".join(out)
+
+
 def load_docs():
     nav = tomllib.loads((DOCS / "nav.toml").read_text())
     sections = []
@@ -678,7 +715,7 @@ def load_docs():
             rel = pathlib.Path(name + ".md")
             text = with_version((DOCS / rel).read_text())
             meta, body = front_matter(text)
-            for name, make in (("options", options_page), ("variables", variables_table), ("settings", settings_table)):
+            for name, make in (("options", options_page), ("variables", variables_table), ("settings", settings_table), ("json", json_page)):
                 if "{{" + name + "}}" in body:
                     body = body.replace("{{" + name + "}}", make())
             url = url_for(rel)
