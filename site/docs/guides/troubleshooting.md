@@ -55,6 +55,8 @@ zan doctor --network
 
 You get one line for each server, for example `releases.lean-lang.org answers (toolchains, 120 ms)`. A server that doesn't answer gets an error code that you can look up.
 
+If only `releases.lean-lang.org` is down, you don't have to do anything: zan gets Lean from GitHub and prints a note.
+
 If you are behind a company proxy with its own certificate, tell zan where the certificate file is:
 
 ```sh

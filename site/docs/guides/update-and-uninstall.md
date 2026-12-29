@@ -23,7 +23,7 @@ minisign -V -P RWSOXvF4G6rVE32ZHKutsyVvm/OaZEtER5KvDF0B8MPx4ka2zRsGXgFT -m sha25
 sha256sum --check --ignore-missing sha256.sum
 ```
 
-The first command checks the list of files and shows its version, such as `zan 0.6.0`. The second one checks your archive against that list. On macOS, use `shasum -a 256` in place of `sha256sum`.
+The first command checks the list of files and shows its version, such as `zan 0.7.0`. The second one checks your archive against that list. On macOS, use `shasum -a 256` in place of `sha256sum`.
 
 Releases up to 0.5.0 have no signature.
 

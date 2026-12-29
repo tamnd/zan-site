@@ -14,7 +14,7 @@ Add `--help` to any command to see all its options. zan also lists commands that
 | `zan build -j <n>` | Run about this many Lean processes at the same time |
 | `zan build --fail-fast` | Stop at the first module that fails |
 | `zan build --timings` | Also write a report of the times. See [See where the time goes](/docs/guides/build-and-test#see-where-the-time-goes) |
-| `zan build --engine native` | Preview: build without Lake. See [The build engine](/docs/guides/build-engine) |
+| `zan build --engine auto` | Preview: build without Lake when zan can do it. See [The build engine](/docs/guides/build-engine) |
 | `zan run [name] [arguments]` | Build a program of the project and run it. See [Run a program](/docs/guides/build-and-test#run-a-program) |
 | `zan test` | Check the build of the test driver, then run `lake test`, and then the drivers in `zan.toml`. See [Build, run and test](/docs/guides/build-and-test#test) |
 | `zan test <driver>` | Run only this test driver |

@@ -178,7 +178,7 @@ Close other programs and build again. The modules that are done stay done.
 Let zan run fewer processes at the same time:
 
 ```sh
-zan build --engine native --jobs 2
+zan build --engine auto --jobs 2
 ```
 
 If one module alone needs too much memory, split it into smaller files, or build on a computer with more memory. In a container or in CI, raise the memory limit.

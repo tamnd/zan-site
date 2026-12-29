@@ -37,7 +37,7 @@ BASE = "https://zan.tamnd.com"
 REPO = "https://github.com/tamnd/zan-site"
 # The release of zan that the docs describe. Docs and pages write {{version}}
 # for it, so a new release changes only this line.
-VERSION = "0.6.0"
+VERSION = "0.7.0"
 
 
 def with_version(text):
@@ -668,6 +668,133 @@ def options_page():
     return "\n".join(out)
 
 
+def field_rows(fields, at=""):
+    """The rows of the fields of `data`, with those of the objects in it."""
+    rows = []
+    for f in fields:
+        name = at + f["name"]
+        text = sentence(cell(f["help"]))
+        if f["choices"]:
+            text += " Values: " + ", ".join(f"`{c}`" for c in f["choices"]) + "."
+        if f["when"]:
+            text += f" Only there if {cell(f['when'])}." if not f["when"].startswith("`--") else f" Only there with {f['when']}."
+        rows.append(f"| `{name}` | {f['type']} | {text} |")
+        rows += field_rows(f["fields"], name + ("[]." if f["type"].startswith("list") else "."))
+    return rows
+
+
+def json_page():
+    """The Markdown for `{{json}}`, from tools/reference.json."""
+    head = ["", "| Field | Type | What it says |", "| --- | --- | --- |"]
+    out = []
+    for c in reference()["commands"]:
+        if not c["answers"]:
+            continue
+        out.append(f"## zan {c['name']}")
+        for a in c["answers"]:
+            if a["with"]:
+                out += ["", f"With {a['with']}:" if a["with"].startswith("`") else f"For {a['with']}:"]
+            if a["data"]["type"].startswith("list"):
+                out += ["", "`data` is a list. Each entry has these fields:"]
+            out += head + field_rows(a["data"]["fields"])
+            if a["beside"]:
+                out += ["", "Next to `data`, the line has:", *head, *field_rows(a["beside"])]
+            if a["null"]:
+                out += ["", f"`data` is `null` if {a['null']}."]
+        out.append("")
+    return "\n".join(out)
+
+
+# The JSON Schema of the output of `--json`. The number is that of the field
+# `zan` in each line.
+SCHEMA = "schemas/json-events-v1.json"
+SCHEMA_TYPES = {"true or false": "boolean", "number": "number", "text": "string", "object": "object"}
+
+
+def schema_of(kind):
+    """The schema of a type in tools/reference.json. New fields and new
+    values can come in each version, so the schema permits them."""
+    name = kind["type"]
+    if name.startswith("list of "):
+        one = name.removeprefix("list of ")
+        one = one if one.startswith("list of ") else one.removesuffix("s")
+        return {"type": "array", "items": schema_of(kind | {"type": one})}
+    found = {"type": SCHEMA_TYPES[name]}
+    if kind["choices"]:
+        found["examples"] = kind["choices"]
+    if name == "object":
+        found |= schema_fields(kind["fields"])
+    return found
+
+
+def schema_fields(fields):
+    properties = {}
+    for f in fields:
+        one = schema_of(f)
+        if f["null"]:
+            one["type"] = [one["type"], "null"]
+        about = sentence(f["help"])
+        if f["when"]:
+            about += f" Only there with {f['when']}." if f["when"].startswith("`--") else f" Only there if {f['when']}."
+        properties[f["name"]] = {"description": about} | one
+    return {"properties": properties, "required": [f["name"] for f in fields if not f["when"]]}
+
+
+def json_schema():
+    text, texts, number = {"type": "string"}, {"type": "array", "items": {"type": "string"}}, {"type": "integer", "minimum": 0}
+
+    def line(kind, about, properties, required):
+        return {
+            "description": about,
+            "type": "object",
+            "properties": {"zan": {"const": 1}, "type": {"const": kind}, "t": number} | properties,
+            "required": ["zan", "type", "t", *required],
+        }
+
+    problem = {"message": text, "code": text, "details": texts, "causes": texts, "hints": texts, "url": text}
+    result = {"ok": {"type": "boolean"}, "exit_code": number, "elapsed_ms": number, "data": {}}
+    defs = {
+        "result": line("result", "The last line of a command.", result, list(result)),
+        "error": line("error", "An error.", problem | {"exit_code": number}, ["message", "exit_code"]),
+        "warning": line("warning", "A warning.", problem, ["message"]),
+    }
+    for c in reference()["commands"]:
+        # `null` stands for a command with no result line.
+        if c["answers"] is None:
+            continue
+        forms = [{"properties": {"ok": {"const": False}, "data": {"type": "null"}}}]
+        if not c["answers"]:
+            forms = [{"properties": {"data": {"type": "null"}}}]
+        for a in c["answers"]:
+            beside = schema_fields(a["beside"])
+            form = {"properties": {"data": schema_of(a["data"])} | beside["properties"], "required": beside["required"]}
+            if a["with"]:
+                form = {"description": f"With {a['with']}" if a["with"].startswith("`") else f"For {a['with']}"} | form
+            forms.append(form)
+            if a["null"]:
+                forms.append({"description": f"If {a['null']}", "properties": {"data": {"type": "null"}}})
+        defs[c["name"].replace(" ", "-")] = {
+            "description": f"The result line of `zan {c['name']}`.",
+            "$ref": "#/$defs/result",
+            "anyOf": forms,
+        }
+    return {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": f"{BASE}/{SCHEMA}",
+        "title": "A line of the output of zan with --json",
+        "description": "New versions of zan can add lines, fields and values. The definition with the name of a command, "
+        "for example `#/$defs/toolchain-list`, is the result line of that command.",
+        "type": "object",
+        "properties": {"zan": {"const": 1}, "type": text, "t": number},
+        "required": ["zan", "type", "t"],
+        "allOf": [
+            {"if": {"properties": {"type": {"const": kind}}}, "then": {"$ref": f"#/$defs/{kind}"}}
+            for kind in ("result", "error", "warning")
+        ],
+        "$defs": defs,
+    }
+
+
 def load_docs():
     nav = tomllib.loads((DOCS / "nav.toml").read_text())
     sections = []
@@ -678,7 +805,7 @@ def load_docs():
             rel = pathlib.Path(name + ".md")
             text = with_version((DOCS / rel).read_text())
             meta, body = front_matter(text)
-            for name, make in (("options", options_page), ("variables", variables_table), ("settings", settings_table)):
+            for name, make in (("options", options_page), ("variables", variables_table), ("settings", settings_table), ("json", json_page)):
                 if "{{" + name + "}}" in body:
                     body = body.replace("{{" + name + "}}", make())
             url = url_for(rel)
@@ -1041,6 +1168,9 @@ def main():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text)
 
+    schema = SITE / SCHEMA
+    schema.parent.mkdir(exist_ok=True)
+    schema.write_text(json.dumps(json_schema(), indent=1, ensure_ascii=False) + "\n")
     (SITE / "search.json").write_text(json.dumps(search, ensure_ascii=False, separators=(",", ":")) + "\n")
 
     urls = [m["path"] for m in plain_pages] + [p.url for p in order] + [f"/docs/errors/{c['code']}" for c in codes]

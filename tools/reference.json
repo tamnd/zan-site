@@ -1,5 +1,5 @@
 {
-  "version": "0.6.0",
+  "version": "0.7.0",
   "global": [
     {
       "names": [
@@ -192,10 +192,6 @@
         {
           "name": "copy",
           "help": "zan unpacks the files into the project, and copies the files that a tree linked"
-        },
-        {
-          "name": "symlink",
-          "help": "No effect in this version: zan unpacks the files into the project"
         }
       ],
       "default": null,
@@ -367,6 +363,88 @@
           "env": null,
           "help": "Do not get the build files of Mathlib. Get them before `lake build`, or Lake builds Mathlib from source, and that takes hours. For only the modules that you use, add the imports to your files and run `zan cache get --needed`. For all of Mathlib, run `zan cache get`"
         }
+      ],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "name",
+                "null": false,
+                "when": null,
+                "help": "The name of the project."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "path",
+                "null": false,
+                "when": null,
+                "help": "The directory of the project."
+              },
+              {
+                "type": "text",
+                "choices": [
+                  "std",
+                  "exe",
+                  "lib",
+                  "math-lax",
+                  "math"
+                ],
+                "fields": [],
+                "name": "template",
+                "null": false,
+                "when": null,
+                "help": "The template."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "config",
+                "null": false,
+                "when": null,
+                "help": "The name of the lakefile."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "toolchain",
+                "null": false,
+                "when": null,
+                "help": "The toolchain in `lean-toolchain`."
+              },
+              {
+                "type": "true or false",
+                "choices": [],
+                "fields": [],
+                "name": "installed",
+                "null": false,
+                "when": null,
+                "help": "The toolchain is installed."
+              },
+              {
+                "type": "list of texts",
+                "choices": [],
+                "fields": [],
+                "name": "files",
+                "null": true,
+                "when": null,
+                "help": "The files that zan wrote, or `null` if Lake wrote them."
+              }
+            ]
+          },
+          "beside": []
+        }
       ]
     },
     {
@@ -463,6 +541,88 @@
           "env": null,
           "help": "Do not get the build files of Mathlib. Get them before `lake build`, or Lake builds Mathlib from source, and that takes hours. For only the modules that you use, add the imports to your files and run `zan cache get --needed`. For all of Mathlib, run `zan cache get`"
         }
+      ],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "name",
+                "null": false,
+                "when": null,
+                "help": "The name of the project."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "path",
+                "null": false,
+                "when": null,
+                "help": "The directory of the project."
+              },
+              {
+                "type": "text",
+                "choices": [
+                  "std",
+                  "exe",
+                  "lib",
+                  "math-lax",
+                  "math"
+                ],
+                "fields": [],
+                "name": "template",
+                "null": false,
+                "when": null,
+                "help": "The template."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "config",
+                "null": false,
+                "when": null,
+                "help": "The name of the lakefile."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "toolchain",
+                "null": false,
+                "when": null,
+                "help": "The toolchain in `lean-toolchain`."
+              },
+              {
+                "type": "true or false",
+                "choices": [],
+                "fields": [],
+                "name": "installed",
+                "null": false,
+                "when": null,
+                "help": "The toolchain is installed."
+              },
+              {
+                "type": "list of texts",
+                "choices": [],
+                "fields": [],
+                "name": "files",
+                "null": true,
+                "when": null,
+                "help": "The files that zan wrote, or `null` if Lake wrote them."
+              }
+            ]
+          },
+          "beside": []
+        }
       ]
     },
     {
@@ -542,6 +702,37 @@
           "env": null,
           "help": "The Reservoir scope of the package"
         }
+      ],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "list of texts",
+                "choices": [],
+                "fields": [],
+                "name": "written",
+                "null": false,
+                "when": null,
+                "help": "The files that zan wrote."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "changed",
+                "null": true,
+                "when": null,
+                "help": "The number of packages that zan checked out or changed, or `null` if this failed."
+              }
+            ]
+          },
+          "beside": []
+        }
       ]
     },
     {
@@ -564,7 +755,38 @@
           "help": "The package names"
         }
       ],
-      "options": []
+      "options": [],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "list of texts",
+                "choices": [],
+                "fields": [],
+                "name": "written",
+                "null": false,
+                "when": null,
+                "help": "The files that zan wrote."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "changed",
+                "null": true,
+                "when": null,
+                "help": "The number of packages that zan checked out or changed, or `null` if this failed."
+              }
+            ]
+          },
+          "beside": []
+        }
+      ]
     },
     {
       "name": "update",
@@ -682,6 +904,66 @@
           "env": null,
           "help": "How zan chooses the revisions"
         }
+      ],
+      "answers": [
+        {
+          "with": null,
+          "null": "Lake did the update",
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "list of texts",
+                "choices": [],
+                "fields": [],
+                "name": "written",
+                "null": false,
+                "when": null,
+                "help": "The files that zan wrote."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "changed",
+                "null": true,
+                "when": null,
+                "help": "The number of packages that zan checked out or changed, or `null` if this failed."
+              }
+            ]
+          },
+          "beside": []
+        },
+        {
+          "with": "`--dry-run`",
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "list of texts",
+                "choices": [],
+                "fields": [],
+                "name": "would_write",
+                "null": false,
+                "when": null,
+                "help": "The files that zan would write."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "would_change",
+                "null": false,
+                "when": null,
+                "help": "The packages that would change."
+              }
+            ]
+          },
+          "beside": []
+        }
       ]
     },
     {
@@ -743,6 +1025,209 @@
           "env": null,
           "help": "Do not build after the upgrade"
         }
+      ],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "package",
+                "null": false,
+                "when": null,
+                "help": "The package that you upgrade."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "rev",
+                "null": false,
+                "when": null,
+                "help": "Its new revision."
+              },
+              {
+                "type": "object",
+                "choices": [],
+                "fields": [
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "old",
+                    "null": false,
+                    "when": null,
+                    "help": "The toolchain before."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "new",
+                    "null": false,
+                    "when": null,
+                    "help": "The toolchain after."
+                  }
+                ],
+                "name": "toolchain",
+                "null": false,
+                "when": null,
+                "help": "The toolchain before and after."
+              },
+              {
+                "type": "list of objects",
+                "choices": [],
+                "fields": [
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "name",
+                    "null": false,
+                    "when": null,
+                    "help": "The package."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "old",
+                    "null": true,
+                    "when": null,
+                    "help": "The revision before, or `null` if there was none."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "new",
+                    "null": false,
+                    "when": null,
+                    "help": "The new revision."
+                  }
+                ],
+                "name": "requires",
+                "null": false,
+                "when": null,
+                "help": "The changed `require`s of the lakefile."
+              },
+              {
+                "type": "list of objects",
+                "choices": [],
+                "fields": [
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "name",
+                    "null": false,
+                    "when": null,
+                    "help": "The name."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "old",
+                    "null": true,
+                    "when": null,
+                    "help": "The commit or the directory before, or `null` if the package is new."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "new",
+                    "null": true,
+                    "when": null,
+                    "help": "The commit or the directory after, or `null` if the package is gone."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "why",
+                    "null": false,
+                    "when": null,
+                    "help": "Why it changed."
+                  }
+                ],
+                "name": "packages",
+                "null": false,
+                "when": null,
+                "help": "The changed packages."
+              },
+              {
+                "type": "text",
+                "choices": [
+                  "not-run",
+                  "skipped",
+                  "ok",
+                  "failed"
+                ],
+                "fields": [],
+                "name": "build",
+                "null": false,
+                "when": null,
+                "help": "The build that tests the upgrade."
+              },
+              {
+                "type": "true or false",
+                "choices": [],
+                "fields": [],
+                "name": "applied",
+                "null": false,
+                "when": null,
+                "help": "The project has the new versions."
+              }
+            ]
+          },
+          "beside": []
+        },
+        {
+          "with": "a package that is at this revision already",
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "package",
+                "null": false,
+                "when": null,
+                "help": "The package."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "rev",
+                "null": false,
+                "when": null,
+                "help": "The revision that it asks for."
+              },
+              {
+                "type": "true or false",
+                "choices": [],
+                "fields": [],
+                "name": "applied",
+                "null": false,
+                "when": null,
+                "help": "It is `false`: there was nothing to change."
+              }
+            ]
+          },
+          "beside": []
+        }
       ]
     },
     {
@@ -801,6 +1286,240 @@
           "env": null,
           "help": "With `--check`, also hash each file of the clones and compare it with the pin, and each build file from the Mathlib cache with its trace"
         }
+      ],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "packages",
+                "null": false,
+                "when": null,
+                "help": "The Git packages in the manifest."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "checked_out",
+                "null": false,
+                "when": null,
+                "help": "The packages that zan checked out."
+              },
+              {
+                "type": "list of texts",
+                "choices": [],
+                "fields": [],
+                "name": "kept",
+                "null": false,
+                "when": null,
+                "help": "The packages that stay as they are, because they have changes of yours."
+              },
+              {
+                "type": "list of texts",
+                "choices": [],
+                "fields": [],
+                "name": "written",
+                "null": false,
+                "when": null,
+                "help": "The files that zan wrote."
+              },
+              {
+                "type": "true or false",
+                "choices": [],
+                "fields": [],
+                "name": "mathlib_cache",
+                "null": false,
+                "when": null,
+                "help": "zan got the build files of Mathlib."
+              }
+            ]
+          },
+          "beside": []
+        },
+        {
+          "with": "`--check`",
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "list of texts",
+                "choices": [],
+                "fields": [],
+                "name": "missing",
+                "null": false,
+                "when": null,
+                "help": "What is missing or wrong, as messages."
+              },
+              {
+                "type": "true or false",
+                "choices": [],
+                "fields": [],
+                "name": "toolchain",
+                "null": false,
+                "when": null,
+                "help": "The toolchain is installed."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "commits",
+                "null": false,
+                "when": null,
+                "help": "The Git packages in the manifest."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "archives",
+                "null": true,
+                "when": null,
+                "help": "The Mathlib files that zan looked for, or `null` if it did not look."
+              },
+              {
+                "type": "list of texts",
+                "choices": [],
+                "fields": [],
+                "name": "not_checked",
+                "null": false,
+                "when": null,
+                "help": "The packages whose build zan did not check."
+              },
+              {
+                "type": "object",
+                "choices": [],
+                "fields": [
+                  {
+                    "type": "number",
+                    "choices": [],
+                    "fields": [],
+                    "name": "clones",
+                    "null": false,
+                    "when": null,
+                    "help": "The packages whose source zan compared."
+                  },
+                  {
+                    "type": "number",
+                    "choices": [],
+                    "fields": [],
+                    "name": "modules",
+                    "null": false,
+                    "when": null,
+                    "help": "The modules whose build zan compared."
+                  },
+                  {
+                    "type": "number",
+                    "choices": [],
+                    "fields": [],
+                    "name": "modules_not_checked",
+                    "null": false,
+                    "when": null,
+                    "help": "The modules with no saved hashes."
+                  },
+                  {
+                    "type": "list of objects",
+                    "choices": [],
+                    "fields": [
+                      {
+                        "type": "text",
+                        "choices": [],
+                        "fields": [],
+                        "name": "name",
+                        "null": false,
+                        "when": null,
+                        "help": "The name."
+                      },
+                      {
+                        "type": "list of texts",
+                        "choices": [],
+                        "fields": [],
+                        "name": "changed",
+                        "null": false,
+                        "when": "zan compared the source",
+                        "help": "The changed source files."
+                      },
+                      {
+                        "type": "list of texts",
+                        "choices": [],
+                        "fields": [],
+                        "name": "untracked",
+                        "null": false,
+                        "when": "zan compared the source",
+                        "help": "The files that are not in Git."
+                      },
+                      {
+                        "type": "list of texts",
+                        "choices": [],
+                        "fields": [],
+                        "name": "filters",
+                        "null": false,
+                        "when": "zan compared the source",
+                        "help": "The files that zan did not compare, because Git changes them at checkout."
+                      },
+                      {
+                        "type": "list of objects",
+                        "choices": [],
+                        "fields": [
+                          {
+                            "type": "text",
+                            "choices": [],
+                            "fields": [],
+                            "name": "module",
+                            "null": false,
+                            "when": null,
+                            "help": "The module."
+                          },
+                          {
+                            "type": "text",
+                            "choices": [],
+                            "fields": [],
+                            "name": "path",
+                            "null": false,
+                            "when": null,
+                            "help": "The file."
+                          },
+                          {
+                            "type": "text",
+                            "choices": [],
+                            "fields": [],
+                            "name": "why",
+                            "null": false,
+                            "when": null,
+                            "help": "What is wrong with it."
+                          }
+                        ],
+                        "name": "build_files",
+                        "null": false,
+                        "when": "zan compared the build",
+                        "help": "The changed build files."
+                      }
+                    ],
+                    "name": "packages",
+                    "null": false,
+                    "when": null,
+                    "help": "The packages with a difference."
+                  }
+                ],
+                "name": "hashes",
+                "null": true,
+                "when": null,
+                "help": "The result of `--hashes`, or `null`."
+              }
+            ]
+          },
+          "beside": []
+        }
       ]
     },
     {
@@ -834,6 +1553,95 @@
           "default": null,
           "env": null,
           "help": "Write the manifest again in the format of Lake, and do not resolve"
+        }
+      ],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "list of texts",
+                "choices": [],
+                "fields": [],
+                "name": "written",
+                "null": false,
+                "when": null,
+                "help": "The files that zan wrote."
+              }
+            ]
+          },
+          "beside": []
+        },
+        {
+          "with": "`--check`",
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "differences",
+                "null": false,
+                "when": null,
+                "help": "The differences between the lakefile and the manifest."
+              },
+              {
+                "type": "list of texts",
+                "choices": [],
+                "fields": [],
+                "name": "not_checked",
+                "null": false,
+                "when": null,
+                "help": "The packages that zan could not check, with the reason."
+              },
+              {
+                "type": "list of texts",
+                "choices": [],
+                "fields": [],
+                "name": "ignored",
+                "null": false,
+                "when": null,
+                "help": "The files that the check does not read."
+              }
+            ]
+          },
+          "beside": []
+        },
+        {
+          "with": "`--normalize`",
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "file",
+                "null": false,
+                "when": null,
+                "help": "The manifest."
+              },
+              {
+                "type": "true or false",
+                "choices": [],
+                "fields": [],
+                "name": "changed",
+                "null": false,
+                "when": null,
+                "help": "zan wrote the file again."
+              }
+            ]
+          },
+          "beside": []
         }
       ]
     },
@@ -885,6 +1693,259 @@
           "env": null,
           "help": "Show the toolchain of each package"
         }
+      ],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "object",
+                "choices": [],
+                "fields": [
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "name",
+                    "null": false,
+                    "when": null,
+                    "help": "The name."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "toolchain",
+                    "null": true,
+                    "when": null,
+                    "help": "The `lean-toolchain`, or `null`."
+                  },
+                  {
+                    "type": "list of objects",
+                    "choices": [],
+                    "fields": [
+                      {
+                        "type": "text",
+                        "choices": [],
+                        "fields": [],
+                        "name": "name",
+                        "null": false,
+                        "when": null,
+                        "help": "The package that it requires."
+                      },
+                      {
+                        "type": "text",
+                        "choices": [],
+                        "fields": [],
+                        "name": "file",
+                        "null": false,
+                        "when": null,
+                        "help": "The lakefile."
+                      },
+                      {
+                        "type": "number",
+                        "choices": [],
+                        "fields": [],
+                        "name": "line",
+                        "null": true,
+                        "when": null,
+                        "help": "The line, or `null`."
+                      },
+                      {
+                        "type": "text",
+                        "choices": [],
+                        "fields": [],
+                        "name": "rev",
+                        "null": true,
+                        "when": null,
+                        "help": "The revision, or `null`."
+                      }
+                    ],
+                    "name": "requires",
+                    "null": true,
+                    "when": null,
+                    "help": "The `require`s, or `null` if zan did not read them."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "not_read",
+                    "null": true,
+                    "when": null,
+                    "help": "Why zan did not read all `require`s, or `null`."
+                  }
+                ],
+                "name": "root",
+                "null": false,
+                "when": null,
+                "help": "The project."
+              },
+              {
+                "type": "list of objects",
+                "choices": [],
+                "fields": [
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "name",
+                    "null": false,
+                    "when": null,
+                    "help": "The name."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "rev",
+                    "null": false,
+                    "when": null,
+                    "help": "The commit. For a path package, the directory."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "input_rev",
+                    "null": true,
+                    "when": null,
+                    "help": "The revision in the `require`, or `null`."
+                  },
+                  {
+                    "type": "true or false",
+                    "choices": [],
+                    "fields": [],
+                    "name": "inherited",
+                    "null": false,
+                    "when": null,
+                    "help": "Another package requires it, not the project."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "toolchain",
+                    "null": true,
+                    "when": null,
+                    "help": "The `lean-toolchain`, or `null`."
+                  },
+                  {
+                    "type": "true or false",
+                    "choices": [],
+                    "fields": [],
+                    "name": "missing",
+                    "null": false,
+                    "when": null,
+                    "help": "The package is not on the disk."
+                  },
+                  {
+                    "type": "list of objects",
+                    "choices": [],
+                    "fields": [
+                      {
+                        "type": "text",
+                        "choices": [],
+                        "fields": [],
+                        "name": "name",
+                        "null": false,
+                        "when": null,
+                        "help": "The package that it requires."
+                      },
+                      {
+                        "type": "text",
+                        "choices": [],
+                        "fields": [],
+                        "name": "file",
+                        "null": false,
+                        "when": null,
+                        "help": "The lakefile."
+                      },
+                      {
+                        "type": "number",
+                        "choices": [],
+                        "fields": [],
+                        "name": "line",
+                        "null": true,
+                        "when": null,
+                        "help": "The line, or `null`."
+                      },
+                      {
+                        "type": "text",
+                        "choices": [],
+                        "fields": [],
+                        "name": "rev",
+                        "null": true,
+                        "when": null,
+                        "help": "The revision, or `null`."
+                      }
+                    ],
+                    "name": "requires",
+                    "null": true,
+                    "when": null,
+                    "help": "The `require`s, or `null` if zan did not read them."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "not_read",
+                    "null": true,
+                    "when": null,
+                    "help": "Why zan did not read all `require`s, or `null`."
+                  }
+                ],
+                "name": "packages",
+                "null": false,
+                "when": null,
+                "help": "The packages."
+              },
+              {
+                "type": "list of texts",
+                "choices": [],
+                "fields": [],
+                "name": "not_reached",
+                "null": false,
+                "when": null,
+                "help": "The packages in the manifest that no `require` leads to."
+              }
+            ]
+          },
+          "beside": [
+            {
+              "type": "object",
+              "choices": [],
+              "fields": [
+                {
+                  "type": "number",
+                  "choices": [],
+                  "fields": [],
+                  "name": "packages",
+                  "null": false,
+                  "when": null,
+                  "help": "The packages in the manifest."
+                },
+                {
+                  "type": "number",
+                  "choices": [],
+                  "fields": [],
+                  "name": "missing",
+                  "null": false,
+                  "when": null,
+                  "help": "The packages that are not on the disk."
+                }
+              ],
+              "name": "summary",
+              "null": false,
+              "when": null,
+              "help": "The counts."
+            }
+          ]
+        }
       ]
     },
     {
@@ -907,7 +1968,236 @@
           "help": "A package or a module name"
         }
       ],
-      "options": []
+      "options": [],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "package",
+                "null": false,
+                "when": null,
+                "help": "The package."
+              },
+              {
+                "type": "true or false",
+                "choices": [],
+                "fields": [],
+                "name": "root",
+                "null": false,
+                "when": null,
+                "help": "The package is the project itself."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "rev",
+                "null": true,
+                "when": null,
+                "help": "The commit. For a path package, the directory. `null` for the project."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "input_rev",
+                "null": true,
+                "when": null,
+                "help": "The revision in the `require`, or `null`."
+              },
+              {
+                "type": "object",
+                "choices": [],
+                "fields": [
+                  {
+                    "type": "text",
+                    "choices": [
+                      "manifest",
+                      "require"
+                    ],
+                    "fields": [],
+                    "name": "kind",
+                    "null": false,
+                    "when": null,
+                    "help": "The manifest of a package, or a `require`."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "package",
+                    "null": false,
+                    "when": null,
+                    "help": "The package with this file."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "file",
+                    "null": false,
+                    "when": null,
+                    "help": "The file."
+                  },
+                  {
+                    "type": "number",
+                    "choices": [],
+                    "fields": [],
+                    "name": "line",
+                    "null": true,
+                    "when": "`kind` is `require`",
+                    "help": "The line, or `null`."
+                  }
+                ],
+                "name": "pinned_by",
+                "null": true,
+                "when": null,
+                "help": "What decided the revision, or `null` if zan does not know it."
+              },
+              {
+                "type": "list of objects",
+                "choices": [],
+                "fields": [
+                  {
+                    "type": "list of objects",
+                    "choices": [],
+                    "fields": [
+                      {
+                        "type": "text",
+                        "choices": [],
+                        "fields": [],
+                        "name": "package",
+                        "null": false,
+                        "when": null,
+                        "help": "The package with the `require`."
+                      },
+                      {
+                        "type": "text",
+                        "choices": [],
+                        "fields": [],
+                        "name": "file",
+                        "null": false,
+                        "when": null,
+                        "help": "Its lakefile."
+                      },
+                      {
+                        "type": "number",
+                        "choices": [],
+                        "fields": [],
+                        "name": "line",
+                        "null": true,
+                        "when": null,
+                        "help": "The line, or `null`."
+                      },
+                      {
+                        "type": "text",
+                        "choices": [],
+                        "fields": [],
+                        "name": "rev",
+                        "null": true,
+                        "when": null,
+                        "help": "The revision in the `require`, or `null`."
+                      }
+                    ],
+                    "name": "steps",
+                    "null": false,
+                    "when": null,
+                    "help": "The `require`s, from the project on."
+                  },
+                  {
+                    "type": "true or false",
+                    "choices": [],
+                    "fields": [],
+                    "name": "used",
+                    "null": true,
+                    "when": null,
+                    "help": "This way decided the revision, or `null` if zan does not know it."
+                  }
+                ],
+                "name": "chains",
+                "null": false,
+                "when": null,
+                "help": "The ways from the project to the package."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "chains_total",
+                "null": false,
+                "when": null,
+                "help": "The number of all ways."
+              },
+              {
+                "type": "true or false",
+                "choices": [],
+                "fields": [],
+                "name": "chains_cut",
+                "null": false,
+                "when": null,
+                "help": "There are more ways than zan counted."
+              },
+              {
+                "type": "list of objects",
+                "choices": [],
+                "fields": [
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "package",
+                    "null": false,
+                    "when": null,
+                    "help": "The name."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "why",
+                    "null": false,
+                    "when": null,
+                    "help": "The reason."
+                  }
+                ],
+                "name": "not_read",
+                "null": false,
+                "when": null,
+                "help": "The packages whose `require`s zan did not read."
+              }
+            ]
+          },
+          "beside": [
+            {
+              "type": "object",
+              "choices": [],
+              "fields": [
+                {
+                  "type": "number",
+                  "choices": [],
+                  "fields": [],
+                  "name": "chains",
+                  "null": false,
+                  "when": null,
+                  "help": "The ways from the project to the package."
+                }
+              ],
+              "name": "summary",
+              "null": false,
+              "when": null,
+              "help": "The counts."
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "outdated",
@@ -916,7 +2206,308 @@
       "about": "List dependencies that have newer versions",
       "help": "List dependencies that have newer versions",
       "arguments": [],
-      "options": []
+      "options": [],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "toolchain",
+                "null": false,
+                "when": null,
+                "help": "The toolchain of the project."
+              },
+              {
+                "type": "list of objects",
+                "choices": [],
+                "fields": [
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "name",
+                    "null": false,
+                    "when": null,
+                    "help": "The name."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [
+                      "git",
+                      "path"
+                    ],
+                    "fields": [],
+                    "name": "kind",
+                    "null": false,
+                    "when": null,
+                    "help": "A Git package or a directory."
+                  },
+                  {
+                    "type": "true or false",
+                    "choices": [],
+                    "fields": [],
+                    "name": "inherited",
+                    "null": false,
+                    "when": null,
+                    "help": "Another package requires it, not the project."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "url",
+                    "null": false,
+                    "when": "`kind` is `git`",
+                    "help": "The Git repository."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "parent",
+                    "null": true,
+                    "when": "`kind` is `git`",
+                    "help": "The package that decides the revision, or `null`."
+                  },
+                  {
+                    "type": "object",
+                    "choices": [],
+                    "fields": [
+                      {
+                        "type": "text",
+                        "choices": [],
+                        "fields": [],
+                        "name": "rev",
+                        "null": true,
+                        "when": null,
+                        "help": "The tag of the commit, or `null`."
+                      },
+                      {
+                        "type": "text",
+                        "choices": [],
+                        "fields": [],
+                        "name": "commit",
+                        "null": false,
+                        "when": null,
+                        "help": "The commit."
+                      },
+                      {
+                        "type": "text",
+                        "choices": [],
+                        "fields": [],
+                        "name": "input_rev",
+                        "null": true,
+                        "when": null,
+                        "help": "The revision in the `require`, or `null`."
+                      }
+                    ],
+                    "name": "current",
+                    "null": false,
+                    "when": "`kind` is `git`",
+                    "help": "The version now."
+                  },
+                  {
+                    "type": "object",
+                    "choices": [],
+                    "fields": [
+                      {
+                        "type": "text",
+                        "choices": [],
+                        "fields": [],
+                        "name": "rev",
+                        "null": false,
+                        "when": null,
+                        "help": "The tag, the branch or the commit."
+                      },
+                      {
+                        "type": "text",
+                        "choices": [],
+                        "fields": [],
+                        "name": "commit",
+                        "null": false,
+                        "when": null,
+                        "help": "The commit."
+                      },
+                      {
+                        "type": "true or false",
+                        "choices": [],
+                        "fields": [],
+                        "name": "tag",
+                        "null": false,
+                        "when": null,
+                        "help": "`rev` is a tag."
+                      },
+                      {
+                        "type": "text",
+                        "choices": [
+                          "release-tag",
+                          "reservoir",
+                          "other-tag",
+                          "branch-tip",
+                          "same-minor",
+                          "older",
+                          "unchecked"
+                        ],
+                        "fields": [],
+                        "name": "rule",
+                        "null": false,
+                        "when": null,
+                        "help": "How zan found this version. `unchecked` means that zan did not see its toolchain."
+                      },
+                      {
+                        "type": "text",
+                        "choices": [],
+                        "fields": [],
+                        "name": "toolchain",
+                        "null": true,
+                        "when": null,
+                        "help": "Its `lean-toolchain`, or `null` if zan does not know it."
+                      }
+                    ],
+                    "name": "compatible",
+                    "null": true,
+                    "when": "`kind` is `git`",
+                    "help": "The newest version for the toolchain of the project, or `null`."
+                  },
+                  {
+                    "type": "object",
+                    "choices": [],
+                    "fields": [
+                      {
+                        "type": "text",
+                        "choices": [],
+                        "fields": [],
+                        "name": "rev",
+                        "null": false,
+                        "when": null,
+                        "help": "The tag or the branch."
+                      },
+                      {
+                        "type": "text",
+                        "choices": [],
+                        "fields": [],
+                        "name": "commit",
+                        "null": false,
+                        "when": null,
+                        "help": "The commit."
+                      },
+                      {
+                        "type": "true or false",
+                        "choices": [],
+                        "fields": [],
+                        "name": "tag",
+                        "null": false,
+                        "when": null,
+                        "help": "`rev` is a tag."
+                      },
+                      {
+                        "type": "text",
+                        "choices": [],
+                        "fields": [],
+                        "name": "toolchain",
+                        "null": true,
+                        "when": null,
+                        "help": "Its `lean-toolchain`, or `null` if zan does not know it."
+                      }
+                    ],
+                    "name": "latest",
+                    "null": true,
+                    "when": "`kind` is `git`",
+                    "help": "The newest version, or `null`."
+                  },
+                  {
+                    "type": "object",
+                    "choices": [],
+                    "fields": [
+                      {
+                        "type": "text",
+                        "choices": [],
+                        "fields": [],
+                        "name": "code",
+                        "null": false,
+                        "when": null,
+                        "help": "The error code."
+                      },
+                      {
+                        "type": "text",
+                        "choices": [],
+                        "fields": [],
+                        "name": "message",
+                        "null": false,
+                        "when": null,
+                        "help": "The message."
+                      }
+                    ],
+                    "name": "error",
+                    "null": true,
+                    "when": "`kind` is `git`",
+                    "help": "Why there is no answer, or `null`."
+                  }
+                ],
+                "name": "packages",
+                "null": false,
+                "when": null,
+                "help": "The packages."
+              }
+            ]
+          },
+          "beside": [
+            {
+              "type": "object",
+              "choices": [],
+              "fields": [
+                {
+                  "type": "number",
+                  "choices": [],
+                  "fields": [],
+                  "name": "packages",
+                  "null": false,
+                  "when": null,
+                  "help": "The packages in the manifest."
+                },
+                {
+                  "type": "number",
+                  "choices": [],
+                  "fields": [],
+                  "name": "checked",
+                  "null": false,
+                  "when": null,
+                  "help": "The Git packages that zan checked."
+                },
+                {
+                  "type": "number",
+                  "choices": [],
+                  "fields": [],
+                  "name": "failed",
+                  "null": false,
+                  "when": null,
+                  "help": "The Git packages with an error."
+                },
+                {
+                  "type": "number",
+                  "choices": [],
+                  "fields": [],
+                  "name": "pack_bytes",
+                  "null": false,
+                  "when": null,
+                  "help": "The size of the Git downloads."
+                }
+              ],
+              "name": "summary",
+              "null": false,
+              "when": null,
+              "help": "The counts."
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "vendor",
@@ -950,6 +2541,55 @@
           "default": null,
           "env": null,
           "help": "Compare the copies with the manifest, and change nothing. This uses no network"
+        }
+      ],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "dir",
+                "null": false,
+                "when": null,
+                "help": "The directory of the copies."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "packages",
+                "null": false,
+                "when": null,
+                "help": "The Git packages in the manifest."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "copied",
+                "null": false,
+                "when": null,
+                "help": "The new copies."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "removed",
+                "null": false,
+                "when": null,
+                "help": "The old copies that are gone."
+              }
+            ]
+          },
+          "beside": []
         }
       ]
     },
@@ -1009,6 +2649,82 @@
           "env": null,
           "help": "The computers that the bundle is for. The default is this computer"
         }
+      ],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "file",
+                "null": false,
+                "when": null,
+                "help": "The bundle."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "bytes",
+                "null": false,
+                "when": null,
+                "help": "Its size."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "id",
+                "null": false,
+                "when": null,
+                "help": "Its id. The same content gives the same id."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "toolchain",
+                "null": false,
+                "when": null,
+                "help": "The toolchain in it."
+              },
+              {
+                "type": "list of texts",
+                "choices": [],
+                "fields": [],
+                "name": "platforms",
+                "null": false,
+                "when": null,
+                "help": "The platforms that it works on."
+              },
+              {
+                "type": "list of texts",
+                "choices": [],
+                "fields": [],
+                "name": "not_in_bundle",
+                "null": false,
+                "when": null,
+                "help": "The packages whose build is not in it."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "mathlib_check_ms",
+                "null": true,
+                "when": null,
+                "help": "The time to check the Mathlib files, or `null` if there are none."
+              }
+            ]
+          },
+          "beside": []
+        }
       ]
     },
     {
@@ -1031,7 +2747,92 @@
           "help": "The bundle file"
         }
       ],
-      "options": []
+      "options": [],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "file",
+                "null": false,
+                "when": null,
+                "help": "The bundle."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "id",
+                "null": false,
+                "when": null,
+                "help": "Its id."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "toolchain",
+                "null": false,
+                "when": null,
+                "help": "The toolchain in it."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "git_new",
+                "null": false,
+                "when": null,
+                "help": "The commits that are new in the store."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "git_present",
+                "null": false,
+                "when": null,
+                "help": "The commits that the store had before."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "mathlib_new",
+                "null": false,
+                "when": null,
+                "help": "The Mathlib files that are new in the store."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "mathlib_present",
+                "null": false,
+                "when": null,
+                "help": "The Mathlib files that the store had before."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "mathlib_kept",
+                "null": false,
+                "when": null,
+                "help": "The Mathlib files that the store has with other content. zan kept its own."
+              }
+            ]
+          },
+          "beside": []
+        }
+      ]
     },
     {
       "name": "export nix",
@@ -1066,6 +2867,64 @@
           "default": null,
           "env": null,
           "help": "Check that the file is current, and do not write it"
+        }
+      ],
+      "answers": [
+        {
+          "with": null,
+          "null": "the build in `zan.nix` runs it",
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "file",
+                "null": false,
+                "when": null,
+                "help": "The Nix file."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "toolchain",
+                "null": false,
+                "when": null,
+                "help": "The toolchain in it."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "packages",
+                "null": false,
+                "when": null,
+                "help": "The packages in it."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "mathlib_files",
+                "null": false,
+                "when": null,
+                "help": "The Mathlib files in it."
+              },
+              {
+                "type": "true or false",
+                "choices": [],
+                "fields": [],
+                "name": "current",
+                "null": false,
+                "when": null,
+                "help": "The file was up to date before."
+              }
+            ]
+          },
+          "beside": []
         }
       ]
     },
@@ -1127,6 +2986,82 @@
           "default": null,
           "env": null,
           "help": "Push the tag and do not ask"
+        }
+      ],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "package",
+                "null": false,
+                "when": null,
+                "help": "The name of the package."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "version",
+                "null": false,
+                "when": null,
+                "help": "Its version."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "tag",
+                "null": false,
+                "when": null,
+                "help": "The Git tag."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "commit",
+                "null": false,
+                "when": null,
+                "help": "The commit of the tag."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "remote",
+                "null": false,
+                "when": null,
+                "help": "The Git remote."
+              },
+              {
+                "type": "true or false",
+                "choices": [],
+                "fields": [],
+                "name": "dry_run",
+                "null": false,
+                "when": null,
+                "help": "zan published nothing, because of `--dry-run`."
+              },
+              {
+                "type": "true or false",
+                "choices": [],
+                "fields": [],
+                "name": "pushed",
+                "null": false,
+                "when": null,
+                "help": "The tag is on the remote."
+              }
+            ]
+          },
+          "beside": []
         }
       ]
     },
@@ -1212,17 +3147,21 @@
           "required": false,
           "choices": [
             {
+              "name": "auto",
+              "help": "zan builds the modules itself when it can. If not, Lake builds them. This is a preview"
+            },
+            {
               "name": "lake",
               "help": "Lake builds the modules"
             },
             {
               "name": "native",
-              "help": "zan builds the modules itself. This is a preview for Linux and macOS"
+              "help": "The same as `auto`, but zan also says why Lake does a build, and looks at each module of a build that is up to date. This is a preview"
             }
           ],
           "default": null,
           "env": null,
-          "help": "What builds the modules. The default is `lake`. `native` is a preview: it writes the same files as Lake, and Lake still does the builds that it does not know. `ZAN_BUILD_ENGINE` does the same"
+          "help": "What builds the modules. The default is `lake`. With `auto`, a preview, zan builds them itself and writes the same files as Lake. Lake still does the builds that zan does not know. `ZAN_BUILD_ENGINE` does the same"
         },
         {
           "names": [
@@ -1234,7 +3173,59 @@
           "choices": [],
           "default": null,
           "env": null,
-          "help": "After a build with `--engine native`, ask Lake if it would build something again, and fail if it would"
+          "help": "After a build with `--engine auto` or `--engine native`, ask Lake if it would build something again, and fail if it would"
+        }
+      ],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [
+                  "zan",
+                  "lake"
+                ],
+                "fields": [],
+                "name": "builder",
+                "null": false,
+                "when": null,
+                "help": "Who did the build."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "built",
+                "null": true,
+                "when": null,
+                "help": "The modules that zan built, or `null` if Lake did the build."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "up_to_date",
+                "null": true,
+                "when": null,
+                "help": "The modules that needed no work, or `null` if Lake did the build."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "failed",
+                "null": true,
+                "when": null,
+                "help": "The modules with an error, or `null` if Lake did the build."
+              }
+            ]
+          },
+          "beside": []
         }
       ]
     },
@@ -1271,6 +3262,672 @@
           "env": null,
           "help": "Do not use the trace index in `.lake/zan-trace-index`. Compute the trace of each module from its files.\n\n`ZAN_TRACE_INDEX=0` does the same."
         }
+      ],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "tag",
+                "null": false,
+                "when": null,
+                "help": "The Lean version."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "githash",
+                "null": false,
+                "when": null,
+                "help": "The commit of Lean."
+              },
+              {
+                "type": "true or false",
+                "choices": [],
+                "fields": [],
+                "name": "exact",
+                "null": false,
+                "when": null,
+                "help": "zan knows for each module what Lake does."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "why_not_exact",
+                "null": true,
+                "when": null,
+                "help": "Why `exact` is false, or `null`."
+              },
+              {
+                "type": "object",
+                "choices": [],
+                "fields": [
+                  {
+                    "type": "number",
+                    "choices": [],
+                    "fields": [],
+                    "name": "builds",
+                    "null": false,
+                    "when": null,
+                    "help": "The modules in `builds`."
+                  },
+                  {
+                    "type": "number",
+                    "choices": [],
+                    "fields": [],
+                    "name": "restores",
+                    "null": false,
+                    "when": null,
+                    "help": "The modules in `restores`."
+                  },
+                  {
+                    "type": "number",
+                    "choices": [],
+                    "fields": [],
+                    "name": "may_build",
+                    "null": false,
+                    "when": null,
+                    "help": "The modules in `may_build`."
+                  },
+                  {
+                    "type": "number",
+                    "choices": [],
+                    "fields": [],
+                    "name": "mismatch",
+                    "null": false,
+                    "when": null,
+                    "help": "The modules in `mismatch`."
+                  },
+                  {
+                    "type": "number",
+                    "choices": [],
+                    "fields": [],
+                    "name": "unknown",
+                    "null": false,
+                    "when": null,
+                    "help": "The modules in `unknown`."
+                  },
+                  {
+                    "type": "number",
+                    "choices": [],
+                    "fields": [],
+                    "name": "up_to_date",
+                    "null": false,
+                    "when": null,
+                    "help": "The modules in `up_to_date`."
+                  },
+                  {
+                    "type": "number",
+                    "choices": [],
+                    "fields": [],
+                    "name": "objects",
+                    "null": false,
+                    "when": null,
+                    "help": "The files in `objects`."
+                  },
+                  {
+                    "type": "number",
+                    "choices": [],
+                    "fields": [],
+                    "name": "links",
+                    "null": false,
+                    "when": null,
+                    "help": "The files in `links`."
+                  }
+                ],
+                "name": "counts",
+                "null": false,
+                "when": null,
+                "help": "The length of each list."
+              },
+              {
+                "type": "list of objects",
+                "choices": [],
+                "fields": [
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "module",
+                    "null": false,
+                    "when": null,
+                    "help": "The module."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "package",
+                    "null": true,
+                    "when": null,
+                    "help": "Its package, or `null`."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "reason",
+                    "null": false,
+                    "when": null,
+                    "help": "The reason."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [
+                      "untested-lake",
+                      "custom-target",
+                      "native-libs",
+                      "postpone-compile",
+                      "platform-target",
+                      "not-utf8",
+                      "imports-itself",
+                      "missing-artifact",
+                      "import",
+                      "ambiguous",
+                      "missing-source",
+                      "header",
+                      "cycle",
+                      "trace",
+                      "config",
+                      "artifact",
+                      "cache-service",
+                      "checkout",
+                      "hidden"
+                    ],
+                    "fields": [],
+                    "name": "kind",
+                    "null": false,
+                    "when": "it is in `unknown`",
+                    "help": "The kind of the reason."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [
+                      "replayed",
+                      "reused",
+                      "unpacked"
+                    ],
+                    "fields": [],
+                    "name": "job",
+                    "null": false,
+                    "when": "it is in `restores`",
+                    "help": "The word that Lake prints for this job."
+                  }
+                ],
+                "name": "builds",
+                "null": false,
+                "when": null,
+                "help": "The modules that Lake builds."
+              },
+              {
+                "type": "list of objects",
+                "choices": [],
+                "fields": [
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "module",
+                    "null": false,
+                    "when": null,
+                    "help": "The module."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "package",
+                    "null": true,
+                    "when": null,
+                    "help": "Its package, or `null`."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "reason",
+                    "null": false,
+                    "when": null,
+                    "help": "The reason."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [
+                      "untested-lake",
+                      "custom-target",
+                      "native-libs",
+                      "postpone-compile",
+                      "platform-target",
+                      "not-utf8",
+                      "imports-itself",
+                      "missing-artifact",
+                      "import",
+                      "ambiguous",
+                      "missing-source",
+                      "header",
+                      "cycle",
+                      "trace",
+                      "config",
+                      "artifact",
+                      "cache-service",
+                      "checkout",
+                      "hidden"
+                    ],
+                    "fields": [],
+                    "name": "kind",
+                    "null": false,
+                    "when": "it is in `unknown`",
+                    "help": "The kind of the reason."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [
+                      "replayed",
+                      "reused",
+                      "unpacked"
+                    ],
+                    "fields": [],
+                    "name": "job",
+                    "null": false,
+                    "when": "it is in `restores`",
+                    "help": "The word that Lake prints for this job."
+                  }
+                ],
+                "name": "restores",
+                "null": false,
+                "when": null,
+                "help": "The modules that Lake restores."
+              },
+              {
+                "type": "list of objects",
+                "choices": [],
+                "fields": [
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "module",
+                    "null": false,
+                    "when": null,
+                    "help": "The module."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "package",
+                    "null": true,
+                    "when": null,
+                    "help": "Its package, or `null`."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "reason",
+                    "null": false,
+                    "when": null,
+                    "help": "The reason."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [
+                      "untested-lake",
+                      "custom-target",
+                      "native-libs",
+                      "postpone-compile",
+                      "platform-target",
+                      "not-utf8",
+                      "imports-itself",
+                      "missing-artifact",
+                      "import",
+                      "ambiguous",
+                      "missing-source",
+                      "header",
+                      "cycle",
+                      "trace",
+                      "config",
+                      "artifact",
+                      "cache-service",
+                      "checkout",
+                      "hidden"
+                    ],
+                    "fields": [],
+                    "name": "kind",
+                    "null": false,
+                    "when": "it is in `unknown`",
+                    "help": "The kind of the reason."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [
+                      "replayed",
+                      "reused",
+                      "unpacked"
+                    ],
+                    "fields": [],
+                    "name": "job",
+                    "null": false,
+                    "when": "it is in `restores`",
+                    "help": "The word that Lake prints for this job."
+                  }
+                ],
+                "name": "may_build",
+                "null": false,
+                "when": null,
+                "help": "The modules that Lake builds only if the build of an import changes."
+              },
+              {
+                "type": "list of objects",
+                "choices": [],
+                "fields": [
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "module",
+                    "null": false,
+                    "when": null,
+                    "help": "The module."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "package",
+                    "null": true,
+                    "when": null,
+                    "help": "Its package, or `null`."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "reason",
+                    "null": false,
+                    "when": null,
+                    "help": "The reason."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [
+                      "untested-lake",
+                      "custom-target",
+                      "native-libs",
+                      "postpone-compile",
+                      "platform-target",
+                      "not-utf8",
+                      "imports-itself",
+                      "missing-artifact",
+                      "import",
+                      "ambiguous",
+                      "missing-source",
+                      "header",
+                      "cycle",
+                      "trace",
+                      "config",
+                      "artifact",
+                      "cache-service",
+                      "checkout",
+                      "hidden"
+                    ],
+                    "fields": [],
+                    "name": "kind",
+                    "null": false,
+                    "when": "it is in `unknown`",
+                    "help": "The kind of the reason."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [
+                      "replayed",
+                      "reused",
+                      "unpacked"
+                    ],
+                    "fields": [],
+                    "name": "job",
+                    "null": false,
+                    "when": "it is in `restores`",
+                    "help": "The word that Lake prints for this job."
+                  }
+                ],
+                "name": "mismatch",
+                "null": false,
+                "when": null,
+                "help": "The modules with a custom target whose hash is not the saved one."
+              },
+              {
+                "type": "list of objects",
+                "choices": [],
+                "fields": [
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "module",
+                    "null": false,
+                    "when": null,
+                    "help": "The module."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "package",
+                    "null": true,
+                    "when": null,
+                    "help": "Its package, or `null`."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "reason",
+                    "null": false,
+                    "when": null,
+                    "help": "The reason."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [
+                      "untested-lake",
+                      "custom-target",
+                      "native-libs",
+                      "postpone-compile",
+                      "platform-target",
+                      "not-utf8",
+                      "imports-itself",
+                      "missing-artifact",
+                      "import",
+                      "ambiguous",
+                      "missing-source",
+                      "header",
+                      "cycle",
+                      "trace",
+                      "config",
+                      "artifact",
+                      "cache-service",
+                      "checkout",
+                      "hidden"
+                    ],
+                    "fields": [],
+                    "name": "kind",
+                    "null": false,
+                    "when": "it is in `unknown`",
+                    "help": "The kind of the reason."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [
+                      "replayed",
+                      "reused",
+                      "unpacked"
+                    ],
+                    "fields": [],
+                    "name": "job",
+                    "null": false,
+                    "when": "it is in `restores`",
+                    "help": "The word that Lake prints for this job."
+                  }
+                ],
+                "name": "unknown",
+                "null": false,
+                "when": null,
+                "help": "The modules that zan has no answer for."
+              },
+              {
+                "type": "list of texts",
+                "choices": [],
+                "fields": [],
+                "name": "up_to_date",
+                "null": false,
+                "when": null,
+                "help": "The modules that need no work."
+              },
+              {
+                "type": "list of objects",
+                "choices": [],
+                "fields": [
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "target",
+                    "null": false,
+                    "when": null,
+                    "help": "The target of Lake."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "package",
+                    "null": false,
+                    "when": null,
+                    "help": "The package."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "file",
+                    "null": false,
+                    "when": null,
+                    "help": "The path."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [
+                      "up-to-date",
+                      "restores",
+                      "builds",
+                      "may-build",
+                      "unknown"
+                    ],
+                    "fields": [],
+                    "name": "action",
+                    "null": false,
+                    "when": null,
+                    "help": "What Lake does."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "reason",
+                    "null": true,
+                    "when": null,
+                    "help": "The reason, or `null`."
+                  }
+                ],
+                "name": "objects",
+                "null": false,
+                "when": null,
+                "help": "The object files."
+              },
+              {
+                "type": "list of objects",
+                "choices": [],
+                "fields": [
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "target",
+                    "null": false,
+                    "when": null,
+                    "help": "The target of Lake."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "package",
+                    "null": false,
+                    "when": null,
+                    "help": "The package."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "file",
+                    "null": false,
+                    "when": null,
+                    "help": "The path."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [
+                      "up-to-date",
+                      "restores",
+                      "builds",
+                      "may-build",
+                      "unknown"
+                    ],
+                    "fields": [],
+                    "name": "action",
+                    "null": false,
+                    "when": null,
+                    "help": "What Lake does."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "reason",
+                    "null": true,
+                    "when": null,
+                    "help": "The reason, or `null`."
+                  }
+                ],
+                "name": "links",
+                "null": false,
+                "when": null,
+                "help": "The static libraries and the executables."
+              },
+              {
+                "type": "list of texts",
+                "choices": [],
+                "fields": [],
+                "name": "not_planned",
+                "null": false,
+                "when": null,
+                "help": "The parts of the build that zan does not plan."
+              }
+            ]
+          },
+          "beside": []
+        }
       ]
     },
     {
@@ -1293,7 +3950,182 @@
           "help": "The module name"
         }
       ],
-      "options": []
+      "options": [],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "module",
+                "null": true,
+                "when": null,
+                "help": "The module, or `null`."
+              },
+              {
+                "type": "text",
+                "choices": [
+                  "up-to-date",
+                  "rebuilds",
+                  "may-rebuild",
+                  "restores",
+                  "unknown"
+                ],
+                "fields": [],
+                "name": "verdict",
+                "null": false,
+                "when": null,
+                "help": "The answer."
+              },
+              {
+                "type": "list of objects",
+                "choices": [],
+                "fields": [
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "module",
+                    "null": false,
+                    "when": null,
+                    "help": "The module."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [
+                      "up-to-date",
+                      "builds",
+                      "restores",
+                      "may-build",
+                      "mismatch",
+                      "unknown"
+                    ],
+                    "fields": [],
+                    "name": "action",
+                    "null": false,
+                    "when": null,
+                    "help": "What Lake does with it."
+                  }
+                ],
+                "name": "chain",
+                "null": false,
+                "when": null,
+                "help": "The imports from the module to the one that changed."
+              },
+              {
+                "type": "object",
+                "choices": [],
+                "fields": [
+                  {
+                    "type": "text",
+                    "choices": [
+                      "toolchain",
+                      "source",
+                      "option",
+                      "setting",
+                      "imports",
+                      "import-artifacts",
+                      "extra-dep",
+                      "libs",
+                      "platform",
+                      "inputs",
+                      "dep-hash",
+                      "no-trace",
+                      "artifact",
+                      "build",
+                      "restore",
+                      "download",
+                      "mismatch",
+                      "unknown"
+                    ],
+                    "fields": [],
+                    "name": "kind",
+                    "null": false,
+                    "when": null,
+                    "help": "The kind of change."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "input",
+                    "null": false,
+                    "when": null,
+                    "help": "The part that changed, such as a file or the name of an option."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "recorded",
+                    "null": true,
+                    "when": null,
+                    "help": "The value of the last build, or `null`."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "current",
+                    "null": true,
+                    "when": null,
+                    "help": "The value now, or `null`."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "text",
+                    "null": false,
+                    "when": null,
+                    "help": "The answer as a sentence."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [
+                      "untested-lake",
+                      "custom-target",
+                      "native-libs",
+                      "postpone-compile",
+                      "platform-target",
+                      "not-utf8",
+                      "imports-itself",
+                      "missing-artifact",
+                      "import",
+                      "ambiguous",
+                      "missing-source",
+                      "header",
+                      "cycle",
+                      "trace",
+                      "config",
+                      "artifact",
+                      "cache-service",
+                      "checkout",
+                      "hidden"
+                    ],
+                    "fields": [],
+                    "name": "unknown_kind",
+                    "null": true,
+                    "when": null,
+                    "help": "Why zan does not know, or `null`. The words are those of `zan plan`."
+                  }
+                ],
+                "name": "cause",
+                "null": true,
+                "when": null,
+                "help": "What changed, or `null` if the module is up to date."
+              }
+            ]
+          },
+          "beside": []
+        }
+      ]
     },
     {
       "name": "watch",
@@ -1330,7 +4162,8 @@
           "env": null,
           "help": "The time to wait after the last change before a new round, in milliseconds. The default is 50"
         }
-      ]
+      ],
+      "answers": []
     },
     {
       "name": "run",
@@ -1380,17 +4213,21 @@
           "required": false,
           "choices": [
             {
+              "name": "auto",
+              "help": "zan builds the modules itself when it can. If not, Lake builds them. This is a preview"
+            },
+            {
               "name": "lake",
               "help": "Lake builds the modules"
             },
             {
               "name": "native",
-              "help": "zan builds the modules itself. This is a preview for Linux and macOS"
+              "help": "The same as `auto`, but zan also says why Lake does a build, and looks at each module of a build that is up to date. This is a preview"
             }
           ],
           "default": null,
           "env": null,
-          "help": "What builds the modules. The default is `lake`. `native` is a preview: it writes the same files as Lake, and Lake still does the builds that it does not know. `ZAN_BUILD_ENGINE` does the same"
+          "help": "What builds the modules. The default is `lake`. With `auto`, a preview, zan builds them itself and writes the same files as Lake. Lake still does the builds that zan does not know. `ZAN_BUILD_ENGINE` does the same"
         },
         {
           "names": [
@@ -1402,7 +4239,59 @@
           "choices": [],
           "default": null,
           "env": null,
-          "help": "After a build with `--engine native`, ask Lake if it would build something again, and fail if it would"
+          "help": "After a build with `--engine auto` or `--engine native`, ask Lake if it would build something again, and fail if it would"
+        }
+      ],
+      "answers": [
+        {
+          "with": "a build that failed. If it works, stdout is the output of the program",
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [
+                  "zan",
+                  "lake"
+                ],
+                "fields": [],
+                "name": "builder",
+                "null": false,
+                "when": null,
+                "help": "Who did the build."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "built",
+                "null": true,
+                "when": null,
+                "help": "The modules that zan built, or `null` if Lake did the build."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "up_to_date",
+                "null": true,
+                "when": null,
+                "help": "The modules that needed no work, or `null` if Lake did the build."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "failed",
+                "null": true,
+                "when": null,
+                "help": "The modules with an error, or `null` if Lake did the build."
+              }
+            ]
+          },
+          "beside": []
         }
       ]
     },
@@ -1453,6 +4342,47 @@
           "env": null,
           "help": "Let Lake compile these dependencies that should come from the cache. With no value, all of them. This is the same as for `zan build`"
         }
+      ],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "list of objects",
+                "choices": [],
+                "fields": [
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "name",
+                    "null": true,
+                    "when": null,
+                    "help": "The driver, or `null` for the one that Lake runs."
+                  },
+                  {
+                    "type": "true or false",
+                    "choices": [],
+                    "fields": [],
+                    "name": "ok",
+                    "null": false,
+                    "when": null,
+                    "help": "The tests passed."
+                  }
+                ],
+                "name": "drivers",
+                "null": false,
+                "when": null,
+                "help": "The test drivers that ran."
+              }
+            ]
+          },
+          "beside": []
+        }
       ]
     },
     {
@@ -1490,7 +4420,8 @@
           "env": null,
           "help": "Let Lake compile these dependencies that should come from the cache. With no value, all of them. This is the same as for `zan build`"
         }
-      ]
+      ],
+      "answers": null
     },
     {
       "name": "lint",
@@ -1527,6 +4458,28 @@
           "env": null,
           "help": "Let Lake compile these dependencies that should come from the cache. With no value, all of them. This is the same as for `zan build`"
         }
+      ],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "list of texts",
+                "choices": [],
+                "fields": [],
+                "name": "lake",
+                "null": false,
+                "when": null,
+                "help": "The arguments of the `lake` that zan ran."
+              }
+            ]
+          },
+          "beside": []
+        }
       ]
     },
     {
@@ -1549,7 +4502,29 @@
           "help": "The toolchain names, for example `stable` or `v4.21.0`"
         }
       ],
-      "options": []
+      "options": [],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "list of texts",
+                "choices": [],
+                "fields": [],
+                "name": "paths",
+                "null": false,
+                "when": null,
+                "help": "The directories of the toolchains."
+              }
+            ]
+          },
+          "beside": []
+        }
+      ]
     },
     {
       "name": "toolchain list",
@@ -1558,7 +4533,106 @@
       "about": "List the installed and the available toolchains",
       "help": "List the installed and the available toolchains",
       "arguments": [],
-      "options": []
+      "options": [],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "list of objects",
+                "choices": [],
+                "fields": [
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "name",
+                    "null": false,
+                    "when": null,
+                    "help": "The name."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "path",
+                    "null": false,
+                    "when": null,
+                    "help": "The directory."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [
+                      "zan",
+                      "elan"
+                    ],
+                    "fields": [],
+                    "name": "source",
+                    "null": false,
+                    "when": null,
+                    "help": "The program that installed it."
+                  },
+                  {
+                    "type": "number",
+                    "choices": [],
+                    "fields": [],
+                    "name": "bytes",
+                    "null": false,
+                    "when": "zan measured it",
+                    "help": "The disk use."
+                  }
+                ],
+                "name": "toolchains",
+                "null": false,
+                "when": null,
+                "help": "The installed toolchains."
+              },
+              {
+                "type": "object",
+                "choices": [],
+                "fields": [
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "stable",
+                    "null": false,
+                    "when": "there is one",
+                    "help": "The newest stable release."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "beta",
+                    "null": false,
+                    "when": "there is one",
+                    "help": "The newest release candidate."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "nightly",
+                    "null": false,
+                    "when": "there is one",
+                    "help": "The newest nightly release."
+                  }
+                ],
+                "name": "available",
+                "null": false,
+                "when": null,
+                "help": "The newest release of each channel. It is empty if zan did not get the list of releases."
+              }
+            ]
+          },
+          "beside": []
+        }
+      ]
     },
     {
       "name": "toolchain uninstall",
@@ -1580,7 +4654,29 @@
           "help": "The toolchain names"
         }
       ],
-      "options": []
+      "options": [],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "list of texts",
+                "choices": [],
+                "fields": [],
+                "name": "removed",
+                "null": false,
+                "when": null,
+                "help": "The toolchains that are gone."
+              }
+            ]
+          },
+          "beside": []
+        }
+      ]
     },
     {
       "name": "toolchain pin",
@@ -1653,6 +4749,131 @@
           "env": null,
           "help": "Write a channel such as `stable` as it is. The project then uses a new release when the channel moves"
         }
+      ],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "name",
+                "null": false,
+                "when": null,
+                "help": "The name that zan wrote to `lean-toolchain`."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "resolved",
+                "null": false,
+                "when": null,
+                "help": "The release of this name."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "path",
+                "null": false,
+                "when": null,
+                "help": "The `lean-toolchain` file."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "old",
+                "null": true,
+                "when": null,
+                "help": "The name before, or `null` if there was no file."
+              },
+              {
+                "type": "true or false",
+                "choices": [],
+                "fields": [],
+                "name": "changed",
+                "null": false,
+                "when": null,
+                "help": "The file is new or different."
+              }
+            ]
+          },
+          "beside": []
+        },
+        {
+          "with": "`--override`",
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "path",
+                "null": false,
+                "when": null,
+                "help": "The directory with the override."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "name",
+                "null": false,
+                "when": null,
+                "help": "The name of the toolchain."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "resolved",
+                "null": false,
+                "when": null,
+                "help": "The release of this name."
+              }
+            ]
+          },
+          "beside": []
+        },
+        {
+          "with": "`--override --unset`",
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "path",
+                "null": false,
+                "when": null,
+                "help": "The directory."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "old",
+                "null": true,
+                "when": null,
+                "help": "The override that is gone, or `null` if there was none."
+              }
+            ]
+          },
+          "beside": []
+        }
       ]
     },
     {
@@ -1675,7 +4896,38 @@
           "help": "The toolchain name, or `none` to remove the default"
         }
       ],
-      "options": []
+      "options": [],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "name",
+                "null": true,
+                "when": null,
+                "help": "The new default, or `null` after `zan toolchain default none`."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "resolved",
+                "null": true,
+                "when": null,
+                "help": "The release of this name, or `null`."
+              }
+            ]
+          },
+          "beside": []
+        }
+      ]
     },
     {
       "name": "toolchain which",
@@ -1697,7 +4949,47 @@
           "help": "The program name, for example `lean`"
         }
       ],
-      "options": []
+      "options": [],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "name",
+                "null": false,
+                "when": null,
+                "help": "The active toolchain."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "program",
+                "null": false,
+                "when": null,
+                "help": "The name of the program."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "path",
+                "null": false,
+                "when": null,
+                "help": "The file of the program."
+              }
+            ]
+          },
+          "beside": []
+        }
+      ]
     },
     {
       "name": "toolchain show",
@@ -1706,7 +4998,104 @@
       "about": "Show the active toolchain and the reason for it",
       "help": "Show the active toolchain and the reason for it",
       "arguments": [],
-      "options": []
+      "options": [],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "name",
+                "null": false,
+                "when": null,
+                "help": "The active toolchain."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "channel",
+                "null": true,
+                "when": null,
+                "help": "The channel that gave this release, such as `stable`, or `null`."
+              },
+              {
+                "type": "object",
+                "choices": [],
+                "fields": [
+                  {
+                    "type": "text",
+                    "choices": [
+                      "argument",
+                      "environment",
+                      "override",
+                      "toolchain-file",
+                      "leanpkg-file",
+                      "in-toolchain-dir",
+                      "default"
+                    ],
+                    "fields": [],
+                    "name": "kind",
+                    "null": false,
+                    "when": null,
+                    "help": "What names the toolchain."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "path",
+                    "null": true,
+                    "when": null,
+                    "help": "The file or directory, or `null`."
+                  }
+                ],
+                "name": "reason",
+                "null": false,
+                "when": null,
+                "help": "Why this toolchain is active."
+              },
+              {
+                "type": "true or false",
+                "choices": [],
+                "fields": [],
+                "name": "installed",
+                "null": false,
+                "when": null,
+                "help": "The toolchain is installed."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "path",
+                "null": true,
+                "when": null,
+                "help": "Its directory, or `null` if it is not installed."
+              },
+              {
+                "type": "text",
+                "choices": [
+                  "zan",
+                  "elan"
+                ],
+                "fields": [],
+                "name": "source",
+                "null": true,
+                "when": null,
+                "help": "The program that installed it, or `null`."
+              }
+            ]
+          },
+          "beside": []
+        }
+      ]
     },
     {
       "name": "cache get",
@@ -1804,6 +5193,214 @@
           "default": null,
           "env": null,
           "help": "Get only the Mathlib modules that the files of the project import, with their imports. This is for CI: after it, an import of a module that zan did not get makes `lake build` build that part of Mathlib from source. Run `zan cache get` to get all"
+        }
+      ],
+      "answers": [
+        {
+          "with": null,
+          "null": "the Mathlib of the project is in a shared directory",
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "backend",
+                "null": false,
+                "when": null,
+                "help": "The cache. It is `mathlib`."
+              },
+              {
+                "type": "true or false",
+                "choices": [],
+                "fields": [],
+                "name": "needed",
+                "null": false,
+                "when": null,
+                "help": "zan got only the modules that the project needs."
+              },
+              {
+                "type": "text",
+                "choices": [
+                  "fork",
+                  "toolchain"
+                ],
+                "fields": [],
+                "name": "leantar",
+                "null": false,
+                "when": null,
+                "help": "The `leantar` that unpacked the files: the one of zan, or the one of the toolchain."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "leantar_failures",
+                "null": false,
+                "when": null,
+                "help": "How often the `leantar` of the toolchain took over."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "closure",
+                "null": false,
+                "when": "`needed` is true",
+                "help": "A hash of the modules. It is the same for the same files."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "modules",
+                "null": false,
+                "when": null,
+                "help": "The modules."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "cached",
+                "null": false,
+                "when": null,
+                "help": "The files that were in the store before."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "downloaded",
+                "null": false,
+                "when": null,
+                "help": "The files that zan downloaded."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "bytes",
+                "null": false,
+                "when": null,
+                "help": "The size of the downloads."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "missing",
+                "null": false,
+                "when": null,
+                "help": "The files that the cache does not have."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "unpacked",
+                "null": false,
+                "when": null,
+                "help": "The files that zan unpacked."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "up_to_date",
+                "null": false,
+                "when": null,
+                "help": "The modules that were in place before."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "linked",
+                "null": false,
+                "when": null,
+                "help": "The modules that zan linked from the store."
+              }
+            ]
+          },
+          "beside": []
+        },
+        {
+          "with": "`--lake`",
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "list of objects",
+                "choices": [],
+                "fields": [
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "name",
+                    "null": false,
+                    "when": null,
+                    "help": "The name."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "rev",
+                    "null": false,
+                    "when": null,
+                    "help": "The commit."
+                  },
+                  {
+                    "type": "number",
+                    "choices": [],
+                    "fields": [],
+                    "name": "artifacts",
+                    "null": false,
+                    "when": null,
+                    "help": "The files of the build."
+                  },
+                  {
+                    "type": "number",
+                    "choices": [],
+                    "fields": [],
+                    "name": "present",
+                    "null": false,
+                    "when": null,
+                    "help": "The files that were there before."
+                  },
+                  {
+                    "type": "number",
+                    "choices": [],
+                    "fields": [],
+                    "name": "downloaded",
+                    "null": false,
+                    "when": null,
+                    "help": "The files that zan downloaded."
+                  },
+                  {
+                    "type": "number",
+                    "choices": [],
+                    "fields": [],
+                    "name": "bytes",
+                    "null": false,
+                    "when": null,
+                    "help": "The size of the downloads."
+                  }
+                ],
+                "name": "packages",
+                "null": false,
+                "when": null,
+                "help": "The packages."
+              }
+            ]
+          },
+          "beside": []
         }
       ]
     },
@@ -1924,6 +5521,79 @@
           "env": null,
           "help": "The most uploads at the same time"
         }
+      ],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "rev",
+                "null": false,
+                "when": null,
+                "help": "The commit."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "artifacts",
+                "null": false,
+                "when": null,
+                "help": "The files of the build."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "uploaded",
+                "null": false,
+                "when": null,
+                "help": "The files that zan uploaded."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "present",
+                "null": false,
+                "when": null,
+                "help": "The files that the cache had before."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "bytes",
+                "null": false,
+                "when": null,
+                "help": "The size of the uploads."
+              },
+              {
+                "type": "text",
+                "choices": [
+                  "uploaded",
+                  "replaced",
+                  "same",
+                  "different",
+                  "not-compared"
+                ],
+                "fields": [],
+                "name": "mappings",
+                "null": false,
+                "when": null,
+                "help": "What zan did with the list of the files. `different` means that the cache has another list, and zan did not replace it."
+              }
+            ]
+          },
+          "beside": []
+        }
       ]
     },
     {
@@ -1970,6 +5640,64 @@
           "default": null,
           "env": null,
           "help": "Copy each artifact again, also if it is in the staging directory"
+        }
+      ],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "dir",
+                "null": false,
+                "when": null,
+                "help": "The directory with the copies."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "artifacts",
+                "null": false,
+                "when": null,
+                "help": "The files of the build."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "copied",
+                "null": false,
+                "when": null,
+                "help": "The files that zan copied."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "kept",
+                "null": false,
+                "when": null,
+                "help": "The files that were there before."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "bytes",
+                "null": false,
+                "when": null,
+                "help": "The size of the copied files."
+              }
+            ]
+          },
+          "beside": []
         }
       ]
     },
@@ -2059,6 +5787,82 @@
           "default": null,
           "env": null,
           "help": "Replace the artifacts and the outputs files that are in the Lake cache"
+        }
+      ],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "package",
+                "null": false,
+                "when": null,
+                "help": "The name of the package."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "artifacts",
+                "null": false,
+                "when": null,
+                "help": "The files of the build."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "placed",
+                "null": false,
+                "when": null,
+                "help": "The files that zan copied to the cache."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "kept",
+                "null": false,
+                "when": null,
+                "help": "The files that were in the cache before."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "bytes",
+                "null": false,
+                "when": null,
+                "help": "The size of the copied files."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "outputs",
+                "null": false,
+                "when": null,
+                "help": "The records of builds that zan wrote."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "outputs_kept",
+                "null": false,
+                "when": null,
+                "help": "The records of builds that were there before."
+              }
+            ]
+          },
+          "beside": []
         }
       ]
     },
@@ -2179,6 +5983,79 @@
           "env": null,
           "help": "The most uploads at the same time"
         }
+      ],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "rev",
+                "null": false,
+                "when": null,
+                "help": "The commit."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "artifacts",
+                "null": false,
+                "when": null,
+                "help": "The files of the build."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "uploaded",
+                "null": false,
+                "when": null,
+                "help": "The files that zan uploaded."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "present",
+                "null": false,
+                "when": null,
+                "help": "The files that the cache had before."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "bytes",
+                "null": false,
+                "when": null,
+                "help": "The size of the uploads."
+              },
+              {
+                "type": "text",
+                "choices": [
+                  "uploaded",
+                  "replaced",
+                  "same",
+                  "different",
+                  "not-compared"
+                ],
+                "fields": [],
+                "name": "mappings",
+                "null": false,
+                "when": null,
+                "help": "What zan did with the list of the files. `different` means that the cache has another list, and zan did not replace it."
+              }
+            ]
+          },
+          "beside": []
+        }
       ]
     },
     {
@@ -2188,7 +6065,56 @@
       "about": "Remove all cached data from the store",
       "help": "Remove all cached data from the store",
       "arguments": [],
-      "options": []
+      "options": [],
+      "answers": [
+        {
+          "with": null,
+          "null": "there is no store yet",
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "path",
+                "null": false,
+                "when": null,
+                "help": "The directory of the store."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "entries",
+                "null": false,
+                "when": null,
+                "help": "The files and directories that are gone."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "bytes",
+                "null": false,
+                "when": null,
+                "help": "Their size."
+              },
+              {
+                "type": "list of texts",
+                "choices": [],
+                "fields": [],
+                "name": "busy",
+                "null": false,
+                "when": null,
+                "help": "The paths that stay, because another process uses them."
+              }
+            ]
+          },
+          "beside": []
+        }
+      ]
     },
     {
       "name": "cache prune",
@@ -2222,6 +6148,154 @@
           "env": null,
           "help": "Show what zan would remove, and do not remove it"
         }
+      ],
+      "answers": [
+        {
+          "with": null,
+          "null": "there is no store yet",
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "objects",
+                "null": false,
+                "when": null,
+                "help": "The files of the store that are gone."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "tmp",
+                "null": false,
+                "when": null,
+                "help": "The old temporary files that are gone."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "compiled",
+                "null": false,
+                "when": null,
+                "help": "The compiled files that are gone, because no build used them for a long time."
+              },
+              {
+                "type": "list of texts",
+                "choices": [],
+                "fields": [],
+                "name": "buckets",
+                "null": false,
+                "when": null,
+                "help": "The parts of an older store that are gone."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "bytes",
+                "null": false,
+                "when": null,
+                "help": "The size of all that is gone."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "linked",
+                "null": false,
+                "when": null,
+                "help": "The files that stay, because a project shares them."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "young",
+                "null": false,
+                "when": null,
+                "help": "The files that stay, because they are new."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "young_bytes",
+                "null": false,
+                "when": null,
+                "help": "Their size."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "young_until_ms",
+                "null": true,
+                "when": null,
+                "help": "The time when the last of them is old, in milliseconds since 1970, or `null`."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "busy",
+                "null": false,
+                "when": null,
+                "help": "The temporary files that stay, because a process uses them."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "trees",
+                "null": false,
+                "when": null,
+                "help": "The file lists of the store that are gone."
+              },
+              {
+                "type": "true or false",
+                "choices": [],
+                "fields": [],
+                "name": "dry_run",
+                "null": false,
+                "when": null,
+                "help": "zan removed nothing, because of `--dry-run`."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "toolchains",
+                "null": false,
+                "when": null,
+                "help": "The toolchains that are gone, because of `--ci`."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "entries",
+                "null": false,
+                "when": null,
+                "help": "The downloads that are gone, because of `--ci`."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "entry_bytes",
+                "null": false,
+                "when": null,
+                "help": "Their size."
+              }
+            ]
+          },
+          "beside": []
+        }
       ]
     },
     {
@@ -2231,7 +6305,29 @@
       "about": "Write the path of the store",
       "help": "Write the path of the store",
       "arguments": [],
-      "options": []
+      "options": [],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "path",
+                "null": false,
+                "when": null,
+                "help": "The directory of the store."
+              }
+            ]
+          },
+          "beside": []
+        }
+      ]
     },
     {
       "name": "cache size",
@@ -2240,7 +6336,184 @@
       "about": "Show the disk use of the store and of each bucket",
       "help": "Show the disk use of the store and of each bucket",
       "arguments": [],
-      "options": []
+      "options": [],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "path",
+                "null": false,
+                "when": null,
+                "help": "The directory of the store."
+              },
+              {
+                "type": "true or false",
+                "choices": [],
+                "fields": [],
+                "name": "exists",
+                "null": false,
+                "when": null,
+                "help": "The store is there."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "bytes",
+                "null": false,
+                "when": null,
+                "help": "The disk use of the store."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "shared",
+                "null": false,
+                "when": null,
+                "help": "The part that projects share."
+              },
+              {
+                "type": "list of objects",
+                "choices": [],
+                "fields": [
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "name",
+                    "null": false,
+                    "when": null,
+                    "help": "The name of the directory."
+                  },
+                  {
+                    "type": "number",
+                    "choices": [],
+                    "fields": [],
+                    "name": "bytes",
+                    "null": false,
+                    "when": null,
+                    "help": "The disk use."
+                  },
+                  {
+                    "type": "number",
+                    "choices": [],
+                    "fields": [],
+                    "name": "shared",
+                    "null": false,
+                    "when": null,
+                    "help": "The part that projects share."
+                  },
+                  {
+                    "type": "number",
+                    "choices": [],
+                    "fields": [],
+                    "name": "files",
+                    "null": false,
+                    "when": null,
+                    "help": "The files."
+                  },
+                  {
+                    "type": "number",
+                    "choices": [],
+                    "fields": [],
+                    "name": "dirs",
+                    "null": false,
+                    "when": null,
+                    "help": "The entries that are directories."
+                  }
+                ],
+                "name": "buckets",
+                "null": false,
+                "when": null,
+                "help": "The parts of the store."
+              },
+              {
+                "type": "list of objects",
+                "choices": [],
+                "fields": [
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "path",
+                    "null": false,
+                    "when": null,
+                    "help": "The directory of the project."
+                  },
+                  {
+                    "type": "true or false",
+                    "choices": [],
+                    "fields": [],
+                    "name": "exists",
+                    "null": false,
+                    "when": null,
+                    "help": "The directory is there."
+                  },
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "toolchain",
+                    "null": false,
+                    "when": null,
+                    "help": "The toolchain of the last use."
+                  },
+                  {
+                    "type": "number",
+                    "choices": [],
+                    "fields": [],
+                    "name": "own_bytes",
+                    "null": false,
+                    "when": null,
+                    "help": "The disk use of the project alone."
+                  },
+                  {
+                    "type": "number",
+                    "choices": [],
+                    "fields": [],
+                    "name": "shared_bytes",
+                    "null": false,
+                    "when": null,
+                    "help": "The part that it shares with the store."
+                  },
+                  {
+                    "type": "number",
+                    "choices": [],
+                    "fields": [],
+                    "name": "archives",
+                    "null": false,
+                    "when": null,
+                    "help": "The Mathlib files in the store for this project."
+                  },
+                  {
+                    "type": "number",
+                    "choices": [],
+                    "fields": [],
+                    "name": "archive_bytes",
+                    "null": false,
+                    "when": null,
+                    "help": "Their size."
+                  }
+                ],
+                "name": "projects",
+                "null": false,
+                "when": null,
+                "help": "The projects that used zan."
+              }
+            ]
+          },
+          "beside": []
+        }
+      ]
     },
     {
       "name": "cache verify",
@@ -2249,7 +6522,47 @@
       "about": "Hash the Mathlib build trees in the store again, and mark a damaged tree to build again",
       "help": "Hash the Mathlib build trees in the store again, and mark a damaged tree to build again",
       "arguments": [],
-      "options": []
+      "options": [],
+      "answers": [
+        {
+          "with": null,
+          "null": "there is no store yet",
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "trees",
+                "null": false,
+                "when": null,
+                "help": "The Mathlib builds that zan checked."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "modules",
+                "null": false,
+                "when": null,
+                "help": "Their modules."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "damaged",
+                "null": false,
+                "when": null,
+                "help": "The builds with a changed file."
+              }
+            ]
+          },
+          "beside": []
+        }
+      ]
     },
     {
       "name": "gc",
@@ -2284,6 +6597,379 @@
           "default": null,
           "env": null,
           "help": "Keep a toolchain that zan used in the last N days, and the projects in the record of zan that somebody used in this time. The default is 30"
+        }
+      ],
+      "answers": [
+        {
+          "with": null,
+          "null": "there is no store yet",
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "objects",
+                "null": false,
+                "when": null,
+                "help": "The files of the store that are gone."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "tmp",
+                "null": false,
+                "when": null,
+                "help": "The old temporary files that are gone."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "compiled",
+                "null": false,
+                "when": null,
+                "help": "The compiled files that are gone, because no build used them for a long time."
+              },
+              {
+                "type": "list of texts",
+                "choices": [],
+                "fields": [],
+                "name": "buckets",
+                "null": false,
+                "when": null,
+                "help": "The parts of an older store that are gone."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "bytes",
+                "null": false,
+                "when": null,
+                "help": "The size of all that is gone."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "linked",
+                "null": false,
+                "when": null,
+                "help": "The files that stay, because a project shares them."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "young",
+                "null": false,
+                "when": null,
+                "help": "The files that stay, because they are new."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "young_bytes",
+                "null": false,
+                "when": null,
+                "help": "Their size."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "young_until_ms",
+                "null": true,
+                "when": null,
+                "help": "The time when the last of them is old, in milliseconds since 1970, or `null`."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "busy",
+                "null": false,
+                "when": null,
+                "help": "The temporary files that stay, because a process uses them."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "object_trees",
+                "null": false,
+                "when": null,
+                "help": "The file lists of the store that are gone."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "toolchains",
+                "null": false,
+                "when": null,
+                "help": "The toolchains that are gone."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "toolchain_bytes",
+                "null": false,
+                "when": "`--dry-run`",
+                "help": "Their size."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "archives",
+                "null": false,
+                "when": null,
+                "help": "The Mathlib files that are gone."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "archive_bytes",
+                "null": false,
+                "when": null,
+                "help": "Their size."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "archives_kept_unknown",
+                "null": false,
+                "when": null,
+                "help": "The Mathlib files that stay, because zan does not know who uses them."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "archives_kept_unknown_bytes",
+                "null": false,
+                "when": null,
+                "help": "Their size."
+              },
+              {
+                "type": "true or false",
+                "choices": [],
+                "fields": [],
+                "name": "archives_busy",
+                "null": false,
+                "when": null,
+                "help": "All Mathlib files stay, because a download runs."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "trees",
+                "null": false,
+                "when": null,
+                "help": "The Mathlib builds that are gone."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "tree_bytes",
+                "null": false,
+                "when": null,
+                "help": "Their size."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "trees_kept_unused",
+                "null": false,
+                "when": null,
+                "help": "The Mathlib builds that no project uses, but that are not old."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "trees_kept_unused_bytes",
+                "null": false,
+                "when": null,
+                "help": "Their size."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "trees_busy",
+                "null": false,
+                "when": null,
+                "help": "The Mathlib builds that stay, because a process uses them."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "packs",
+                "null": false,
+                "when": null,
+                "help": "The Git downloads that are gone."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "pack_bytes",
+                "null": false,
+                "when": null,
+                "help": "Their size."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "package_trees",
+                "null": false,
+                "when": null,
+                "help": "The package sources that are gone."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "package_tree_bytes",
+                "null": false,
+                "when": null,
+                "help": "Their size."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "hash_lists",
+                "null": false,
+                "when": null,
+                "help": "The lists of hashes that are gone."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "hash_list_bytes",
+                "null": false,
+                "when": null,
+                "help": "Their size."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "toolchain_files",
+                "null": false,
+                "when": null,
+                "help": "The records of old toolchains that are gone."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "toolchain_file_bytes",
+                "null": false,
+                "when": null,
+                "help": "Their size."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "tools",
+                "null": false,
+                "when": null,
+                "help": "The built tools that are gone."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "tool_bytes",
+                "null": false,
+                "when": null,
+                "help": "Their size."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "tools_kept_unused",
+                "null": false,
+                "when": null,
+                "help": "The tools that no project uses, but that are not old."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "tools_kept_unused_bytes",
+                "null": false,
+                "when": null,
+                "help": "Their size."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "tools_busy",
+                "null": false,
+                "when": null,
+                "help": "The tools that stay, because a process uses them."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "lake_bytes",
+                "null": false,
+                "when": null,
+                "help": "The size of the artifact cache of Lake. zan removes nothing there."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "lake_old_bytes",
+                "null": false,
+                "when": null,
+                "help": "The part of it that is old."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "projects",
+                "null": false,
+                "when": null,
+                "help": "The projects that used zan."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "projects_missing",
+                "null": false,
+                "when": null,
+                "help": "The projects whose directory is gone."
+              }
+            ]
+          },
+          "beside": []
         }
       ]
     },
@@ -2347,7 +7033,8 @@
           "env": null,
           "help": "Answer yes to the question before the first build. zan keeps the answer for this commit of this repository, until `zan cache clean`"
         }
-      ]
+      ],
+      "answers": null
     },
     {
       "name": "pool",
@@ -2456,7 +7143,8 @@
           "env": null,
           "help": "Take requests from a socket instead of stdin: `unix:PATH` or `tcp:127.0.0.1:PORT`. Each connection has its own environments"
         }
-      ]
+      ],
+      "answers": null
     },
     {
       "name": "self update",
@@ -2492,6 +7180,91 @@
           "env": null,
           "help": "Show what zan would do, and do not do it"
         }
+      ],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "from",
+                "null": false,
+                "when": null,
+                "help": "The version before."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "to",
+                "null": false,
+                "when": null,
+                "help": "The version after."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "binary",
+                "null": false,
+                "when": null,
+                "help": "The file of zan."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "relinked",
+                "null": false,
+                "when": null,
+                "help": "The names, such as `lean` and `lake`, that now start the new zan."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "asset",
+                "null": false,
+                "when": null,
+                "help": "The archive that zan downloads."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "sha256",
+                "null": false,
+                "when": null,
+                "help": "The SHA-256 of the archive."
+              },
+              {
+                "type": "true or false",
+                "choices": [],
+                "fields": [],
+                "name": "dry_run",
+                "null": false,
+                "when": null,
+                "help": "zan changed nothing, because of `--dry-run`."
+              },
+              {
+                "type": "true or false",
+                "choices": [],
+                "fields": [],
+                "name": "changed",
+                "null": false,
+                "when": null,
+                "help": "zan is another version now."
+              }
+            ]
+          },
+          "beside": []
+        }
       ]
     },
     {
@@ -2513,6 +7286,137 @@
           "default": null,
           "env": null,
           "help": "Also put zan at the names in the `bin` directory of elan, so that VS Code runs zan. `zan elan restore` undoes it"
+        }
+      ],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "dir",
+                "null": false,
+                "when": null,
+                "help": "The directory of the names."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "manager",
+                "null": true,
+                "when": null,
+                "help": "The package manager that installed zan, or `null`."
+              },
+              {
+                "type": "list of texts",
+                "choices": [],
+                "fields": [],
+                "name": "made",
+                "null": false,
+                "when": null,
+                "help": "The new names, such as `lean` and `lake`."
+              },
+              {
+                "type": "list of texts",
+                "choices": [],
+                "fields": [],
+                "name": "relinked",
+                "null": false,
+                "when": null,
+                "help": "The names that started another zan."
+              },
+              {
+                "type": "list of texts",
+                "choices": [],
+                "fields": [],
+                "name": "unchanged",
+                "null": false,
+                "when": null,
+                "help": "The names that were right before."
+              },
+              {
+                "type": "list of texts",
+                "choices": [],
+                "fields": [],
+                "name": "kept",
+                "null": false,
+                "when": null,
+                "help": "The names that zan did not touch, because they are not from zan."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "elan",
+                "null": true,
+                "when": null,
+                "help": "The directory of elan, or `null`."
+              },
+              {
+                "type": "true or false",
+                "choices": [],
+                "fields": [],
+                "name": "changed",
+                "null": false,
+                "when": null,
+                "help": "A name is new or different."
+              },
+              {
+                "type": "list of objects",
+                "choices": [],
+                "fields": [
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "dir",
+                    "null": false,
+                    "when": null,
+                    "help": "The directory."
+                  },
+                  {
+                    "type": "list of texts",
+                    "choices": [],
+                    "fields": [],
+                    "name": "replaced",
+                    "null": false,
+                    "when": null,
+                    "help": "The programs of elan that zan put away."
+                  },
+                  {
+                    "type": "list of texts",
+                    "choices": [],
+                    "fields": [],
+                    "name": "linked",
+                    "null": false,
+                    "when": null,
+                    "help": "The new names."
+                  },
+                  {
+                    "type": "list of texts",
+                    "choices": [],
+                    "fields": [],
+                    "name": "unchanged",
+                    "null": false,
+                    "when": null,
+                    "help": "The names that started zan before."
+                  }
+                ],
+                "name": "taken_over",
+                "null": false,
+                "when": null,
+                "help": "The directories of elan whose names start zan now, because of `--as-elan`."
+              }
+            ]
+          },
+          "beside": []
         }
       ]
     },
@@ -2549,6 +7453,100 @@
           "env": null,
           "help": "Do not ask before `--purge` removes files"
         }
+      ],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "version",
+                "null": false,
+                "when": null,
+                "help": "The version that is gone."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "manager",
+                "null": true,
+                "when": null,
+                "help": "The package manager that installed zan, or `null`."
+              },
+              {
+                "type": "true or false",
+                "choices": [],
+                "fields": [],
+                "name": "binary_removed",
+                "null": false,
+                "when": null,
+                "help": "zan removed its own program."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "files",
+                "null": false,
+                "when": null,
+                "help": "The files that are gone."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "path_edits",
+                "null": false,
+                "when": null,
+                "help": "The shell files where zan took its line out."
+              },
+              {
+                "type": "list of texts",
+                "choices": [],
+                "fields": [],
+                "name": "elan_restored",
+                "null": false,
+                "when": null,
+                "help": "The directories where elan has its names again."
+              },
+              {
+                "type": "list of texts",
+                "choices": [],
+                "fields": [],
+                "name": "purged",
+                "null": false,
+                "when": null,
+                "help": "The directories that are gone, because of `--purge`."
+              },
+              {
+                "type": "number",
+                "choices": [],
+                "fields": [],
+                "name": "bytes",
+                "null": false,
+                "when": null,
+                "help": "The size of all that is gone."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "next",
+                "null": true,
+                "when": null,
+                "help": "What you have to do now, or `null`."
+              }
+            ]
+          },
+          "beside": []
+        }
       ]
     },
     {
@@ -2558,7 +7556,84 @@
       "about": "Undo `zan self install --as-elan`: put each file of elan back",
       "help": "Undo `zan self install --as-elan`: put each file of elan back",
       "arguments": [],
-      "options": []
+      "options": [],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "object",
+            "choices": [],
+            "fields": [
+              {
+                "type": "true or false",
+                "choices": [],
+                "fields": [],
+                "name": "changed",
+                "null": false,
+                "when": null,
+                "help": "zan gave a name back."
+              },
+              {
+                "type": "list of objects",
+                "choices": [],
+                "fields": [
+                  {
+                    "type": "text",
+                    "choices": [],
+                    "fields": [],
+                    "name": "dir",
+                    "null": false,
+                    "when": null,
+                    "help": "The directory."
+                  },
+                  {
+                    "type": "list of texts",
+                    "choices": [],
+                    "fields": [],
+                    "name": "restored",
+                    "null": false,
+                    "when": null,
+                    "help": "The programs of elan that are back."
+                  },
+                  {
+                    "type": "list of texts",
+                    "choices": [],
+                    "fields": [],
+                    "name": "removed",
+                    "null": false,
+                    "when": null,
+                    "help": "The names of zan that are gone."
+                  },
+                  {
+                    "type": "list of texts",
+                    "choices": [],
+                    "fields": [],
+                    "name": "kept",
+                    "null": false,
+                    "when": null,
+                    "help": "The names that another program changed, so zan did not touch them."
+                  },
+                  {
+                    "type": "list of texts",
+                    "choices": [],
+                    "fields": [],
+                    "name": "lost",
+                    "null": false,
+                    "when": null,
+                    "help": "The programs of elan that zan did not find."
+                  }
+                ],
+                "name": "dirs",
+                "null": false,
+                "when": null,
+                "help": "The directories of elan."
+              }
+            ]
+          },
+          "beside": []
+        }
+      ]
     },
     {
       "name": "doctor",
@@ -2603,6 +7678,146 @@
           "default": null,
           "env": null,
           "help": "Write a block with no private data for a bug report"
+        }
+      ],
+      "answers": [
+        {
+          "with": null,
+          "null": null,
+          "data": {
+            "type": "list of objects",
+            "choices": [],
+            "fields": [
+              {
+                "type": "text",
+                "choices": [
+                  "install",
+                  "path",
+                  "elan",
+                  "toolchains",
+                  "store",
+                  "link-mode",
+                  "project",
+                  "system",
+                  "network",
+                  "windows",
+                  "editor",
+                  "completions"
+                ],
+                "fields": [],
+                "name": "area",
+                "null": false,
+                "when": null,
+                "help": "What the check is about."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "check",
+                "null": false,
+                "when": null,
+                "help": "The name of the check."
+              },
+              {
+                "type": "text",
+                "choices": [
+                  "ok",
+                  "warn",
+                  "fail"
+                ],
+                "fields": [],
+                "name": "status",
+                "null": false,
+                "when": null,
+                "help": "The result."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "detail",
+                "null": false,
+                "when": null,
+                "help": "What zan found."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "fix",
+                "null": true,
+                "when": null,
+                "help": "What you can do, or `null`."
+              },
+              {
+                "type": "text",
+                "choices": [],
+                "fields": [],
+                "name": "code",
+                "null": true,
+                "when": null,
+                "help": "The error code, or `null`."
+              },
+              {
+                "type": "true or false",
+                "choices": [],
+                "fields": [],
+                "name": "long_paths_enabled",
+                "null": true,
+                "when": "the check is about long paths on Windows",
+                "help": "Windows allows long paths, or `null` if zan did not find the setting."
+              }
+            ]
+          },
+          "beside": [
+            {
+              "type": "object",
+              "choices": [],
+              "fields": [
+                {
+                  "type": "number",
+                  "choices": [],
+                  "fields": [],
+                  "name": "problems",
+                  "null": false,
+                  "when": null,
+                  "help": "The checks with `fail`."
+                },
+                {
+                  "type": "number",
+                  "choices": [],
+                  "fields": [],
+                  "name": "warnings",
+                  "null": false,
+                  "when": null,
+                  "help": "The checks with `warn`."
+                },
+                {
+                  "type": "true or false",
+                  "choices": [],
+                  "fields": [],
+                  "name": "network",
+                  "null": false,
+                  "when": null,
+                  "help": "zan made the network checks."
+                }
+              ],
+              "name": "summary",
+              "null": false,
+              "when": null,
+              "help": "The counts."
+            },
+            {
+              "type": "text",
+              "choices": [],
+              "fields": [],
+              "name": "report",
+              "null": false,
+              "when": "`--report`",
+              "help": "The report as Markdown, to paste into an issue."
+            }
+          ]
         }
       ]
     },
@@ -2651,7 +7866,8 @@
           "help": "The shell"
         }
       ],
-      "options": []
+      "options": [],
+      "answers": null
     },
     {
       "name": "help",
@@ -2673,7 +7889,8 @@
           "help": "A command (for example `cache get`), an error code (for example `Z0201`) or a topic"
         }
       ],
-      "options": []
+      "options": [],
+      "answers": null
     }
   ],
   "variables": [
@@ -2687,7 +7904,7 @@
       "name": "ZAN_BUILD_ENGINE",
       "value": "ENGINE",
       "option": "--engine",
-      "help": "What builds the modules: `lake`, or the preview `native`"
+      "help": "What builds the modules: `lake`, or the previews `auto` and `native`"
     },
     {
       "name": "ZAN_BUILD_GATE",

@@ -1,0 +1,4847 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://zan.tamnd.com/schemas/json-events-v1.json",
+ "title": "A line of the output of zan with --json",
+ "description": "New versions of zan can add lines, fields and values. The definition with the name of a command, for example `#/$defs/toolchain-list`, is the result line of that command.",
+ "type": "object",
+ "properties": {
+  "zan": {
+   "const": 1
+  },
+  "type": {
+   "type": "string"
+  },
+  "t": {
+   "type": "integer",
+   "minimum": 0
+  }
+ },
+ "required": [
+  "zan",
+  "type",
+  "t"
+ ],
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "result"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/$defs/result"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "error"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/$defs/error"
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "type": {
+      "const": "warning"
+     }
+    }
+   },
+   "then": {
+    "$ref": "#/$defs/warning"
+   }
+  }
+ ],
+ "$defs": {
+  "result": {
+   "description": "The last line of a command.",
+   "type": "object",
+   "properties": {
+    "zan": {
+     "const": 1
+    },
+    "type": {
+     "const": "result"
+    },
+    "t": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "ok": {
+     "type": "boolean"
+    },
+    "exit_code": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "elapsed_ms": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "data": {}
+   },
+   "required": [
+    "zan",
+    "type",
+    "t",
+    "ok",
+    "exit_code",
+    "elapsed_ms",
+    "data"
+   ]
+  },
+  "error": {
+   "description": "An error.",
+   "type": "object",
+   "properties": {
+    "zan": {
+     "const": 1
+    },
+    "type": {
+     "const": "error"
+    },
+    "t": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "message": {
+     "type": "string"
+    },
+    "code": {
+     "type": "string"
+    },
+    "details": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "causes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "hints": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "url": {
+     "type": "string"
+    },
+    "exit_code": {
+     "type": "integer",
+     "minimum": 0
+    }
+   },
+   "required": [
+    "zan",
+    "type",
+    "t",
+    "message",
+    "exit_code"
+   ]
+  },
+  "warning": {
+   "description": "A warning.",
+   "type": "object",
+   "properties": {
+    "zan": {
+     "const": 1
+    },
+    "type": {
+     "const": "warning"
+    },
+    "t": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "message": {
+     "type": "string"
+    },
+    "code": {
+     "type": "string"
+    },
+    "details": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "causes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "hints": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "url": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "zan",
+    "type",
+    "t",
+    "message"
+   ]
+  },
+  "new": {
+   "description": "The result line of `zan new`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "description": "The name of the project.",
+         "type": "string"
+        },
+        "path": {
+         "description": "The directory of the project.",
+         "type": "string"
+        },
+        "template": {
+         "description": "The template.",
+         "type": "string",
+         "examples": [
+          "std",
+          "exe",
+          "lib",
+          "math-lax",
+          "math"
+         ]
+        },
+        "config": {
+         "description": "The name of the lakefile.",
+         "type": "string"
+        },
+        "toolchain": {
+         "description": "The toolchain in `lean-toolchain`.",
+         "type": "string"
+        },
+        "installed": {
+         "description": "The toolchain is installed.",
+         "type": "boolean"
+        },
+        "files": {
+         "description": "The files that zan wrote, or `null` if Lake wrote them.",
+         "type": [
+          "array",
+          "null"
+         ],
+         "items": {
+          "type": "string"
+         }
+        }
+       },
+       "required": [
+        "name",
+        "path",
+        "template",
+        "config",
+        "toolchain",
+        "installed",
+        "files"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "init": {
+   "description": "The result line of `zan init`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "description": "The name of the project.",
+         "type": "string"
+        },
+        "path": {
+         "description": "The directory of the project.",
+         "type": "string"
+        },
+        "template": {
+         "description": "The template.",
+         "type": "string",
+         "examples": [
+          "std",
+          "exe",
+          "lib",
+          "math-lax",
+          "math"
+         ]
+        },
+        "config": {
+         "description": "The name of the lakefile.",
+         "type": "string"
+        },
+        "toolchain": {
+         "description": "The toolchain in `lean-toolchain`.",
+         "type": "string"
+        },
+        "installed": {
+         "description": "The toolchain is installed.",
+         "type": "boolean"
+        },
+        "files": {
+         "description": "The files that zan wrote, or `null` if Lake wrote them.",
+         "type": [
+          "array",
+          "null"
+         ],
+         "items": {
+          "type": "string"
+         }
+        }
+       },
+       "required": [
+        "name",
+        "path",
+        "template",
+        "config",
+        "toolchain",
+        "installed",
+        "files"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "add": {
+   "description": "The result line of `zan add`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "written": {
+         "description": "The files that zan wrote.",
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "changed": {
+         "description": "The number of packages that zan checked out or changed, or `null` if this failed.",
+         "type": [
+          "number",
+          "null"
+         ]
+        }
+       },
+       "required": [
+        "written",
+        "changed"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "remove": {
+   "description": "The result line of `zan remove`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "written": {
+         "description": "The files that zan wrote.",
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "changed": {
+         "description": "The number of packages that zan checked out or changed, or `null` if this failed.",
+         "type": [
+          "number",
+          "null"
+         ]
+        }
+       },
+       "required": [
+        "written",
+        "changed"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "update": {
+   "description": "The result line of `zan update`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "written": {
+         "description": "The files that zan wrote.",
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "changed": {
+         "description": "The number of packages that zan checked out or changed, or `null` if this failed.",
+         "type": [
+          "number",
+          "null"
+         ]
+        }
+       },
+       "required": [
+        "written",
+        "changed"
+       ]
+      }
+     },
+     "required": []
+    },
+    {
+     "description": "If Lake did the update",
+     "properties": {
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "description": "With `--dry-run`",
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "would_write": {
+         "description": "The files that zan would write.",
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "would_change": {
+         "description": "The packages that would change.",
+         "type": "number"
+        }
+       },
+       "required": [
+        "would_write",
+        "would_change"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "upgrade": {
+   "description": "The result line of `zan upgrade`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "package": {
+         "description": "The package that you upgrade.",
+         "type": "string"
+        },
+        "rev": {
+         "description": "Its new revision.",
+         "type": "string"
+        },
+        "toolchain": {
+         "description": "The toolchain before and after.",
+         "type": "object",
+         "properties": {
+          "old": {
+           "description": "The toolchain before.",
+           "type": "string"
+          },
+          "new": {
+           "description": "The toolchain after.",
+           "type": "string"
+          }
+         },
+         "required": [
+          "old",
+          "new"
+         ]
+        },
+        "requires": {
+         "description": "The changed `require`s of the lakefile.",
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "description": "The package.",
+            "type": "string"
+           },
+           "old": {
+            "description": "The revision before, or `null` if there was none.",
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "new": {
+            "description": "The new revision.",
+            "type": "string"
+           }
+          },
+          "required": [
+           "name",
+           "old",
+           "new"
+          ]
+         }
+        },
+        "packages": {
+         "description": "The changed packages.",
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "description": "The name.",
+            "type": "string"
+           },
+           "old": {
+            "description": "The commit or the directory before, or `null` if the package is new.",
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "new": {
+            "description": "The commit or the directory after, or `null` if the package is gone.",
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "why": {
+            "description": "Why it changed.",
+            "type": "string"
+           }
+          },
+          "required": [
+           "name",
+           "old",
+           "new",
+           "why"
+          ]
+         }
+        },
+        "build": {
+         "description": "The build that tests the upgrade.",
+         "type": "string",
+         "examples": [
+          "not-run",
+          "skipped",
+          "ok",
+          "failed"
+         ]
+        },
+        "applied": {
+         "description": "The project has the new versions.",
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "package",
+        "rev",
+        "toolchain",
+        "requires",
+        "packages",
+        "build",
+        "applied"
+       ]
+      }
+     },
+     "required": []
+    },
+    {
+     "description": "For a package that is at this revision already",
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "package": {
+         "description": "The package.",
+         "type": "string"
+        },
+        "rev": {
+         "description": "The revision that it asks for.",
+         "type": "string"
+        },
+        "applied": {
+         "description": "It is `false`: there was nothing to change.",
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "package",
+        "rev",
+        "applied"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "sync": {
+   "description": "The result line of `zan sync`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "packages": {
+         "description": "The Git packages in the manifest.",
+         "type": "number"
+        },
+        "checked_out": {
+         "description": "The packages that zan checked out.",
+         "type": "number"
+        },
+        "kept": {
+         "description": "The packages that stay as they are, because they have changes of yours.",
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "written": {
+         "description": "The files that zan wrote.",
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "mathlib_cache": {
+         "description": "zan got the build files of Mathlib.",
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "packages",
+        "checked_out",
+        "kept",
+        "written",
+        "mathlib_cache"
+       ]
+      }
+     },
+     "required": []
+    },
+    {
+     "description": "With `--check`",
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "missing": {
+         "description": "What is missing or wrong, as messages.",
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "toolchain": {
+         "description": "The toolchain is installed.",
+         "type": "boolean"
+        },
+        "commits": {
+         "description": "The Git packages in the manifest.",
+         "type": "number"
+        },
+        "archives": {
+         "description": "The Mathlib files that zan looked for, or `null` if it did not look.",
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "not_checked": {
+         "description": "The packages whose build zan did not check.",
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "hashes": {
+         "description": "The result of `--hashes`, or `null`.",
+         "type": [
+          "object",
+          "null"
+         ],
+         "properties": {
+          "clones": {
+           "description": "The packages whose source zan compared.",
+           "type": "number"
+          },
+          "modules": {
+           "description": "The modules whose build zan compared.",
+           "type": "number"
+          },
+          "modules_not_checked": {
+           "description": "The modules with no saved hashes.",
+           "type": "number"
+          },
+          "packages": {
+           "description": "The packages with a difference.",
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "name": {
+              "description": "The name.",
+              "type": "string"
+             },
+             "changed": {
+              "description": "The changed source files. Only there if zan compared the source.",
+              "type": "array",
+              "items": {
+               "type": "string"
+              }
+             },
+             "untracked": {
+              "description": "The files that are not in Git. Only there if zan compared the source.",
+              "type": "array",
+              "items": {
+               "type": "string"
+              }
+             },
+             "filters": {
+              "description": "The files that zan did not compare, because Git changes them at checkout. Only there if zan compared the source.",
+              "type": "array",
+              "items": {
+               "type": "string"
+              }
+             },
+             "build_files": {
+              "description": "The changed build files. Only there if zan compared the build.",
+              "type": "array",
+              "items": {
+               "type": "object",
+               "properties": {
+                "module": {
+                 "description": "The module.",
+                 "type": "string"
+                },
+                "path": {
+                 "description": "The file.",
+                 "type": "string"
+                },
+                "why": {
+                 "description": "What is wrong with it.",
+                 "type": "string"
+                }
+               },
+               "required": [
+                "module",
+                "path",
+                "why"
+               ]
+              }
+             }
+            },
+            "required": [
+             "name"
+            ]
+           }
+          }
+         },
+         "required": [
+          "clones",
+          "modules",
+          "modules_not_checked",
+          "packages"
+         ]
+        }
+       },
+       "required": [
+        "missing",
+        "toolchain",
+        "commits",
+        "archives",
+        "not_checked",
+        "hashes"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "lock": {
+   "description": "The result line of `zan lock`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "written": {
+         "description": "The files that zan wrote.",
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       },
+       "required": [
+        "written"
+       ]
+      }
+     },
+     "required": []
+    },
+    {
+     "description": "With `--check`",
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "differences": {
+         "description": "The differences between the lakefile and the manifest.",
+         "type": "number"
+        },
+        "not_checked": {
+         "description": "The packages that zan could not check, with the reason.",
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "ignored": {
+         "description": "The files that the check does not read.",
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       },
+       "required": [
+        "differences",
+        "not_checked",
+        "ignored"
+       ]
+      }
+     },
+     "required": []
+    },
+    {
+     "description": "With `--normalize`",
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "file": {
+         "description": "The manifest.",
+         "type": "string"
+        },
+        "changed": {
+         "description": "zan wrote the file again.",
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "file",
+        "changed"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "tree": {
+   "description": "The result line of `zan tree`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "root": {
+         "description": "The project.",
+         "type": "object",
+         "properties": {
+          "name": {
+           "description": "The name.",
+           "type": "string"
+          },
+          "toolchain": {
+           "description": "The `lean-toolchain`, or `null`.",
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "requires": {
+           "description": "The `require`s, or `null` if zan did not read them.",
+           "type": [
+            "array",
+            "null"
+           ],
+           "items": {
+            "type": "object",
+            "properties": {
+             "name": {
+              "description": "The package that it requires.",
+              "type": "string"
+             },
+             "file": {
+              "description": "The lakefile.",
+              "type": "string"
+             },
+             "line": {
+              "description": "The line, or `null`.",
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "rev": {
+              "description": "The revision, or `null`.",
+              "type": [
+               "string",
+               "null"
+              ]
+             }
+            },
+            "required": [
+             "name",
+             "file",
+             "line",
+             "rev"
+            ]
+           }
+          },
+          "not_read": {
+           "description": "Why zan did not read all `require`s, or `null`.",
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "name",
+          "toolchain",
+          "requires",
+          "not_read"
+         ]
+        },
+        "packages": {
+         "description": "The packages.",
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "description": "The name.",
+            "type": "string"
+           },
+           "rev": {
+            "description": "The commit. For a path package, the directory.",
+            "type": "string"
+           },
+           "input_rev": {
+            "description": "The revision in the `require`, or `null`.",
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "inherited": {
+            "description": "Another package requires it, not the project.",
+            "type": "boolean"
+           },
+           "toolchain": {
+            "description": "The `lean-toolchain`, or `null`.",
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "missing": {
+            "description": "The package is not on the disk.",
+            "type": "boolean"
+           },
+           "requires": {
+            "description": "The `require`s, or `null` if zan did not read them.",
+            "type": [
+             "array",
+             "null"
+            ],
+            "items": {
+             "type": "object",
+             "properties": {
+              "name": {
+               "description": "The package that it requires.",
+               "type": "string"
+              },
+              "file": {
+               "description": "The lakefile.",
+               "type": "string"
+              },
+              "line": {
+               "description": "The line, or `null`.",
+               "type": [
+                "number",
+                "null"
+               ]
+              },
+              "rev": {
+               "description": "The revision, or `null`.",
+               "type": [
+                "string",
+                "null"
+               ]
+              }
+             },
+             "required": [
+              "name",
+              "file",
+              "line",
+              "rev"
+             ]
+            }
+           },
+           "not_read": {
+            "description": "Why zan did not read all `require`s, or `null`.",
+            "type": [
+             "string",
+             "null"
+            ]
+           }
+          },
+          "required": [
+           "name",
+           "rev",
+           "input_rev",
+           "inherited",
+           "toolchain",
+           "missing",
+           "requires",
+           "not_read"
+          ]
+         }
+        },
+        "not_reached": {
+         "description": "The packages in the manifest that no `require` leads to.",
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       },
+       "required": [
+        "root",
+        "packages",
+        "not_reached"
+       ]
+      },
+      "summary": {
+       "description": "The counts.",
+       "type": "object",
+       "properties": {
+        "packages": {
+         "description": "The packages in the manifest.",
+         "type": "number"
+        },
+        "missing": {
+         "description": "The packages that are not on the disk.",
+         "type": "number"
+        }
+       },
+       "required": [
+        "packages",
+        "missing"
+       ]
+      }
+     },
+     "required": [
+      "summary"
+     ]
+    }
+   ]
+  },
+  "why": {
+   "description": "The result line of `zan why`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "package": {
+         "description": "The package.",
+         "type": "string"
+        },
+        "root": {
+         "description": "The package is the project itself.",
+         "type": "boolean"
+        },
+        "rev": {
+         "description": "The commit. For a path package, the directory. `null` for the project.",
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "input_rev": {
+         "description": "The revision in the `require`, or `null`.",
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "pinned_by": {
+         "description": "What decided the revision, or `null` if zan does not know it.",
+         "type": [
+          "object",
+          "null"
+         ],
+         "properties": {
+          "kind": {
+           "description": "The manifest of a package, or a `require`.",
+           "type": "string",
+           "examples": [
+            "manifest",
+            "require"
+           ]
+          },
+          "package": {
+           "description": "The package with this file.",
+           "type": "string"
+          },
+          "file": {
+           "description": "The file.",
+           "type": "string"
+          },
+          "line": {
+           "description": "The line, or `null`. Only there if `kind` is `require`.",
+           "type": [
+            "number",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "kind",
+          "package",
+          "file"
+         ]
+        },
+        "chains": {
+         "description": "The ways from the project to the package.",
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "steps": {
+            "description": "The `require`s, from the project on.",
+            "type": "array",
+            "items": {
+             "type": "object",
+             "properties": {
+              "package": {
+               "description": "The package with the `require`.",
+               "type": "string"
+              },
+              "file": {
+               "description": "Its lakefile.",
+               "type": "string"
+              },
+              "line": {
+               "description": "The line, or `null`.",
+               "type": [
+                "number",
+                "null"
+               ]
+              },
+              "rev": {
+               "description": "The revision in the `require`, or `null`.",
+               "type": [
+                "string",
+                "null"
+               ]
+              }
+             },
+             "required": [
+              "package",
+              "file",
+              "line",
+              "rev"
+             ]
+            }
+           },
+           "used": {
+            "description": "This way decided the revision, or `null` if zan does not know it.",
+            "type": [
+             "boolean",
+             "null"
+            ]
+           }
+          },
+          "required": [
+           "steps",
+           "used"
+          ]
+         }
+        },
+        "chains_total": {
+         "description": "The number of all ways.",
+         "type": "number"
+        },
+        "chains_cut": {
+         "description": "There are more ways than zan counted.",
+         "type": "boolean"
+        },
+        "not_read": {
+         "description": "The packages whose `require`s zan did not read.",
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "package": {
+            "description": "The name.",
+            "type": "string"
+           },
+           "why": {
+            "description": "The reason.",
+            "type": "string"
+           }
+          },
+          "required": [
+           "package",
+           "why"
+          ]
+         }
+        }
+       },
+       "required": [
+        "package",
+        "root",
+        "rev",
+        "input_rev",
+        "pinned_by",
+        "chains",
+        "chains_total",
+        "chains_cut",
+        "not_read"
+       ]
+      },
+      "summary": {
+       "description": "The counts.",
+       "type": "object",
+       "properties": {
+        "chains": {
+         "description": "The ways from the project to the package.",
+         "type": "number"
+        }
+       },
+       "required": [
+        "chains"
+       ]
+      }
+     },
+     "required": [
+      "summary"
+     ]
+    }
+   ]
+  },
+  "outdated": {
+   "description": "The result line of `zan outdated`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "toolchain": {
+         "description": "The toolchain of the project.",
+         "type": "string"
+        },
+        "packages": {
+         "description": "The packages.",
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "description": "The name.",
+            "type": "string"
+           },
+           "kind": {
+            "description": "A Git package or a directory.",
+            "type": "string",
+            "examples": [
+             "git",
+             "path"
+            ]
+           },
+           "inherited": {
+            "description": "Another package requires it, not the project.",
+            "type": "boolean"
+           },
+           "url": {
+            "description": "The Git repository. Only there if `kind` is `git`.",
+            "type": "string"
+           },
+           "parent": {
+            "description": "The package that decides the revision, or `null`. Only there if `kind` is `git`.",
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "current": {
+            "description": "The version now. Only there if `kind` is `git`.",
+            "type": "object",
+            "properties": {
+             "rev": {
+              "description": "The tag of the commit, or `null`.",
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "commit": {
+              "description": "The commit.",
+              "type": "string"
+             },
+             "input_rev": {
+              "description": "The revision in the `require`, or `null`.",
+              "type": [
+               "string",
+               "null"
+              ]
+             }
+            },
+            "required": [
+             "rev",
+             "commit",
+             "input_rev"
+            ]
+           },
+           "compatible": {
+            "description": "The newest version for the toolchain of the project, or `null`. Only there if `kind` is `git`.",
+            "type": [
+             "object",
+             "null"
+            ],
+            "properties": {
+             "rev": {
+              "description": "The tag, the branch or the commit.",
+              "type": "string"
+             },
+             "commit": {
+              "description": "The commit.",
+              "type": "string"
+             },
+             "tag": {
+              "description": "`rev` is a tag.",
+              "type": "boolean"
+             },
+             "rule": {
+              "description": "How zan found this version. `unchecked` means that zan did not see its toolchain.",
+              "type": "string",
+              "examples": [
+               "release-tag",
+               "reservoir",
+               "other-tag",
+               "branch-tip",
+               "same-minor",
+               "older",
+               "unchecked"
+              ]
+             },
+             "toolchain": {
+              "description": "Its `lean-toolchain`, or `null` if zan does not know it.",
+              "type": [
+               "string",
+               "null"
+              ]
+             }
+            },
+            "required": [
+             "rev",
+             "commit",
+             "tag",
+             "rule",
+             "toolchain"
+            ]
+           },
+           "latest": {
+            "description": "The newest version, or `null`. Only there if `kind` is `git`.",
+            "type": [
+             "object",
+             "null"
+            ],
+            "properties": {
+             "rev": {
+              "description": "The tag or the branch.",
+              "type": "string"
+             },
+             "commit": {
+              "description": "The commit.",
+              "type": "string"
+             },
+             "tag": {
+              "description": "`rev` is a tag.",
+              "type": "boolean"
+             },
+             "toolchain": {
+              "description": "Its `lean-toolchain`, or `null` if zan does not know it.",
+              "type": [
+               "string",
+               "null"
+              ]
+             }
+            },
+            "required": [
+             "rev",
+             "commit",
+             "tag",
+             "toolchain"
+            ]
+           },
+           "error": {
+            "description": "Why there is no answer, or `null`. Only there if `kind` is `git`.",
+            "type": [
+             "object",
+             "null"
+            ],
+            "properties": {
+             "code": {
+              "description": "The error code.",
+              "type": "string"
+             },
+             "message": {
+              "description": "The message.",
+              "type": "string"
+             }
+            },
+            "required": [
+             "code",
+             "message"
+            ]
+           }
+          },
+          "required": [
+           "name",
+           "kind",
+           "inherited"
+          ]
+         }
+        }
+       },
+       "required": [
+        "toolchain",
+        "packages"
+       ]
+      },
+      "summary": {
+       "description": "The counts.",
+       "type": "object",
+       "properties": {
+        "packages": {
+         "description": "The packages in the manifest.",
+         "type": "number"
+        },
+        "checked": {
+         "description": "The Git packages that zan checked.",
+         "type": "number"
+        },
+        "failed": {
+         "description": "The Git packages with an error.",
+         "type": "number"
+        },
+        "pack_bytes": {
+         "description": "The size of the Git downloads.",
+         "type": "number"
+        }
+       },
+       "required": [
+        "packages",
+        "checked",
+        "failed",
+        "pack_bytes"
+       ]
+      }
+     },
+     "required": [
+      "summary"
+     ]
+    }
+   ]
+  },
+  "vendor": {
+   "description": "The result line of `zan vendor`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "dir": {
+         "description": "The directory of the copies.",
+         "type": "string"
+        },
+        "packages": {
+         "description": "The Git packages in the manifest.",
+         "type": "number"
+        },
+        "copied": {
+         "description": "The new copies.",
+         "type": "number"
+        },
+        "removed": {
+         "description": "The old copies that are gone.",
+         "type": "number"
+        }
+       },
+       "required": [
+        "dir",
+        "packages",
+        "copied",
+        "removed"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "pack": {
+   "description": "The result line of `zan pack`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "file": {
+         "description": "The bundle.",
+         "type": "string"
+        },
+        "bytes": {
+         "description": "Its size.",
+         "type": "number"
+        },
+        "id": {
+         "description": "Its id. The same content gives the same id.",
+         "type": "string"
+        },
+        "toolchain": {
+         "description": "The toolchain in it.",
+         "type": "string"
+        },
+        "platforms": {
+         "description": "The platforms that it works on.",
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "not_in_bundle": {
+         "description": "The packages whose build is not in it.",
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "mathlib_check_ms": {
+         "description": "The time to check the Mathlib files, or `null` if there are none.",
+         "type": [
+          "number",
+          "null"
+         ]
+        }
+       },
+       "required": [
+        "file",
+        "bytes",
+        "id",
+        "toolchain",
+        "platforms",
+        "not_in_bundle",
+        "mathlib_check_ms"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "pack-import": {
+   "description": "The result line of `zan pack import`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "file": {
+         "description": "The bundle.",
+         "type": "string"
+        },
+        "id": {
+         "description": "Its id.",
+         "type": "string"
+        },
+        "toolchain": {
+         "description": "The toolchain in it.",
+         "type": "string"
+        },
+        "git_new": {
+         "description": "The commits that are new in the store.",
+         "type": "number"
+        },
+        "git_present": {
+         "description": "The commits that the store had before.",
+         "type": "number"
+        },
+        "mathlib_new": {
+         "description": "The Mathlib files that are new in the store.",
+         "type": "number"
+        },
+        "mathlib_present": {
+         "description": "The Mathlib files that the store had before.",
+         "type": "number"
+        },
+        "mathlib_kept": {
+         "description": "The Mathlib files that the store has with other content. zan kept its own.",
+         "type": "number"
+        }
+       },
+       "required": [
+        "file",
+        "id",
+        "toolchain",
+        "git_new",
+        "git_present",
+        "mathlib_new",
+        "mathlib_present",
+        "mathlib_kept"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "export-nix": {
+   "description": "The result line of `zan export nix`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "file": {
+         "description": "The Nix file.",
+         "type": "string"
+        },
+        "toolchain": {
+         "description": "The toolchain in it.",
+         "type": "string"
+        },
+        "packages": {
+         "description": "The packages in it.",
+         "type": "number"
+        },
+        "mathlib_files": {
+         "description": "The Mathlib files in it.",
+         "type": "number"
+        },
+        "current": {
+         "description": "The file was up to date before.",
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "file",
+        "toolchain",
+        "packages",
+        "mathlib_files",
+        "current"
+       ]
+      }
+     },
+     "required": []
+    },
+    {
+     "description": "If the build in `zan.nix` runs it",
+     "properties": {
+      "data": {
+       "type": "null"
+      }
+     }
+    }
+   ]
+  },
+  "publish": {
+   "description": "The result line of `zan publish`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "package": {
+         "description": "The name of the package.",
+         "type": "string"
+        },
+        "version": {
+         "description": "Its version.",
+         "type": "string"
+        },
+        "tag": {
+         "description": "The Git tag.",
+         "type": "string"
+        },
+        "commit": {
+         "description": "The commit of the tag.",
+         "type": "string"
+        },
+        "remote": {
+         "description": "The Git remote.",
+         "type": "string"
+        },
+        "dry_run": {
+         "description": "zan published nothing, because of `--dry-run`.",
+         "type": "boolean"
+        },
+        "pushed": {
+         "description": "The tag is on the remote.",
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "package",
+        "version",
+        "tag",
+        "commit",
+        "remote",
+        "dry_run",
+        "pushed"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "build": {
+   "description": "The result line of `zan build`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "builder": {
+         "description": "Who did the build.",
+         "type": "string",
+         "examples": [
+          "zan",
+          "lake"
+         ]
+        },
+        "built": {
+         "description": "The modules that zan built, or `null` if Lake did the build.",
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "up_to_date": {
+         "description": "The modules that needed no work, or `null` if Lake did the build.",
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "failed": {
+         "description": "The modules with an error, or `null` if Lake did the build.",
+         "type": [
+          "number",
+          "null"
+         ]
+        }
+       },
+       "required": [
+        "builder",
+        "built",
+        "up_to_date",
+        "failed"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "plan": {
+   "description": "The result line of `zan plan`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "tag": {
+         "description": "The Lean version.",
+         "type": "string"
+        },
+        "githash": {
+         "description": "The commit of Lean.",
+         "type": "string"
+        },
+        "exact": {
+         "description": "zan knows for each module what Lake does.",
+         "type": "boolean"
+        },
+        "why_not_exact": {
+         "description": "Why `exact` is false, or `null`.",
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "counts": {
+         "description": "The length of each list.",
+         "type": "object",
+         "properties": {
+          "builds": {
+           "description": "The modules in `builds`.",
+           "type": "number"
+          },
+          "restores": {
+           "description": "The modules in `restores`.",
+           "type": "number"
+          },
+          "may_build": {
+           "description": "The modules in `may_build`.",
+           "type": "number"
+          },
+          "mismatch": {
+           "description": "The modules in `mismatch`.",
+           "type": "number"
+          },
+          "unknown": {
+           "description": "The modules in `unknown`.",
+           "type": "number"
+          },
+          "up_to_date": {
+           "description": "The modules in `up_to_date`.",
+           "type": "number"
+          },
+          "objects": {
+           "description": "The files in `objects`.",
+           "type": "number"
+          },
+          "links": {
+           "description": "The files in `links`.",
+           "type": "number"
+          }
+         },
+         "required": [
+          "builds",
+          "restores",
+          "may_build",
+          "mismatch",
+          "unknown",
+          "up_to_date",
+          "objects",
+          "links"
+         ]
+        },
+        "builds": {
+         "description": "The modules that Lake builds.",
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "module": {
+            "description": "The module.",
+            "type": "string"
+           },
+           "package": {
+            "description": "Its package, or `null`.",
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "reason": {
+            "description": "The reason.",
+            "type": "string"
+           },
+           "kind": {
+            "description": "The kind of the reason. Only there if it is in `unknown`.",
+            "type": "string",
+            "examples": [
+             "untested-lake",
+             "custom-target",
+             "native-libs",
+             "postpone-compile",
+             "platform-target",
+             "not-utf8",
+             "imports-itself",
+             "missing-artifact",
+             "import",
+             "ambiguous",
+             "missing-source",
+             "header",
+             "cycle",
+             "trace",
+             "config",
+             "artifact",
+             "cache-service",
+             "checkout",
+             "hidden"
+            ]
+           },
+           "job": {
+            "description": "The word that Lake prints for this job. Only there if it is in `restores`.",
+            "type": "string",
+            "examples": [
+             "replayed",
+             "reused",
+             "unpacked"
+            ]
+           }
+          },
+          "required": [
+           "module",
+           "package",
+           "reason"
+          ]
+         }
+        },
+        "restores": {
+         "description": "The modules that Lake restores.",
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "module": {
+            "description": "The module.",
+            "type": "string"
+           },
+           "package": {
+            "description": "Its package, or `null`.",
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "reason": {
+            "description": "The reason.",
+            "type": "string"
+           },
+           "kind": {
+            "description": "The kind of the reason. Only there if it is in `unknown`.",
+            "type": "string",
+            "examples": [
+             "untested-lake",
+             "custom-target",
+             "native-libs",
+             "postpone-compile",
+             "platform-target",
+             "not-utf8",
+             "imports-itself",
+             "missing-artifact",
+             "import",
+             "ambiguous",
+             "missing-source",
+             "header",
+             "cycle",
+             "trace",
+             "config",
+             "artifact",
+             "cache-service",
+             "checkout",
+             "hidden"
+            ]
+           },
+           "job": {
+            "description": "The word that Lake prints for this job. Only there if it is in `restores`.",
+            "type": "string",
+            "examples": [
+             "replayed",
+             "reused",
+             "unpacked"
+            ]
+           }
+          },
+          "required": [
+           "module",
+           "package",
+           "reason"
+          ]
+         }
+        },
+        "may_build": {
+         "description": "The modules that Lake builds only if the build of an import changes.",
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "module": {
+            "description": "The module.",
+            "type": "string"
+           },
+           "package": {
+            "description": "Its package, or `null`.",
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "reason": {
+            "description": "The reason.",
+            "type": "string"
+           },
+           "kind": {
+            "description": "The kind of the reason. Only there if it is in `unknown`.",
+            "type": "string",
+            "examples": [
+             "untested-lake",
+             "custom-target",
+             "native-libs",
+             "postpone-compile",
+             "platform-target",
+             "not-utf8",
+             "imports-itself",
+             "missing-artifact",
+             "import",
+             "ambiguous",
+             "missing-source",
+             "header",
+             "cycle",
+             "trace",
+             "config",
+             "artifact",
+             "cache-service",
+             "checkout",
+             "hidden"
+            ]
+           },
+           "job": {
+            "description": "The word that Lake prints for this job. Only there if it is in `restores`.",
+            "type": "string",
+            "examples": [
+             "replayed",
+             "reused",
+             "unpacked"
+            ]
+           }
+          },
+          "required": [
+           "module",
+           "package",
+           "reason"
+          ]
+         }
+        },
+        "mismatch": {
+         "description": "The modules with a custom target whose hash is not the saved one.",
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "module": {
+            "description": "The module.",
+            "type": "string"
+           },
+           "package": {
+            "description": "Its package, or `null`.",
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "reason": {
+            "description": "The reason.",
+            "type": "string"
+           },
+           "kind": {
+            "description": "The kind of the reason. Only there if it is in `unknown`.",
+            "type": "string",
+            "examples": [
+             "untested-lake",
+             "custom-target",
+             "native-libs",
+             "postpone-compile",
+             "platform-target",
+             "not-utf8",
+             "imports-itself",
+             "missing-artifact",
+             "import",
+             "ambiguous",
+             "missing-source",
+             "header",
+             "cycle",
+             "trace",
+             "config",
+             "artifact",
+             "cache-service",
+             "checkout",
+             "hidden"
+            ]
+           },
+           "job": {
+            "description": "The word that Lake prints for this job. Only there if it is in `restores`.",
+            "type": "string",
+            "examples": [
+             "replayed",
+             "reused",
+             "unpacked"
+            ]
+           }
+          },
+          "required": [
+           "module",
+           "package",
+           "reason"
+          ]
+         }
+        },
+        "unknown": {
+         "description": "The modules that zan has no answer for.",
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "module": {
+            "description": "The module.",
+            "type": "string"
+           },
+           "package": {
+            "description": "Its package, or `null`.",
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "reason": {
+            "description": "The reason.",
+            "type": "string"
+           },
+           "kind": {
+            "description": "The kind of the reason. Only there if it is in `unknown`.",
+            "type": "string",
+            "examples": [
+             "untested-lake",
+             "custom-target",
+             "native-libs",
+             "postpone-compile",
+             "platform-target",
+             "not-utf8",
+             "imports-itself",
+             "missing-artifact",
+             "import",
+             "ambiguous",
+             "missing-source",
+             "header",
+             "cycle",
+             "trace",
+             "config",
+             "artifact",
+             "cache-service",
+             "checkout",
+             "hidden"
+            ]
+           },
+           "job": {
+            "description": "The word that Lake prints for this job. Only there if it is in `restores`.",
+            "type": "string",
+            "examples": [
+             "replayed",
+             "reused",
+             "unpacked"
+            ]
+           }
+          },
+          "required": [
+           "module",
+           "package",
+           "reason"
+          ]
+         }
+        },
+        "up_to_date": {
+         "description": "The modules that need no work.",
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "objects": {
+         "description": "The object files.",
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "target": {
+            "description": "The target of Lake.",
+            "type": "string"
+           },
+           "package": {
+            "description": "The package.",
+            "type": "string"
+           },
+           "file": {
+            "description": "The path.",
+            "type": "string"
+           },
+           "action": {
+            "description": "What Lake does.",
+            "type": "string",
+            "examples": [
+             "up-to-date",
+             "restores",
+             "builds",
+             "may-build",
+             "unknown"
+            ]
+           },
+           "reason": {
+            "description": "The reason, or `null`.",
+            "type": [
+             "string",
+             "null"
+            ]
+           }
+          },
+          "required": [
+           "target",
+           "package",
+           "file",
+           "action",
+           "reason"
+          ]
+         }
+        },
+        "links": {
+         "description": "The static libraries and the executables.",
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "target": {
+            "description": "The target of Lake.",
+            "type": "string"
+           },
+           "package": {
+            "description": "The package.",
+            "type": "string"
+           },
+           "file": {
+            "description": "The path.",
+            "type": "string"
+           },
+           "action": {
+            "description": "What Lake does.",
+            "type": "string",
+            "examples": [
+             "up-to-date",
+             "restores",
+             "builds",
+             "may-build",
+             "unknown"
+            ]
+           },
+           "reason": {
+            "description": "The reason, or `null`.",
+            "type": [
+             "string",
+             "null"
+            ]
+           }
+          },
+          "required": [
+           "target",
+           "package",
+           "file",
+           "action",
+           "reason"
+          ]
+         }
+        },
+        "not_planned": {
+         "description": "The parts of the build that zan does not plan.",
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       },
+       "required": [
+        "tag",
+        "githash",
+        "exact",
+        "why_not_exact",
+        "counts",
+        "builds",
+        "restores",
+        "may_build",
+        "mismatch",
+        "unknown",
+        "up_to_date",
+        "objects",
+        "links",
+        "not_planned"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "why-rebuild": {
+   "description": "The result line of `zan why-rebuild`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "module": {
+         "description": "The module, or `null`.",
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "verdict": {
+         "description": "The answer.",
+         "type": "string",
+         "examples": [
+          "up-to-date",
+          "rebuilds",
+          "may-rebuild",
+          "restores",
+          "unknown"
+         ]
+        },
+        "chain": {
+         "description": "The imports from the module to the one that changed.",
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "module": {
+            "description": "The module.",
+            "type": "string"
+           },
+           "action": {
+            "description": "What Lake does with it.",
+            "type": "string",
+            "examples": [
+             "up-to-date",
+             "builds",
+             "restores",
+             "may-build",
+             "mismatch",
+             "unknown"
+            ]
+           }
+          },
+          "required": [
+           "module",
+           "action"
+          ]
+         }
+        },
+        "cause": {
+         "description": "What changed, or `null` if the module is up to date.",
+         "type": [
+          "object",
+          "null"
+         ],
+         "properties": {
+          "kind": {
+           "description": "The kind of change.",
+           "type": "string",
+           "examples": [
+            "toolchain",
+            "source",
+            "option",
+            "setting",
+            "imports",
+            "import-artifacts",
+            "extra-dep",
+            "libs",
+            "platform",
+            "inputs",
+            "dep-hash",
+            "no-trace",
+            "artifact",
+            "build",
+            "restore",
+            "download",
+            "mismatch",
+            "unknown"
+           ]
+          },
+          "input": {
+           "description": "The part that changed, such as a file or the name of an option.",
+           "type": "string"
+          },
+          "recorded": {
+           "description": "The value of the last build, or `null`.",
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "current": {
+           "description": "The value now, or `null`.",
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "text": {
+           "description": "The answer as a sentence.",
+           "type": "string"
+          },
+          "unknown_kind": {
+           "description": "Why zan does not know, or `null`. The words are those of `zan plan`.",
+           "type": [
+            "string",
+            "null"
+           ],
+           "examples": [
+            "untested-lake",
+            "custom-target",
+            "native-libs",
+            "postpone-compile",
+            "platform-target",
+            "not-utf8",
+            "imports-itself",
+            "missing-artifact",
+            "import",
+            "ambiguous",
+            "missing-source",
+            "header",
+            "cycle",
+            "trace",
+            "config",
+            "artifact",
+            "cache-service",
+            "checkout",
+            "hidden"
+           ]
+          }
+         },
+         "required": [
+          "kind",
+          "input",
+          "recorded",
+          "current",
+          "text",
+          "unknown_kind"
+         ]
+        }
+       },
+       "required": [
+        "module",
+        "verdict",
+        "chain",
+        "cause"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "watch": {
+   "description": "The result line of `zan watch`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "data": {
+       "type": "null"
+      }
+     }
+    }
+   ]
+  },
+  "run": {
+   "description": "The result line of `zan run`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "description": "For a build that failed. If it works, stdout is the output of the program",
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "builder": {
+         "description": "Who did the build.",
+         "type": "string",
+         "examples": [
+          "zan",
+          "lake"
+         ]
+        },
+        "built": {
+         "description": "The modules that zan built, or `null` if Lake did the build.",
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "up_to_date": {
+         "description": "The modules that needed no work, or `null` if Lake did the build.",
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "failed": {
+         "description": "The modules with an error, or `null` if Lake did the build.",
+         "type": [
+          "number",
+          "null"
+         ]
+        }
+       },
+       "required": [
+        "builder",
+        "built",
+        "up_to_date",
+        "failed"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "test": {
+   "description": "The result line of `zan test`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "drivers": {
+         "description": "The test drivers that ran.",
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "description": "The driver, or `null` for the one that Lake runs.",
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "ok": {
+            "description": "The tests passed.",
+            "type": "boolean"
+           }
+          },
+          "required": [
+           "name",
+           "ok"
+          ]
+         }
+        }
+       },
+       "required": [
+        "drivers"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "lint": {
+   "description": "The result line of `zan lint`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "lake": {
+         "description": "The arguments of the `lake` that zan ran.",
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       },
+       "required": [
+        "lake"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "toolchain-install": {
+   "description": "The result line of `zan toolchain install`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "paths": {
+         "description": "The directories of the toolchains.",
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       },
+       "required": [
+        "paths"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "toolchain-list": {
+   "description": "The result line of `zan toolchain list`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "toolchains": {
+         "description": "The installed toolchains.",
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "description": "The name.",
+            "type": "string"
+           },
+           "path": {
+            "description": "The directory.",
+            "type": "string"
+           },
+           "source": {
+            "description": "The program that installed it.",
+            "type": "string",
+            "examples": [
+             "zan",
+             "elan"
+            ]
+           },
+           "bytes": {
+            "description": "The disk use. Only there if zan measured it.",
+            "type": "number"
+           }
+          },
+          "required": [
+           "name",
+           "path",
+           "source"
+          ]
+         }
+        },
+        "available": {
+         "description": "The newest release of each channel. It is empty if zan did not get the list of releases.",
+         "type": "object",
+         "properties": {
+          "stable": {
+           "description": "The newest stable release. Only there if there is one.",
+           "type": "string"
+          },
+          "beta": {
+           "description": "The newest release candidate. Only there if there is one.",
+           "type": "string"
+          },
+          "nightly": {
+           "description": "The newest nightly release. Only there if there is one.",
+           "type": "string"
+          }
+         },
+         "required": []
+        }
+       },
+       "required": [
+        "toolchains",
+        "available"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "toolchain-uninstall": {
+   "description": "The result line of `zan toolchain uninstall`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "removed": {
+         "description": "The toolchains that are gone.",
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       },
+       "required": [
+        "removed"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "toolchain-pin": {
+   "description": "The result line of `zan toolchain pin`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "description": "The name that zan wrote to `lean-toolchain`.",
+         "type": "string"
+        },
+        "resolved": {
+         "description": "The release of this name.",
+         "type": "string"
+        },
+        "path": {
+         "description": "The `lean-toolchain` file.",
+         "type": "string"
+        },
+        "old": {
+         "description": "The name before, or `null` if there was no file.",
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "changed": {
+         "description": "The file is new or different.",
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "name",
+        "resolved",
+        "path",
+        "old",
+        "changed"
+       ]
+      }
+     },
+     "required": []
+    },
+    {
+     "description": "With `--override`",
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "path": {
+         "description": "The directory with the override.",
+         "type": "string"
+        },
+        "name": {
+         "description": "The name of the toolchain.",
+         "type": "string"
+        },
+        "resolved": {
+         "description": "The release of this name.",
+         "type": "string"
+        }
+       },
+       "required": [
+        "path",
+        "name",
+        "resolved"
+       ]
+      }
+     },
+     "required": []
+    },
+    {
+     "description": "With `--override --unset`",
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "path": {
+         "description": "The directory.",
+         "type": "string"
+        },
+        "old": {
+         "description": "The override that is gone, or `null` if there was none.",
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       },
+       "required": [
+        "path",
+        "old"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "toolchain-default": {
+   "description": "The result line of `zan toolchain default`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "description": "The new default, or `null` after `zan toolchain default none`.",
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "resolved": {
+         "description": "The release of this name, or `null`.",
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       },
+       "required": [
+        "name",
+        "resolved"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "toolchain-which": {
+   "description": "The result line of `zan toolchain which`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "description": "The active toolchain.",
+         "type": "string"
+        },
+        "program": {
+         "description": "The name of the program.",
+         "type": "string"
+        },
+        "path": {
+         "description": "The file of the program.",
+         "type": "string"
+        }
+       },
+       "required": [
+        "name",
+        "program",
+        "path"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "toolchain-show": {
+   "description": "The result line of `zan toolchain show`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "description": "The active toolchain.",
+         "type": "string"
+        },
+        "channel": {
+         "description": "The channel that gave this release, such as `stable`, or `null`.",
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "reason": {
+         "description": "Why this toolchain is active.",
+         "type": "object",
+         "properties": {
+          "kind": {
+           "description": "What names the toolchain.",
+           "type": "string",
+           "examples": [
+            "argument",
+            "environment",
+            "override",
+            "toolchain-file",
+            "leanpkg-file",
+            "in-toolchain-dir",
+            "default"
+           ]
+          },
+          "path": {
+           "description": "The file or directory, or `null`.",
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "kind",
+          "path"
+         ]
+        },
+        "installed": {
+         "description": "The toolchain is installed.",
+         "type": "boolean"
+        },
+        "path": {
+         "description": "Its directory, or `null` if it is not installed.",
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "source": {
+         "description": "The program that installed it, or `null`.",
+         "type": [
+          "string",
+          "null"
+         ],
+         "examples": [
+          "zan",
+          "elan"
+         ]
+        }
+       },
+       "required": [
+        "name",
+        "channel",
+        "reason",
+        "installed",
+        "path",
+        "source"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "cache-get": {
+   "description": "The result line of `zan cache get`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "backend": {
+         "description": "The cache. It is `mathlib`.",
+         "type": "string"
+        },
+        "needed": {
+         "description": "zan got only the modules that the project needs.",
+         "type": "boolean"
+        },
+        "leantar": {
+         "description": "The `leantar` that unpacked the files: the one of zan, or the one of the toolchain.",
+         "type": "string",
+         "examples": [
+          "fork",
+          "toolchain"
+         ]
+        },
+        "leantar_failures": {
+         "description": "How often the `leantar` of the toolchain took over.",
+         "type": "number"
+        },
+        "closure": {
+         "description": "A hash of the modules. It is the same for the same files. Only there if `needed` is true.",
+         "type": "string"
+        },
+        "modules": {
+         "description": "The modules.",
+         "type": "number"
+        },
+        "cached": {
+         "description": "The files that were in the store before.",
+         "type": "number"
+        },
+        "downloaded": {
+         "description": "The files that zan downloaded.",
+         "type": "number"
+        },
+        "bytes": {
+         "description": "The size of the downloads.",
+         "type": "number"
+        },
+        "missing": {
+         "description": "The files that the cache does not have.",
+         "type": "number"
+        },
+        "unpacked": {
+         "description": "The files that zan unpacked.",
+         "type": "number"
+        },
+        "up_to_date": {
+         "description": "The modules that were in place before.",
+         "type": "number"
+        },
+        "linked": {
+         "description": "The modules that zan linked from the store.",
+         "type": "number"
+        }
+       },
+       "required": [
+        "backend",
+        "needed",
+        "leantar",
+        "leantar_failures",
+        "modules",
+        "cached",
+        "downloaded",
+        "bytes",
+        "missing",
+        "unpacked",
+        "up_to_date",
+        "linked"
+       ]
+      }
+     },
+     "required": []
+    },
+    {
+     "description": "If the Mathlib of the project is in a shared directory",
+     "properties": {
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "description": "With `--lake`",
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "packages": {
+         "description": "The packages.",
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "description": "The name.",
+            "type": "string"
+           },
+           "rev": {
+            "description": "The commit.",
+            "type": "string"
+           },
+           "artifacts": {
+            "description": "The files of the build.",
+            "type": "number"
+           },
+           "present": {
+            "description": "The files that were there before.",
+            "type": "number"
+           },
+           "downloaded": {
+            "description": "The files that zan downloaded.",
+            "type": "number"
+           },
+           "bytes": {
+            "description": "The size of the downloads.",
+            "type": "number"
+           }
+          },
+          "required": [
+           "name",
+           "rev",
+           "artifacts",
+           "present",
+           "downloaded",
+           "bytes"
+          ]
+         }
+        }
+       },
+       "required": [
+        "packages"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "cache-put": {
+   "description": "The result line of `zan cache put`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "rev": {
+         "description": "The commit.",
+         "type": "string"
+        },
+        "artifacts": {
+         "description": "The files of the build.",
+         "type": "number"
+        },
+        "uploaded": {
+         "description": "The files that zan uploaded.",
+         "type": "number"
+        },
+        "present": {
+         "description": "The files that the cache had before.",
+         "type": "number"
+        },
+        "bytes": {
+         "description": "The size of the uploads.",
+         "type": "number"
+        },
+        "mappings": {
+         "description": "What zan did with the list of the files. `different` means that the cache has another list, and zan did not replace it.",
+         "type": "string",
+         "examples": [
+          "uploaded",
+          "replaced",
+          "same",
+          "different",
+          "not-compared"
+         ]
+        }
+       },
+       "required": [
+        "rev",
+        "artifacts",
+        "uploaded",
+        "present",
+        "bytes",
+        "mappings"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "cache-stage": {
+   "description": "The result line of `zan cache stage`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "dir": {
+         "description": "The directory with the copies.",
+         "type": "string"
+        },
+        "artifacts": {
+         "description": "The files of the build.",
+         "type": "number"
+        },
+        "copied": {
+         "description": "The files that zan copied.",
+         "type": "number"
+        },
+        "kept": {
+         "description": "The files that were there before.",
+         "type": "number"
+        },
+        "bytes": {
+         "description": "The size of the copied files.",
+         "type": "number"
+        }
+       },
+       "required": [
+        "dir",
+        "artifacts",
+        "copied",
+        "kept",
+        "bytes"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "cache-unstage": {
+   "description": "The result line of `zan cache unstage`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "package": {
+         "description": "The name of the package.",
+         "type": "string"
+        },
+        "artifacts": {
+         "description": "The files of the build.",
+         "type": "number"
+        },
+        "placed": {
+         "description": "The files that zan copied to the cache.",
+         "type": "number"
+        },
+        "kept": {
+         "description": "The files that were in the cache before.",
+         "type": "number"
+        },
+        "bytes": {
+         "description": "The size of the copied files.",
+         "type": "number"
+        },
+        "outputs": {
+         "description": "The records of builds that zan wrote.",
+         "type": "number"
+        },
+        "outputs_kept": {
+         "description": "The records of builds that were there before.",
+         "type": "number"
+        }
+       },
+       "required": [
+        "package",
+        "artifacts",
+        "placed",
+        "kept",
+        "bytes",
+        "outputs",
+        "outputs_kept"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "cache-put-staged": {
+   "description": "The result line of `zan cache put-staged`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "rev": {
+         "description": "The commit.",
+         "type": "string"
+        },
+        "artifacts": {
+         "description": "The files of the build.",
+         "type": "number"
+        },
+        "uploaded": {
+         "description": "The files that zan uploaded.",
+         "type": "number"
+        },
+        "present": {
+         "description": "The files that the cache had before.",
+         "type": "number"
+        },
+        "bytes": {
+         "description": "The size of the uploads.",
+         "type": "number"
+        },
+        "mappings": {
+         "description": "What zan did with the list of the files. `different` means that the cache has another list, and zan did not replace it.",
+         "type": "string",
+         "examples": [
+          "uploaded",
+          "replaced",
+          "same",
+          "different",
+          "not-compared"
+         ]
+        }
+       },
+       "required": [
+        "rev",
+        "artifacts",
+        "uploaded",
+        "present",
+        "bytes",
+        "mappings"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "cache-clean": {
+   "description": "The result line of `zan cache clean`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "path": {
+         "description": "The directory of the store.",
+         "type": "string"
+        },
+        "entries": {
+         "description": "The files and directories that are gone.",
+         "type": "number"
+        },
+        "bytes": {
+         "description": "Their size.",
+         "type": "number"
+        },
+        "busy": {
+         "description": "The paths that stay, because another process uses them.",
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       },
+       "required": [
+        "path",
+        "entries",
+        "bytes",
+        "busy"
+       ]
+      }
+     },
+     "required": []
+    },
+    {
+     "description": "If there is no store yet",
+     "properties": {
+      "data": {
+       "type": "null"
+      }
+     }
+    }
+   ]
+  },
+  "cache-prune": {
+   "description": "The result line of `zan cache prune`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "objects": {
+         "description": "The files of the store that are gone.",
+         "type": "number"
+        },
+        "tmp": {
+         "description": "The old temporary files that are gone.",
+         "type": "number"
+        },
+        "compiled": {
+         "description": "The compiled files that are gone, because no build used them for a long time.",
+         "type": "number"
+        },
+        "buckets": {
+         "description": "The parts of an older store that are gone.",
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "bytes": {
+         "description": "The size of all that is gone.",
+         "type": "number"
+        },
+        "linked": {
+         "description": "The files that stay, because a project shares them.",
+         "type": "number"
+        },
+        "young": {
+         "description": "The files that stay, because they are new.",
+         "type": "number"
+        },
+        "young_bytes": {
+         "description": "Their size.",
+         "type": "number"
+        },
+        "young_until_ms": {
+         "description": "The time when the last of them is old, in milliseconds since 1970, or `null`.",
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "busy": {
+         "description": "The temporary files that stay, because a process uses them.",
+         "type": "number"
+        },
+        "trees": {
+         "description": "The file lists of the store that are gone.",
+         "type": "number"
+        },
+        "dry_run": {
+         "description": "zan removed nothing, because of `--dry-run`.",
+         "type": "boolean"
+        },
+        "toolchains": {
+         "description": "The toolchains that are gone, because of `--ci`.",
+         "type": "number"
+        },
+        "entries": {
+         "description": "The downloads that are gone, because of `--ci`.",
+         "type": "number"
+        },
+        "entry_bytes": {
+         "description": "Their size.",
+         "type": "number"
+        }
+       },
+       "required": [
+        "objects",
+        "tmp",
+        "compiled",
+        "buckets",
+        "bytes",
+        "linked",
+        "young",
+        "young_bytes",
+        "young_until_ms",
+        "busy",
+        "trees",
+        "dry_run",
+        "toolchains",
+        "entries",
+        "entry_bytes"
+       ]
+      }
+     },
+     "required": []
+    },
+    {
+     "description": "If there is no store yet",
+     "properties": {
+      "data": {
+       "type": "null"
+      }
+     }
+    }
+   ]
+  },
+  "cache-dir": {
+   "description": "The result line of `zan cache dir`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "path": {
+         "description": "The directory of the store.",
+         "type": "string"
+        }
+       },
+       "required": [
+        "path"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "cache-size": {
+   "description": "The result line of `zan cache size`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "path": {
+         "description": "The directory of the store.",
+         "type": "string"
+        },
+        "exists": {
+         "description": "The store is there.",
+         "type": "boolean"
+        },
+        "bytes": {
+         "description": "The disk use of the store.",
+         "type": "number"
+        },
+        "shared": {
+         "description": "The part that projects share.",
+         "type": "number"
+        },
+        "buckets": {
+         "description": "The parts of the store.",
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "description": "The name of the directory.",
+            "type": "string"
+           },
+           "bytes": {
+            "description": "The disk use.",
+            "type": "number"
+           },
+           "shared": {
+            "description": "The part that projects share.",
+            "type": "number"
+           },
+           "files": {
+            "description": "The files.",
+            "type": "number"
+           },
+           "dirs": {
+            "description": "The entries that are directories.",
+            "type": "number"
+           }
+          },
+          "required": [
+           "name",
+           "bytes",
+           "shared",
+           "files",
+           "dirs"
+          ]
+         }
+        },
+        "projects": {
+         "description": "The projects that used zan.",
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "path": {
+            "description": "The directory of the project.",
+            "type": "string"
+           },
+           "exists": {
+            "description": "The directory is there.",
+            "type": "boolean"
+           },
+           "toolchain": {
+            "description": "The toolchain of the last use.",
+            "type": "string"
+           },
+           "own_bytes": {
+            "description": "The disk use of the project alone.",
+            "type": "number"
+           },
+           "shared_bytes": {
+            "description": "The part that it shares with the store.",
+            "type": "number"
+           },
+           "archives": {
+            "description": "The Mathlib files in the store for this project.",
+            "type": "number"
+           },
+           "archive_bytes": {
+            "description": "Their size.",
+            "type": "number"
+           }
+          },
+          "required": [
+           "path",
+           "exists",
+           "toolchain",
+           "own_bytes",
+           "shared_bytes",
+           "archives",
+           "archive_bytes"
+          ]
+         }
+        }
+       },
+       "required": [
+        "path",
+        "exists",
+        "bytes",
+        "shared",
+        "buckets",
+        "projects"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "cache-verify": {
+   "description": "The result line of `zan cache verify`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "trees": {
+         "description": "The Mathlib builds that zan checked.",
+         "type": "number"
+        },
+        "modules": {
+         "description": "Their modules.",
+         "type": "number"
+        },
+        "damaged": {
+         "description": "The builds with a changed file.",
+         "type": "number"
+        }
+       },
+       "required": [
+        "trees",
+        "modules",
+        "damaged"
+       ]
+      }
+     },
+     "required": []
+    },
+    {
+     "description": "If there is no store yet",
+     "properties": {
+      "data": {
+       "type": "null"
+      }
+     }
+    }
+   ]
+  },
+  "gc": {
+   "description": "The result line of `zan gc`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "objects": {
+         "description": "The files of the store that are gone.",
+         "type": "number"
+        },
+        "tmp": {
+         "description": "The old temporary files that are gone.",
+         "type": "number"
+        },
+        "compiled": {
+         "description": "The compiled files that are gone, because no build used them for a long time.",
+         "type": "number"
+        },
+        "buckets": {
+         "description": "The parts of an older store that are gone.",
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "bytes": {
+         "description": "The size of all that is gone.",
+         "type": "number"
+        },
+        "linked": {
+         "description": "The files that stay, because a project shares them.",
+         "type": "number"
+        },
+        "young": {
+         "description": "The files that stay, because they are new.",
+         "type": "number"
+        },
+        "young_bytes": {
+         "description": "Their size.",
+         "type": "number"
+        },
+        "young_until_ms": {
+         "description": "The time when the last of them is old, in milliseconds since 1970, or `null`.",
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "busy": {
+         "description": "The temporary files that stay, because a process uses them.",
+         "type": "number"
+        },
+        "object_trees": {
+         "description": "The file lists of the store that are gone.",
+         "type": "number"
+        },
+        "toolchains": {
+         "description": "The toolchains that are gone.",
+         "type": "number"
+        },
+        "toolchain_bytes": {
+         "description": "Their size. Only there with `--dry-run`.",
+         "type": "number"
+        },
+        "archives": {
+         "description": "The Mathlib files that are gone.",
+         "type": "number"
+        },
+        "archive_bytes": {
+         "description": "Their size.",
+         "type": "number"
+        },
+        "archives_kept_unknown": {
+         "description": "The Mathlib files that stay, because zan does not know who uses them.",
+         "type": "number"
+        },
+        "archives_kept_unknown_bytes": {
+         "description": "Their size.",
+         "type": "number"
+        },
+        "archives_busy": {
+         "description": "All Mathlib files stay, because a download runs.",
+         "type": "boolean"
+        },
+        "trees": {
+         "description": "The Mathlib builds that are gone.",
+         "type": "number"
+        },
+        "tree_bytes": {
+         "description": "Their size.",
+         "type": "number"
+        },
+        "trees_kept_unused": {
+         "description": "The Mathlib builds that no project uses, but that are not old.",
+         "type": "number"
+        },
+        "trees_kept_unused_bytes": {
+         "description": "Their size.",
+         "type": "number"
+        },
+        "trees_busy": {
+         "description": "The Mathlib builds that stay, because a process uses them.",
+         "type": "number"
+        },
+        "packs": {
+         "description": "The Git downloads that are gone.",
+         "type": "number"
+        },
+        "pack_bytes": {
+         "description": "Their size.",
+         "type": "number"
+        },
+        "package_trees": {
+         "description": "The package sources that are gone.",
+         "type": "number"
+        },
+        "package_tree_bytes": {
+         "description": "Their size.",
+         "type": "number"
+        },
+        "hash_lists": {
+         "description": "The lists of hashes that are gone.",
+         "type": "number"
+        },
+        "hash_list_bytes": {
+         "description": "Their size.",
+         "type": "number"
+        },
+        "toolchain_files": {
+         "description": "The records of old toolchains that are gone.",
+         "type": "number"
+        },
+        "toolchain_file_bytes": {
+         "description": "Their size.",
+         "type": "number"
+        },
+        "tools": {
+         "description": "The built tools that are gone.",
+         "type": "number"
+        },
+        "tool_bytes": {
+         "description": "Their size.",
+         "type": "number"
+        },
+        "tools_kept_unused": {
+         "description": "The tools that no project uses, but that are not old.",
+         "type": "number"
+        },
+        "tools_kept_unused_bytes": {
+         "description": "Their size.",
+         "type": "number"
+        },
+        "tools_busy": {
+         "description": "The tools that stay, because a process uses them.",
+         "type": "number"
+        },
+        "lake_bytes": {
+         "description": "The size of the artifact cache of Lake. zan removes nothing there.",
+         "type": "number"
+        },
+        "lake_old_bytes": {
+         "description": "The part of it that is old.",
+         "type": "number"
+        },
+        "projects": {
+         "description": "The projects that used zan.",
+         "type": "number"
+        },
+        "projects_missing": {
+         "description": "The projects whose directory is gone.",
+         "type": "number"
+        }
+       },
+       "required": [
+        "objects",
+        "tmp",
+        "compiled",
+        "buckets",
+        "bytes",
+        "linked",
+        "young",
+        "young_bytes",
+        "young_until_ms",
+        "busy",
+        "object_trees",
+        "toolchains",
+        "archives",
+        "archive_bytes",
+        "archives_kept_unknown",
+        "archives_kept_unknown_bytes",
+        "archives_busy",
+        "trees",
+        "tree_bytes",
+        "trees_kept_unused",
+        "trees_kept_unused_bytes",
+        "trees_busy",
+        "packs",
+        "pack_bytes",
+        "package_trees",
+        "package_tree_bytes",
+        "hash_lists",
+        "hash_list_bytes",
+        "toolchain_files",
+        "toolchain_file_bytes",
+        "tools",
+        "tool_bytes",
+        "tools_kept_unused",
+        "tools_kept_unused_bytes",
+        "tools_busy",
+        "lake_bytes",
+        "lake_old_bytes",
+        "projects",
+        "projects_missing"
+       ]
+      }
+     },
+     "required": []
+    },
+    {
+     "description": "If there is no store yet",
+     "properties": {
+      "data": {
+       "type": "null"
+      }
+     }
+    }
+   ]
+  },
+  "self-update": {
+   "description": "The result line of `zan self update`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "from": {
+         "description": "The version before.",
+         "type": "string"
+        },
+        "to": {
+         "description": "The version after.",
+         "type": "string"
+        },
+        "binary": {
+         "description": "The file of zan.",
+         "type": "string"
+        },
+        "relinked": {
+         "description": "The names, such as `lean` and `lake`, that now start the new zan.",
+         "type": "number"
+        },
+        "asset": {
+         "description": "The archive that zan downloads.",
+         "type": "string"
+        },
+        "sha256": {
+         "description": "The SHA-256 of the archive.",
+         "type": "string"
+        },
+        "dry_run": {
+         "description": "zan changed nothing, because of `--dry-run`.",
+         "type": "boolean"
+        },
+        "changed": {
+         "description": "zan is another version now.",
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "from",
+        "to",
+        "binary",
+        "relinked",
+        "asset",
+        "sha256",
+        "dry_run",
+        "changed"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "self-install": {
+   "description": "The result line of `zan self install`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "dir": {
+         "description": "The directory of the names.",
+         "type": "string"
+        },
+        "manager": {
+         "description": "The package manager that installed zan, or `null`.",
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "made": {
+         "description": "The new names, such as `lean` and `lake`.",
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "relinked": {
+         "description": "The names that started another zan.",
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "unchanged": {
+         "description": "The names that were right before.",
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "kept": {
+         "description": "The names that zan did not touch, because they are not from zan.",
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "elan": {
+         "description": "The directory of elan, or `null`.",
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "changed": {
+         "description": "A name is new or different.",
+         "type": "boolean"
+        },
+        "taken_over": {
+         "description": "The directories of elan whose names start zan now, because of `--as-elan`.",
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "dir": {
+            "description": "The directory.",
+            "type": "string"
+           },
+           "replaced": {
+            "description": "The programs of elan that zan put away.",
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           },
+           "linked": {
+            "description": "The new names.",
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           },
+           "unchanged": {
+            "description": "The names that started zan before.",
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           }
+          },
+          "required": [
+           "dir",
+           "replaced",
+           "linked",
+           "unchanged"
+          ]
+         }
+        }
+       },
+       "required": [
+        "dir",
+        "manager",
+        "made",
+        "relinked",
+        "unchanged",
+        "kept",
+        "elan",
+        "changed",
+        "taken_over"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "self-uninstall": {
+   "description": "The result line of `zan self uninstall`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "version": {
+         "description": "The version that is gone.",
+         "type": "string"
+        },
+        "manager": {
+         "description": "The package manager that installed zan, or `null`.",
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "binary_removed": {
+         "description": "zan removed its own program.",
+         "type": "boolean"
+        },
+        "files": {
+         "description": "The files that are gone.",
+         "type": "number"
+        },
+        "path_edits": {
+         "description": "The shell files where zan took its line out.",
+         "type": "number"
+        },
+        "elan_restored": {
+         "description": "The directories where elan has its names again.",
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "purged": {
+         "description": "The directories that are gone, because of `--purge`.",
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "bytes": {
+         "description": "The size of all that is gone.",
+         "type": "number"
+        },
+        "next": {
+         "description": "What you have to do now, or `null`.",
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       },
+       "required": [
+        "version",
+        "manager",
+        "binary_removed",
+        "files",
+        "path_edits",
+        "elan_restored",
+        "purged",
+        "bytes",
+        "next"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "elan-restore": {
+   "description": "The result line of `zan elan restore`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "object",
+       "properties": {
+        "changed": {
+         "description": "zan gave a name back.",
+         "type": "boolean"
+        },
+        "dirs": {
+         "description": "The directories of elan.",
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "dir": {
+            "description": "The directory.",
+            "type": "string"
+           },
+           "restored": {
+            "description": "The programs of elan that are back.",
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           },
+           "removed": {
+            "description": "The names of zan that are gone.",
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           },
+           "kept": {
+            "description": "The names that another program changed, so zan did not touch them.",
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           },
+           "lost": {
+            "description": "The programs of elan that zan did not find.",
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           }
+          },
+          "required": [
+           "dir",
+           "restored",
+           "removed",
+           "kept",
+           "lost"
+          ]
+         }
+        }
+       },
+       "required": [
+        "changed",
+        "dirs"
+       ]
+      }
+     },
+     "required": []
+    }
+   ]
+  },
+  "doctor": {
+   "description": "The result line of `zan doctor`.",
+   "$ref": "#/$defs/result",
+   "anyOf": [
+    {
+     "properties": {
+      "ok": {
+       "const": false
+      },
+      "data": {
+       "type": "null"
+      }
+     }
+    },
+    {
+     "properties": {
+      "data": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "area": {
+          "description": "What the check is about.",
+          "type": "string",
+          "examples": [
+           "install",
+           "path",
+           "elan",
+           "toolchains",
+           "store",
+           "link-mode",
+           "project",
+           "system",
+           "network",
+           "windows",
+           "editor",
+           "completions"
+          ]
+         },
+         "check": {
+          "description": "The name of the check.",
+          "type": "string"
+         },
+         "status": {
+          "description": "The result.",
+          "type": "string",
+          "examples": [
+           "ok",
+           "warn",
+           "fail"
+          ]
+         },
+         "detail": {
+          "description": "What zan found.",
+          "type": "string"
+         },
+         "fix": {
+          "description": "What you can do, or `null`.",
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "code": {
+          "description": "The error code, or `null`.",
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "long_paths_enabled": {
+          "description": "Windows allows long paths, or `null` if zan did not find the setting. Only there if the check is about long paths on Windows.",
+          "type": [
+           "boolean",
+           "null"
+          ]
+         }
+        },
+        "required": [
+         "area",
+         "check",
+         "status",
+         "detail",
+         "fix",
+         "code"
+        ]
+       }
+      },
+      "summary": {
+       "description": "The counts.",
+       "type": "object",
+       "properties": {
+        "problems": {
+         "description": "The checks with `fail`.",
+         "type": "number"
+        },
+        "warnings": {
+         "description": "The checks with `warn`.",
+         "type": "number"
+        },
+        "network": {
+         "description": "zan made the network checks.",
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "problems",
+        "warnings",
+        "network"
+       ]
+      },
+      "report": {
+       "description": "The report as Markdown, to paste into an issue. Only there with `--report`.",
+       "type": "string"
+      }
+     },
+     "required": [
+      "summary"
+     ]
+    }
+   ]
+  }
+ }
+}

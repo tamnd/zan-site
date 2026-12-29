@@ -27,7 +27,9 @@ zan toolchain list --json | tail -n 1 | jq -r '.data.toolchains[].name'
 
 For example, `data` of `zan build` has `builder`, which is `"zan"` if zan did the build itself or found that there was nothing to do, and `"lake"` if Lake did it.
 
-To see the fields of a command, run it once with `--json`. New versions of zan can add fields and lines, so ignore what you don't know.
+The page [JSON output](/docs/reference/json) lists the fields of each command. New versions of zan can add fields, so ignore what you don't know.
+
+You can depend on the lines with the type `result`, `error` and `warning`. The other lines tell you about the progress, and they can change in any version.
 
 ## Errors
 
@@ -35,7 +37,7 @@ An error has its own line before the result:
 
 ```console
 $ zan add --json
-{"zan":1,"type":"error","t":0,"message":"the following required arguments were not provided: …","exit":2,"exit_code":2}
+{"zan":1,"type":"error","t":0,"message":"the following required arguments were not provided: …","exit_code":2}
 {"zan":1,"type":"result","t":0,"ok":false,"exit_code":2,"elapsed_ms":0,"data":null}
 ```
 

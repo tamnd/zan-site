@@ -70,7 +70,7 @@ Lake doesn't know the mirror. When `lake` downloads something itself, for exampl
 
 With a mirror for `https://github.com`, `zan self update` gets the new zan from the mirror too. zan checks the signature of the release, so the mirror can't give you a changed program.
 
-If the mirror doesn't tell zan which version is the newest, `zan self update` stops and says so. Give it the version then, for example `zan self update --version 0.6.0`. Releases up to 0.5.0 have no signature, so zan doesn't take them from a mirror.
+If the mirror doesn't tell zan which version is the newest, `zan self update` stops and says so. Give it the version then, for example `zan self update --version 0.7.0`. Releases up to 0.5.0 have no signature, so zan doesn't take them from a mirror.
 
 ## What zan checks
 
