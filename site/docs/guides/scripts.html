@@ -56,7 +56,7 @@
 <h2 id="errors">Errors<a class="anchor" href="#errors" aria-label="Link to this section">#</a></h2>
 <p>An error has its own line before the result:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan add --json</span>
-<span class="line out">{&quot;zan&quot;:1,&quot;type&quot;:&quot;error&quot;,&quot;t&quot;:0,&quot;message&quot;:&quot;the following required arguments were not provided: …&quot;,&quot;exit_code&quot;:2}</span>
+<span class="line out">{&quot;zan&quot;:1,&quot;type&quot;:&quot;error&quot;,&quot;t&quot;:0,&quot;message&quot;:&quot;the following required arguments were not provided:…&quot;,&quot;exit_code&quot;:2}</span>
 <span class="line out">{&quot;zan&quot;:1,&quot;type&quot;:&quot;result&quot;,&quot;t&quot;:0,&quot;ok&quot;:false,&quot;exit_code&quot;:2,&quot;elapsed_ms&quot;:0,&quot;data&quot;:null}</span></code></pre></div>
 <p>Many errors also have a code, such as <code>Z0308</code>. The <a href="/docs/errors/">list of error codes</a> explains each one. A code keeps its meaning, so a script can depend on it.</p>
 <h2 id="example-in-python">Example in Python<a class="anchor" href="#example-in-python" aria-label="Link to this section">#</a></h2>

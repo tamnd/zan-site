@@ -10,15 +10,10 @@ Run this in a Lean project that has Mathlib:
 
 ```console
 $ echo '{"cmd": "import Mathlib\n#eval 1 + 1"}' | zan pool --import Mathlib
-{"messages":
- [{"severity": "info",
-   "pos": {"line": 2, "column": 0},
-   "endPos": {"line": 2, "column": 5},
-   "data": "2"}],
- "env": 0}
+{"env":0,"messages":[{"severity": "info", "pos": {"line": 2, "column": 0}, "endPos": {"line": 2, "column": 5}, "data": "2"}]}
 ```
 
-The pool reads requests from its input and writes the answers to its output. What it says about itself goes to stderr.
+The pool reads requests from its input and writes the answers to its output, one on each line. What it says about itself goes to stderr.
 
 The messages are those of the [REPL](https://github.com/leanprover-community/repl) of leanprover-community, which the pool runs for you. A program that already uses that REPL can start `zan pool` instead. The first start builds the REPL for your version of Lean. This needs the network and can take some minutes.
 

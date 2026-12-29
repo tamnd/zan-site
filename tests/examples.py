@@ -133,6 +133,8 @@ class Scene:
         shutil.rmtree(self.at, ignore_errors=True)
         self.at.mkdir(parents=True)
         self.env = {**os.environ, "HOME": str(home)} if home else dict(os.environ)
+        # The pages show what a person sees, and zan prints a little less in CI.
+        self.env.pop("CI", None)
         self.homes = [str(self.at)]
         if home := home or pathlib.Path.home():
             self.homes.append(str(home))

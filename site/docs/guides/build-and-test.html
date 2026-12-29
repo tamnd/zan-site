@@ -63,10 +63,12 @@
 <p><code>zan build --timings</code> writes a report of the build to <code>.lake/zan/timings.html</code>. Open it in a browser:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan build --timings</span>
 <span class="line out">...</span>
-<span class="line out">The slowest modules:</span>
-<span class="line out">    1.2s  Demo.M5</span>
-<span class="line out">    1.1s  Demo.M1</span>
-<span class="line out">   633ms  Demo.Top</span>
+<span class="line out">The slowest jobs:</span>
+<span class="line out">   148ms  demo:exe</span>
+<span class="line out">   140ms  Demo.Basic</span>
+<span class="line out">   133ms  Main</span>
+<span class="line out">   130ms  Demo</span>
+<span class="line out">    61ms  Demo.Basic:c.o</span>
 <span class="line out">Wrote the report to /home/ada/demo/.lake/zan/timings.html</span></code></pre></div>
 <p>The report shows when each module was built, how long it took, and why it was built. It also shows the longest chain of modules that import each other. If that chain takes almost as long as the whole build, more CPUs won't help. Then look at the slow modules in the chain. With the build engine of zan, the report also has the memory of each module.</p>
 <p>The same data is in <code>timings.json</code>, for scripts.</p>

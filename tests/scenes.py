@@ -47,8 +47,8 @@ def build_and_test(s):
     s.doc(page, "zan build")
     s.doc(page, "zan run demo --some-flag")
     s.append("Demo/Basic.lean", "\ndef one := 1\n")
-    # The page shows a project with more modules.
-    s.doc(page, "zan build --timings", also=[(r"Demo\.\w+|Main", "<module>")])
+    # The slowest job is not the same one each time.
+    s.doc(page, "zan build --timings", also=[(r"^\s*\d+ms  \S+$", "<job>")])
     s.run("test -s .lake/zan/timings.html && test -s .lake/zan/timings.json")
     s.doc(page, "zan lint")
     driver, table = s.text(page, 'testDriver = "demotest"').split("\n", 1)
@@ -63,6 +63,8 @@ def build_and_test(s):
 
 def build_engine(s):
     new(s, "demo", "--template lib")
+    # Lake does the first build, which writes lake-manifest.json.
+    s.run("zan build && rm -r .lake/build")
     s.doc("guides/build-engine", "zan build --engine auto --verify-with-lake")
 
 
@@ -212,10 +214,11 @@ def offline(s):
     # The other computer: a home with nothing in it.
     other = s.at / "ada"
     other.mkdir()
-    s.env.update(HOME=str(other), PATH=f"{other}/.local/bin:/usr/bin:/bin")
+    s.env.update(HOME=str(other), PATH="/usr/bin:/bin")
     s.homes.insert(0, str(other))
     s.run(s.text(page, "tar -xf course.zanpack").strip())
     s.doc(page, "mkdir -p ~/.local/bin")
+    s.env["PATH"] = f"{other}/.local/bin:{s.env['PATH']}"
     s.doc(page, "zan pack import course.zanpack")
     s.call("cd copy")
     s.doc(page, "zan sync --offline")

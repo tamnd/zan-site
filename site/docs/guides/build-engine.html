@@ -55,7 +55,7 @@
 <h2 id="where-it-works">Where it works<a class="anchor" href="#where-it-works" aria-label="Link to this section">#</a></h2>
 <p>The engine runs on Linux, macOS and Windows, with Lean v4.35.0, v4.36.0, v4.37.0, v4.37.1 and v4.38.0-rc2. It builds libraries and programs.</p>
 <p>If zan can't do a build, <code>-v</code> shows why. These always go to Lake for now:</p>
-<ul><li>other versions of Lean</li><li>static and shared libraries, and a project with <code>precompileModules</code></li><li>a project with its own build steps in <code>lakefile.lean</code>, such as <code>extern_lib</code> or a custom <code>target</code></li><li>a module that belongs to two libraries or programs with different settings</li></ul>
+<ul><li>other versions of Lean</li><li>the first build of a project that has no <code>lake-manifest.json</code> yet, because Lake writes this file</li><li>static and shared libraries, and a project with <code>precompileModules</code></li><li>a project with its own build steps in <code>lakefile.lean</code>, such as <code>extern_lib</code> or a custom <code>target</code></li><li>a module that belongs to two libraries or programs with different settings</li></ul>
 <h2 id="check-a-build-with-lake">Check a build with Lake<a class="anchor" href="#check-a-build-with-lake" aria-label="Link to this section">#</a></h2>
 <p>With <code>--verify-with-lake</code>, zan asks Lake after the build if there is anything left to do:</p>
 <div class="code console" data-lang="console"><pre><code><span class="line cmd"><span class="prompt" aria-hidden="true">$ </span>zan build --engine auto --verify-with-lake</span>
